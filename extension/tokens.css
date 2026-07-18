@@ -1,0 +1,73 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   TarHeelRatings – Brand Tokens
+   Single source of truth for color, type, elevation, and shape.
+   Defined on :root so both the RMP badges (content.css) and the shopping-cart
+   reskin (reskin.css) resolve the same variables.
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+:root {
+    /* ── Brand (Carolina blue / navy) ── */
+    --thr-carolina-blue: #4B9CD3;
+    --thr-carolina-blue-dark: #13294B;
+    --thr-carolina-blue-light: #7DB8E0;
+    --thr-carolina-blue-darker: #0d1e3a;
+    --thr-carolina-blue-darkest: #0a172e;
+
+    /* ── Surfaces ── */
+    --thr-bg-primary: #eef5fb;
+    --thr-bg-card: #ffffff;
+    --thr-bg-card-2: #fcfcfc;
+    --thr-bg-subtle: #f8fafc;
+    --thr-bg-subtle-2: #f1f5f9;
+    --thr-surface-blue: rgba(75, 156, 211, 0.10);
+    --thr-surface-blue-2: rgba(75, 156, 211, 0.16);
+
+    /* ── Text ── */
+    --thr-text-primary: #1a1a2e;
+    --thr-text-secondary: #5a6178;
+    --thr-text-muted: #8e95a9;
+
+    /* ── Borders ── */
+    --thr-border: rgba(19, 41, 75, 0.10);
+    --thr-border-soft: rgba(19, 41, 75, 0.08);
+
+    /* ── Semantic status ── */
+    --thr-success: #16a34a;
+    --thr-success-surface: rgba(34, 197, 94, 0.10);
+    --thr-warning: #d97706;
+    --thr-warning-surface: rgba(245, 158, 11, 0.10);
+    --thr-danger: #dc2626;
+    --thr-danger-surface: rgba(239, 68, 68, 0.10);
+
+    /* ── Class capacity (semantic aliases) ── */
+    --thr-cap-open: var(--thr-success);
+    --thr-cap-open-surface: var(--thr-success-surface);
+    --thr-cap-filling: var(--thr-warning);
+    --thr-cap-filling-surface: var(--thr-warning-surface);
+    --thr-cap-full: var(--thr-danger);
+    --thr-cap-full-surface: var(--thr-danger-surface);
+
+    /* ── RateMyProfessors rating scale ── */
+    --thr-rating-high: #2ca25f;
+    --thr-rating-mid: #e9a400;
+    --thr-rating-low: #de2d26;
+    --thr-rating-na: #6c757d;
+
+    /* ── Typography (matches ConnectCarolina + tooltip) ── */
+    --thr-font: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+    /* ── Elevation (claymorphism: outer + inner) ── */
+    --thr-shadow-sm: 0 10px 22px rgba(19, 41, 75, 0.10);
+    --thr-shadow-md: 0 14px 30px rgba(19, 41, 75, 0.12);
+    --thr-shadow-lg: 0 22px 44px rgba(19, 41, 75, 0.14);
+    --thr-shadow-inset: inset 0 2px 0 rgba(255, 255, 255, 0.85), inset 0 -6px 10px rgba(19, 41, 75, 0.08);
+    --thr-shadow-inset-soft: inset 0 1px 0 rgba(255, 255, 255, 0.75), inset 0 -3px 6px rgba(19, 41, 75, 0.06);
+
+    /* ── Shape ── */
+    --thr-radius: 18px;
+    --thr-radius-sm: 14px;
+    --thr-radius-xs: 10px;
+
+    /* ── Motion ── */
+    --thr-transition: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}

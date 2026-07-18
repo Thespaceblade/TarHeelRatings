@@ -23,6 +23,12 @@
     position: relative;
 }
 
+/* ── Rating scale (drives icon + rating-box color) ── */
+.thr-rating--high { --thr-rating-color: var(--thr-rating-high); }
+.thr-rating--mid  { --thr-rating-color: var(--thr-rating-mid); }
+.thr-rating--low  { --thr-rating-color: var(--thr-rating-low); }
+.thr-rating--na   { --thr-rating-color: var(--thr-rating-na); }
+
 /* Tiny rating SVG container on the left */
 .thr-rating-icon {
     display: inline-flex;
@@ -31,11 +37,15 @@
     flex-shrink: 0;
     width: 14px;
     height: 14px;
+    color: var(--thr-rating-color, var(--thr-rating-na));
+}
+.thr-rating-icon svg {
+    fill: currentColor;
 }
 
 /* Clickable professor name link */
 .thr-link {
-    color: #4B9CD3 !important;
+    color: var(--thr-carolina-blue) !important;
     text-decoration: none !important;
     font-weight: 600;
     font-size: inherit;
@@ -43,10 +53,10 @@
 }
 .thr-link:hover {
     text-decoration: underline !important;
-    color: #4B9CD3 !important;
+    color: var(--thr-carolina-blue) !important;
 }
 .thr-link:visited {
-    color: #4B9CD3 !important;
+    color: var(--thr-carolina-blue) !important;
 }
 
 /* Plain name (no RMP data found) */
@@ -62,12 +72,12 @@
     display: none;
     position: fixed;
     z-index: 999999;
-    background: #13294B;
+    background: var(--thr-carolina-blue-dark);
     color: white;
     border-radius: 10px;
     padding: 14px 16px;
     box-shadow: 0 8px 30px rgba(0, 0, 0, 0.35);
-    font-family: 'IBM Plex Sans', system-ui, -apple-system, sans-serif;
+    font-family: var(--thr-font);
     white-space: nowrap;
     pointer-events: none;
     min-width: 230px;
@@ -103,6 +113,7 @@
     border-radius: 8px;
     padding: 8px 14px;
     min-width: 54px;
+    background: var(--thr-rating-color, var(--thr-rating-na));
 }
 .thr-rating-num {
     font-size: 28px;

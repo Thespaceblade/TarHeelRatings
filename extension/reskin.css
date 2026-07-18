@@ -3,34 +3,7 @@
    Scoped under .thr-reskin. Does NOT modify sidebar or navigation.
    ═══════════════════════════════════════════════════════════════════════════ */
 
-/* ── 0. Custom Properties ── */
-.thr-reskin {
-    --thr-carolina-blue: #4B9CD3;
-    --thr-carolina-blue-dark: #13294B;
-    --thr-carolina-blue-light: #7DB8E0;
-    /* Claymorphism palette (Tar Heel blue-forward, matte/pastel) */
-    --thr-bg-primary: #eef5fb;
-    --thr-bg-card: #ffffff;
-    --thr-bg-card-2: #fcfcfc;
-    --thr-surface-blue: rgba(75, 156, 211, 0.10);
-    --thr-surface-blue-2: rgba(75, 156, 211, 0.16);
-    --thr-text-primary: #1a1a2e;
-    --thr-text-secondary: #5a6178;
-    --thr-text-muted: #8e95a9;
-    --thr-border: rgba(19, 41, 75, 0.10);
-
-    /* Clay shadows: double (outer + inner) */
-    --thr-shadow-sm: 0 10px 22px rgba(19, 41, 75, 0.10);
-    --thr-shadow-md: 0 14px 30px rgba(19, 41, 75, 0.12);
-    --thr-shadow-lg: 0 22px 44px rgba(19, 41, 75, 0.14);
-    --thr-shadow-inset: inset 0 2px 0 rgba(255, 255, 255, 0.85), inset 0 -6px 10px rgba(19, 41, 75, 0.08);
-    --thr-shadow-inset-soft: inset 0 1px 0 rgba(255, 255, 255, 0.75), inset 0 -3px 6px rgba(19, 41, 75, 0.06);
-
-    --thr-radius: 18px;
-    --thr-radius-sm: 14px;
-    --thr-radius-xs: 10px;
-    --thr-transition: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
-}
+/* ── 0. Brand tokens live in tokens.css (:root). ── */
 
 
 /* ── 1. Main Content Background ── */
@@ -119,12 +92,12 @@
 
 .thr-reskin .MuiButton-root[class*="containedPrimary"]:hover,
 .thr-reskin .cx-MuiButton-root[class*="Primary"]:hover {
-    background: #0d1e3a !important;
+    background: var(--thr-carolina-blue-darker) !important;
 }
 
 .thr-reskin .MuiButton-root[class*="containedPrimary"]:active,
 .thr-reskin .cx-MuiButton-root[class*="Primary"]:active {
-    background: #0a172e !important;
+    background: var(--thr-carolina-blue-darkest) !important;
     box-shadow: inset 0 3px 8px rgba(0, 0, 0, 0.25), 0 2px 6px rgba(19, 41, 75, 0.06) !important;
 }
 
@@ -571,11 +544,11 @@
 }
 
 .thr-card-message--warning {
-    color: #d97706;
+    color: var(--thr-warning);
 }
 
 .thr-card-message--error {
-    color: #dc2626;
+    color: var(--thr-danger);
 }
 
 .thr-card-message-icon {
@@ -664,9 +637,9 @@
     box-shadow: var(--thr-shadow-inset-soft);
 }
 
-.thr-cap-open { background: rgba(34, 197, 94, 0.1); color: #16a34a; }
-.thr-cap-filling { background: rgba(245, 158, 11, 0.1); color: #d97706; }
-.thr-cap-full { background: rgba(239, 68, 68, 0.1); color: #dc2626; }
+.thr-cap-open { background: var(--thr-cap-open-surface); color: var(--thr-cap-open); }
+.thr-cap-filling { background: var(--thr-cap-filling-surface); color: var(--thr-cap-filling); }
+.thr-cap-full { background: var(--thr-cap-full-surface); color: var(--thr-cap-full); }
 
 
 /* ── Card Body ── */
@@ -831,222 +804,10 @@
     user-select: none;
 }
 
-.thr-modal-overlay {
-    position: fixed;
-    top: 0; left: 0; right: 0; bottom: 0;
-    background: rgba(19, 41, 75, 0.4);
-    backdrop-filter: blur(4px);
-    -webkit-backdrop-filter: blur(4px);
-    z-index: 999999;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 20px;
-    opacity: 0;
-    animation: thr-modalFadeIn 0.2s ease-out forwards;
-}
-
-.thr-modal-overlay.thr-modal-closing {
-    animation: thr-modalFadeOut 0.2s ease-in forwards;
-}
-
-@keyframes thr-modalFadeIn {
-    from { opacity: 0; }
-    to { opacity: 1; }
-}
-@keyframes thr-modalFadeOut {
-    from { opacity: 1; }
-    to { opacity: 0; }
-}
-
-.thr-modal {
-    background: var(--thr-bg-card);
-    width: 100%;
-    max-width: 600px;
-    max-height: 85vh;
-    border-radius: var(--thr-radius);
-    box-shadow: var(--thr-shadow-lg), inset 0 2px 0 rgba(255, 255, 255, 0.85);
-    border: 1px solid rgba(19, 41, 75, 0.12);
-    display: flex;
-    flex-direction: column;
-    overflow: hidden;
-    transform: scale(0.95) translateY(10px);
-    opacity: 0;
-    animation: thr-modalSlideUp 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.1) 0.05s forwards;
-}
-
-@keyframes thr-modalSlideUp {
-    to { transform: scale(1) translateY(0); opacity: 1; }
-}
-
-.thr-modal-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 16px 20px;
-    background: #f8fafc;
-    border-bottom: 1px solid rgba(19, 41, 75, 0.08);
-}
-
-.thr-modal-title {
-    font-size: 16px;
-    font-weight: 800;
-    color: var(--thr-carolina-blue-dark);
-    letter-spacing: -0.01em;
-}
-
-.thr-modal-close {
-    background: transparent !important;
-    border: none !important;
-    box-shadow: none !important;
-    color: var(--thr-text-muted) !important;
-    cursor: pointer;
-    padding: 4px !important;
-    border-radius: 50% !important;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: all 0.2s ease;
-}
-
-.thr-modal-close:hover {
-    background: rgba(239, 68, 68, 0.1) !important;
-    color: #ef4444 !important;
-}
-
-.thr-modal-content {
-    padding: 20px;
-    overflow-y: auto;
-    /* Custom scrollbar for modal */
-    scrollbar-width: thin;
-    scrollbar-color: rgba(19, 41, 75, 0.2) transparent;
-}
-
-.thr-modal-content::-webkit-scrollbar {
-    width: 6px;
-}
-.thr-modal-content::-webkit-scrollbar-thumb {
-    background-color: rgba(19, 41, 75, 0.2);
-    border-radius: 10px;
-}
-
-.thr-modal-loading {
-    text-align: center;
-    padding: 40px 20px;
-    color: var(--thr-text-muted);
-    font-style: italic;
-    font-size: 13px;
-    animation: pulse 1.5s infinite;
-}
-
-@keyframes pulse {
-    0%, 100% { opacity: 0.6; }
-    50% { opacity: 1; }
-}
-
-/* ── Cloned Native Detail Panel ── */
-.thr-native-detail-clone {
-    background: transparent !important;
-    width: 100%;
-}
-.thr-native-detail-clone * {
-    font-family: 'Inter', system-ui, -apple-system, sans-serif !important;
-}
-.thr-native-detail-clone [class*="MuiGrid-item"] {
-    padding: 8px !important;
-    background: transparent !important;
-}
-.thr-native-detail-clone p,
-.thr-native-detail-clone span,
-.thr-native-detail-clone div,
-.thr-native-detail-clone td,
-.thr-native-detail-clone th,
-.thr-native-detail-clone dd,
-.thr-native-detail-clone dt {
-    font-size: 13px !important;
-    line-height: 1.4 !important;
-    color: var(--thr-text-primary) !important;
-}
-/* Style the Headers (Information, Details, etc.) */
-.thr-native-detail-clone [class*="bold"],
-.thr-native-detail-clone dt,
-.thr-native-detail-clone th[scope="row"] {
-    font-weight: 700 !important;
-    color: var(--thr-carolina-blue-dark) !important;
-}
-/* Style the internal tables (like Availability Seats) */
-.thr-native-detail-clone table {
-    width: 100% !important;
-    margin-top: 8px;
-    border-collapse: collapse;
-}
-.thr-native-detail-clone td,
-.thr-native-detail-clone th {
-    padding: 6px 4px !important;
-    border-bottom: 1px solid rgba(19, 41, 75, 0.08) !important;
-}
-
-
-/* Modal Grid Layout (reusing detail grid structure) */
-.thr-detail-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 24px;
-}
-
-@media (max-width: 500px) {
-    .thr-detail-grid { grid-template-columns: 1fr; gap: 16px; }
-}
-
-.thr-detail-col {
-    min-width: 0;
-}
-
-.thr-detail-heading {
-    font-size: 11px;
-    font-weight: 800;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    color: var(--thr-carolina-blue-dark);
-    margin-bottom: 12px;
-    padding-bottom: 6px;
-    border-bottom: 2px solid rgba(75, 156, 211, 0.15);
-}
-
-.thr-detail-row {
-    display: flex;
-    gap: 12px;
-    padding: 6px 0;
-    font-size: 13px;
-    line-height: 1.4;
-    border-bottom: 1px solid rgba(19, 41, 75, 0.04);
-}
-
-.thr-detail-row:last-child {
-    border-bottom: none;
-}
-
-.thr-detail-row--long {
-    flex-direction: column;
-    gap: 4px;
-}
-
-.thr-detail-label {
-    flex-shrink: 0;
-    min-width: 120px;
-    font-weight: 700;
-    color: var(--thr-header-bg);
-}
-
-.thr-detail-row--long .thr-detail-label {
-    min-width: 0;
-}
-
-.thr-detail-value {
-    color: var(--thr-text-main);
-    word-break: break-word;
-    white-space: pre-line;
-}
+/* Card-expansion modal / native-detail / detail-grid styles removed:
+   the expansion feature is disabled in reskin.js (no JS references these
+   classes), and they carried the undefined --thr-header-bg / --thr-text-main
+   vars. Reintroduce alongside the feature if expansion is revived. */
 
 
 /* ═══════════════════════════════════════════════════════════════════════════

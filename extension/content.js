@@ -1,9 +1,10 @@
 /* ── TarHeelRatings – content.js ── */
 
-function getRatingColor(rating) {
-    if (rating >= 4.0) return '#2ca25f';
-    if (rating >= 3.0) return '#e9a400';
-    return '#de2d26';
+function getRatingClass(data) {
+    if (data.numRatings === 0) return 'thr-rating--na';
+    if (data.avgRating >= 4.0) return 'thr-rating--high';
+    if (data.avgRating >= 3.0) return 'thr-rating--mid';
+    return 'thr-rating--low';
 }
 
 /**
@@ -11,8 +12,7 @@ function getRatingColor(rating) {
  */
 function injectOverview(wrapper, data, originalName) {
     const noRatings = data.numRatings === 0;
-    const color = noRatings ? '#6c757d' : getRatingColor(data.avgRating);
-    const badgeText = noRatings ? 'N/A' : data.avgRating;
+    const ratingClass = getRatingClass(data);
     const wouldTakeAgain = data.wouldTakeAgainPercent === -1
         ? 'N/A'
         : `${Math.round(data.wouldTakeAgainPercent)}%`;
@@ -23,11 +23,11 @@ function injectOverview(wrapper, data, originalName) {
         : null;
 
     const iconSvg = noRatings 
-        ? `<svg width="8" height="8" viewBox="0 0 24 24" fill="${color}"><circle cx="12" cy="12" r="10"/></svg>`
-        : `<svg width="12" height="12" viewBox="0 0 24 24" fill="${color}"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>`;
+        ? `<svg width="8" height="8" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="10"/></svg>`
+        : `<svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>`;
 
     const el = document.createElement('span');
-    el.className = 'thr-professor';
+    el.className = `thr-professor ${ratingClass}`;
     el.innerHTML = `
         <span class="thr-rating-icon">
             ${iconSvg}
@@ -39,7 +39,7 @@ function injectOverview(wrapper, data, originalName) {
                 <div class="thr-tooltip-na">No ratings yet — be the first to review!</div>
             ` : `
                 <div class="thr-tooltip-row">
-                    <div class="thr-rating-box" style="background:${color}">
+                    <div class="thr-rating-box">
                         <span class="thr-rating-num">${data.avgRating}</span>
                         <span class="thr-rating-denom">/ 5</span>
                     </div>
@@ -81,10 +81,10 @@ function injectOverview(wrapper, data, originalName) {
  */
 function injectNotFound(wrapper, name) {
     const el = document.createElement('span');
-    el.className = 'thr-professor';
+    el.className = 'thr-professor thr-rating--na';
     el.innerHTML = `
         <span class="thr-rating-icon">
-            <svg width="8" height="8" viewBox="0 0 24 24" fill="#888"><circle cx="12" cy="12" r="10"/></svg>
+            <svg width="8" height="8" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="10"/></svg>
         </span>
         <span class="thr-name-plain">${name}</span>
         <div class="thr-tooltip">
@@ -178,16 +178,65 @@ function parseInstructors(raw) {
 }
 
 /**
+ * Map the ConnectCarolina "Enrollment_Classes" data grid columns to cell indexes.
+ * Reads the header row labels so we don't depend on a fixed column order, and
+ * falls back to the known CX order when a header can't be matched.
+ * Shared by the cart badge injection (content.js) and the card view (reskin.js).
+ *
+ * Returns { code, description, days, start, end, instructor, units, status }.
+ */
+function thrGetEnrollmentColumns(grid) {
+    const fallback = {
+        code: 0, description: 1, days: 2, start: 3,
+        end: 4, instructor: 5, units: 6, status: 7,
+    };
+    const map = Object.assign({}, fallback);
+    if (!grid) return map;
+
+    const rows = grid.querySelectorAll('[role="row"]');
+    if (!rows.length) return map;
+
+    const headers = rows[0].querySelectorAll('[role="columnheader"]');
+    if (!headers.length) return map;
+
+    headers.forEach((h, i) => {
+        const t = (h.textContent || '').trim().toUpperCase();
+        if (!t) return;
+        if (t.includes('INSTRUCTOR')) map.instructor = i;
+        else if (t.includes('UNIT')) map.units = i;
+        else if (t.includes('DESC')) map.description = i;
+        else if (t.includes('CLASS')) map.code = i;
+        else if (t.includes('DAY')) map.days = i;
+        else if (t.includes('START')) map.start = i;
+        else if (t.includes('END')) map.end = i;
+        else if (t.includes('STATUS')) map.status = i;
+    });
+
+    return map;
+}
+
+/**
  * Scan the page for instructor name elements and inject ratings.
  */
 function processProfessors() {
-    // 1. Class Search page (table-based)
+    // 1. Class Search page (classic PeopleSoft table)
     const classSearchCells = document.querySelectorAll('td[id$="_INSTRUCTOR"] span[title]');
-    
-    // 2. Shopping Cart / Schedule page (grid-based)
-    const shoppingCartCells = document.querySelectorAll(
-        'div[aria-label="Enrollment_Classes"] div[role="row"] div[role="gridcell"]:nth-child(6) span'
-    );
+
+    // 2. Shopping Cart (CX data grid) — resolve the instructor column by header
+    const shoppingCartCells = [];
+    const cartGrid = document.querySelector('[aria-label="Enrollment_Classes"]');
+    if (cartGrid) {
+        const instrIdx = thrGetEnrollmentColumns(cartGrid).instructor;
+        const rows = cartGrid.querySelectorAll('[role="row"]');
+        rows.forEach((row, i) => {
+            if (i === 0) return; // skip header row
+            const cells = row.querySelectorAll('[role="gridcell"], [role="rowheader"]');
+            const cell = cells[instrIdx];
+            if (!cell) return;
+            const span = cell.querySelector('span[title]') || cell.querySelector('span');
+            if (span) shoppingCartCells.push(span);
+        });
+    }
 
     const allCells = [...classSearchCells, ...shoppingCartCells];
 
