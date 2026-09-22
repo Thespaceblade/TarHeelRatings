@@ -1,0 +1,85 @@
+{
+  "slug": "what-if",
+  "dumpKind": "live-dom",
+  "href": "https://cs.cc.unc.edu/psc/campus/EMPLOYEE/SA/s/WEBLIB_HCX_RE.H_WHAT_IF.FieldFormula.IScript_Main",
+  "title": "What-If",
+  "htmlId": null,
+  "hasHighpoint": true,
+  "highpointKeys": [
+    "showGradeColor",
+    "hideSatisfiedRequirementsDefault",
+    "showGetAllCoursesButton",
+    "instruct_text",
+    "what_ifs",
+    "can_create_report",
+    "show_schedule_builder",
+    "add_to_schedule_builder_url",
+    "enrollment_terms",
+    "isGuest",
+    "wish_list_enabled",
+    "wish_list_label",
+    "wishlistLabel",
+    "student_id",
+    "student_name",
+    "institution",
+    "institution_descr",
+    "acad_career",
+    "acad_career_descr",
+    "term",
+    "term_descr",
+    "aid_year",
+    "branding",
+    "about",
+    "appTitle",
+    "isStaff",
+    "messages",
+    "student_avatar_initials",
+    "showFeedback",
+    "displayErrorMessages",
+    "isUsingLocal",
+    "institutions",
+    "urls"
+  ],
+  "appTitle": "What-If",
+  "term_descr": "2026 Fall",
+  "hcxPageBundle": "https://cs.cc.unc.edu/cs/campus/cache/c861/H_CX_WHAT_IF_JS_MIN_451201.js",
+  "vendorBundle": "https://cs.cc.unc.edu/cs/campus/cache/c861/H_CX_VENDOR_JS_MIN_451201.js",
+  "scripts": [
+    "https://cs.cc.unc.edu/cs/campus/cache/c861/H_CX_VENDOR_JS_MIN_451201.js",
+    "https://cs.cc.unc.edu/cs/campus/cache/c861/H_CX_WHAT_IF_JS_MIN_451201.js",
+    "https://cs.cc.unc.edu/cs/campus/cache/c861/PT_COMMON_MIN_1.js",
+    "https://cs.cc.unc.edu/cs/campus/cache/c861/PT_SAVEWARNINGSCRIPT_MIN_1.js",
+    "https://cs.cc.unc.edu/cs/campus/cache/c861/H_SET_TIMEOUT_MIN_451201.js",
+    "https://cs.cc.unc.edu/psc/campus/EMPLOYEE/SA/s/WEBLIB_HCX_RE.H_WHAT_IF.FieldFormula.IScript_Main"
+  ],
+  "reactComponentNames": [
+    "t",
+    "en",
+    "Wt",
+    "div",
+    "i"
+  ],
+  "grids": [
+    {
+      "role": "navigation",
+      "ariaLabel": "breadcrumb",
+      "rows": 0
+    },
+    {
+      "role": null,
+      "ariaLabel": "Preferences Menu",
+      "rows": 0
+    }
+  ],
+  "enrollmentFiber": null,
+  "headings": [
+    "Current page What-If",
+    "WHAT-IF SCENARIO"
+  ],
+  "buttons": [
+    "Preferences Menu",
+    "Create Report"
+  ],
+  "textSample": "Current page What-If WHAT-IF SCENARIO You may be thinking of changing your program of study and wonder how that change would affect your progress. You can use this component to set up and request a simulated or \"what-if\" advisement report based on alternate programs of study. Select the Create New Report button to set up your what-if scenario. Create Report No reports have been created yet",
+  "httpHint": "ok"
+}

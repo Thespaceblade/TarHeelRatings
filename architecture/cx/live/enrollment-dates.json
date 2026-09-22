@@ -1,0 +1,123 @@
+{
+  "slug": "enrollment-dates",
+  "dumpKind": "live-dom",
+  "href": "https://cs.cc.unc.edu/psc/campus/EMPLOYEE/SA/s/WEBLIB_HCX_EN.H_ENROLLMENT_DATES.FieldFormula.IScript_Main",
+  "title": "Enrollment Dates",
+  "htmlId": null,
+  "hasHighpoint": true,
+  "highpointKeys": [
+    "student_id",
+    "student_name",
+    "institution",
+    "institution_descr",
+    "acad_career",
+    "acad_career_descr",
+    "term",
+    "term_descr",
+    "is_multi_career",
+    "institution_count",
+    "terms",
+    "appt_message_a",
+    "appt_message_a_label",
+    "show_shopping_cart",
+    "shoppingCartLabel",
+    "aid_year",
+    "branding",
+    "about",
+    "appTitle",
+    "isStaff",
+    "student_avatar_initials",
+    "showFeedback",
+    "displayErrorMessages",
+    "isUsingLocal",
+    "institutions",
+    "urls"
+  ],
+  "appTitle": "Enrollment Dates",
+  "term_descr": "2026 Fall",
+  "hcxPageBundle": "https://cs.cc.unc.edu/cs/campus/cache/c861/H_CX_ENROLLMENT_DATES_JS_MIN_451201.js",
+  "vendorBundle": "https://cs.cc.unc.edu/cs/campus/cache/c861/H_CX_VENDOR_JS_MIN_451201.js",
+  "scripts": [
+    "https://cs.cc.unc.edu/cs/campus/cache/c861/H_CX_VENDOR_JS_MIN_451201.js",
+    "https://cs.cc.unc.edu/cs/campus/cache/c861/H_CX_ENROLLMENT_DATES_JS_MIN_451201.js",
+    "https://cs.cc.unc.edu/cs/campus/cache/c861/PT_COMMON_MIN_1.js",
+    "https://cs.cc.unc.edu/cs/campus/cache/c861/PT_SAVEWARNINGSCRIPT_MIN_1.js",
+    "https://cs.cc.unc.edu/cs/campus/cache/c861/H_SET_TIMEOUT_MIN_451201.js",
+    "https://cs.cc.unc.edu/psc/campus/EMPLOYEE/SA/s/WEBLIB_HCX_EN.H_ENROLLMENT_DATES.FieldFormula.IScript_Main"
+  ],
+  "reactComponentNames": [
+    "n",
+    "T",
+    "v",
+    "en",
+    "Wt",
+    "un"
+  ],
+  "grids": [
+    {
+      "role": "navigation",
+      "ariaLabel": "breadcrumb",
+      "rows": 0
+    },
+    {
+      "role": null,
+      "ariaLabel": "Preferences Menu",
+      "rows": 0
+    },
+    {
+      "role": null,
+      "ariaLabel": "Actions",
+      "rows": 0
+    },
+    {
+      "role": null,
+      "ariaLabel": "Terms",
+      "rows": 0
+    },
+    {
+      "role": null,
+      "ariaLabel": "2026 Fall Undergraduate",
+      "rows": 0
+    },
+    {
+      "role": null,
+      "ariaLabel": "Expand 2026 Fall Undergraduate",
+      "rows": 0
+    },
+    {
+      "role": null,
+      "ariaLabel": "go To Shopping Cart for term 2026 Fall",
+      "rows": 0
+    },
+    {
+      "role": null,
+      "ariaLabel": "2026 Summer II Undergraduate",
+      "rows": 0
+    },
+    {
+      "role": null,
+      "ariaLabel": "Expand 2026 Summer II Undergraduate",
+      "rows": 0
+    },
+    {
+      "role": null,
+      "ariaLabel": "go To Shopping Cart for term 2026 Summer II",
+      "rows": 0
+    }
+  ],
+  "enrollmentFiber": null,
+  "headings": [
+    "Current page Enrollment Dates",
+    "Shopping Cart Appointment",
+    "Expand a term to get more information"
+  ],
+  "buttons": [
+    "Preferences Menu",
+    "Expand 2026 Fall Undergraduate",
+    "go To Shopping Cart for term 2026 Fall",
+    "Expand 2026 Summer II Undergraduate",
+    "go To Shopping Cart for term 2026 Summer II"
+  ],
+  "textSample": "Current page Enrollment Dates ATTENTION Shopping Cart Appointment Your Shopping Cart for the 2026 Fall Session A session is available for use beginning March 11, 2026 at 4:00PM. Expand a term to get more information TERM CAREER 2026 Fall Undergraduate To Shopping Cart 2026 Summer II Undergraduate To Shopping Cart",
+  "httpHint": "ok"
+}

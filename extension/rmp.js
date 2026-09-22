@@ -103,6 +103,10 @@ const TRACKER_PAGE_IGNORE_PATTERNS = [
     /^Minimum of \d+ credits?\b/i,
     /^Psychology Program Areas(?:\s*\([^)]*\))?$/i,
     /^(?:Major|Minor|MEJO) Courses In-Progress$/i,
+    /:\s*FC-[A-Z0-9]+$/i,
+    /^Required [A-Za-z ]+Fulfilling General Education/i,
+    /\bBased on the\s+\d{4}-\d{4}\s+Catalog\b/i,
+    /^Major\/Minor Requirements\b/i,
 ];
 
 const TRACKER_CONTAINER_SUMMARY_PATTERNS = [
@@ -555,6 +559,16 @@ function tokenizeProgramMatchText(text) {
         .filter((token) => token && token.length > 1 && !PROGRAM_MATCH_STOP_WORDS.has(token));
 }
 
+const PROGRAM_DEGREE_TOKENS = new Set(['bs', 'ba', 'bfa', 'bsph', 'baed', 'bmus', 'ab', 'bsba', 'bsn', 'bsbme']);
+
+// Normalized program label with trailing degree designators (BS/BA/…) dropped.
+function programLabelStem(label) {
+    return tokenizeProgramMatchText(label)
+        .filter((token) => !PROGRAM_DEGREE_TOKENS.has(token))
+        .join(' ')
+        .trim();
+}
+
 function getProgramKindsForMatching(kind) {
     const normalized = normalizeSearchScopeKind(kind);
     if (!normalized) return [];
@@ -624,7 +638,7 @@ async function matchTrackerPrograms(context) {
     const programsBySlug = programIndex?.programs || {};
     const candidates = Object.values(programsBySlug);
 
-    return (Array.isArray(context?.activePrograms) ? context.activePrograms : []).map((trackerProgram) => {
+    const matched = (Array.isArray(context?.activePrograms) ? context.activePrograms : []).map((trackerProgram) => {
         const candidateKinds = getProgramKindsForMatching(trackerProgram.kind);
         const scopedCandidates = candidates.filter((candidate) => candidateKinds.includes(candidate.kind));
         let bestMatch = null;
@@ -652,6 +666,33 @@ async function matchTrackerPrograms(context) {
             matchScore: confident ? bestScore : 0,
         };
     });
+
+    // Rebind "additional" declarations onto an already-matched non-additional plan
+    // sharing the same label stem, so e.g. "Additional: Statistics and Analytics"
+    // binds to an active Statistics major rather than a same-named minor.
+    // Keep in sync with matchTrackerPrograms in extension/tracker-resolve.mjs.
+    matched.forEach((program) => {
+        if (normalizeSearchScopeKind(program.kind) !== 'additional') return;
+        const stem = programLabelStem(program.label);
+        if (!stem) return;
+
+        const twin = matched.find((other) =>
+            other !== program &&
+            other.matched &&
+            normalizeSearchScopeKind(other.kind) !== 'additional' &&
+            programLabelStem(other.label) === stem
+        );
+        if (!twin) return;
+        if (program.matched && program.programSlug === twin.programSlug) return;
+
+        program.matched = true;
+        program.programSlug = twin.programSlug;
+        program.programTitle = twin.programTitle;
+        program.programKind = twin.programKind;
+        program.matchScore = twin.matchScore;
+    });
+
+    return matched;
 }
 
 function findMatchedTrackerProgram(activePrograms, requirement) {

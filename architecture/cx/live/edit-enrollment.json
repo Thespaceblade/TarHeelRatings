@@ -1,0 +1,68 @@
+{
+  "slug": "edit-enrollment",
+  "dumpKind": "live-dom",
+  "href": "https://cs.cc.unc.edu/psc/campus/EMPLOYEE/SA/s/WEBLIB_HCX_EN.H_EDIT_ENROLLMENT.FieldFormula.IScript_Main",
+  "title": "Edit Enrollment",
+  "htmlId": null,
+  "hasHighpoint": true,
+  "highpointKeys": [
+    "edit_enrollment",
+    "institution",
+    "institution_descr",
+    "acad_career",
+    "acad_career_descr",
+    "term",
+    "term_descr",
+    "aid_year",
+    "branding",
+    "about",
+    "appTitle",
+    "isStaff",
+    "messages",
+    "showFeedback",
+    "displayErrorMessages",
+    "isUsingLocal",
+    "institutions",
+    "urls"
+  ],
+  "appTitle": "Edit Enrollment",
+  "term_descr": "2026 Fall",
+  "hcxPageBundle": "https://cs.cc.unc.edu/cs/campus/cache/c861/H_CX_EDIT_ENROLLMENT_JS_MIN_451201.js",
+  "vendorBundle": "https://cs.cc.unc.edu/cs/campus/cache/c861/H_CX_VENDOR_JS_MIN_451201.js",
+  "scripts": [
+    "https://cs.cc.unc.edu/cs/campus/cache/c861/H_CX_VENDOR_JS_MIN_451201.js",
+    "https://cs.cc.unc.edu/cs/campus/cache/c861/H_CX_EDIT_ENROLLMENT_JS_MIN_451201.js",
+    "https://cs.cc.unc.edu/cs/campus/cache/c861/PT_COMMON_MIN_1.js",
+    "https://cs.cc.unc.edu/cs/campus/cache/c861/PT_SAVEWARNINGSCRIPT_MIN_1.js",
+    "https://cs.cc.unc.edu/cs/campus/cache/c861/H_SET_TIMEOUT_MIN_451201.js"
+  ],
+  "reactComponentNames": [
+    "EditEnrollmentWrapper",
+    "n",
+    "en",
+    "Wt",
+    "Ri",
+    "e",
+    "EditEnrollmentApp"
+  ],
+  "grids": [
+    {
+      "role": "navigation",
+      "ariaLabel": "breadcrumb",
+      "rows": 0
+    },
+    {
+      "role": null,
+      "ariaLabel": "Preferences Menu",
+      "rows": 0
+    }
+  ],
+  "enrollmentFiber": null,
+  "headings": [
+    "Current page Edit Enrollment"
+  ],
+  "buttons": [
+    "Preferences Menu"
+  ],
+  "textSample": "Current page Edit Enrollment Term You do not have any classes to edit."
+}

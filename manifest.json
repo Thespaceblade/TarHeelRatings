@@ -27,7 +27,10 @@
             "resources": [
                 "icons/store-icon-128.png",
                 "icons/logo128px.png",
-                "extension/data/*.json"
+                "extension/data/*.json",
+                "extension/tracker-classify.mjs",
+                "extension/tracker-resolve.mjs",
+                "extension/schedule-conflict.mjs"
             ],
             "matches": [
                 "*://*.cc.unc.edu/*"

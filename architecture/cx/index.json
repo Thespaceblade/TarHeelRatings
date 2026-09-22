@@ -1,0 +1,1635 @@
+{
+  "capturedAt": "2026-07-18T15:50:53.105Z",
+  "method": "authenticated-fetch-html",
+  "pageCount": 59,
+  "okCount": 58,
+  "bySection": {
+    "Root": 1,
+    "Class Information": 4,
+    "Advising": 4,
+    "Enrollment": 10,
+    "Academics": 20,
+    "Student Accounts": 10,
+    "Financial Aid": 7,
+    "My Information": 3
+  },
+  "byKind": {
+    "hcx-iscript": 26,
+    "h-server-spa": 5,
+    "unc-custom-iscript": 1,
+    "h-schedule-builder": 1,
+    "unc-newwin": 7,
+    "peoplesoft-classic": 19
+  },
+  "pages": [
+    {
+      "slug": "dashboard",
+      "title": "Dashboard",
+      "section": "Root",
+      "kind": "hcx-iscript",
+      "httpStatus": 200,
+      "error": null,
+      "htmlId": null,
+      "hcxBundle": null,
+      "hasHighpoint": true,
+      "markers": {
+        "reactApp": true,
+        "peoplesoftClassic": true,
+        "materialUi": false,
+        "iframeShell": false
+      },
+      "file": "pages/dashboard.json"
+    },
+    {
+      "slug": "schedule",
+      "title": "Schedule",
+      "section": "Class Information",
+      "kind": "hcx-iscript",
+      "httpStatus": 200,
+      "error": null,
+      "htmlId": null,
+      "hcxBundle": null,
+      "hasHighpoint": true,
+      "markers": {
+        "reactApp": true,
+        "peoplesoftClassic": true,
+        "materialUi": false,
+        "iframeShell": false
+      },
+      "file": "pages/schedule.json"
+    },
+    {
+      "slug": "advisors-arm",
+      "title": "Advisors",
+      "section": "Advising",
+      "kind": "h-server-spa",
+      "httpStatus": 200,
+      "error": null,
+      "htmlId": null,
+      "hcxBundle": null,
+      "hasHighpoint": false,
+      "markers": {
+        "reactApp": false,
+        "peoplesoftClassic": false,
+        "materialUi": false,
+        "iframeShell": false
+      },
+      "file": "pages/advisors-arm.json"
+    },
+    {
+      "slug": "appointments-arm",
+      "title": "Appointments",
+      "section": "Advising",
+      "kind": "h-server-spa",
+      "httpStatus": 200,
+      "error": null,
+      "htmlId": null,
+      "hcxBundle": null,
+      "hasHighpoint": false,
+      "markers": {
+        "reactApp": false,
+        "peoplesoftClassic": false,
+        "materialUi": false,
+        "iframeShell": false
+      },
+      "file": "pages/appointments-arm.json"
+    },
+    {
+      "slug": "drop-ins-arm",
+      "title": "Drop-Ins",
+      "section": "Advising",
+      "kind": "h-server-spa",
+      "httpStatus": 200,
+      "error": null,
+      "htmlId": null,
+      "hcxBundle": null,
+      "hasHighpoint": false,
+      "markers": {
+        "reactApp": false,
+        "peoplesoftClassic": false,
+        "materialUi": false,
+        "iframeShell": false
+      },
+      "file": "pages/drop-ins-arm.json"
+    },
+    {
+      "slug": "records-arm",
+      "title": "Records",
+      "section": "Advising",
+      "kind": "h-server-spa",
+      "httpStatus": 200,
+      "error": null,
+      "htmlId": null,
+      "hcxBundle": null,
+      "hasHighpoint": false,
+      "markers": {
+        "reactApp": false,
+        "peoplesoftClassic": false,
+        "materialUi": false,
+        "iframeShell": false
+      },
+      "file": "pages/records-arm.json"
+    },
+    {
+      "slug": "browse-classes",
+      "title": "Browse Classes",
+      "section": "Class Information",
+      "kind": "hcx-iscript",
+      "httpStatus": 200,
+      "error": null,
+      "htmlId": null,
+      "hcxBundle": null,
+      "hasHighpoint": true,
+      "markers": {
+        "reactApp": true,
+        "peoplesoftClassic": true,
+        "materialUi": false,
+        "iframeShell": false
+      },
+      "file": "pages/browse-classes.json"
+    },
+    {
+      "slug": "course-catalog",
+      "title": "Course Catalog",
+      "section": "Class Information",
+      "kind": "hcx-iscript",
+      "httpStatus": 200,
+      "error": null,
+      "htmlId": null,
+      "hcxBundle": null,
+      "hasHighpoint": true,
+      "markers": {
+        "reactApp": true,
+        "peoplesoftClassic": true,
+        "materialUi": false,
+        "iframeShell": false
+      },
+      "file": "pages/course-catalog.json"
+    },
+    {
+      "slug": "class-search",
+      "title": "Class Search",
+      "section": "Class Information",
+      "kind": "hcx-iscript",
+      "httpStatus": 200,
+      "error": null,
+      "htmlId": null,
+      "hcxBundle": null,
+      "hasHighpoint": true,
+      "markers": {
+        "reactApp": true,
+        "peoplesoftClassic": true,
+        "materialUi": false,
+        "iframeShell": false
+      },
+      "file": "pages/class-search.json"
+    },
+    {
+      "slug": "shopping-cart",
+      "title": "Shopping Cart",
+      "section": "Enrollment",
+      "kind": "hcx-iscript",
+      "httpStatus": 200,
+      "error": null,
+      "htmlId": null,
+      "hcxBundle": null,
+      "hasHighpoint": true,
+      "markers": {
+        "reactApp": true,
+        "peoplesoftClassic": true,
+        "materialUi": false,
+        "iframeShell": false
+      },
+      "file": "pages/shopping-cart.json"
+    },
+    {
+      "slug": "edit-enrollment",
+      "title": "Edit Enrollment",
+      "section": "Enrollment",
+      "kind": "hcx-iscript",
+      "httpStatus": 200,
+      "error": null,
+      "htmlId": null,
+      "hcxBundle": null,
+      "hasHighpoint": true,
+      "markers": {
+        "reactApp": true,
+        "peoplesoftClassic": true,
+        "materialUi": false,
+        "iframeShell": false
+      },
+      "file": "pages/edit-enrollment.json"
+    },
+    {
+      "slug": "drop-classes",
+      "title": "Drop Classes",
+      "section": "Enrollment",
+      "kind": "hcx-iscript",
+      "httpStatus": 200,
+      "error": null,
+      "htmlId": null,
+      "hcxBundle": null,
+      "hasHighpoint": true,
+      "markers": {
+        "reactApp": true,
+        "peoplesoftClassic": true,
+        "materialUi": false,
+        "iframeShell": false
+      },
+      "file": "pages/drop-classes.json"
+    },
+    {
+      "slug": "view-wait-list",
+      "title": "View Wait List",
+      "section": "Enrollment",
+      "kind": "hcx-iscript",
+      "httpStatus": 200,
+      "error": null,
+      "htmlId": null,
+      "hcxBundle": null,
+      "hasHighpoint": true,
+      "markers": {
+        "reactApp": true,
+        "peoplesoftClassic": true,
+        "materialUi": false,
+        "iframeShell": false
+      },
+      "file": "pages/view-wait-list.json"
+    },
+    {
+      "slug": "enrollment-dates",
+      "title": "Enrollment Dates",
+      "section": "Enrollment",
+      "kind": "hcx-iscript",
+      "httpStatus": 200,
+      "error": null,
+      "htmlId": null,
+      "hcxBundle": null,
+      "hasHighpoint": true,
+      "markers": {
+        "reactApp": true,
+        "peoplesoftClassic": true,
+        "materialUi": false,
+        "iframeShell": false
+      },
+      "file": "pages/enrollment-dates.json"
+    },
+    {
+      "slug": "swap-classes",
+      "title": "Swap Classes",
+      "section": "Enrollment",
+      "kind": "hcx-iscript",
+      "httpStatus": 200,
+      "error": null,
+      "htmlId": null,
+      "hcxBundle": null,
+      "hasHighpoint": true,
+      "markers": {
+        "reactApp": true,
+        "peoplesoftClassic": true,
+        "materialUi": false,
+        "iframeShell": false
+      },
+      "file": "pages/swap-classes.json"
+    },
+    {
+      "slug": "order-textbooks",
+      "title": "Order My Textbooks",
+      "section": "Enrollment",
+      "kind": "unc-custom-iscript",
+      "httpStatus": 200,
+      "error": null,
+      "htmlId": null,
+      "hcxBundle": null,
+      "hasHighpoint": false,
+      "markers": {
+        "reactApp": false,
+        "peoplesoftClassic": false,
+        "materialUi": false,
+        "iframeShell": false
+      },
+      "file": "pages/order-textbooks.json"
+    },
+    {
+      "slug": "schedule-builder",
+      "title": "Schedule Builder",
+      "section": "Enrollment",
+      "kind": "h-schedule-builder",
+      "httpStatus": 200,
+      "error": null,
+      "htmlId": null,
+      "hcxBundle": null,
+      "hasHighpoint": true,
+      "markers": {
+        "reactApp": false,
+        "peoplesoftClassic": true,
+        "materialUi": false,
+        "iframeShell": false
+      },
+      "file": "pages/schedule-builder.json"
+    },
+    {
+      "slug": "term-cancellation-request",
+      "title": "Term Cancellation Request",
+      "section": "Enrollment",
+      "kind": "unc-newwin",
+      "httpStatus": 200,
+      "error": null,
+      "htmlId": null,
+      "hcxBundle": null,
+      "hasHighpoint": false,
+      "markers": {
+        "reactApp": false,
+        "peoplesoftClassic": true,
+        "materialUi": false,
+        "iframeShell": true
+      },
+      "file": "pages/term-cancellation-request.json"
+    },
+    {
+      "slug": "withdraw-from-unc",
+      "title": "Withdraw From UNC",
+      "section": "Enrollment",
+      "kind": "peoplesoft-classic",
+      "httpStatus": 200,
+      "error": null,
+      "htmlId": null,
+      "hcxBundle": null,
+      "hasHighpoint": false,
+      "markers": {
+        "reactApp": false,
+        "peoplesoftClassic": true,
+        "materialUi": false,
+        "iframeShell": true
+      },
+      "file": "pages/withdraw-from-unc.json"
+    },
+    {
+      "slug": "programs",
+      "title": "Major, Minor, & Degrees",
+      "section": "Academics",
+      "kind": "hcx-iscript",
+      "httpStatus": 200,
+      "error": null,
+      "htmlId": null,
+      "hcxBundle": null,
+      "hasHighpoint": true,
+      "markers": {
+        "reactApp": true,
+        "peoplesoftClassic": true,
+        "materialUi": false,
+        "iframeShell": false
+      },
+      "file": "pages/programs.json"
+    },
+    {
+      "slug": "tar-heel-tracker",
+      "title": "Tar Heel Tracker",
+      "section": "Academics",
+      "kind": "hcx-iscript",
+      "httpStatus": 200,
+      "error": null,
+      "htmlId": null,
+      "hcxBundle": null,
+      "hasHighpoint": true,
+      "markers": {
+        "reactApp": true,
+        "peoplesoftClassic": true,
+        "materialUi": false,
+        "iframeShell": false
+      },
+      "file": "pages/tar-heel-tracker.json"
+    },
+    {
+      "slug": "test-scores",
+      "title": "Test Scores",
+      "section": "Academics",
+      "kind": "hcx-iscript",
+      "httpStatus": 200,
+      "error": null,
+      "htmlId": null,
+      "hcxBundle": null,
+      "hasHighpoint": true,
+      "markers": {
+        "reactApp": true,
+        "peoplesoftClassic": true,
+        "materialUi": false,
+        "iframeShell": false
+      },
+      "file": "pages/test-scores.json"
+    },
+    {
+      "slug": "general-education-progress",
+      "title": "General Education Progress",
+      "section": "Academics",
+      "kind": "peoplesoft-classic",
+      "httpStatus": 200,
+      "error": null,
+      "htmlId": null,
+      "hcxBundle": null,
+      "hasHighpoint": false,
+      "markers": {
+        "reactApp": false,
+        "peoplesoftClassic": true,
+        "materialUi": false,
+        "iframeShell": true
+      },
+      "file": "pages/general-education-progress.json"
+    },
+    {
+      "slug": "apply-major-minor-change",
+      "title": "Apply for Major/Minor Change",
+      "section": "Academics",
+      "kind": "peoplesoft-classic",
+      "httpStatus": 200,
+      "error": null,
+      "htmlId": null,
+      "hcxBundle": null,
+      "hasHighpoint": false,
+      "markers": {
+        "reactApp": false,
+        "peoplesoftClassic": true,
+        "materialUi": false,
+        "iframeShell": true
+      },
+      "file": "pages/apply-major-minor-change.json"
+    },
+    {
+      "slug": "what-if",
+      "title": "What-If",
+      "section": "Academics",
+      "kind": "hcx-iscript",
+      "httpStatus": 200,
+      "error": null,
+      "htmlId": null,
+      "hcxBundle": null,
+      "hasHighpoint": true,
+      "markers": {
+        "reactApp": true,
+        "peoplesoftClassic": true,
+        "materialUi": false,
+        "iframeShell": false
+      },
+      "file": "pages/what-if.json"
+    },
+    {
+      "slug": "course-list",
+      "title": "Course List",
+      "section": "Academics",
+      "kind": "hcx-iscript",
+      "httpStatus": 200,
+      "error": null,
+      "htmlId": null,
+      "hcxBundle": null,
+      "hasHighpoint": true,
+      "markers": {
+        "reactApp": true,
+        "peoplesoftClassic": true,
+        "materialUi": false,
+        "iframeShell": false
+      },
+      "file": "pages/course-list.json"
+    },
+    {
+      "slug": "student-milestones",
+      "title": "Student Milestones",
+      "section": "Academics",
+      "kind": "hcx-iscript",
+      "httpStatus": 200,
+      "error": null,
+      "htmlId": null,
+      "hcxBundle": null,
+      "hasHighpoint": true,
+      "markers": {
+        "reactApp": true,
+        "peoplesoftClassic": true,
+        "materialUi": false,
+        "iframeShell": false
+      },
+      "file": "pages/student-milestones.json"
+    },
+    {
+      "slug": "unofficial-transcript",
+      "title": "View Unofficial Transcript",
+      "section": "Academics",
+      "kind": "hcx-iscript",
+      "httpStatus": 200,
+      "error": null,
+      "htmlId": null,
+      "hcxBundle": null,
+      "hasHighpoint": true,
+      "markers": {
+        "reactApp": true,
+        "peoplesoftClassic": true,
+        "materialUi": false,
+        "iframeShell": false
+      },
+      "file": "pages/unofficial-transcript.json"
+    },
+    {
+      "slug": "transfer-test-credit",
+      "title": "Transfer/Test Credit",
+      "section": "Academics",
+      "kind": "hcx-iscript",
+      "httpStatus": 200,
+      "error": null,
+      "htmlId": null,
+      "hcxBundle": null,
+      "hasHighpoint": true,
+      "markers": {
+        "reactApp": true,
+        "peoplesoftClassic": true,
+        "materialUi": false,
+        "iframeShell": false
+      },
+      "file": "pages/transfer-test-credit.json"
+    },
+    {
+      "slug": "grades",
+      "title": "Grades",
+      "section": "Academics",
+      "kind": "hcx-iscript",
+      "httpStatus": 200,
+      "error": null,
+      "htmlId": null,
+      "hcxBundle": null,
+      "hasHighpoint": true,
+      "markers": {
+        "reactApp": true,
+        "peoplesoftClassic": true,
+        "materialUi": false,
+        "iframeShell": false
+      },
+      "file": "pages/grades.json"
+    },
+    {
+      "slug": "transfer-credit-reeval",
+      "title": "Manage Transfer Credit Re-eval",
+      "section": "Academics",
+      "kind": "peoplesoft-classic",
+      "httpStatus": 200,
+      "error": null,
+      "htmlId": null,
+      "hcxBundle": null,
+      "hasHighpoint": false,
+      "markers": {
+        "reactApp": false,
+        "peoplesoftClassic": true,
+        "materialUi": false,
+        "iframeShell": true
+      },
+      "file": "pages/transfer-credit-reeval.json"
+    },
+    {
+      "slug": "advisor-information",
+      "title": "Advisor Information",
+      "section": "Academics",
+      "kind": "hcx-iscript",
+      "httpStatus": 200,
+      "error": null,
+      "htmlId": null,
+      "hcxBundle": null,
+      "hasHighpoint": true,
+      "markers": {
+        "reactApp": true,
+        "peoplesoftClassic": true,
+        "materialUi": false,
+        "iframeShell": false
+      },
+      "file": "pages/advisor-information.json"
+    },
+    {
+      "slug": "gpa-calculator",
+      "title": "GPA Calculator",
+      "section": "Academics",
+      "kind": "peoplesoft-classic",
+      "httpStatus": 200,
+      "error": null,
+      "htmlId": null,
+      "hcxBundle": null,
+      "hasHighpoint": false,
+      "markers": {
+        "reactApp": false,
+        "peoplesoftClassic": true,
+        "materialUi": false,
+        "iframeShell": true
+      },
+      "file": "pages/gpa-calculator.json"
+    },
+    {
+      "slug": "apply-graduation",
+      "title": "Apply for Graduation/Cert",
+      "section": "Academics",
+      "kind": "peoplesoft-classic",
+      "httpStatus": 200,
+      "error": null,
+      "htmlId": null,
+      "hcxBundle": null,
+      "hasHighpoint": false,
+      "markers": {
+        "reactApp": false,
+        "peoplesoftClassic": true,
+        "materialUi": false,
+        "iframeShell": true
+      },
+      "file": "pages/apply-graduation.json"
+    },
+    {
+      "slug": "order-official-transcript",
+      "title": "Order Official Transcript",
+      "section": "Academics",
+      "kind": "unc-newwin",
+      "httpStatus": 200,
+      "error": null,
+      "htmlId": null,
+      "hcxBundle": null,
+      "hasHighpoint": false,
+      "markers": {
+        "reactApp": false,
+        "peoplesoftClassic": true,
+        "materialUi": false,
+        "iframeShell": true
+      },
+      "file": "pages/order-official-transcript.json"
+    },
+    {
+      "slug": "order-enrollment-certification",
+      "title": "Order Enrollment Certification",
+      "section": "Academics",
+      "kind": "unc-newwin",
+      "httpStatus": 200,
+      "error": null,
+      "htmlId": null,
+      "hcxBundle": null,
+      "hasHighpoint": false,
+      "markers": {
+        "reactApp": false,
+        "peoplesoftClassic": true,
+        "materialUi": false,
+        "iframeShell": true
+      },
+      "file": "pages/order-enrollment-certification.json"
+    },
+    {
+      "slug": "eligibility-appeal-academics",
+      "title": "Submit Eligibility Appeal",
+      "section": "Academics",
+      "kind": "peoplesoft-classic",
+      "httpStatus": 200,
+      "error": null,
+      "htmlId": null,
+      "hcxBundle": null,
+      "hasHighpoint": false,
+      "markers": {
+        "reactApp": false,
+        "peoplesoftClassic": true,
+        "materialUi": false,
+        "iframeShell": true
+      },
+      "file": "pages/eligibility-appeal-academics.json"
+    },
+    {
+      "slug": "graduate-course-credit-request",
+      "title": "Graduate Course Credit Request",
+      "section": "Academics",
+      "kind": "peoplesoft-classic",
+      "httpStatus": 200,
+      "error": null,
+      "htmlId": null,
+      "hcxBundle": null,
+      "hasHighpoint": false,
+      "markers": {
+        "reactApp": false,
+        "peoplesoftClassic": true,
+        "materialUi": false,
+        "iframeShell": true
+      },
+      "file": "pages/graduate-course-credit-request.json"
+    },
+    {
+      "slug": "honors-and-awards",
+      "title": "Honors and Awards",
+      "section": "Academics",
+      "kind": "hcx-iscript",
+      "httpStatus": 200,
+      "error": null,
+      "htmlId": null,
+      "hcxBundle": null,
+      "hasHighpoint": true,
+      "markers": {
+        "reactApp": true,
+        "peoplesoftClassic": true,
+        "materialUi": false,
+        "iframeShell": false
+      },
+      "file": "pages/honors-and-awards.json"
+    },
+    {
+      "slug": "what-i-owe",
+      "title": "What I Owe",
+      "section": "Student Accounts",
+      "kind": "hcx-iscript",
+      "httpStatus": 200,
+      "error": null,
+      "htmlId": null,
+      "hcxBundle": null,
+      "hasHighpoint": true,
+      "markers": {
+        "reactApp": true,
+        "peoplesoftClassic": true,
+        "materialUi": false,
+        "iframeShell": false
+      },
+      "file": "pages/what-i-owe.json"
+    },
+    {
+      "slug": "account-activity",
+      "title": "Account Activity",
+      "section": "Student Accounts",
+      "kind": "hcx-iscript",
+      "httpStatus": 200,
+      "error": null,
+      "htmlId": null,
+      "hcxBundle": null,
+      "hasHighpoint": true,
+      "markers": {
+        "reactApp": true,
+        "peoplesoftClassic": true,
+        "materialUi": false,
+        "iframeShell": false
+      },
+      "file": "pages/account-activity.json"
+    },
+    {
+      "slug": "nc-residency-status",
+      "title": "NC Residency Status",
+      "section": "Student Accounts",
+      "kind": "unc-newwin",
+      "httpStatus": 200,
+      "error": null,
+      "htmlId": null,
+      "hcxBundle": null,
+      "hasHighpoint": false,
+      "markers": {
+        "reactApp": false,
+        "peoplesoftClassic": false,
+        "materialUi": false,
+        "iframeShell": false
+      },
+      "file": "pages/nc-residency-status.json"
+    },
+    {
+      "slug": "pay-bill-manage-refund",
+      "title": "Pay Bill/Manage Refund",
+      "section": "Student Accounts",
+      "kind": "unc-newwin",
+      "httpStatus": 200,
+      "error": null,
+      "htmlId": null,
+      "hcxBundle": null,
+      "hasHighpoint": false,
+      "markers": {
+        "reactApp": false,
+        "peoplesoftClassic": false,
+        "materialUi": false,
+        "iframeShell": false
+      },
+      "file": "pages/pay-bill-manage-refund.json"
+    },
+    {
+      "slug": "view-financial-aid",
+      "title": "View Financial Aid",
+      "section": "Student Accounts",
+      "kind": "hcx-iscript",
+      "httpStatus": 403,
+      "error": null,
+      "htmlId": null,
+      "hcxBundle": null,
+      "hasHighpoint": false,
+      "markers": {
+        "reactApp": false,
+        "peoplesoftClassic": false,
+        "materialUi": false,
+        "iframeShell": false
+      },
+      "file": "pages/view-financial-aid.json"
+    },
+    {
+      "slug": "request-deferment",
+      "title": "Request Deferment",
+      "section": "Student Accounts",
+      "kind": "peoplesoft-classic",
+      "httpStatus": 200,
+      "error": null,
+      "htmlId": null,
+      "hcxBundle": null,
+      "hasHighpoint": false,
+      "markers": {
+        "reactApp": false,
+        "peoplesoftClassic": true,
+        "materialUi": false,
+        "iframeShell": true
+      },
+      "file": "pages/request-deferment.json"
+    },
+    {
+      "slug": "payment-plans",
+      "title": "Payment Plans",
+      "section": "Student Accounts",
+      "kind": "unc-newwin",
+      "httpStatus": 200,
+      "error": null,
+      "htmlId": null,
+      "hcxBundle": null,
+      "hasHighpoint": false,
+      "markers": {
+        "reactApp": false,
+        "peoplesoftClassic": true,
+        "materialUi": false,
+        "iframeShell": true
+      },
+      "file": "pages/payment-plans.json"
+    },
+    {
+      "slug": "international-payments",
+      "title": "International Payments",
+      "section": "Student Accounts",
+      "kind": "unc-newwin",
+      "httpStatus": 200,
+      "error": null,
+      "htmlId": null,
+      "hcxBundle": null,
+      "hasHighpoint": false,
+      "markers": {
+        "reactApp": false,
+        "peoplesoftClassic": true,
+        "materialUi": false,
+        "iframeShell": true
+      },
+      "file": "pages/international-payments.json"
+    },
+    {
+      "slug": "guaranteed-tuition-eligibility",
+      "title": "Guaranteed Tuition Eligibility",
+      "section": "Student Accounts",
+      "kind": "peoplesoft-classic",
+      "httpStatus": 200,
+      "error": null,
+      "htmlId": null,
+      "hcxBundle": null,
+      "hasHighpoint": false,
+      "markers": {
+        "reactApp": false,
+        "peoplesoftClassic": true,
+        "materialUi": false,
+        "iframeShell": true
+      },
+      "file": "pages/guaranteed-tuition-eligibility.json"
+    },
+    {
+      "slug": "view-1098t",
+      "title": "View 1098T",
+      "section": "Student Accounts",
+      "kind": "peoplesoft-classic",
+      "httpStatus": 200,
+      "error": null,
+      "htmlId": null,
+      "hcxBundle": null,
+      "hasHighpoint": false,
+      "markers": {
+        "reactApp": false,
+        "peoplesoftClassic": true,
+        "materialUi": false,
+        "iframeShell": true
+      },
+      "file": "pages/view-1098t.json"
+    },
+    {
+      "slug": "view-aid-offer",
+      "title": "View Aid Offer",
+      "section": "Financial Aid",
+      "kind": "peoplesoft-classic",
+      "httpStatus": 200,
+      "error": null,
+      "htmlId": null,
+      "hcxBundle": null,
+      "hasHighpoint": false,
+      "markers": {
+        "reactApp": false,
+        "peoplesoftClassic": true,
+        "materialUi": false,
+        "iframeShell": true
+      },
+      "file": "pages/view-aid-offer.json"
+    },
+    {
+      "slug": "loan-offer-action",
+      "title": "Take Action on Loan Offer",
+      "section": "Financial Aid",
+      "kind": "peoplesoft-classic",
+      "httpStatus": 200,
+      "error": null,
+      "htmlId": null,
+      "hcxBundle": null,
+      "hasHighpoint": false,
+      "markers": {
+        "reactApp": false,
+        "peoplesoftClassic": true,
+        "materialUi": false,
+        "iframeShell": true
+      },
+      "file": "pages/loan-offer-action.json"
+    },
+    {
+      "slug": "print-aid-offer",
+      "title": "Print Aid Offer",
+      "section": "Financial Aid",
+      "kind": "peoplesoft-classic",
+      "httpStatus": 200,
+      "error": null,
+      "htmlId": null,
+      "hcxBundle": null,
+      "hasHighpoint": false,
+      "markers": {
+        "reactApp": false,
+        "peoplesoftClassic": true,
+        "materialUi": false,
+        "iframeShell": true
+      },
+      "file": "pages/print-aid-offer.json"
+    },
+    {
+      "slug": "cumulative-loan-balance",
+      "title": "Cumulative Loan Balance",
+      "section": "Financial Aid",
+      "kind": "peoplesoft-classic",
+      "httpStatus": 200,
+      "error": null,
+      "htmlId": null,
+      "hcxBundle": null,
+      "hasHighpoint": false,
+      "markers": {
+        "reactApp": false,
+        "peoplesoftClassic": true,
+        "materialUi": false,
+        "iframeShell": true
+      },
+      "file": "pages/cumulative-loan-balance.json"
+    },
+    {
+      "slug": "satisfactory-academic-progress",
+      "title": "Satisfactory Academic Progress",
+      "section": "Financial Aid",
+      "kind": "peoplesoft-classic",
+      "httpStatus": 200,
+      "error": null,
+      "htmlId": null,
+      "hcxBundle": null,
+      "hasHighpoint": false,
+      "markers": {
+        "reactApp": false,
+        "peoplesoftClassic": true,
+        "materialUi": false,
+        "iframeShell": true
+      },
+      "file": "pages/satisfactory-academic-progress.json"
+    },
+    {
+      "slug": "eligibility-appeal-finaid",
+      "title": "Submit Eligibility Appeal (Financial Aid)",
+      "section": "Financial Aid",
+      "kind": "peoplesoft-classic",
+      "httpStatus": 200,
+      "error": null,
+      "htmlId": null,
+      "hcxBundle": null,
+      "hasHighpoint": false,
+      "markers": {
+        "reactApp": false,
+        "peoplesoftClassic": true,
+        "materialUi": false,
+        "iframeShell": true
+      },
+      "file": "pages/eligibility-appeal-finaid.json"
+    },
+    {
+      "slug": "finaid-todo-list",
+      "title": "Financial Aid To Do List",
+      "section": "Financial Aid",
+      "kind": "peoplesoft-classic",
+      "httpStatus": 200,
+      "error": null,
+      "htmlId": null,
+      "hcxBundle": null,
+      "hasHighpoint": false,
+      "markers": {
+        "reactApp": false,
+        "peoplesoftClassic": true,
+        "materialUi": false,
+        "iframeShell": true
+      },
+      "file": "pages/finaid-todo-list.json"
+    },
+    {
+      "slug": "holds-indicators",
+      "title": "Holds & Indicators",
+      "section": "My Information",
+      "kind": "hcx-iscript",
+      "httpStatus": 200,
+      "error": null,
+      "htmlId": null,
+      "hcxBundle": null,
+      "hasHighpoint": true,
+      "markers": {
+        "reactApp": true,
+        "peoplesoftClassic": true,
+        "materialUi": false,
+        "iframeShell": false
+      },
+      "file": "pages/holds-indicators.json"
+    },
+    {
+      "slug": "message-center",
+      "title": "Message Center v2",
+      "section": "My Information",
+      "kind": "h-server-spa",
+      "httpStatus": 200,
+      "error": null,
+      "htmlId": null,
+      "hcxBundle": null,
+      "hasHighpoint": false,
+      "markers": {
+        "reactApp": false,
+        "peoplesoftClassic": false,
+        "materialUi": false,
+        "iframeShell": false
+      },
+      "file": "pages/message-center.json"
+    },
+    {
+      "slug": "todo-lists",
+      "title": "To-Do Lists",
+      "section": "My Information",
+      "kind": "peoplesoft-classic",
+      "httpStatus": 200,
+      "error": null,
+      "htmlId": null,
+      "hcxBundle": null,
+      "hasHighpoint": false,
+      "markers": {
+        "reactApp": false,
+        "peoplesoftClassic": true,
+        "materialUi": false,
+        "iframeShell": true
+      },
+      "file": "pages/todo-lists.json"
+    }
+  ],
+  "liveDumps": {
+    "capturedAt": "2026-07-18T15:54:59.037Z",
+    "remainingCapturedAt": "2026-07-18T15:59:09.337Z",
+    "method": "live-iframe-batch",
+    "pageCount": 26,
+    "vendorBundle": "https://cs.cc.unc.edu/cs/campus/cache/c861/H_CX_VENDOR_JS_MIN_451201.js",
+    "pages": [
+      {
+        "slug": "shopping-cart",
+        "title": "Shopping Cart",
+        "htmlId": "hcx-shopping-cart",
+        "hcxPageBundle": "https://cs.cc.unc.edu/cs/campus/cache/c861/H_CX_SHOPPING_CART_JS_MIN_451201.js",
+        "error": null,
+        "httpHint": null,
+        "reactComponentNames": [
+          "ShoppingCartAppWrapper",
+          "n",
+          "bd",
+          "v",
+          "en",
+          "Wt",
+          "e"
+        ],
+        "hasEnrollmentFiber": true,
+        "file": "live/shopping-cart.json"
+      },
+      {
+        "slug": "class-search",
+        "title": "Class Search",
+        "htmlId": null,
+        "hcxPageBundle": "https://cs.cc.unc.edu/cs/campus/cache/c861/H_CX_CLASS_SEARCH_JS_MIN_451201.js",
+        "error": null,
+        "httpHint": null,
+        "reactComponentNames": [
+          "vi",
+          "n",
+          "N",
+          "v",
+          "en",
+          "Wt",
+          "div",
+          "i"
+        ],
+        "hasEnrollmentFiber": false,
+        "file": "live/class-search.json"
+      },
+      {
+        "slug": "browse-classes",
+        "title": "Browse Classes",
+        "htmlId": null,
+        "hcxPageBundle": "https://cs.cc.unc.edu/cs/campus/cache/c861/H_CX_BROWSE_CLASSES_JS_MIN_451201.js",
+        "error": null,
+        "httpHint": null,
+        "reactComponentNames": [
+          "Us",
+          "n",
+          "Ns",
+          "v",
+          "en",
+          "Wt",
+          "div",
+          "i"
+        ],
+        "hasEnrollmentFiber": false,
+        "file": "live/browse-classes.json"
+      },
+      {
+        "slug": "course-catalog",
+        "title": "Course Catalog",
+        "htmlId": "hcx-course-catalog",
+        "hcxPageBundle": "https://cs.cc.unc.edu/cs/campus/cache/c861/H_CX_COURSE_CATALOG_JS_MIN_451201.js",
+        "error": null,
+        "httpHint": null,
+        "reactComponentNames": [
+          "c",
+          "p",
+          "v",
+          "en",
+          "Wt",
+          "s",
+          "div",
+          "i"
+        ],
+        "hasEnrollmentFiber": false,
+        "file": "live/course-catalog.json"
+      },
+      {
+        "slug": "schedule",
+        "title": "Schedule",
+        "htmlId": null,
+        "hcxPageBundle": "https://cs.cc.unc.edu/cs/campus/cache/c861/H_CX_SCHEDULE_JS_MIN_451201.js",
+        "error": null,
+        "httpHint": null,
+        "reactComponentNames": [
+          "of",
+          "t",
+          "Ym",
+          "v",
+          "en",
+          "Wt",
+          "div",
+          "i"
+        ],
+        "hasEnrollmentFiber": false,
+        "file": "live/schedule.json"
+      },
+      {
+        "slug": "edit-enrollment",
+        "title": "Edit Enrollment",
+        "htmlId": null,
+        "hcxPageBundle": "https://cs.cc.unc.edu/cs/campus/cache/c861/H_CX_EDIT_ENROLLMENT_JS_MIN_451201.js",
+        "error": null,
+        "httpHint": null,
+        "reactComponentNames": [
+          "EditEnrollmentWrapper",
+          "n",
+          "en",
+          "Wt",
+          "Ri",
+          "e",
+          "EditEnrollmentApp"
+        ],
+        "hasEnrollmentFiber": false,
+        "file": "live/edit-enrollment.json"
+      },
+      {
+        "slug": "drop-classes",
+        "title": "Drop Classes",
+        "htmlId": null,
+        "hcxPageBundle": "https://cs.cc.unc.edu/cs/campus/cache/c861/H_CX_DROP_CLASSES_JS_MIN_451201.js",
+        "error": null,
+        "httpHint": null,
+        "reactComponentNames": [
+          "n",
+          "r",
+          "I",
+          "v",
+          "t",
+          "en",
+          "Wt",
+          "div",
+          "i"
+        ],
+        "hasEnrollmentFiber": false,
+        "file": "live/drop-classes.json"
+      },
+      {
+        "slug": "swap-classes",
+        "title": "Swap Classes",
+        "htmlId": null,
+        "hcxPageBundle": "https://cs.cc.unc.edu/cs/campus/cache/c861/H_CX_SWAP_CLASSES_JS_MIN_451201.js",
+        "error": null,
+        "httpHint": null,
+        "reactComponentNames": [
+          "si",
+          "e",
+          "A",
+          "v",
+          "en",
+          "Wt",
+          "div",
+          "i"
+        ],
+        "hasEnrollmentFiber": false,
+        "file": "live/swap-classes.json"
+      },
+      {
+        "slug": "view-wait-list",
+        "title": "View Wait List",
+        "htmlId": null,
+        "hcxPageBundle": "https://cs.cc.unc.edu/cs/campus/cache/c861/H_CX_WAITLIST_JS_MIN_451201.js",
+        "error": null,
+        "httpHint": null,
+        "reactComponentNames": [
+          "t",
+          "n",
+          "P",
+          "v",
+          "en",
+          "Wt",
+          "div",
+          "i"
+        ],
+        "hasEnrollmentFiber": false,
+        "file": "live/view-wait-list.json"
+      },
+      {
+        "slug": "grades",
+        "title": "Grades",
+        "htmlId": null,
+        "hcxPageBundle": "https://cs.cc.unc.edu/cs/campus/cache/c861/H_CX_GRADES_JS_MIN_451201.js",
+        "error": null,
+        "httpHint": null,
+        "reactComponentNames": [
+          "n",
+          "Al",
+          "v",
+          "gl",
+          "en",
+          "Wt",
+          "div",
+          "i"
+        ],
+        "hasEnrollmentFiber": false,
+        "file": "live/grades.json"
+      },
+      {
+        "slug": "dashboard",
+        "title": "Dashboard",
+        "htmlId": null,
+        "hcxPageBundle": "https://cs.cc.unc.edu/cs/campus/cache/c861/H_CX_DASHBOARD_JS_MIN_451671.js",
+        "error": null,
+        "httpHint": null,
+        "reactComponentNames": [
+          "cl",
+          "il",
+          "r",
+          "Hr",
+          "v",
+          "en",
+          "Wt",
+          "div",
+          "i"
+        ],
+        "hasEnrollmentFiber": false,
+        "file": "live/dashboard.json"
+      },
+      {
+        "slug": "holds-indicators",
+        "title": "Holds & Indicators",
+        "htmlId": null,
+        "hcxPageBundle": "https://cs.cc.unc.edu/cs/campus/cache/c861/H_CX_HOLDS_JS_MIN_451201.js",
+        "error": null,
+        "httpHint": null,
+        "reactComponentNames": [
+          "n",
+          "Pn",
+          "r",
+          "fn",
+          "v",
+          "en",
+          "Wt",
+          "div",
+          "i"
+        ],
+        "hasEnrollmentFiber": false,
+        "file": "live/holds-indicators.json"
+      },
+      {
+        "slug": "programs",
+        "title": "Major, Minor, & Degrees",
+        "htmlId": null,
+        "hcxPageBundle": "https://cs.cc.unc.edu/cs/campus/cache/c861/H_CX_PROGRAMS_JS_MIN_451201.js",
+        "error": null,
+        "httpHint": null,
+        "reactComponentNames": [
+          "n",
+          "M",
+          "v",
+          "en",
+          "Wt"
+        ],
+        "hasEnrollmentFiber": false,
+        "file": "live/programs.json"
+      },
+      {
+        "slug": "tar-heel-tracker",
+        "title": "Tar Heel Tracker",
+        "htmlId": "hcx-degree-progress",
+        "hcxPageBundle": "https://cs.cc.unc.edu/cs/campus/cache/c861/H_CX_DEGREE_PROGRESS_JS_MIN_451201.js",
+        "error": null,
+        "httpHint": null,
+        "reactComponentNames": [
+          "t",
+          "n",
+          "Ae",
+          "v",
+          "en",
+          "Wt",
+          "div",
+          "i"
+        ],
+        "hasEnrollmentFiber": false,
+        "file": "live/tar-heel-tracker.json"
+      },
+      {
+        "slug": "enrollment-dates",
+        "title": "Enrollment Dates",
+        "htmlId": null,
+        "hcxPageBundle": "https://cs.cc.unc.edu/cs/campus/cache/c861/H_CX_ENROLLMENT_DATES_JS_MIN_451201.js",
+        "error": null,
+        "httpHint": "ok",
+        "reactComponentNames": [
+          "n",
+          "T",
+          "v",
+          "en",
+          "Wt",
+          "un"
+        ],
+        "hasEnrollmentFiber": false,
+        "file": "live/enrollment-dates.json"
+      },
+      {
+        "slug": "test-scores",
+        "title": "Test Scores",
+        "htmlId": null,
+        "hcxPageBundle": "https://cs.cc.unc.edu/cs/campus/cache/c861/H_CX_TEST_SCORES_JS_MIN_451201.js",
+        "error": null,
+        "httpHint": "ok",
+        "reactComponentNames": [
+          "le",
+          "l",
+          "_",
+          "v",
+          "en",
+          "Wt",
+          "div",
+          "i"
+        ],
+        "hasEnrollmentFiber": false,
+        "file": "live/test-scores.json"
+      },
+      {
+        "slug": "what-if",
+        "title": "What-If",
+        "htmlId": null,
+        "hcxPageBundle": "https://cs.cc.unc.edu/cs/campus/cache/c861/H_CX_WHAT_IF_JS_MIN_451201.js",
+        "error": null,
+        "httpHint": "ok",
+        "reactComponentNames": [
+          "t",
+          "en",
+          "Wt",
+          "div",
+          "i"
+        ],
+        "hasEnrollmentFiber": false,
+        "file": "live/what-if.json"
+      },
+      {
+        "slug": "course-list",
+        "title": "Course List",
+        "htmlId": null,
+        "hcxPageBundle": "https://cs.cc.unc.edu/cs/campus/cache/c861/H_CX_COURSE_LIST_JS_MIN_451201.js",
+        "error": null,
+        "httpHint": "ok",
+        "reactComponentNames": [
+          "So",
+          "t",
+          "io",
+          "v",
+          "en",
+          "Wt",
+          "div",
+          "i"
+        ],
+        "hasEnrollmentFiber": false,
+        "file": "live/course-list.json"
+      },
+      {
+        "slug": "student-milestones",
+        "title": "Student Milestones",
+        "htmlId": null,
+        "hcxPageBundle": "https://cs.cc.unc.edu/cs/campus/cache/c861/H_CX_STUDENT_MILESTONES_JS_MIN_451201.js",
+        "error": null,
+        "httpHint": "ok",
+        "reactComponentNames": [
+          "n",
+          "P",
+          "v",
+          "en",
+          "Wt",
+          "nn"
+        ],
+        "hasEnrollmentFiber": false,
+        "file": "live/student-milestones.json"
+      },
+      {
+        "slug": "unofficial-transcript",
+        "title": "View Unofficial Transcript",
+        "htmlId": null,
+        "hcxPageBundle": "https://cs.cc.unc.edu/cs/campus/cache/c861/H_CX_VIEW_TRANSCRIPT_JS_MIN_451201.js",
+        "error": null,
+        "httpHint": "ok",
+        "reactComponentNames": [
+          "n",
+          "gn",
+          "l",
+          "zt",
+          "v",
+          "en",
+          "Wt",
+          "div",
+          "i"
+        ],
+        "hasEnrollmentFiber": false,
+        "file": "live/unofficial-transcript.json"
+      },
+      {
+        "slug": "transfer-test-credit",
+        "title": "Transfer/Test Credit",
+        "htmlId": null,
+        "hcxPageBundle": "https://cs.cc.unc.edu/cs/campus/cache/c861/H_CX_TRANSFER_CREDIT_JS_MIN_451201.js",
+        "error": null,
+        "httpHint": "ok",
+        "reactComponentNames": [
+          "oe",
+          "o",
+          "O",
+          "v",
+          "en",
+          "Wt",
+          "div",
+          "i"
+        ],
+        "hasEnrollmentFiber": false,
+        "file": "live/transfer-test-credit.json"
+      },
+      {
+        "slug": "advisor-information",
+        "title": "Advisor Information",
+        "htmlId": null,
+        "hcxPageBundle": "https://cs.cc.unc.edu/cs/campus/cache/c861/H_CX_ADVISORS_JS_MIN_451201.js",
+        "error": null,
+        "httpHint": "ok",
+        "reactComponentNames": [
+          "oe",
+          "o",
+          "k",
+          "v",
+          "en",
+          "Wt",
+          "div",
+          "i"
+        ],
+        "hasEnrollmentFiber": false,
+        "file": "live/advisor-information.json"
+      },
+      {
+        "slug": "honors-and-awards",
+        "title": "Honors and Awards",
+        "htmlId": null,
+        "hcxPageBundle": "https://cs.cc.unc.edu/cs/campus/cache/c861/H_CX_HONORS_AND_AWARDS_JS_MIN_451201.js",
+        "error": null,
+        "httpHint": "ok",
+        "reactComponentNames": [
+          "Fe",
+          "Pe",
+          "a",
+          "X",
+          "v",
+          "en",
+          "Wt",
+          "div",
+          "i"
+        ],
+        "hasEnrollmentFiber": false,
+        "file": "live/honors-and-awards.json"
+      },
+      {
+        "slug": "what-i-owe",
+        "title": "What I Owe",
+        "htmlId": null,
+        "hcxPageBundle": "https://cs.cc.unc.edu/cs/campus/cache/c861/H_CX_WHAT_I_OWE_JS_MIN_451201.js",
+        "error": null,
+        "httpHint": "ok",
+        "reactComponentNames": [
+          "n",
+          "Wn",
+          "d",
+          "An",
+          "v",
+          "en",
+          "Wt",
+          "div",
+          "i"
+        ],
+        "hasEnrollmentFiber": false,
+        "file": "live/what-i-owe.json"
+      },
+      {
+        "slug": "account-activity",
+        "title": "Account Activity",
+        "htmlId": null,
+        "hcxPageBundle": "https://cs.cc.unc.edu/cs/campus/cache/c861/H_CX_ACCOUNT_ACTIVITY_JS_MIN_451201.js",
+        "error": null,
+        "httpHint": "ok",
+        "reactComponentNames": [
+          "ie",
+          "i",
+          "_",
+          "v",
+          "en",
+          "Wt",
+          "div"
+        ],
+        "hasEnrollmentFiber": false,
+        "file": "live/account-activity.json"
+      },
+      {
+        "slug": "view-financial-aid",
+        "title": null,
+        "htmlId": null,
+        "hcxPageBundle": null,
+        "error": "no-document",
+        "httpHint": null,
+        "reactComponentNames": [],
+        "hasEnrollmentFiber": false,
+        "file": "live/view-financial-aid.json"
+      }
+    ]
+  },
+  "notes": [
+    "pages/*.json = authenticated HTML/fetch bootstrap dumps for all nav pages",
+    "live/*.json = live React DOM dumps for priority CX pages",
+    "HCX page JS bundles load after window.highpoint bootstrap",
+    "view-financial-aid returned HTTP 403 during crawl",
+    "PII scrubbed where present (dashboard MOTD redacted)"
+  ],
+  "liveCapturedAt": "2026-07-18T15:54:59.037Z",
+  "livePageCount": 26,
+  "hcxLiveCoverage": {
+    "totalHcx": 26,
+    "liveOk": 25,
+    "liveFailed": [
+      {
+        "slug": "view-financial-aid",
+        "error": "no-document"
+      }
+    ]
+  },
+  "instructorSurfaces": "instructor-surfaces.json",
+  "extensionInstructorGap": {
+    "processProfessors": "extension/content.js",
+    "covers": [
+      "shopping-cart (broken index)",
+      "class-search classic only"
+    ],
+    "missing": [
+      "schedule",
+      "drop-classes",
+      "browse-classes results",
+      "class-search CX results",
+      "wait-list"
+    ]
+  }
+}

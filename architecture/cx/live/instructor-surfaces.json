@@ -1,0 +1,121 @@
+{
+  "capturedAt": "2026-07-18T16:05:59.473Z",
+  "purpose": "Instructor injection surfaces across CX pages \u2014 not shopping-cart only",
+  "instructorMap": [
+    {
+      "slug": "shopping-cart",
+      "priority": "P0",
+      "grid": "[aria-label=\"Enrollment_Classes\"]",
+      "headers": [
+        "CLASS",
+        "DESCRIPTION",
+        "DAYS",
+        "START",
+        "END",
+        "INSTRUCTOR",
+        "UNITS",
+        "STATUS"
+      ],
+      "dataCellCount": 8,
+      "instructorIndex0": 4,
+      "sample": "Jorge Silva",
+      "titleAttr": "Jorge Silva",
+      "extensionToday": "nth-child(6) on Enrollment_Classes \u2014 WRONG (hits UNITS at index 5); instructor is index 4 / nth-child(5)",
+      "fiber": "ShoppingCartAppWrapper / classInfoData.meetings[].instructor"
+    },
+    {
+      "slug": "schedule",
+      "priority": "P0",
+      "grid": "[aria-label=\"Class Schedule\"]",
+      "headers": [
+        "CLASS",
+        "DESCRIPTION",
+        "INSTRUCTOR",
+        "DAYS",
+        "START",
+        "END",
+        "DATES",
+        "ROOM",
+        "WAIT LIST POSITION",
+        "UNITS",
+        "ACTIONS"
+      ],
+      "dataCellCount": 10,
+      "instructorIndex0": 1,
+      "sample": "Fan Yao",
+      "extensionToday": "NONE \u2014 does not use Enrollment_Classes; cart selector never matches"
+    },
+    {
+      "slug": "drop-classes",
+      "priority": "P1",
+      "grid": "[aria-label=\"Classes\"]",
+      "headers": [
+        "CLASS",
+        "DESCRIPTION",
+        "DAYS",
+        "START",
+        "END",
+        "ROOM",
+        "INSTRUCTOR",
+        "UNITS",
+        "STATUS",
+        "Actions"
+      ],
+      "instructorIndex0": 5,
+      "sample": "David Adalsteinsson",
+      "extensionToday": "NONE"
+    },
+    {
+      "slug": "class-search",
+      "priority": "P0",
+      "grid": "results after Search (form dumped; results still needed)",
+      "formFields": [
+        "CATALOG_NBR",
+        "INSTRUCTOR_NAME",
+        "ENRL_STAT"
+      ],
+      "extensionToday": "td[id$=_INSTRUCTOR] span[title] \u2014 classic PeopleSoft; 0 matches on CX form page",
+      "note": "Must dump after running a search to get React result grid hooks"
+    },
+    {
+      "slug": "browse-classes",
+      "priority": "P1",
+      "extensionToday": "NONE",
+      "note": "Results after criteria; likely same result component family as class search"
+    },
+    {
+      "slug": "swap-classes",
+      "priority": "P2",
+      "headers": [
+        "CLASS",
+        "DESCRIPTION",
+        "UNITS"
+      ],
+      "note": "No instructor column on select step"
+    },
+    {
+      "slug": "view-wait-list",
+      "priority": "P2",
+      "note": "Empty this term; expect instructor when waitlisted"
+    },
+    {
+      "slug": "grades",
+      "priority": "P3",
+      "note": "No instructor column"
+    }
+  ],
+  "extensionGap": {
+    "processProfessors": "extension/content.js",
+    "covers": [
+      "shopping-cart (broken index)",
+      "class-search classic only"
+    ],
+    "missing": [
+      "schedule",
+      "drop-classes",
+      "browse-classes results",
+      "class-search CX results",
+      "wait-list"
+    ]
+  }
+}

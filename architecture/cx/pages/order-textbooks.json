@@ -1,0 +1,25 @@
+{
+  "slug": "order-textbooks",
+  "titleNav": "Order My Textbooks",
+  "section": "Enrollment",
+  "kind": "unc-custom-iscript",
+  "requestedUrl": "https://cs.cc.unc.edu/psc/campus/EMPLOYEE/SA/s/WEBLIB_NC_BNE.ISCRIPT1.FieldFormula.IScript_BNE",
+  "finalUrl": "https://cs.cc.unc.edu/psc/campus/EMPLOYEE/SA/s/WEBLIB_NC_BNE.ISCRIPT1.FieldFormula.IScript_BNE",
+  "httpStatus": 200,
+  "documentTitle": "ConnectCarolina Barnes and Noble Book Order",
+  "htmlId": null,
+  "bytes": 1030,
+  "scripts": [],
+  "css": [],
+  "hcxBundle": null,
+  "vendorBundle": null,
+  "hasHighpointBootstrap": false,
+  "highpoint": null,
+  "textSample": "ConnectCarolina Barnes and Noble Book Order '/> Click Here If your browser does not support redirects, follow this link to Barnes and Noble.",
+  "markers": {
+    "reactApp": false,
+    "peoplesoftClassic": false,
+    "materialUi": false,
+    "iframeShell": false
+  }
+}

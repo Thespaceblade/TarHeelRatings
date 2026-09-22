@@ -1,0 +1,137 @@
+{
+  "slug": "drop-classes",
+  "dumpKind": "live-dom",
+  "href": "https://cs.cc.unc.edu/psc/campus/EMPLOYEE/SA/s/WEBLIB_HCX_EN.H_DROP_CLASSES.FieldFormula.IScript_Main",
+  "title": "Drop Classes",
+  "htmlId": null,
+  "hasHighpoint": true,
+  "highpointKeys": [
+    "institution",
+    "institution_descr",
+    "acad_career",
+    "acad_career_descr",
+    "term",
+    "term_descr",
+    "enrollment_terms",
+    "courses",
+    "dropped_classes",
+    "show_enroll",
+    "showViewDeadlines",
+    "enableDropReason",
+    "dropReasons",
+    "enableDroppedClasses",
+    "aid_year",
+    "branding",
+    "about",
+    "appTitle",
+    "isStaff",
+    "messages",
+    "showFeedback",
+    "displayErrorMessages",
+    "isUsingLocal",
+    "institutions",
+    "urls"
+  ],
+  "appTitle": "Drop Classes",
+  "term_descr": "2026 Fall",
+  "hcxPageBundle": "https://cs.cc.unc.edu/cs/campus/cache/c861/H_CX_DROP_CLASSES_JS_MIN_451201.js",
+  "vendorBundle": "https://cs.cc.unc.edu/cs/campus/cache/c861/H_CX_VENDOR_JS_MIN_451201.js",
+  "scripts": [
+    "https://cs.cc.unc.edu/cs/campus/cache/c861/H_CX_VENDOR_JS_MIN_451201.js",
+    "https://cs.cc.unc.edu/cs/campus/cache/c861/H_CX_DROP_CLASSES_JS_MIN_451201.js",
+    "https://cs.cc.unc.edu/cs/campus/cache/c861/PT_COMMON_MIN_1.js",
+    "https://cs.cc.unc.edu/cs/campus/cache/c861/PT_SAVEWARNINGSCRIPT_MIN_1.js",
+    "https://cs.cc.unc.edu/cs/campus/cache/c861/H_SET_TIMEOUT_MIN_451201.js"
+  ],
+  "reactComponentNames": [
+    "n",
+    "r",
+    "I",
+    "v",
+    "t",
+    "en",
+    "Wt",
+    "div",
+    "i"
+  ],
+  "grids": [
+    {
+      "role": "navigation",
+      "ariaLabel": "breadcrumb",
+      "rows": 0
+    },
+    {
+      "role": null,
+      "ariaLabel": "Preferences Menu",
+      "rows": 0
+    },
+    {
+      "role": "table",
+      "ariaLabel": "Classes",
+      "rows": 7
+    },
+    {
+      "role": null,
+      "ariaLabel": "Expand FLD section 001, class number 12019",
+      "rows": 0
+    },
+    {
+      "role": null,
+      "ariaLabel": "Expand LEC section 001, class number 12977",
+      "rows": 0
+    },
+    {
+      "role": null,
+      "ariaLabel": "Expand LEC section 001, class number 13989",
+      "rows": 0
+    },
+    {
+      "role": null,
+      "ariaLabel": "Expand LEC section 002, class number 9411",
+      "rows": 0
+    },
+    {
+      "role": null,
+      "ariaLabel": "Expand LEC section 002, class number 9413",
+      "rows": 0
+    },
+    {
+      "role": null,
+      "ariaLabel": "Expand LEC section 001, class number 7926",
+      "rows": 0
+    },
+    {
+      "role": "table",
+      "ariaLabel": "Classes",
+      "rows": 1
+    },
+    {
+      "role": null,
+      "ariaLabel": "Expand LEC section 001, class number 14070",
+      "rows": 0
+    }
+  ],
+  "enrollmentFiber": null,
+  "headings": [
+    "Current page Drop Classes",
+    "Enrolled Units: 18"
+  ],
+  "buttons": [
+    "Preferences Menu",
+    "Drop 0 Selected Classes",
+    "Expand FLD section 001, class number 12019",
+    "Additional Actions for DATA 493",
+    "Expand LEC section 001, class number 12977",
+    "Additional Actions for DATA 520",
+    "Expand LEC section 001, class number 13989",
+    "Additional Actions for DATA 521",
+    "Expand LEC section 002, class number 9411",
+    "Additional Actions for STOR 415",
+    "Expand LEC section 002, class number 9413",
+    "Additional Actions for STOR 445",
+    "Expand LEC section 001, class number 7926",
+    "Additional Actions for STOR 565",
+    "Expand LEC section 001, class number 14070"
+  ],
+  "textSample": "Current page Drop Classes Term Enrolled Units: 18 Drop 0 Selected Classes Select classes to drop and then select Drop CLASS DESCRIPTION DAYS START END ROOM INSTRUCTOR UNITS STATUS Actions DATA 493 001-FLD (12019) FLD section 001, class number 12019 INTERNSHIP IN DATA SCIENCE TBA TBA - - TBA David Adalsteinsson 3 Enrolled Additional Actions for DATA"
+}

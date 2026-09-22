@@ -1,0 +1,415 @@
+[
+  {
+    "slug": "dashboard",
+    "title": "Dashboard",
+    "section": "Root",
+    "kind": "hcx-iscript",
+    "contentUrl": "https://cs.cc.unc.edu/psc/campus/EMPLOYEE/SA/s/WEBLIB_HCX_GN.H_DASHBOARD.FieldFormula.IScript_Main"
+  },
+  {
+    "slug": "schedule",
+    "title": "Schedule",
+    "section": "Class Information",
+    "kind": "hcx-iscript",
+    "contentUrl": "https://cs.cc.unc.edu/psc/campus/EMPLOYEE/SA/s/WEBLIB_HCX_EN.H_SCHEDULE.FieldFormula.IScript_Main"
+  },
+  {
+    "slug": "advisors-arm",
+    "title": "Advisors",
+    "section": "Advising",
+    "kind": "h-server-spa",
+    "contentUrl": "https://cs.cc.unc.edu/psc/campus/EMPLOYEE/SA/s/WEBLIB_H_SERVER.ISCRIPT1.FieldFormula.IScript_Server?initPortalUrl=/arm/ui/advisors/my-advisors&pslnkid=H_CX_AR_ADVISEE_APPT_MAIN"
+  },
+  {
+    "slug": "appointments-arm",
+    "title": "Appointments",
+    "section": "Advising",
+    "kind": "h-server-spa",
+    "contentUrl": "https://cs.cc.unc.edu/psc/campus/EMPLOYEE/SA/s/WEBLIB_H_SERVER.ISCRIPT1.FieldFormula.IScript_Server?initPortalUrl=/arm/ui/my-appointments/upcoming&pslnkid=H_CX_AR_ADVISEE_APPOINTMENTS"
+  },
+  {
+    "slug": "drop-ins-arm",
+    "title": "Drop-Ins",
+    "section": "Advising",
+    "kind": "h-server-spa",
+    "contentUrl": "https://cs.cc.unc.edu/psc/campus/EMPLOYEE/SA/s/WEBLIB_H_SERVER.ISCRIPT1.FieldFormula.IScript_Server?initPortalUrl=/arm/ui/drop-in/queues&pslnkid=HPT_CX_AR_DROP_IN"
+  },
+  {
+    "slug": "records-arm",
+    "title": "Records",
+    "section": "Advising",
+    "kind": "h-server-spa",
+    "contentUrl": "https://cs.cc.unc.edu/psc/campus/EMPLOYEE/SA/s/WEBLIB_H_SERVER.ISCRIPT1.FieldFormula.IScript_Server?initPortalUrl=/arm/ui/my-records/notes&pslnkid=H_CX_AR_ADVISEE_RECORDS"
+  },
+  {
+    "slug": "browse-classes",
+    "title": "Browse Classes",
+    "section": "Class Information",
+    "kind": "hcx-iscript",
+    "contentUrl": "https://cs.cc.unc.edu/psc/campus/EMPLOYEE/SA/s/WEBLIB_HCX_CM.H_BROWSE_CLASSES.FieldFormula.IScript_Main"
+  },
+  {
+    "slug": "course-catalog",
+    "title": "Course Catalog",
+    "section": "Class Information",
+    "kind": "hcx-iscript",
+    "contentUrl": "https://cs.cc.unc.edu/psc/campus/EMPLOYEE/SA/s/WEBLIB_HCX_CM.H_COURSE_CATALOG.FieldFormula.IScript_Main"
+  },
+  {
+    "slug": "class-search",
+    "title": "Class Search",
+    "section": "Class Information",
+    "kind": "hcx-iscript",
+    "contentUrl": "https://cs.cc.unc.edu/psc/campus/EMPLOYEE/SA/s/WEBLIB_HCX_CM.H_CLASS_SEARCH.FieldFormula.IScript_Main"
+  },
+  {
+    "slug": "shopping-cart",
+    "title": "Shopping Cart",
+    "section": "Enrollment",
+    "kind": "hcx-iscript",
+    "contentUrl": "https://cs.cc.unc.edu/psc/campus/EMPLOYEE/SA/s/WEBLIB_HCX_EN.H_SHOPPING_CART.FieldFormula.IScript_Main"
+  },
+  {
+    "slug": "edit-enrollment",
+    "title": "Edit Enrollment",
+    "section": "Enrollment",
+    "kind": "hcx-iscript",
+    "contentUrl": "https://cs.cc.unc.edu/psc/campus/EMPLOYEE/SA/s/WEBLIB_HCX_EN.H_EDIT_ENROLLMENT.FieldFormula.IScript_Main"
+  },
+  {
+    "slug": "drop-classes",
+    "title": "Drop Classes",
+    "section": "Enrollment",
+    "kind": "hcx-iscript",
+    "contentUrl": "https://cs.cc.unc.edu/psc/campus/EMPLOYEE/SA/s/WEBLIB_HCX_EN.H_DROP_CLASSES.FieldFormula.IScript_Main"
+  },
+  {
+    "slug": "view-wait-list",
+    "title": "View Wait List",
+    "section": "Enrollment",
+    "kind": "hcx-iscript",
+    "contentUrl": "https://cs.cc.unc.edu/psc/campus/EMPLOYEE/SA/s/WEBLIB_HCX_EN.H_VIEW_WAIT_LIST.FieldFormula.IScript_Main"
+  },
+  {
+    "slug": "enrollment-dates",
+    "title": "Enrollment Dates",
+    "section": "Enrollment",
+    "kind": "hcx-iscript",
+    "contentUrl": "https://cs.cc.unc.edu/psc/campus/EMPLOYEE/SA/s/WEBLIB_HCX_EN.H_ENROLLMENT_DATES.FieldFormula.IScript_Main"
+  },
+  {
+    "slug": "swap-classes",
+    "title": "Swap Classes",
+    "section": "Enrollment",
+    "kind": "hcx-iscript",
+    "contentUrl": "https://cs.cc.unc.edu/psc/campus/EMPLOYEE/SA/s/WEBLIB_HCX_EN.H_SWAP_CLASSES.FieldFormula.IScript_Main"
+  },
+  {
+    "slug": "order-textbooks",
+    "title": "Order My Textbooks",
+    "section": "Enrollment",
+    "kind": "unc-custom-iscript",
+    "contentUrl": "https://cs.cc.unc.edu/psc/campus/EMPLOYEE/SA/s/WEBLIB_NC_BNE.ISCRIPT1.FieldFormula.IScript_BNE"
+  },
+  {
+    "slug": "schedule-builder",
+    "title": "Schedule Builder",
+    "section": "Enrollment",
+    "kind": "h-schedule-builder",
+    "contentUrl": "https://cs.cc.unc.edu/psc/campus/EMPLOYEE/SA/s/WEBLIB_H_SB_STD.ISCRIPT1.FieldFormula.IScript_Main?institution=UNCCH"
+  },
+  {
+    "slug": "term-cancellation-request",
+    "title": "Term Cancellation Request",
+    "section": "Enrollment",
+    "kind": "unc-newwin",
+    "contentUrl": "https://pa.cc.unc.edu/psp/paprd_newwin/EMPLOYEE/SA/s/WEBLIB_NC_HPX.ISCRIPT1.FieldFormula.IScript_TermCancelRequest"
+  },
+  {
+    "slug": "withdraw-from-unc",
+    "title": "Withdraw From UNC",
+    "section": "Enrollment",
+    "kind": "peoplesoft-classic",
+    "contentUrl": "https://cs.cc.unc.edu/psc/campus/EMPLOYEE/SA/c/G_STUDENT_STD.G_STUD_HOME.GBL?Page=G_FORM_HOME&Action=U"
+  },
+  {
+    "slug": "programs",
+    "title": "Major, Minor, & Degrees",
+    "section": "Academics",
+    "kind": "hcx-iscript",
+    "contentUrl": "https://cs.cc.unc.edu/psc/campus/EMPLOYEE/SA/s/WEBLIB_HCX_RE.H_PROGRAMS.FieldFormula.IScript_Main"
+  },
+  {
+    "slug": "tar-heel-tracker",
+    "title": "Tar Heel Tracker",
+    "section": "Academics",
+    "kind": "hcx-iscript",
+    "contentUrl": "https://cs.cc.unc.edu/psc/campus/EMPLOYEE/SA/s/WEBLIB_HCX_RE.H_DEGREE_PROGRESS.FieldFormula.IScript_Main"
+  },
+  {
+    "slug": "test-scores",
+    "title": "Test Scores",
+    "section": "Academics",
+    "kind": "hcx-iscript",
+    "contentUrl": "https://cs.cc.unc.edu/psc/campus/EMPLOYEE/SA/s/WEBLIB_HCX_RE.H_TEST_SCORES.FieldFormula.IScript_Main"
+  },
+  {
+    "slug": "general-education-progress",
+    "title": "General Education Progress",
+    "section": "Academics",
+    "kind": "peoplesoft-classic",
+    "contentUrl": "https://cs.cc.unc.edu/psc/campus/EMPLOYEE/SA/c/NC_HPX_CUSTOM_SS.NC_NEWC_DASH_PAGE.GBL?1=1"
+  },
+  {
+    "slug": "apply-major-minor-change",
+    "title": "Apply for Major/Minor Change",
+    "section": "Academics",
+    "kind": "peoplesoft-classic",
+    "contentUrl": "https://cs.cc.unc.edu/psc/campus/EMPLOYEE/SA/c/NC_HPX_CUSTOM_SS.NC_APPL_MAJMIN_HPX.GBL"
+  },
+  {
+    "slug": "what-if",
+    "title": "What-If",
+    "section": "Academics",
+    "kind": "hcx-iscript",
+    "contentUrl": "https://cs.cc.unc.edu/psc/campus/EMPLOYEE/SA/s/WEBLIB_HCX_RE.H_WHAT_IF.FieldFormula.IScript_Main"
+  },
+  {
+    "slug": "course-list",
+    "title": "Course List",
+    "section": "Academics",
+    "kind": "hcx-iscript",
+    "contentUrl": "https://cs.cc.unc.edu/psc/campus/EMPLOYEE/SA/s/WEBLIB_HCX_RE.H_COURSE_LIST.FieldFormula.IScript_Main"
+  },
+  {
+    "slug": "student-milestones",
+    "title": "Student Milestones",
+    "section": "Academics",
+    "kind": "hcx-iscript",
+    "contentUrl": "https://cs.cc.unc.edu/psc/campus/EMPLOYEE/SA/s/WEBLIB_HCX_RE.H_MILESTONES.FieldFormula.IScript_Main"
+  },
+  {
+    "slug": "unofficial-transcript",
+    "title": "View Unofficial Transcript",
+    "section": "Academics",
+    "kind": "hcx-iscript",
+    "contentUrl": "https://cs.cc.unc.edu/psc/campus/EMPLOYEE/SA/s/WEBLIB_HCX_RE.H_VW_UNOFF_TRANSCR.FieldFormula.IScript_Main"
+  },
+  {
+    "slug": "transfer-test-credit",
+    "title": "Transfer/Test Credit",
+    "section": "Academics",
+    "kind": "hcx-iscript",
+    "contentUrl": "https://cs.cc.unc.edu/psc/campus/EMPLOYEE/SA/s/WEBLIB_HCX_RE.H_TRANSFER_CREDIT.FieldFormula.IScript_Main"
+  },
+  {
+    "slug": "grades",
+    "title": "Grades",
+    "section": "Academics",
+    "kind": "hcx-iscript",
+    "contentUrl": "https://cs.cc.unc.edu/psc/campus/EMPLOYEE/SA/s/WEBLIB_HCX_RE.H_GRADES.FieldFormula.IScript_Main"
+  },
+  {
+    "slug": "transfer-credit-reeval",
+    "title": "Manage Transfer Credit Re-eval",
+    "section": "Academics",
+    "kind": "peoplesoft-classic",
+    "contentUrl": "https://cs.cc.unc.edu/psc/campus/EMPLOYEE/SA/c/G_CREDIT.G_CRED_HOME.GBL?1=1"
+  },
+  {
+    "slug": "advisor-information",
+    "title": "Advisor Information",
+    "section": "Academics",
+    "kind": "hcx-iscript",
+    "contentUrl": "https://cs.cc.unc.edu/psc/campus/EMPLOYEE/SA/s/WEBLIB_HCX_AA.H_ADVISORS.FieldFormula.IScript_Main"
+  },
+  {
+    "slug": "gpa-calculator",
+    "title": "GPA Calculator",
+    "section": "Academics",
+    "kind": "peoplesoft-classic",
+    "contentUrl": "https://cs.cc.unc.edu/psc/campus/EMPLOYEE/SA/c/NC_HPX_CUSTOM_SS.NC_HPX_SS_GPA_CALC.GBL"
+  },
+  {
+    "slug": "apply-graduation",
+    "title": "Apply for Graduation/Cert",
+    "section": "Academics",
+    "kind": "peoplesoft-classic",
+    "contentUrl": "https://cs.cc.unc.edu/psc/campus/EMPLOYEE/SA/c/SA_LEARNER_SERVICES.SSS_GRAD_APPLY.GBL?1=1"
+  },
+  {
+    "slug": "order-official-transcript",
+    "title": "Order Official Transcript",
+    "section": "Academics",
+    "kind": "unc-newwin",
+    "contentUrl": "https://pa.cc.unc.edu/psp/paprd_newwin/EMPLOYEE/SA/s/WEBLIB_NC_HPX.ISCRIPT1.FieldFormula.IScript_OrderTranscripts"
+  },
+  {
+    "slug": "order-enrollment-certification",
+    "title": "Order Enrollment Certification",
+    "section": "Academics",
+    "kind": "unc-newwin",
+    "contentUrl": "https://pa.cc.unc.edu/psp/paprd_newwin/EMPLOYEE/SA/s/WEBLIB_NC_HPX.ISCRIPT1.FieldFormula.IScript_EnrollmentCert"
+  },
+  {
+    "slug": "eligibility-appeal-academics",
+    "title": "Submit Eligibility Appeal",
+    "section": "Academics",
+    "kind": "peoplesoft-classic",
+    "contentUrl": "https://cs.cc.unc.edu/psc/campus/EMPLOYEE/SA/c/NC_HPX_CUSTOM_SS2.G_NC_STUDENT_HOME.GBL?Page=G_NC_STUDENT_HOME&Action=U&G3HOMEPAGE=STDNT_SAP_APPEAL&SEQNO=1"
+  },
+  {
+    "slug": "graduate-course-credit-request",
+    "title": "Graduate Course Credit Request",
+    "section": "Academics",
+    "kind": "peoplesoft-classic",
+    "contentUrl": "https://cs.cc.unc.edu/psc/campus/EMPLOYEE/SA/c/NC_HPX_CUSTOM_SS.NC_HPX_ICCE_MID.GBL"
+  },
+  {
+    "slug": "honors-and-awards",
+    "title": "Honors and Awards",
+    "section": "Academics",
+    "kind": "hcx-iscript",
+    "contentUrl": "https://cs.cc.unc.edu/psc/campus/EMPLOYEE/SA/s/WEBLIB_HCX_RE.H_HONORS_AWARDS.FieldFormula.IScript_Main"
+  },
+  {
+    "slug": "what-i-owe",
+    "title": "What I Owe",
+    "section": "Student Accounts",
+    "kind": "hcx-iscript",
+    "contentUrl": "https://cs.cc.unc.edu/psc/campus/EMPLOYEE/SA/s/WEBLIB_HCX_SF.H_WHAT_I_OWE.FieldFormula.IScript_Main"
+  },
+  {
+    "slug": "account-activity",
+    "title": "Account Activity",
+    "section": "Student Accounts",
+    "kind": "hcx-iscript",
+    "contentUrl": "https://cs.cc.unc.edu/psc/campus/EMPLOYEE/SA/s/WEBLIB_HCX_SF.H_ACCOUNT_ACTIVITY.FieldFormula.IScript_Main"
+  },
+  {
+    "slug": "nc-residency-status",
+    "title": "NC Residency Status",
+    "section": "Student Accounts",
+    "kind": "unc-newwin",
+    "contentUrl": "https://pa.cc.unc.edu/psp/paprd_newwin/EMPLOYEE/SA/c/NC_CUSTOM_SS_FL.NC_SS_RES_FL.GBL?1=1"
+  },
+  {
+    "slug": "pay-bill-manage-refund",
+    "title": "Pay Bill/Manage Refund",
+    "section": "Student Accounts",
+    "kind": "unc-newwin",
+    "contentUrl": "https://pa.cc.unc.edu/psp/paprd_newwin/EMPLOYEE/SA/c/NC_CUSTOM_SS_FL.NC_TOUCHNET_DUO_FL.GBL?1=1"
+  },
+  {
+    "slug": "view-financial-aid",
+    "title": "View Financial Aid",
+    "section": "Student Accounts",
+    "kind": "hcx-iscript",
+    "contentUrl": "https://cs.cc.unc.edu/psc/campus/EMPLOYEE/SA/s/WEBLIB_HCX_FA.H_VIEW_FIN_AID.FieldFormula.IScript_Main"
+  },
+  {
+    "slug": "request-deferment",
+    "title": "Request Deferment",
+    "section": "Student Accounts",
+    "kind": "peoplesoft-classic",
+    "contentUrl": "https://cs.cc.unc.edu/psc/campus/EMPLOYEE/SA/c/SA_LEARNER_SERVICES.NC_SSF_SS_DEFERRAL.GBL?1=1"
+  },
+  {
+    "slug": "payment-plans",
+    "title": "Payment Plans",
+    "section": "Student Accounts",
+    "kind": "unc-newwin",
+    "contentUrl": "https://pa.cc.unc.edu/psp/paprd_newwin/EMPLOYEE/SA/s/WEBLIB_NC_HPX.ISCRIPT1.FieldFormula.IScript_PaymentPlans"
+  },
+  {
+    "slug": "international-payments",
+    "title": "International Payments",
+    "section": "Student Accounts",
+    "kind": "unc-newwin",
+    "contentUrl": "https://pa.cc.unc.edu/psp/paprd_newwin/EMPLOYEE/SA/s/WEBLIB_NC_HPX.ISCRIPT1.FieldFormula.IScript_InternationPayments"
+  },
+  {
+    "slug": "guaranteed-tuition-eligibility",
+    "title": "Guaranteed Tuition Eligibility",
+    "section": "Student Accounts",
+    "kind": "peoplesoft-classic",
+    "contentUrl": "https://cs.cc.unc.edu/psc/campus/EMPLOYEE/SA/c/NC_HPX_CUSTOM_SS.NC_COHORT_SS_VIEW.GBL?1=1"
+  },
+  {
+    "slug": "view-1098t",
+    "title": "View 1098T",
+    "section": "Student Accounts",
+    "kind": "peoplesoft-classic",
+    "contentUrl": "https://cs.cc.unc.edu/psc/campus/EMPLOYEE/SA/c/SA_LEARNER_SERVICES.SSF_SS_1098.GBL?1=1"
+  },
+  {
+    "slug": "view-aid-offer",
+    "title": "View Aid Offer",
+    "section": "Financial Aid",
+    "kind": "peoplesoft-classic",
+    "contentUrl": "https://cs.cc.unc.edu/psc/campus/EMPLOYEE/SA/c/NC_HPX_CUSTOM_SS.NC_SSFAWDAYSEL_HPX.GBL"
+  },
+  {
+    "slug": "loan-offer-action",
+    "title": "Take Action on Loan Offer",
+    "section": "Financial Aid",
+    "kind": "peoplesoft-classic",
+    "contentUrl": "https://cs.cc.unc.edu/psc/campus/EMPLOYEE/SA/c/SA_LEARNER_SERVICES.SS_FA_AWARD_ACK.GBL?Page=SS_FA_ACK_AY_SEL"
+  },
+  {
+    "slug": "print-aid-offer",
+    "title": "Print Aid Offer",
+    "section": "Financial Aid",
+    "kind": "peoplesoft-classic",
+    "contentUrl": "https://cs.cc.unc.edu/psc/campus/EMPLOYEE/SA/c/NC_HPX_CUSTOM_SS.NC_SSPTFAAYSEL_HPX.GBL"
+  },
+  {
+    "slug": "cumulative-loan-balance",
+    "title": "Cumulative Loan Balance",
+    "section": "Financial Aid",
+    "kind": "peoplesoft-classic",
+    "contentUrl": "https://cs.cc.unc.edu/psc/campus/EMPLOYEE/SA/c/NC_HPX_CUSTOM_SS.NC_CUM_LAN_BLC_HPX.GBL"
+  },
+  {
+    "slug": "satisfactory-academic-progress",
+    "title": "Satisfactory Academic Progress",
+    "section": "Financial Aid",
+    "kind": "peoplesoft-classic",
+    "contentUrl": "https://cs.cc.unc.edu/psc/campus/EMPLOYEE/SA/c/NC_HPX_CUSTOM_SS.NC_SS_SAPAYSEL_HPX.GBL"
+  },
+  {
+    "slug": "eligibility-appeal-finaid",
+    "title": "Submit Eligibility Appeal (Financial Aid)",
+    "section": "Financial Aid",
+    "kind": "peoplesoft-classic",
+    "contentUrl": "https://cs.cc.unc.edu/psc/campus/EMPLOYEE/SA/c/NC_HPX_CUSTOM_SS3.G_NC_STUDENT_HOME.GBL?Page=G_NC_STUDENT_HOME&Action=U&G3HOMEPAGE=STDNT_SAP_APPEAL&SEQNO=1&1=1"
+  },
+  {
+    "slug": "finaid-todo-list",
+    "title": "Financial Aid To Do List",
+    "section": "Financial Aid",
+    "kind": "peoplesoft-classic",
+    "contentUrl": "https://cs.cc.unc.edu/psc/campus/EMPLOYEE/SA/c/NC_HPX_CUSTOM_SS.NC_SS_FA_TODO_HPX.GBL"
+  },
+  {
+    "slug": "holds-indicators",
+    "title": "Holds & Indicators",
+    "section": "My Information",
+    "kind": "hcx-iscript",
+    "contentUrl": "https://cs.cc.unc.edu/psc/campus/EMPLOYEE/SA/s/WEBLIB_HCX_CC.H_HOLDS.FieldFormula.IScript_Main"
+  },
+  {
+    "slug": "message-center",
+    "title": "Message Center v2",
+    "section": "My Information",
+    "kind": "h-server-spa",
+    "contentUrl": "https://cs.cc.unc.edu/psc/campus/EMPLOYEE/SA/s/WEBLIB_H_SERVER.ISCRIPT1.FieldFormula.IScript_Server?initPortalUrl=/message-center/ui/student-center&pslnkid=HPT_CX_MC_STUDENT_CENTER"
+  },
+  {
+    "slug": "todo-lists",
+    "title": "To-Do Lists",
+    "section": "My Information",
+    "kind": "peoplesoft-classic",
+    "contentUrl": "https://cs.cc.unc.edu/psc/campus/EMPLOYEE/SA/c/SA_LEARNER_SERVICES.SSS_STUDENT_CENTER.GBL?6=6"
+  }
+]

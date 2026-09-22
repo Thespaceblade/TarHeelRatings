@@ -1,0 +1,90 @@
+{
+  "slug": "programs",
+  "titleNav": "Major, Minor, & Degrees",
+  "section": "Academics",
+  "kind": "hcx-iscript",
+  "requestedUrl": "https://cs.cc.unc.edu/psc/campus/EMPLOYEE/SA/s/WEBLIB_HCX_RE.H_PROGRAMS.FieldFormula.IScript_Main",
+  "finalUrl": "https://cs.cc.unc.edu/psc/campus/EMPLOYEE/SA/s/WEBLIB_HCX_RE.H_PROGRAMS.FieldFormula.IScript_Main",
+  "httpStatus": 200,
+  "documentTitle": "Major, Minor, & Degrees",
+  "htmlId": null,
+  "bytes": 7372,
+  "scripts": [
+    "/cs/campus/cache/c861/PT_COMMON_MIN_1.js",
+    "/cs/campus/cache/c861/PT_SAVEWARNINGSCRIPT_MIN_1.js",
+    "/cs/campus/cache/c861/H_SET_TIMEOUT_MIN_451201.js"
+  ],
+  "css": [
+    "/cs/campus/cache/c861/H_APP_UNCCH_CSS_12.css",
+    "/cs/campus/cache/c861/H_CX_MAIN_19.css"
+  ],
+  "hcxBundle": "/cs/campus/cache/c861/H_CX_PROGRAMS_JS_MIN_451201.js",
+  "vendorBundle": "/cs/campus/cache/c861/H_CX_VENDOR_JS_MIN_451201.js",
+  "hasHighpointBootstrap": true,
+  "highpoint": {
+    "keys": [
+      "careers",
+      "student_id",
+      "student_name",
+      "institution",
+      "institution_descr",
+      "acad_career",
+      "acad_career_descr",
+      "term",
+      "term_descr",
+      "aid_year",
+      "branding",
+      "about",
+      "appTitle",
+      "isStaff",
+      "student_avatar_initials",
+      "showFeedback",
+      "displayErrorMessages",
+      "isUsingLocal",
+      "institutions",
+      "urls"
+    ],
+    "appTitle": "Major, Minor, & Degrees",
+    "term": "2269",
+    "term_descr": "2026 Fall",
+    "institution": "UNCCH",
+    "urls": {},
+    "branding": {
+      "primaryColor": "13294b",
+      "sansSerifFont": "\"IBM Plex Sans\",\"Helvetica Neue\", Helvetica, Arial, sans-serif"
+    },
+    "nestedObjectKeys": {
+      "careers": "array(1)",
+      "branding": [
+        "primaryColor",
+        "primaryAlt",
+        "primaryText",
+        "sansSerifFont",
+        "serifFont",
+        "logoLight",
+        "logoDark",
+        "lastupdoprid",
+        "lastupddttm",
+        "fonts"
+      ],
+      "institutions": "array(1)",
+      "urls": []
+    }
+  },
+  "textSample": "Major, Minor, & Degrees",
+  "markers": {
+    "reactApp": true,
+    "peoplesoftClassic": true,
+    "materialUi": false,
+    "iframeShell": false
+  },
+  "liveDump": "live/programs.json",
+  "reactHints": [
+    "n",
+    "M",
+    "v",
+    "en",
+    "Wt"
+  ],
+  "htmlIdLive": null
+}

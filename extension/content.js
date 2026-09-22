@@ -40,13 +40,33 @@ function safeStorageSet(values) {
     }
 }
 
-function safeStorageRemove(keys) {
+function safeStorageRemove(keys, callback) {
     const storage = getExtensionStorageArea();
-    if (!storage?.remove) return false;
+    if (!storage?.remove) {
+        callback?.();
+        return false;
+    }
 
     try {
-        storage.remove(keys);
+        storage.remove(keys, () => {
+            callback?.();
+        });
         return true;
+    } catch (_) {
+        callback?.();
+        return false;
+    }
+}
+
+/**
+ * Unpacked "Load unpacked" builds have no update_url.
+ * Chrome Web Store / packaged builds inject update_url — never treat those as dev.
+ * (Tutorial persistence no longer clears on unpacked reload.)
+ */
+function isUnpackedDevExtension() {
+    try {
+        const manifest = getExtensionRuntime()?.getManifest?.();
+        return !!(manifest && !('update_url' in manifest));
     } catch (_) {
         return false;
     }
@@ -337,6 +357,18 @@ const ENABLE_DASHBOARD_WELCOME = true;
 const DASHBOARD_WELCOME_STORAGE_KEY = 'thr_dashboard_release_seen';
 const FEATURE_TUTORIAL_STORAGE_KEY = 'thr_feature_tutorial_step';
 const FEATURE_TUTORIAL_CLOSED_STORAGE_KEY = 'thr_feature_tutorial_closed';
+
+/**
+ * Boot hook kept for ordering. Welcome/tutorial completion now persists in
+ * unpacked/dev the same way as prod (thr_feature_tutorial_closed /
+ * thr_dashboard_release_seen). Unfinished tours still resume via
+ * thr_feature_tutorial_step.
+ *
+ * To retest the welcome/tutorial locally: clear those keys in chrome.storage.local.
+ */
+function resetDevExperienceMemory(done) {
+    done?.();
+}
 
 const DASHBOARD_RELEASE = {
     version: '2.0',
@@ -941,7 +973,7 @@ function ensureDashboardTourGuide() {
     const isDashboardStep = /^dashboard_/.test(tutorialStep);
     const isTrackerNavStep = /^tracker_class_/.test(tutorialStep);
     const supportsGuide = isDashboardStep || isTrackerNavStep;
-    const canRenderHere = !!getDashboardSidebarRoot();
+    const canRenderHere = canHostDashboardNavTutorial();
 
     if (!supportsGuide || !canRenderHere) {
         removeDashboardTutorial();
@@ -1038,7 +1070,7 @@ function positionDashboardTourTarget(target) {
 }
 
 function ensureDashboardTourPanel() {
-    if (!/^(dashboard_|tracker_class_)/.test(featureTutorialState.step || '') || !getDashboardSidebarRoot()) {
+    if (!/^(dashboard_|tracker_class_)/.test(featureTutorialState.step || '') || !canHostDashboardNavTutorial()) {
         const existing = getDashboardTourPanel();
         if (existing) existing.remove();
         return null;
@@ -1136,6 +1168,25 @@ function getDashboardSidebarRoot() {
         || document.querySelector('nav')
         || document.querySelector('[role="navigation"]')
         || null;
+}
+
+/**
+ * Left-nav tutorial chrome (spotlight + step panel) must only live in the
+ * portal shell that owns Academics. TargetContent is the dashboard/body
+ * iframe — it also matches breadcrumb [role=navigation], so without this
+ * gate it mounts a second fixed panel that ghosts behind the real one.
+ */
+function canHostDashboardNavTutorial() {
+    try {
+        if (window !== window.top && window.name === 'TargetContent') {
+            return false;
+        }
+    } catch (_) {
+        // If top is opaque, still refuse the named content iframe.
+        if (window.name === 'TargetContent') return false;
+    }
+
+    return !!getDashboardSidebarRoot();
 }
 
 function getSidebarRailLimit() {
@@ -1530,7 +1581,14 @@ function processDashboardTutorial() {
         const tutorialStep = featureTutorialState.step || '';
         const isDashboardStep = /^dashboard_/.test(tutorialStep);
         const isTrackerNavStep = /^tracker_class_/.test(tutorialStep);
-        const sidebarRoot = getDashboardSidebarRoot();
+
+        // Class Search steps are owned by reskin.js in the content iframe.
+        // Drop any shell-frame guide so it cannot cover TargetContent clicks.
+        if (/^class_search_/.test(tutorialStep)) {
+            clearDashboardGuideProgress();
+            removeDashboardTutorial();
+            return;
+        }
 
         if (isTrackerNavStep) {
             getTrackerPanel()?.remove();
@@ -1543,7 +1601,8 @@ function processDashboardTutorial() {
             return;
         }
 
-        if (!sidebarRoot) {
+        // Drop any ghost panel/guide already mounted in TargetContent.
+        if (!canHostDashboardNavTutorial()) {
             clearDashboardGuideProgress();
             removeDashboardTutorial();
             return;
@@ -2111,9 +2170,9 @@ function getTrackerGuideState(signals, status, reqs, error) {
             target: button,
             highlightTarget: true,
             eyebrow: tutorialActive ? 'Tutorial • Step 5 of 9' : 'Syncing',
-            title: tutorialActive ? 'Syncing requirements' : 'Reading the tracker page',
+            title: tutorialActive ? 'Syncing your requirements' : 'Reading the tracker page',
             detail: tutorialActive
-                ? 'Reading the tracker page and saving your missing requirements now.'
+                ? 'Reading this page and saving your missing requirements now.'
                 : 'Pulling your missing requirements straight from the opened tracker page.',
             hint: '',
             busy: true,
@@ -2131,7 +2190,7 @@ function getTrackerGuideState(signals, status, reqs, error) {
             detail: `${reqs.length} missing requirement${reqs.length === 1 ? '' : 's'} just got saved from this page.`,
             hint: 'Open Class Search whenever you want to use the synced list.',
             showButton: true,
-            buttonLabel: 'Sync Again',
+            buttonLabel: 'Sync Requirements',
             tone: 'success',
         };
     }
@@ -2143,9 +2202,9 @@ function getTrackerGuideState(signals, status, reqs, error) {
             eyebrow: 'Tutorial Complete',
             title: 'Tar Heel Tracker is now synced',
             detail: 'This tracker page did not show any missing requirements.',
-            hint: 'If that changes later, you can run this sync again from here.',
+            hint: 'You can sync again later if anything changes.',
             showButton: true,
-            buttonLabel: 'Sync Again',
+            buttonLabel: 'Sync Requirements',
             tone: 'success',
         };
     }
@@ -2206,30 +2265,32 @@ function getTrackerGuideState(signals, status, reqs, error) {
         };
     }
 
-    if (status === 'parsed') {
+    // During the guided walkthrough, always treat Step 5 as a first sync —
+    // even if an older sync is already stored — so the CTA + page dim stay on.
+    if (!tutorialActive && status === 'parsed') {
         return {
             target: null,
             highlightTarget: false,
-            eyebrow: 'Synced',
+            eyebrow: 'Step 3 of 3',
             title: 'Tracker captured',
             detail: `${reqs.length} missing requirement${reqs.length === 1 ? '' : 's'} loaded from this page.`,
             hint: 'Hop over to Class Search and the fresh list should be waiting there.',
             showButton: true,
-            buttonLabel: 'Sync Again',
+            buttonLabel: 'Sync Requirements',
             tone: 'success',
         };
     }
 
-    if (status === 'all_satisfied') {
+    if (!tutorialActive && status === 'all_satisfied') {
         return {
             target: null,
             highlightTarget: false,
-            eyebrow: 'Synced',
+            eyebrow: 'Step 3 of 3',
             title: 'Everything looks satisfied',
             detail: 'No missing requirements were found in the tracker page you opened.',
-            hint: 'If something changes later, you can run this sync again from here.',
+            hint: 'If something changes later, you can sync again from here.',
             showButton: true,
-            buttonLabel: 'Sync Again',
+            buttonLabel: 'Sync Requirements',
             tone: 'success',
         };
     }
@@ -2250,13 +2311,15 @@ function getTrackerGuideState(signals, status, reqs, error) {
     }
 
     const button = getTrackerPanel()?.querySelector('#thr-tracker-sync-btn') || null;
+    const panel = getTrackerPanel();
     return {
-        target: button,
+        // Dim the page and spotlight the sync control in the instruction panel.
+        target: button || panel,
         highlightTarget: true,
         eyebrow: tutorialActive ? 'Tutorial • Step 5 of 9' : 'Step 3 of 3',
-        title: tutorialActive ? 'Click Sync Requirements' : 'Final click: sync it',
+        title: tutorialActive ? 'Sync your requirements' : 'Final click: sync it',
         detail: tutorialActive
-            ? 'Everything is open. Click Sync Requirements to save the missing requirements from this page.'
+            ? 'Click Sync Requirements below to capture missing requirements from this page.'
             : 'Everything looks open. Click Sync Requirements to pull the missing requirements from this page.',
         hint: tutorialActive ? '' : 'This reads the tracker page itself.',
         showButton: true,
@@ -2444,16 +2507,18 @@ function scheduleTrackerSync(delayMs) {
     trackerSyncTimer = setTimeout(processTrackerPage, delayMs || 300);
 }
 
-// Run immediately
+// Run immediately (welcome/tutorial state persists across reloads, including unpacked)
 if (!isTrackerPage()) processProfessors();
-processDashboardWelcome();
-processDashboardTutorial();
-loadFeatureTutorialState(() => {
-    if (isTrackerPage() && /^dashboard_/.test(featureTutorialState.step || '')) {
-        setFeatureTutorialStep('tracker_walkthrough');
-    }
+resetDevExperienceMemory(() => {
+    processDashboardWelcome();
     processDashboardTutorial();
-    queueTrackerSyncPanelRefresh(false);
+    loadFeatureTutorialState(() => {
+        if (isTrackerPage() && /^dashboard_/.test(featureTutorialState.step || '')) {
+            setFeatureTutorialStep('tracker_walkthrough');
+        }
+        processDashboardTutorial();
+        queueTrackerSyncPanelRefresh(false);
+    });
 });
 scheduleTrackerSync(600);
 queueTrackerSyncPanelRefresh(true);

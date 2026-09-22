@@ -13,6 +13,10 @@
     const CLASS_SEARCH_TRACKER_CONTAINER_ID = 'thr-tracker-container';
     const CLASS_SEARCH_TRACKER_SIDEBAR_ID = 'thr-tracker-sidebar';
     const CLASS_SEARCH_TRACKER_LAUNCHER_ID = 'thr-class-search-launcher';
+    const CLASS_SEARCH_CALENDAR_LAUNCHER_ID = 'thr-class-search-calendar-launcher';
+    const CALENDAR_MODAL_ID = 'thr-calendar-modal';
+    const SHOPPING_CART_URL = 'https://cs.cc.unc.edu/psc/campus/EMPLOYEE/SA/s/WEBLIB_HCX_EN.H_SHOP_CART.FieldFormula.IScript_Main';
+    const TRACKER_TABS = ['tracker', 'sections', 'cart'];
 
     function loadViewPreference() {
         try { return localStorage.getItem(VIEW_STORAGE_KEY) || 'list'; }
@@ -37,6 +41,9 @@
         status: '',
         count: 0,
     };
+    let classSearchTrackerContext = {};
+    let classSearchMissingRequirements = [];
+    let requirementRecordsByKey = new Map();
     let classSearchTrackerPeekTimer = 0;
     let classSearchTrackerBindingsReady = false;
 
@@ -49,6 +56,8 @@
         info: `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" ${S}><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>`,
         kebab: `<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg>`,
         chevronDown: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" ${S}><polyline points="6 9 12 15 18 9"/></svg>`,
+        search: `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" ${S}><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>`,
+        stop: `<svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>`,
     };
 
     /* ── Subject-category SVG icons ── */
@@ -101,22 +110,165 @@
     };
 
     const SUBJECT_AUTOCOMPLETE_LABEL_ALIASES = {
-        AAAD: ['African, African American, and Diaspora Studies', 'African African American and Diaspora Studies'],
-        AMES: ['Asian and Middle Eastern Studies'],
-        ARTH: ['Art History'],
-        BIOC: ['Biochemistry'],
-        BIOS: ['Biostatistics'],
-        CLAR: ['Classical Archaeology'],
-        CLSC: ['Classics'],
-        EXSS: ['Exercise and Sport Science'],
-        GLBL: ['Global Studies'],
-        GSLL: ['Germanic and Slavic Languages and Literatures'],
-        JWST: ['Jewish Studies'],
-        PWAD: ['Peace, War, and Defense'],
-        SCLL: ['Second Language Acquisition and Linguistics'],
-        STOR: ['Stats and Operations Research', 'Statistics and Operations Research'],
-        WGST: ['Women and Gender Studies'],
+        AAAD: ["African, African-American, Diaspora Studies", "African, African American, and Diaspora Studies", "African African American and Diaspora Studies"],
+        AERO: ["Aerospace Studies"],
+        AMST: ["American Studies"],
+        ANTH: ["Anthropology"],
+        APPL: ["Applied Sciences"],
+        ARAB: ["Arabic"],
+        ARCH: ["Archaeology"],
+        ARMY: ["Army"],
+        ARTH: ["Art History"],
+        ARTS: ["Studio Art"],
+        ASIA: ["Asian Studies"],
+        ASTR: ["Astronomy"],
+        BBSP: ["Biological and Biomedical Sciences"],
+        BCB: ["Bioinformatics and Computational Biology"],
+        BCS: ["Bosnian-Croatian-Serbian"],
+        BIOC: ["Biochemistry"],
+        BIOL: ["Biology"],
+        BIOS: ["Biostatistics"],
+        BMME: ["Biomedical Engineering"],
+        BUSI: ["Business Administration"],
+        CATA: ["Catalan"],
+        CBMC: ["Chemical Biology and Medicinal Chemistry"],
+        CBPH: ["Cell Biology and Physiology"],
+        CHEM: ["Chemistry"],
+        CHIN: ["Chinese"],
+        CHIP: ["Carolina Health Informatics Program"],
+        CHWA: ["Chichewa"],
+        CLAR: ["Classical Archaeology"],
+        CLAS: ["Classics"],
+        CLSC: ["Clinical Laboratory Science"],
+        CMPL: ["Comparative Literature"],
+        COMM: ["Communication Studies"],
+        COMP: ["Computer Science"],
+        CRMH: ["Clinical Rehabilitation and Mental Health Counseling", "Clinical Rehabilitation and Mental Health Counsel"],
+        CZCH: ["Czech"],
+        DATA: ["Data Science and Society"],
+        DENG: ["Dental Graduate Course"],
+        DHED: ["Dental Hygiene Education"],
+        DHYG: ["Dental Hygiene"],
+        DPET: ["Experimental Therapeutics"],
+        DPMP: ["Pharmacoengineering and Molecular Pharmaceutics"],
+        DPOP: ["Pharmacy Outcomes and Policy"],
+        DRAM: ["Dramatic Art"],
+        DTCH: ["Dutch"],
+        ECON: ["Economics"],
+        EDMX: ["Experienced Teacher Education"],
+        EDUC: ["Education"],
+        EMES: ["Earth, Marine, and Environmental Sciences"],
+        ENDO: ["Endodontics"],
+        ENEC: ["Environment and Ecology"],
+        ENGL: ["English"],
+        ENVR: ["Environmental Sciences and Engineering"],
+        EPID: ["Epidemiology"],
+        EURO: ["Contemporary European Studies"],
+        EXPR: ["Experiential Pharmacy"],
+        EXSS: ["Exercise and Sport Science"],
+        FOLK: ["Folklore"],
+        FREN: ["French"],
+        GEOG: ["Geography"],
+        GEOL: ["Geological Sciences"],
+        GERM: ["German"],
+        GLBL: ["Global Studies"],
+        GNET: ["Genetics and Molecular Biology"],
+        GOVT: ["Government"],
+        GRAD: ["Graduate Studies"],
+        GREK: ["Greek"],
+        GSLL: ["Germanic and Slavic Languages and Literatures"],
+        HBEH: ["Health Behavior"],
+        HEBR: ["Hebrew"],
+        HIST: ["History"],
+        HMSC: ["Human Movement Science"],
+        HNUR: ["Hindi-Urdu"],
+        HPM: ["Health Policy and Management"],
+        HUNG: ["Hungarian"],
+        ICMU: ["Introduction to Clinical Medicine Undergraduate"],
+        IDST: ["Interdisciplinary Studies"],
+        INLS: ["Information and Library Science"],
+        ITAL: ["Italian"],
+        JAPN: ["Japanese"],
+        JWST: ["Jewish Studies"],
+        KOR: ["Korean"],
+        LATN: ["Latin"],
+        LAW: ["Law"],
+        LFIT: ["Lifetime Fitness"],
+        LGLA: ["Lingala Language"],
+        LING: ["Linguistics"],
+        LTAM: ["Latin American Studies"],
+        MACD: ["Macedonian"],
+        MASC: ["Marine Science"],
+        MATH: ["Mathematics"],
+        MCRO: ["Microbiology"],
+        MEJO: ["Media and Journalism"],
+        MHCH: ["Maternal and Child Health"],
+        MNGT: ["Management and Society"],
+        MPHR: ["Masters in Pharmaceutical Science"],
+        MTSC: ["Material Science"],
+        MUSC: ["Music"],
+        NAVS: ["Naval Science"],
+        NBIO: ["Neuroscience", "Neurobiology"],
+        NDSS: ["Neurodiagnostics and Sleep Science"],
+        NSCI: ["Neuroscience"],
+        NURS: ["Nursing"],
+        NUTR: ["Nutrition"],
+        OCBM: ["Oral and Craniofacial Biomedicine"],
+        OCCT: ["Occupational Therapy"],
+        OCSC: ["Occupational Science"],
+        OPER: ["Operative Dentistry"],
+        ORAD: ["Oral Radiology"],
+        ORPA: ["Oral Pathology"],
+        ORTH: ["Orthodontics"],
+        PACE: ["Practice Advancement and Clinical Education"],
+        PASC: ["Physician Assistant Studies"],
+        PATH: ["Pathology"],
+        PDF: ["Download Page"],
+        PEDO: ["Pediatric Dentistry"],
+        PERI: ["Periodontology"],
+        PHCO: ["Pharmacology"],
+        PHCY: ["Pharmacy (non-Departmental)"],
+        PHIL: ["Philosophy"],
+        PHRS: ["Pharmaceutical Sciences"],
+        PHYA: ["Physical Activities"],
+        PHYS: ["Physics"],
+        PLAN: ["City and Regional Planning"],
+        PLCY: ["Public Policy"],
+        PLSH: ["Polish"],
+        POLI: ["Political Science"],
+        PORT: ["Portuguese"],
+        PROS: ["Prosthodontics"],
+        PRSN: ["Persian"],
+        PSYC: ["Psychology"],
+        PUBA: ["Public Administration"],
+        PUBH: ["Public Health"],
+        PWAD: ["Peace, War, and Defense"],
+        RADI: ["Radiologic Science"],
+        RECR: ["Recreation and Leisure Studies"],
+        RELI: ["Religious Studies"],
+        ROML: ["Romance Languages"],
+        RUSS: ["Russian"],
+        SCLL: ["School of Civic Life and Leadership"],
+        SLAV: ["Slavic Languages"],
+        SOCI: ["Sociology"],
+        SOWO: ["Social Work"],
+        SPAN: ["Spanish"],
+        SPCL: ["Experiential and Special Studies"],
+        SPHG: ["School of Public Health General"],
+        SPHS: ["Speech and Hearing Sciences"],
+        STOR: ["Statistics and Operations Research", "Stats and Operations Research"],
+        SWAH: ["Kiswahili", "Swahili"],
+        TOXC: ["Toxicology"],
+        TURK: ["Turkish"],
+        UKRN: ["Ukrainian"],
+        URES: ["Undergraduate Research"],
+        VIET: ["Vietnamese"],
+        WGST: ["Women's and Gender Studies", "Women and Gender Studies"],
+        WOLO: ["Wolof Language"],
+        YDSH: ["Yiddish"],
+        YORU: ["Yoruba Language"],
     };
+
 
     function getSubjectIcon(classCode) {
         const prefix = (classCode || '').split(/\s/)[0].toUpperCase();
@@ -1035,6 +1187,30 @@
         acadCareer: 'thr_last_class_search_acad_career',
     };
 
+    const UNAVAILABLE_COURSES_KEY = 'thr_unavailable_courses_by_term';
+    const COURSE_SECTIONS_KEY = 'thr_course_sections_by_term';
+    const ENROLLED_MEETINGS_KEY = 'thr_enrolled_meetings_by_term';
+    const TEMPORARY_MEETINGS_KEY = 'thr_temporary_meetings_by_term';
+    let classSearchTermKey = '';
+    let classSearchUnavailableCourses = new Set();
+    // Derived chip classification (recomputed from cached sections + busy set).
+    let classSearchCourseStates = new Map();
+    // Cached parsed sections per course so busy-set changes can recolor without re-search.
+    let classSearchCourseSections = new Map();
+    // Busy meetings for the current term.
+    let enrolledMeetingsForTerm = [];
+    let temporaryMeetingsForTerm = [];
+    let scheduleConflictModulePromise = null;
+    let speedrunCancelRequested = false;
+    let speedrunActive = false;
+    let trackerTab = 'tracker';
+    let sectionsPanelMode = 'overview'; // 'overview' | 'category'
+    let sectionsPanelFocus = null;
+    let sectionsPanelCourse = '';
+    let sectionsPanelLoadingCourse = '';
+    const sectionsAccordionState = new Map(); // key -> boolean
+    const sectionsCategoryFilters = new Map(); // catKey -> filter query
+
     const AUTOCOMPLETE_RETRY_CONFIG = {
         attempts: 3,
         betweenAttemptsMs: 150,
@@ -1249,7 +1425,31 @@
         if (!normalizedCode) return [];
 
         const aliases = SUBJECT_AUTOCOMPLETE_LABEL_ALIASES[normalizedCode] || [];
-        return dedupeStrings([normalizedCode, ...aliases]);
+        // Prefer the official subject label first so short codes like COMP
+        // select Computer Science instead of Comparative Literature.
+        return dedupeStrings([...aliases, normalizedCode]);
+    }
+
+    function subjectFieldMatchesCode(text, subjectCode) {
+        const normalizedCode = normalizeSearchText(subjectCode);
+        const normalizedText = normalizeSearchText(text);
+        if (!normalizedCode || !normalizedText) return false;
+        if (normalizedText === normalizedCode) return true;
+
+        const aliases = SUBJECT_AUTOCOMPLETE_LABEL_ALIASES[String(subjectCode || '').trim().toUpperCase()] || [];
+        if (aliases.some((alias) => fieldTextMatchesCandidate(normalizedText, alias))) {
+            return true;
+        }
+
+        const textTokens = tokenizeSearchText(normalizedText);
+        if (textTokens.includes(normalizedCode)) return true;
+
+        // "Computer Science (COMP)" / "COMP - Computer Science"
+        if (new RegExp(`(?:^|[^a-z0-9])${normalizedCode}(?:[^a-z0-9]|$)`).test(normalizedText)) {
+            return true;
+        }
+
+        return false;
     }
 
     function getVisibleAutocompleteOptionTexts() {
@@ -1263,7 +1463,14 @@
         const normalizedCandidate = normalizeSearchText(candidate);
         if (!normalizedText || !normalizedCandidate) return false;
         if (normalizedText === normalizedCandidate) return true;
-        if (!isShortCodeSearchText(normalizedCandidate) && normalizedText.includes(normalizedCandidate)) return true;
+
+        // Short subject codes must not prefix-match longer words
+        // ("COMP" must not accept "Comparative Literature").
+        if (isShortCodeSearchText(normalizedCandidate)) {
+            return subjectFieldMatchesCode(normalizedText, normalizedCandidate);
+        }
+
+        if (normalizedText.includes(normalizedCandidate)) return true;
 
         const textTokens = tokenizeSearchText(normalizedText);
         const candidateTokens = tokenizeSearchText(normalizedCandidate);
@@ -1274,7 +1481,7 @@
             }
         }
 
-        if (!isShortCodeSearchText(normalizedCandidate) && normalizedCandidate.includes(normalizedText) && normalizedText.length >= 6) {
+        if (normalizedCandidate.includes(normalizedText) && normalizedText.length >= 6) {
             return true;
         }
 
@@ -1789,35 +1996,36 @@
         };
     }
 
-    function buildSubcourseSectionHtml(courses, metadata = {}) {
-        if (!Array.isArray(courses) || !courses.length) return '';
+    function buildSubcourseSectionHtml(courses, metadata = {}, cardMeta = {}) {
+        const parseableCourses = (Array.isArray(courses) ? courses : [])
+            .filter((course) => !!extractStandaloneCourseSearch(course));
+        if (!parseableCourses.length) return '';
 
-        let metaHtml = '';
-        if ((metadata?.source === 'catalog' || metadata?.source === 'program_catalog') && metadata.matchTitle) {
-            const programTitle = metadata.programs?.[0]?.title || '';
-            const sourcePrefix = metadata.source === 'program_catalog' ? 'Program match' : 'Catalog match';
-            const sourceText = programTitle
-                ? `${sourcePrefix}: ${metadata.matchTitle} (${programTitle})`
-                : `${sourcePrefix}: ${metadata.matchTitle}`;
-            metaHtml += '<div class="thr-subcourses-meta">' + escapeHtml(sourceText) + '</div>';
-        }
-        if (metadata?.sharedPrograms?.length) {
-            const sharedText = metadata.sharedPrograms
-                .map((program) => program.title)
-                .filter(Boolean)
-                .join(', ');
-            if (sharedText) {
-                metaHtml += '<div class="thr-subcourses-meta">Also matches: ' + escapeHtml(sharedText) + '</div>';
-            }
-        }
+        const reqKeyAttr = cardMeta.reqKey ? ' data-req-key="' + escapeHtml(cardMeta.reqKey) + '"' : '';
+        const scopeName = stripRequirementPrefix(cardMeta.title || '') || (cardMeta.title || '').trim();
+        const checkAllTitle = scopeName
+            ? `Check every course listed for "${scopeName}" (this requirement only) and color them by availability + schedule fit`
+            : 'Check every course listed for this requirement only and color them by availability + schedule fit';
 
-        let html = '<div class="thr-tracker-card-actions thr-subcourses">' +
+        let html = '<div class="thr-tracker-card-actions thr-subcourses"' + reqKeyAttr + '>' +
+            '<div class="thr-subcourses-toolbar">' +
             '<div class="thr-tracker-card-actions-label">' + escapeHtml(metadata?.label || 'Possible Courses') + ':</div>' +
-            metaHtml +
+            '<div class="thr-subcourses-toolbar__actions">' +
+            '<button type="button" class="thr-card-view-sections" title="Open sections for this My Tracker category">' +
+            '<span>View sections</span></button>' +
+            '<button type="button" class="thr-card-speedrun" title="' + escapeHtml(checkAllTitle) + '">' +
+            ICON.search + '<span>Check sections</span></button>' +
+            '</div>' +
+            '</div>' +
             '<div class="thr-tracker-card-actions-grid">';
 
-        courses.forEach((course) => {
-            html += '<button class="thr-subcourse-btn" data-thr-action-control="1" data-course="' + escapeHtml(course) + '">' + escapeHtml(course) + '</button>';
+        parseableCourses.forEach((course) => {
+            const unavailable = classSearchUnavailableCourses.has(normalizeCourseKey(course));
+            const unavailableClass = unavailable ? ' thr-subcourse-btn--unavailable' : '';
+            const unavailableTitle = unavailable
+                ? ' title="' + escapeHtml('No sections found for ' + (classSearchTermKey || 'this term')) + '"'
+                : '';
+            html += '<button class="thr-subcourse-btn' + unavailableClass + '" data-thr-action-control="1" data-course="' + escapeHtml(course) + '"' + unavailableTitle + '>' + escapeHtml(course) + '</button>';
         });
 
         html += '</div></div>';
@@ -1854,7 +2062,10 @@
         const existing = card.querySelector('.thr-subcourses');
         if (existing) return existing;
 
-        card.insertAdjacentHTML('beforeend', buildSubcourseSectionHtml(courses, metadata));
+        card.insertAdjacentHTML('beforeend', buildSubcourseSectionHtml(courses, metadata, {
+            reqKey: card.dataset?.reqKey || '',
+            title: card.dataset?.reqTitle || '',
+        }));
         return card.querySelector('.thr-subcourses');
     }
 
@@ -1881,6 +2092,1838 @@
         const cleanValue = String(value || '').trim();
         if (!cleanValue || !chrome?.storage?.local) return;
         safeLocalStorageSet({ [key]: cleanValue });
+    }
+
+    function normalizeCourseKey(text) {
+        return String(text || '')
+            .toUpperCase()
+            .replace(/\s+/g, ' ')
+            .trim();
+    }
+
+    function getCurrentClassSearchTerm() {
+        const live = getFieldCurrentValue('Term', ['input#TERM']);
+        return normalizeCourseKey(live);
+    }
+
+    function setUnavailableCoursesFromMap(map, term) {
+        classSearchTermKey = term || '';
+        const termMap = (map && term && map[term]) ? map[term] : null;
+        const courses = termMap
+            ? Object.keys(termMap).filter((code) => termMap[code])
+            : [];
+        classSearchUnavailableCourses = new Set(courses.map(normalizeCourseKey));
+    }
+
+    function refreshUnavailableCoursesForTerm(callback) {
+        safeLocalStorageGet([UNAVAILABLE_COURSES_KEY, CLASS_SEARCH_PREF_KEYS.term], (result) => {
+            const term = getCurrentClassSearchTerm() || normalizeCourseKey(result[CLASS_SEARCH_PREF_KEYS.term]);
+            setUnavailableCoursesFromMap(result[UNAVAILABLE_COURSES_KEY] || {}, term);
+            callback?.();
+        });
+    }
+
+    function setCourseAvailability(subject, catalog, isUnavailable) {
+        const term = getCurrentClassSearchTerm() || classSearchTermKey;
+        if (!term) return;
+        const course = normalizeCourseKey(`${subject} ${catalog}`);
+        if (!course) return;
+
+        safeLocalStorageGet([UNAVAILABLE_COURSES_KEY], (result) => {
+            const map = result[UNAVAILABLE_COURSES_KEY] || {};
+            const termMap = map[term] || {};
+
+            if (isUnavailable) {
+                termMap[course] = true;
+                classSearchUnavailableCourses.add(course);
+            } else {
+                delete termMap[course];
+                classSearchUnavailableCourses.delete(course);
+            }
+
+            if (Object.keys(termMap).length) {
+                map[term] = termMap;
+            } else {
+                delete map[term];
+            }
+
+            classSearchTermKey = term;
+            safeLocalStorageSet({ [UNAVAILABLE_COURSES_KEY]: map });
+            applyUnavailableCourseStyles();
+        });
+    }
+
+    // Persist parsed Class Search sections per term so chips can recolor without re-search.
+    // Empty array [] means "scanned this term, no offerings" (not the same as never scanned).
+    function persistCourseSectionsForTerm(course, sections) {
+        const term = getCurrentClassSearchTerm() || classSearchTermKey;
+        if (!term) return;
+        const code = normalizeCourseKey(course);
+        if (!code) return;
+
+        safeLocalStorageGet([COURSE_SECTIONS_KEY], (result) => {
+            const map = result[COURSE_SECTIONS_KEY] || {};
+            const termMap = { ...(map[term] || {}) };
+            if (Array.isArray(sections)) {
+                termMap[code] = sections;
+                classSearchCourseSections.set(code, sections);
+            } else {
+                delete termMap[code];
+                classSearchCourseSections.delete(code);
+            }
+            if (Object.keys(termMap).length) map[term] = termMap;
+            else delete map[term];
+            safeLocalStorageSet({ [COURSE_SECTIONS_KEY]: map });
+        });
+    }
+
+    function setCourseSectionsFromMap(map, term) {
+        classSearchCourseSections = new Map();
+        const termMap = (map && term && map[term]) ? map[term] : null;
+        if (!termMap) return;
+        Object.entries(termMap).forEach(([code, sections]) => {
+            if (!Array.isArray(sections)) return;
+            classSearchCourseSections.set(normalizeCourseKey(code), sections);
+        });
+    }
+
+    function loadCourseSectionsForTerm(callback) {
+        safeLocalStorageGet([COURSE_SECTIONS_KEY, CLASS_SEARCH_PREF_KEYS.term], (result) => {
+            const term = getCurrentClassSearchTerm() || normalizeTermKey(result[CLASS_SEARCH_PREF_KEYS.term]) || classSearchTermKey;
+            if (term) classSearchTermKey = term;
+            setCourseSectionsFromMap(result[COURSE_SECTIONS_KEY] || {}, term);
+            callback?.();
+        });
+    }
+
+    function applyUnavailableCourseStyles() {
+        document.querySelectorAll('.thr-subcourse-btn[data-course]').forEach((btn) => {
+            const code = normalizeCourseKey(btn.getAttribute('data-course'));
+            const unavailable = classSearchUnavailableCourses.has(code);
+            const state = classSearchCourseStates.get(code);
+
+            btn.classList.toggle('thr-subcourse-btn--unavailable', unavailable);
+            // Fits (green) / conflict (yellow) only apply when the course is offered.
+            btn.classList.toggle('thr-subcourse-btn--fits', !unavailable && state === 'fits');
+            btn.classList.toggle('thr-subcourse-btn--conflict', !unavailable && state === 'conflict');
+            btn.classList.toggle('thr-subcourse-btn--unknown', !unavailable && state === 'unknown');
+
+            if (unavailable) {
+                btn.title = `No sections found for ${classSearchTermKey || 'this term'}`;
+            } else if (state === 'fits') {
+                btn.title = `Open, non-conflicting section available for ${classSearchTermKey || 'this term'}`;
+            } else if (state === 'conflict') {
+                btn.title = `Offered, but every section conflicts with your schedule`;
+            } else if (state === 'unknown') {
+                btn.title = `Checked, but couldn't read section times — try this course again`;
+            } else if ((btn.title || '').startsWith('No sections found') ||
+                (btn.title || '').startsWith('Open, non-conflicting') ||
+                (btn.title || '').startsWith('Offered, but every') ||
+                (btn.title || '').startsWith('Checked, but couldn')) {
+                btn.removeAttribute('title');
+            }
+        });
+    }
+
+    function setCourseChipChecking(course, isChecking) {
+        const code = normalizeCourseKey(course);
+        document.querySelectorAll('.thr-subcourse-btn[data-course]').forEach((btn) => {
+            if (normalizeCourseKey(btn.getAttribute('data-course')) === code) {
+                btn.classList.toggle('thr-subcourse-btn--checking', !!isChecking);
+            }
+        });
+    }
+
+    function classSearchShowsEmptyResults() {
+        const text = document.body?.innerText || '';
+        return /no classes were found that match your search criteria/i.test(text);
+    }
+
+    function classSearchHasResultsForCourse(subject, catalog) {
+        const code = normalizeCourseKey(`${subject} ${catalog}`);
+        if (!code) return false;
+
+        // Only Class Search result nodes — never the tracker sidebar chips
+        // (those always contain every course code and falsely look like "found").
+        if (collectClassSearchResultNodes().some((node) => {
+            return normalizeCourseKey(node.textContent || '').includes(code);
+        })) return true;
+
+        // Result headings / titles outside our chrome (e.g. "Internship | DATA 493").
+        const headings = document.querySelectorAll('h1, h2, h3, h4, h5, [class*="MuiTypography"]');
+        for (const el of headings) {
+            if (el.closest('#thr-tracker-container, #thr-calendar-modal, .thr-result-fit')) continue;
+            const text = normalizeCourseKey(el.textContent || '');
+            if (text.includes(code)) return true;
+        }
+        return false;
+    }
+
+    async function detectCourseSearchOutcome(subject, catalog, timeoutMs = 6000) {
+        await delay(600);
+        const deadline = Date.now() + timeoutMs;
+        while (Date.now() < deadline) {
+            if (classSearchShowsEmptyResults()) return 'empty';
+            if (classSearchHasResultsForCourse(subject, catalog)) return 'found';
+            await delay(200);
+        }
+        if (classSearchShowsEmptyResults()) return 'empty';
+        if (classSearchHasResultsForCourse(subject, catalog)) return 'found';
+        return 'unknown';
+    }
+
+    /* ── Schedule conflict + calendar (Phase 1–3) ── */
+
+    function loadScheduleConflict() {
+        if (scheduleConflictModulePromise) return scheduleConflictModulePromise;
+        const moduleUrl = safeRuntimeGetUrl('extension/schedule-conflict.mjs');
+        scheduleConflictModulePromise = import(moduleUrl).catch((error) => {
+            console.warn('[TarHeelRatings] schedule-conflict module failed to load:', error);
+            return null;
+        });
+        return scheduleConflictModulePromise;
+    }
+
+    // Pure: pull structured sections out of a single result card's text.
+    // Returns [{ section, classNbr, statusRaw, isOpen, meetings:[{daysRaw,start,end}] }].
+    function extractSectionsFromCardText(cardText, subject, catalog) {
+        const text = String(cardText || '').replace(/\u00a0/g, ' ');
+        const code = `${subject} ${catalog}`.toUpperCase();
+        if (!text.toUpperCase().includes(code)) return [];
+
+        const sectionIdRe = /(\d{3}[A-Z]?)[-\s]+([A-Z]{2,4})\s*\((\d{3,6})\)|([A-Z]{2,4})[-\s]+(\d{3}[A-Z]?)\s*\((\d{3,6})\)/g;
+        const matches = [...text.matchAll(sectionIdRe)];
+
+        const blocks = [];
+        if (matches.length) {
+            for (let i = 0; i < matches.length; i++) {
+                const startIdx = matches[i].index;
+                const endIdx = i + 1 < matches.length ? matches[i + 1].index : text.length;
+                const m = matches[i];
+                // 001-LEC (123)  OR  LEC-001 (123) / FLD-001 (123)
+                const section = m[1] && m[2]
+                    ? `${m[1]}-${m[2]}`
+                    : `${m[5]}-${m[4]}`;
+                const classNbr = m[3] || m[6] || '';
+                blocks.push({
+                    section,
+                    classNbr,
+                    text: text.slice(startIdx, endIdx),
+                });
+            }
+        } else {
+            blocks.push({ section: '', classNbr: '', text });
+        }
+
+        return blocks.map((block) => {
+            const meetings = extractMeetingsFromText(block.text);
+            const statusMatch = block.text.match(/Status:\s*(Open|Closed|Wait\s*List|Waitlist)\s*(\d+\s*\/\s*\d+)?/i);
+            const statusRaw = statusMatch ? statusMatch[0].replace(/^Status:\s*/i, '').trim() : '';
+            const isOpen = statusMatch ? /open/i.test(statusMatch[1]) : true;
+            const componentMatch = String(block.section || '').match(/-([A-Za-z]{2,4})$/);
+            return {
+                section: block.section,
+                classNbr: block.classNbr,
+                component: componentMatch ? componentMatch[1].toUpperCase() : '',
+                statusRaw,
+                isOpen,
+                meetings,
+            };
+        });
+    }
+
+    function extractMeetingsFromText(block) {
+        const text = String(block || '').replace(/\u00a0/g, ' ');
+        const dayRe = /Days?:\s*([A-Za-z ]+?)(?=\s*(?:Start:|End:|Room:|Instructor:|Status:|Units:|Session:|Section:|Meeting|Dates:|$))/gi;
+        const startRe = /Start:\s*(\d{1,2}:\d{2}\s*[APap][Mm])/gi;
+        const endRe = /End:\s*(\d{1,2}:\d{2}\s*[APap][Mm])/gi;
+        const days = [...text.matchAll(dayRe)].map((m) => m[1].trim()).filter(Boolean);
+        const starts = [...text.matchAll(startRe)].map((m) => m[1]);
+        const ends = [...text.matchAll(endRe)].map((m) => m[1]);
+
+        const count = Math.max(days.length, starts.length);
+        if (count) {
+            const meetings = [];
+            for (let i = 0; i < count; i++) {
+                const daysRaw = days[i] || days[0] || '';
+                const start = starts[i] || starts[0] || '';
+                const end = ends[i] || ends[0] || '';
+                // Internship / independent-study rows often say Days: TBA with no clock times.
+                if (/^tba$/i.test(daysRaw.trim()) && !start) {
+                    meetings.push({ daysRaw: 'TBA', start: '', end: '' });
+                    continue;
+                }
+                meetings.push({ daysRaw, start, end });
+            }
+            if (meetings.length) return meetings;
+        }
+
+        // Label-free list/accordion fallback: "MoWe 11:15 am 12:30 pm"
+        const labelFree = extractLabelFreeMeetings(text);
+        if (labelFree.length) return labelFree;
+
+        // TBA-only sections (common for DATA 493 FLD / research / internship).
+        if (/\bTBA\b/i.test(text)) {
+            return [{ daysRaw: 'TBA', start: '', end: '' }];
+        }
+        return [];
+    }
+
+    // Bare column values from Class Search list rows (no "Days:" / "Start:" labels).
+    function extractLabelFreeMeetings(raw) {
+        const text = String(raw || '');
+        const dayTokens = [...text.matchAll(/\b((?:Mo|Tu|We|Th|Fr|Sa|Su){2,14})\b/gi)].map((m) => m[1]);
+        const fullDayChunks = [...text.matchAll(/\b((?:Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday)(?:\s+(?:Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday))*)\b/gi)]
+            .map((m) => m[1]);
+        const daysRawList = dayTokens.length ? dayTokens : fullDayChunks;
+        const times = [...text.matchAll(/\b(\d{1,2}:\d{2}\s*[AaPp][Mm])\b/g)].map((m) => m[1]);
+        if (!daysRawList.length || times.length < 1) return [];
+
+        const meetings = [];
+        // Pair each day token with the next two clock times when available.
+        for (let i = 0; i < daysRawList.length; i++) {
+            const start = times[i * 2] || times[0] || '';
+            const end = times[i * 2 + 1] || times[1] || '';
+            if (!start) continue;
+            meetings.push({ daysRaw: daysRawList[i], start, end });
+        }
+        return meetings;
+    }
+
+    function getCardPrimaryCode(cardText) {
+        const text = String(cardText || '');
+        const withSection = text.match(/([A-Z]{2,5})\s+(\d{3}[A-Z]?)\s+\d{3}[A-Z]?[-\s]+[A-Z]{2,4}\s*\(/);
+        if (withSection) return `${withSection[1]} ${withSection[2]}`.toUpperCase();
+        const heading = text.match(/\|\s*([A-Z]{2,5})\s+(\d{3}[A-Z]?)/);
+        if (heading) return `${heading[1]} ${heading[2]}`.toUpperCase();
+        const bare = text.match(/\b([A-Z]{2,5})\s+(\d{3}[A-Z]?)\b/);
+        if (bare) return `${bare[1]} ${bare[2]}`.toUpperCase();
+        return '';
+    }
+
+    // Collect Class Search result containers (cards, accordion panels, list rows).
+    // Prefers the smallest node that still owns a section id so strips attach to rows.
+    function collectClassSearchResultNodes() {
+        const candidates = [];
+        const seen = new Set();
+        const sectionHint = /\d{3}[A-Z]?[-\s]+[A-Z]{2,4}\s*\(\d{3,6}\)|[A-Z]{2,4}[-\s]+\d{3}[A-Z]?\s*\(\d{3,6}\)/;
+        const skipSel = '#thr-tracker-container, #thr-calendar-modal, .thr-result-fit, .thr-class-search-launcher';
+
+        const consider = (el) => {
+            if (!el || seen.has(el) || el.closest(skipSel)) return;
+            const text = (el.innerText || el.textContent || '').replace(/\s+/g, ' ').trim();
+            if (!text || text.length > 8000) return;
+            if (!sectionHint.test(text) && !/\|\s*[A-Z]{2,5}\s+\d{3}/.test(text)) return;
+            seen.add(el);
+            candidates.push(el);
+        };
+
+        document.querySelectorAll('[class*="MuiCard"], [class*="MuiAccordion"], [class*="MuiPaper"], [class*="MuiListItem"], li, tr, [role="row"]').forEach(consider);
+
+        // Drop ancestors when a descendant is also a candidate (keep leaf-ish rows).
+        return candidates.filter((node) => !candidates.some((other) => other !== node && node.contains(other)));
+    }
+
+    // Scrape structured sections for one course from the live results DOM.
+    function parseClassSearchResultSections(subject, catalog) {
+        const target = `${subject} ${catalog}`.toUpperCase();
+        const nodes = collectClassSearchResultNodes();
+        const sections = [];
+        const seen = new Set();
+
+        const keepSection = (section) => {
+            // Keep timed meetings, TBA placeholders, or any identified section/class #.
+            if (section.meetings?.length) return true;
+            if (section.classNbr || section.section) return true;
+            return false;
+        };
+
+        nodes.forEach((node) => {
+            const text = (node.innerText || node.textContent || '').replace(/\s+/g, ' ').trim();
+            if (!text) return;
+            const primary = getCardPrimaryCode(text);
+            // Prefer exact ownership; fall back to substring only if no heading code.
+            if (primary && primary !== target) return;
+            if (!primary && !text.toUpperCase().includes(target)) return;
+
+            extractSectionsFromCardText(text, subject, catalog).forEach((section) => {
+                if (!keepSection(section)) return;
+                const key = section.classNbr || `${section.section}|${JSON.stringify(section.meetings)}`;
+                if (seen.has(key)) return;
+                seen.add(key);
+                sections.push(section);
+            });
+        });
+
+        // Last-resort: parse the whole page body for this course if node scrape missed.
+        if (!sections.length) {
+            const bodyText = (document.body?.innerText || '').replace(/\s+/g, ' ');
+            extractSectionsFromCardText(bodyText, subject, catalog).forEach((section) => {
+                if (!keepSection(section)) return;
+                const key = section.classNbr || `${section.section}|${JSON.stringify(section.meetings)}`;
+                if (seen.has(key)) return;
+                seen.add(key);
+                sections.push(section);
+            });
+        }
+
+        return sections;
+    }
+
+    function expandClassSearchResultAccordions() {
+        const skipSel = '#thr-tracker-container, #thr-calendar-modal, #thr-class-search-tour-panel, #thr-class-search-tour-guide';
+        const toggles = document.querySelectorAll(
+            '[class*="MuiAccordionSummary"][aria-expanded="false"], button[aria-expanded="false"]'
+        );
+        let clicked = 0;
+        toggles.forEach((btn) => {
+            if (clicked >= 12) return;
+            if (btn.closest(skipSel)) return;
+            const text = (btn.innerText || btn.textContent || '');
+            // Only expand result-ish rows, not random page chrome.
+            if (!/\b[A-Z]{2,5}\s+\d{3}/.test(text) && !/\d{3}[A-Z]?[-\s]+[A-Z]{2,4}/.test(text)) return;
+            try {
+                btn.click();
+                clicked++;
+            } catch (_) { /* ignore */ }
+        });
+        return clicked;
+    }
+
+    // Course title can appear before section rows finish rendering (esp. FLD/IND/TBA).
+    async function waitForParsedSections(subject, catalog, timeoutMs = 4500) {
+        const deadline = Date.now() + timeoutMs;
+        let sections = parseClassSearchResultSections(subject, catalog);
+        if (sections.length) return sections;
+
+        expandClassSearchResultAccordions();
+        await delay(200);
+
+        while (Date.now() < deadline) {
+            sections = parseClassSearchResultSections(subject, catalog);
+            if (sections.length) return sections;
+            await delay(250);
+            if (Date.now() < deadline) expandClassSearchResultAccordions();
+        }
+        return parseClassSearchResultSections(subject, catalog);
+    }
+
+    /* ── Class Search result-card schedule badges ── */
+
+    let resultFitEnhanceTimer = 0;
+
+    function queueEnhanceClassSearchResultCards() {
+        if (!isClassSearchPage()) return;
+        window.clearTimeout(resultFitEnhanceTimer);
+        resultFitEnhanceTimer = window.setTimeout(() => {
+            resultFitEnhanceTimer = 0;
+            loadBusyMeetingsForTerm(() => {
+                enhanceClassSearchResultCards();
+            });
+        }, 220);
+    }
+
+    function parseResultCardSection(card) {
+        const text = (card?.innerText || card?.textContent || '').replace(/\s+/g, ' ').trim();
+        if (!text) return null;
+        const primary = getCardPrimaryCode(text);
+        if (!primary) return null;
+        const parts = primary.split(/\s+/);
+        if (parts.length < 2) return null;
+        const subject = parts[0];
+        const catalog = parts[1];
+        const sections = extractSectionsFromCardText(text, subject, catalog);
+        const section = sections[0] || null;
+        if (!section || !section.meetings?.length) return null;
+        return { code: primary, subject, catalog, section };
+    }
+
+    function meetingPayloadFromParsed(parsed) {
+        return {
+            code: parsed.code,
+            section: parsed.section.section,
+            classNbr: parsed.section.classNbr,
+            meetings: parsed.section.meetings,
+            temporary: true,
+        };
+    }
+
+    function isMeetingAlreadyPlanned(payload) {
+        const id = `${payload.code || ''}|${payload.section || ''}|${payload.classNbr || ''}`;
+        return temporaryMeetingsForTerm.some((m) => (m.id || `${m.code || ''}|${m.section || ''}|${m.classNbr || ''}`) === id);
+    }
+
+    async function enhanceClassSearchResultCards() {
+        if (!isClassSearchPage()) return;
+        const mod = await loadScheduleConflict();
+        if (!mod) return;
+        const busy = getBusyMeetings();
+        const cards = collectClassSearchResultNodes();
+
+        cards.forEach((card) => {
+            const parsed = parseResultCardSection(card);
+            const mount = card.matches('tr')
+                ? (card.querySelector('td:last-child') || card)
+                : card;
+            let bar = mount.querySelector(':scope > .thr-result-fit, .thr-result-fit');
+            // Prefer a direct child we own; if nested weirdly, reuse existing.
+            if (!bar) {
+                bar = document.createElement('div');
+                bar.className = 'thr-result-fit';
+                mount.appendChild(bar);
+            }
+            if (!parsed) {
+                bar.remove();
+                return;
+            }
+
+            const annotated = mod.annotateSectionFits([parsed.section], busy, { openOnly: true })[0];
+            const payload = meetingPayloadFromParsed(parsed);
+            const planned = isMeetingAlreadyPlanned(payload);
+            let tone = 'unknown';
+            let label = 'Schedule unknown';
+            if (annotated?.closed) {
+                tone = 'closed';
+                label = 'Closed';
+            } else if (annotated?.fits) {
+                tone = 'fits';
+                label = 'Fits your week';
+            } else if (annotated?.conflict) {
+                tone = 'conflict';
+                label = 'Conflicts with your week';
+            }
+
+            const sig = [parsed.code, parsed.section.classNbr, tone, planned ? '1' : '0', busy.length].join('|');
+            if (bar.dataset.thrSig === sig && bar.querySelector('.thr-result-fit__add')) {
+                return;
+            }
+            bar.dataset.thrSig = sig;
+            bar.dataset.tone = tone;
+            bar.dataset.planned = planned ? '1' : '0';
+            bar.innerHTML =
+                '<span class="thr-result-fit__badge" title="' + escapeHtml(label) + '">' +
+                '<span class="thr-result-fit__dot"></span>' +
+                '<span class="thr-result-fit__label">' + escapeHtml(label) + '</span>' +
+                '</span>' +
+                '<button type="button" class="thr-result-fit__add"' + (planned ? ' disabled' : '') + '>' +
+                ICON.calendar + '<span>' + (planned ? 'In cart' : 'Add to cart') + '</span></button>' +
+                '<span class="thr-result-fit__drag" draggable="true" title="Drag onto the calendar icon">' +
+                '⋮⋮ Drag to calendar</span>';
+
+            const addBtn = bar.querySelector('.thr-result-fit__add');
+            addBtn?.addEventListener('click', (e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                if (isMeetingAlreadyPlanned(payload)) return;
+                addTemporaryMeeting(payload, { announce: true });
+            });
+
+            const drag = bar.querySelector('.thr-result-fit__drag');
+            drag?.addEventListener('dragstart', (e) => {
+                const json = JSON.stringify(payload);
+                e.dataTransfer?.setData('text/thr-meeting', json);
+                e.dataTransfer?.setData('text/plain', json);
+                e.dataTransfer.effectAllowed = 'copy';
+                getCalendarLauncher()?.classList.add('thr-cal-drop-armed');
+            });
+            drag?.addEventListener('dragend', () => {
+                getCalendarLauncher()?.classList.remove('thr-cal-drop-armed', 'thr-cal-drop-over');
+            });
+        });
+    }
+
+    function wireCalendarLauncherDropTarget(launcher) {
+        if (!launcher || launcher.dataset.thrDropBound === '1') return;
+        launcher.dataset.thrDropBound = '1';
+        launcher.addEventListener('dragover', (e) => {
+            if (![...((e.dataTransfer?.types) || [])].some((t) => t === 'text/thr-meeting' || t === 'text/plain')) return;
+            e.preventDefault();
+            e.dataTransfer.dropEffect = 'copy';
+            launcher.classList.add('thr-cal-drop-over');
+        });
+        launcher.addEventListener('dragleave', () => launcher.classList.remove('thr-cal-drop-over'));
+        launcher.addEventListener('drop', (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            launcher.classList.remove('thr-cal-drop-over', 'thr-cal-drop-armed');
+            const raw = e.dataTransfer?.getData('text/thr-meeting') || e.dataTransfer?.getData('text/plain');
+            if (!raw) return;
+            try {
+                const data = JSON.parse(raw);
+                addTemporaryMeeting({
+                    code: data.code,
+                    section: data.section,
+                    classNbr: data.classNbr,
+                    meetings: data.meetings,
+                    temporary: true,
+                }, { announce: true, openCalendar: true });
+            } catch (_) { /* ignore */ }
+        });
+    }
+
+    /* ── Enrolled + temporary meeting storage ── */
+
+    function isSchedulePage() {
+        if (document.querySelector('[aria-label="Class Schedule"]')) return true;
+        if (/H_SCHEDULE\.FieldFormula/i.test(location.href)) return true;
+        return document.title.trim() === 'Schedule';
+    }
+
+    function normalizeTermKey(text) {
+        return String(text || '').toUpperCase().replace(/\s+/g, ' ').trim();
+    }
+
+    function readGridTerm() {
+        const live = getFieldCurrentValue('Term', ['input#TERM']);
+        if (live) return normalizeTermKey(live);
+        // Schedule/cart pages surface the term in a heading/selector.
+        const termEl = document.querySelector('[id*="TERM" i], [class*="term" i]');
+        const m = (document.body?.innerText || '').match(/\b(20\d{2})\s+(Fall|Spring|Summer|Winter)\b/i);
+        if (m) return normalizeTermKey(`${m[1]} ${m[2]}`);
+        return normalizeTermKey(termEl?.textContent || '');
+    }
+
+    let lastScheduleScrapeSignature = '';
+
+    // Read the enrolled Schedule treegrid into meetings and persist per term.
+    function scrapeAndStoreEnrolledSchedule() {
+        const grid = document.querySelector('[aria-label="Class Schedule"]');
+        if (!grid) return;
+        const term = readGridTerm();
+        if (!term) return;
+
+        // Skip redundant scrapes; the observer fires very frequently.
+        const signature = term + '|' + (grid.textContent || '').length;
+        if (signature === lastScheduleScrapeSignature) return;
+        lastScheduleScrapeSignature = signature;
+
+        const rows = grid.querySelectorAll('[role="row"]');
+        const meetings = [];
+        rows.forEach((row) => {
+            const cells = row.querySelectorAll('[role="gridcell"], [role="rowheader"]');
+            if (cells.length < 6) return;
+            const ct = (idx) => (cells[idx]?.textContent || '').trim();
+            // Columns: CLASS | DESCRIPTION | INSTRUCTOR | DAYS | START | END | DATES | ROOM | ...
+            const code = parseClassInfo(ct(0)).code;
+            const daysRaw = ct(3);
+            const start = ct(4);
+            const end = ct(5);
+            if (!daysRaw && !start) return;
+            meetings.push({ code, daysRaw, start, end, source: 'enrolled' });
+        });
+
+        if (!meetings.length) return;
+        safeLocalStorageGet([ENROLLED_MEETINGS_KEY], (result) => {
+            const map = result[ENROLLED_MEETINGS_KEY] || {};
+            map[term] = meetings;
+            safeLocalStorageSet({ [ENROLLED_MEETINGS_KEY]: map });
+            if (normalizeTermKey(term) === normalizeTermKey(classSearchTermKey || getCurrentClassSearchTerm())) {
+                enrolledMeetingsForTerm = meetings;
+                recolorAllCourseChips();
+                queueEnhanceClassSearchResultCards();
+                if (calendarModalOpen) renderScheduleCalendar();
+            }
+        });
+    }
+
+    function loadBusyMeetingsForTerm(callback) {
+        return new Promise((resolve) => {
+            safeLocalStorageGet([
+                ENROLLED_MEETINGS_KEY,
+                TEMPORARY_MEETINGS_KEY,
+                COURSE_SECTIONS_KEY,
+                CLASS_SEARCH_PREF_KEYS.term,
+            ], (result) => {
+                const term = getCurrentClassSearchTerm() || normalizeTermKey(result[CLASS_SEARCH_PREF_KEYS.term]);
+                classSearchTermKey = term || classSearchTermKey;
+                enrolledMeetingsForTerm = (result[ENROLLED_MEETINGS_KEY] || {})[term] || [];
+                temporaryMeetingsForTerm = (result[TEMPORARY_MEETINGS_KEY] || {})[term] || [];
+                setCourseSectionsFromMap(result[COURSE_SECTIONS_KEY] || {}, term);
+                callback?.();
+                resolve();
+            });
+        });
+    }
+
+    function getBusyMeetings() {
+        return [...enrolledMeetingsForTerm, ...temporaryMeetingsForTerm];
+    }
+
+    function addTemporaryMeeting(meeting, opts = {}) {
+        const term = getCurrentClassSearchTerm() || classSearchTermKey;
+        if (!term || !meeting) return;
+        safeLocalStorageGet([TEMPORARY_MEETINGS_KEY], (result) => {
+            const map = result[TEMPORARY_MEETINGS_KEY] || {};
+            const list = map[term] || [];
+            const id = meeting.id || `${meeting.code || ''}|${meeting.section || ''}|${meeting.classNbr || ''}`;
+            if (list.some((m) => (m.id || `${m.code || ''}|${m.section || ''}|${m.classNbr || ''}`) === id)) {
+                if (opts.announce !== false) {
+                    setTrackerSearchStatus(`${meeting.code || 'Section'} is already in your cart.`, 'info', false);
+                }
+                return;
+            }
+            list.push({ ...meeting, id });
+            map[term] = list;
+            temporaryMeetingsForTerm = list;
+            safeLocalStorageSet({ [TEMPORARY_MEETINGS_KEY]: map });
+            recolorAllCourseChips();
+            renderScheduleCalendar();
+            queueEnhanceClassSearchResultCards();
+            refreshCartPanel();
+            updateTrackerCartBadge();
+            if (opts.announce !== false) {
+                setTrackerSearchStatus(
+                    `Added ${meeting.code || ''} ${meeting.section || ''} to your cart.`.replace(/\s+/g, ' ').trim(),
+                    'success',
+                    false
+                );
+            }
+            if (opts.openCalendar) openCalendarModal();
+        });
+    }
+
+    function removeTemporaryMeeting(id) {
+        const term = getCurrentClassSearchTerm() || classSearchTermKey;
+        if (!term) return;
+        safeLocalStorageGet([TEMPORARY_MEETINGS_KEY], (result) => {
+            const map = result[TEMPORARY_MEETINGS_KEY] || {};
+            const list = (map[term] || []).filter((m) => (m.id || `${m.code || ''}|${m.section || ''}|${m.classNbr || ''}`) !== id);
+            if (list.length) map[term] = list; else delete map[term];
+            temporaryMeetingsForTerm = list;
+            safeLocalStorageSet({ [TEMPORARY_MEETINGS_KEY]: map });
+            recolorAllCourseChips();
+            renderScheduleCalendar();
+            queueEnhanceClassSearchResultCards();
+            refreshCartPanel();
+            updateTrackerCartBadge();
+        });
+    }
+
+    /* ── Classification + recolor ── */
+
+    async function classifyCourseFromSections(course, sections) {
+        const code = normalizeCourseKey(course);
+        classSearchCourseSections.set(code, sections);
+        persistCourseSectionsForTerm(code, sections);
+        const mod = await loadScheduleConflict();
+        if (!mod) return 'unknown';
+        const state = mod.classifySections(sections, getBusyMeetings(), { openOnly: true });
+        if (state === 'empty') {
+            classSearchCourseStates.delete(code);
+            return 'empty';
+        }
+        classSearchCourseStates.set(code, state);
+        applyUnavailableCourseStyles();
+        applySectionChipFitStyles(code, sections, getBusyMeetings(), mod);
+        if (trackerTab === 'sections') {
+            if (normalizeCourseKey(sectionsPanelLoadingCourse) === code) {
+                sectionsPanelLoadingCourse = '';
+            }
+            renderSectionsPanel(sectionsPanelCourse ? { courseCode: sectionsPanelCourse } : {});
+        }
+        return state;
+    }
+
+    async function recolorAllCourseChips() {
+        const mod = await loadScheduleConflict();
+        if (!mod) return;
+        const busy = getBusyMeetings();
+        classSearchCourseSections.forEach((sections, code) => {
+            if (classSearchUnavailableCourses.has(code)) return;
+            const state = mod.classifySections(sections, busy, { openOnly: true });
+            if (state === 'empty') classSearchCourseStates.delete(code);
+            else classSearchCourseStates.set(code, state);
+            applySectionChipFitStyles(code, sections, busy, mod);
+        });
+        applyUnavailableCourseStyles();
+        if (trackerTab === 'sections') renderSectionsPanel();
+        if (trackerTab === 'cart') renderCartPanel();
+        updateTrackerCartBadge();
+    }
+
+    // Color each section chip green (fits) / yellow (conflict) for a course.
+    function applySectionChipFitStyles(courseCode, sections, busy, mod) {
+        if (!mod?.annotateSectionFits) return;
+        const annotated = mod.annotateSectionFits(sections, busy, { openOnly: true });
+        const byKey = new Map();
+        annotated.forEach((section) => {
+            const key = section.classNbr || section.section || '';
+            if (key) byKey.set(String(key), section);
+        });
+
+        document.querySelectorAll(`.thr-section-chip[data-course="${escapeSelectorAttrValue(courseCode)}"]`).forEach((chip) => {
+            const key = chip.dataset.classNbr || chip.dataset.section || '';
+            const info = byKey.get(key);
+            chip.classList.toggle('thr-section-chip--fits', !!(info && info.fits));
+            chip.classList.toggle('thr-section-chip--conflict', !!(info && info.conflict));
+            chip.classList.toggle('thr-section-chip--closed', !!(info && info.closed) || chip.classList.contains('thr-section-chip--closed'));
+            if (info?.fits) chip.title = 'Fits your schedule';
+            else if (info?.conflict) chip.title = 'Conflicts with your schedule';
+            else if (info?.closed) chip.title = 'Section is closed';
+        });
+    }
+
+    /* ── Tracker tabs: My Tracker / Sections / Cart ── */
+
+    function listCachedCourseCodes() {
+        return [...classSearchCourseSections.keys()]
+            .filter((code) => {
+                if (classSearchUnavailableCourses.has(code)) return false;
+                const sections = classSearchCourseSections.get(code);
+                return Array.isArray(sections) && sections.length > 0;
+            })
+            .sort();
+    }
+
+    function getCachedSectionsForCourse(courseCode) {
+        const code = normalizeCourseKey(courseCode);
+        const sections = classSearchCourseSections.get(code);
+        return Array.isArray(sections) ? sections : [];
+    }
+
+    // True when Check sections / chip search already resolved this course for the term
+    // (either found sections, or confirmed none are offered).
+    function isCourseScanChecked(courseCode) {
+        const code = normalizeCourseKey(courseCode);
+        if (!code) return false;
+        if (classSearchUnavailableCourses.has(code)) return true;
+        return classSearchCourseSections.has(code);
+    }
+
+    function getScanStatus(courseCodes) {
+        const codes = [...new Set((Array.isArray(courseCodes) ? courseCodes : [])
+            .map(normalizeCourseKey)
+            .filter(Boolean))];
+        const scanned = []; // has at least one cached section row
+        const empty = []; // checked, no offerings this term
+        const missing = []; // never successfully checked
+        codes.forEach((code) => {
+            const sections = getCachedSectionsForCourse(code);
+            if (sections.length > 0) {
+                scanned.push(code);
+                return;
+            }
+            if (isCourseScanChecked(code)) {
+                empty.push(code);
+                return;
+            }
+            missing.push(code);
+        });
+        return {
+            codes,
+            scanned,
+            empty,
+            missing,
+            checked: scanned.concat(empty),
+            partial: missing.length > 0 && (scanned.length + empty.length) > 0,
+            noneScanned: missing.length === codes.length && codes.length > 0,
+            allScanned: missing.length === 0 && codes.length > 0,
+        };
+    }
+
+    function getCourseCodesForActionDescriptor(requirement, actionDescriptor) {
+        if (Array.isArray(actionDescriptor?.courses) && actionDescriptor.courses.length) {
+            return [...new Set(actionDescriptor.courses
+                .map(normalizeCourseKey)
+                .filter((code) => !!extractStandaloneCourseSearch(code)))];
+        }
+        const rawTitle = String(requirement?.title || '').trim();
+        const searchTitle = stripRequirementPrefix(rawTitle) || rawTitle;
+        const standalone = extractStandaloneCourseSearch(searchTitle);
+        if (standalone) {
+            return [normalizeCourseKey(`${standalone.subject} ${standalone.catalog}`)];
+        }
+        return [];
+    }
+
+    function getIdeaSearchValues(requirement, actionDescriptor) {
+        const fromSpec = actionDescriptor?.searchSpec?.type === 'IDEA'
+            ? [actionDescriptor.searchSpec.attributeValue].filter(Boolean)
+            : [];
+        const fromDescriptor = Array.isArray(actionDescriptor?.genEdValues)
+            ? actionDescriptor.genEdValues.filter(Boolean)
+            : [];
+        if (fromSpec.length || fromDescriptor.length) {
+            return [...new Set([...fromSpec, ...fromDescriptor])];
+        }
+        const rawTitle = String(requirement?.title || '').trim();
+        return findGenEdValue(rawTitle).length
+            ? findGenEdValue(rawTitle)
+            : findGenEdValue(stripRequirementPrefix(rawTitle) || rawTitle);
+    }
+
+    function isIdeaSearchRequirement(requirement, actionDescriptor) {
+        if (actionDescriptor?.choiceConfig?.options?.length) return false;
+        if ((actionDescriptor?.mode || '') === 'disabled') return false;
+        if (actionDescriptor?.kind === 'gen_ed') return true;
+        if (actionDescriptor?.searchSpec?.type === 'IDEA') return true;
+        if (getCourseCodesForActionDescriptor(requirement, actionDescriptor).length) return false;
+        return getIdeaSearchValues(requirement, actionDescriptor).length > 0;
+    }
+
+    function isSectionsDrillable(requirement, actionDescriptor) {
+        if (actionDescriptor?.choiceConfig?.options?.length) return false;
+        if ((actionDescriptor?.mode || 'disabled') === 'disabled') return false;
+        // Only real SUBJ NNN course lists (or IDEA/gen-ed) — never subject_only level rules.
+        if (getCourseCodesForActionDescriptor(requirement, actionDescriptor).length > 0) return true;
+        return isIdeaSearchRequirement(requirement, actionDescriptor);
+    }
+
+    function buildSectionsFocusFromRecord(reqKey, record, programTitle = '') {
+        const requirement = record?.requirement || null;
+        const actionDescriptor = record?.actionDescriptor || {};
+        if (!requirement) return null;
+        const sectionDesc = getRequirementSectionDescriptor(requirement, classSearchTrackerContext);
+        const courseCodes = getCourseCodesForActionDescriptor(requirement, actionDescriptor);
+        if (courseCodes.length) {
+            return {
+                kind: 'courses',
+                reqKey: String(reqKey || ''),
+                title: String(requirement.title || '').trim() || 'Requirement',
+                programTitle: programTitle || sectionDesc?.title || requirement.programLabel || '',
+                sectionLabel: String(requirement.sectionLabel || '').trim(),
+                courseCodes,
+                truncated: courseCodes.length >= 24,
+            };
+        }
+        if (isIdeaSearchRequirement(requirement, actionDescriptor)) {
+            const genEdValues = getIdeaSearchValues(requirement, actionDescriptor);
+            return {
+                kind: 'idea_search',
+                reqKey: String(reqKey || ''),
+                title: String(requirement.title || '').trim() || 'Requirement',
+                programTitle: programTitle || sectionDesc?.title || requirement.programLabel || '',
+                sectionLabel: String(requirement.sectionLabel || '').trim(),
+                courseCodes: [],
+                genEdValues,
+                searchSpec: actionDescriptor.searchSpec || { type: 'IDEA', attributeValue: genEdValues[0] || '' },
+                truncated: false,
+            };
+        }
+        return null;
+    }
+
+    function buildSectionsFocusFromCard(cardEl) {
+        if (!cardEl) return null;
+        const reqKey = cardEl.getAttribute('data-req-key') || '';
+        const record = requirementRecordsByKey.get(reqKey);
+        const fromChips = collectCardSpeedrunCourses(cardEl).map((item) => normalizeCourseKey(item.code));
+        const focus = buildSectionsFocusFromRecord(
+            reqKey,
+            record || {
+                requirement: {
+                    title: cardEl.getAttribute('data-req-title') || '',
+                    sectionLabel: cardEl.querySelector('.thr-tracker-card-meta')?.textContent || '',
+                },
+                actionDescriptor: {
+                    mode: cardEl.getAttribute('data-thr-action-mode') || 'button-actions',
+                    courses: fromChips,
+                },
+            },
+            cardEl.closest('.thr-tracker-section')?.querySelector('.thr-tracker-section-title')?.textContent?.trim() || ''
+        );
+        if (!focus) return null;
+        if (fromChips.length && focus.kind === 'courses') {
+            focus.courseCodes = [...new Set(fromChips)];
+        }
+        return focus;
+    }
+
+    function buildSectionsOverviewModel() {
+        const programs = [];
+        const byKey = new Map();
+        const entries = [...requirementRecordsByKey.entries()];
+
+        entries.forEach(([reqKey, record]) => {
+            const requirement = record?.requirement;
+            const actionDescriptor = record?.actionDescriptor || {};
+            if (!isSectionsDrillable(requirement, actionDescriptor)) return;
+
+            const sectionDesc = getRequirementSectionDescriptor(requirement, classSearchTrackerContext);
+            let program = byKey.get(sectionDesc.key);
+            if (!program) {
+                program = {
+                    key: sectionDesc.key,
+                    title: sectionDesc.title,
+                    eyebrow: sectionDesc.eyebrow,
+                    sortOrder: sectionDesc.sortOrder,
+                    categories: [],
+                };
+                byKey.set(sectionDesc.key, program);
+                programs.push(program);
+            }
+
+            const focus = buildSectionsFocusFromRecord(reqKey, record, sectionDesc.title);
+            if (focus) program.categories.push(focus);
+        });
+
+        programs.sort((a, b) => {
+            if (a.sortOrder !== b.sortOrder) return a.sortOrder - b.sortOrder;
+            return a.title.localeCompare(b.title);
+        });
+        return programs;
+    }
+
+    function collectTrackerSpeedrunCourses(courseCodes, { missingOnly = true } = {}) {
+        const unique = [];
+        const seen = new Set();
+        (Array.isArray(courseCodes) ? courseCodes : []).forEach((raw) => {
+            const code = normalizeCourseKey(raw);
+            const parsed = extractStandaloneCourseSearch(code);
+            if (!parsed || seen.has(code)) return;
+            if (missingOnly && isCourseScanChecked(code)) return;
+            seen.add(code);
+            unique.push({ code, parsed });
+        });
+        return unique;
+    }
+
+    function collectAllSectionsCourseCodes() {
+        const codes = [];
+        for (const record of requirementRecordsByKey.values()) {
+            getCourseCodesForActionDescriptor(record?.requirement, record?.actionDescriptor || {})
+                .forEach((code) => codes.push(code));
+        }
+        return [...new Set(codes.map(normalizeCourseKey).filter(Boolean))];
+    }
+
+    function formatSpeedrunEta(seconds) {
+        const s = Math.max(0, Math.round(seconds || 0));
+        if (s < 60) return `~${s}s`;
+        const mins = Math.floor(s / 60);
+        const rem = s % 60;
+        return rem ? `~${mins}m ${rem}s` : `~${mins}m`;
+    }
+
+    const SPEEDRUN_DEFAULT_SECONDS_PER_COURSE = 5;
+
+    function formatSectionsScanSummary(scan) {
+        if (!scan?.codes?.length) return '';
+        const parts = [`${scan.checked.length}/${scan.codes.length} checked`];
+        if (scan.scanned.length) parts.push(`${scan.scanned.length} with sections`);
+        if (scan.empty.length) parts.push(`${scan.empty.length} empty`);
+        if (scan.missing.length) parts.push(`${scan.missing.length} not scanned`);
+        return parts.join(' · ');
+    }
+
+    function buildSectionsCheckToolbarEl(courseCodes, { ideaCount = 0 } = {}) {
+        const scan = getScanStatus(courseCodes);
+        const missingItems = collectTrackerSpeedrunCourses(courseCodes, { missingOnly: true });
+        const eta = formatSpeedrunEta(missingItems.length * SPEEDRUN_DEFAULT_SECONDS_PER_COURSE);
+
+        const bar = document.createElement('div');
+        bar.className = 'thr-sections-toolbar';
+
+        const status = document.createElement('div');
+        status.className = 'thr-sections-toolbar__status';
+        if (scan.codes.length) {
+            status.textContent = formatSectionsScanSummary(scan);
+        } else if (ideaCount > 0) {
+            status.textContent = `${ideaCount} IDEA · Class Search only`;
+        } else {
+            status.textContent = 'No courses to check in this view.';
+        }
+        bar.appendChild(status);
+
+        const actions = document.createElement('div');
+        actions.className = 'thr-sections-toolbar__actions';
+
+        if (missingItems.length) {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'thr-sections-toolbar__check';
+            btn.disabled = !!speedrunActive;
+            btn.innerHTML =
+                '<span class="thr-sections-toolbar__check-label">Check unchecked</span>' +
+                '<span class="thr-sections-toolbar__check-eta">' + escapeHtml(eta) + '</span>';
+            btn.title = `Check ${missingItems.length} course${missingItems.length === 1 ? '' : 's'} not scanned yet (${eta})`;
+            btn.addEventListener('click', (e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                startSectionsCourseCheck(courseCodes);
+            });
+            actions.appendChild(btn);
+        } else if (scan.codes.length) {
+            const done = document.createElement('div');
+            done.className = 'thr-sections-toolbar__done';
+            done.textContent = scan.scanned.length
+                ? 'All listed courses checked'
+                : 'All listed courses checked — none offered';
+            actions.appendChild(done);
+        }
+
+        if (actions.childNodes.length) bar.appendChild(actions);
+        return bar;
+    }
+
+    function findSectionsFocusForCourse(courseCode, preferredReqKey = '') {
+        const code = normalizeCourseKey(courseCode);
+        if (!code) return null;
+        if (preferredReqKey && requirementRecordsByKey.has(preferredReqKey)) {
+            const focus = buildSectionsFocusFromRecord(preferredReqKey, requirementRecordsByKey.get(preferredReqKey));
+            if (focus?.courseCodes.includes(code)) return focus;
+        }
+        for (const [reqKey, record] of requirementRecordsByKey.entries()) {
+            const focus = buildSectionsFocusFromRecord(reqKey, record);
+            if (focus?.courseCodes.includes(code)) return focus;
+        }
+        return {
+            kind: 'courses',
+            reqKey: '',
+            title: code,
+            programTitle: '',
+            sectionLabel: '',
+            courseCodes: [code],
+            truncated: false,
+        };
+    }
+
+    function clearSectionsPanelFocus() {
+        sectionsPanelMode = 'overview';
+        sectionsPanelFocus = null;
+        sectionsPanelCourse = '';
+        sectionsPanelLoadingCourse = '';
+    }
+
+    function getSectionsAccordionOpen(key, defaultOpen = false) {
+        if (sectionsAccordionState.has(key)) return !!sectionsAccordionState.get(key);
+        return !!defaultOpen;
+    }
+
+    function setSectionsAccordionOpen(key, open) {
+        sectionsAccordionState.set(key, !!open);
+    }
+
+    function formatSectionMeetingLabel(section) {
+        const meetings = Array.isArray(section?.meetings) ? section.meetings : [];
+        if (!meetings.length) return 'TBA';
+        return meetings.map((m) => {
+            if (m.start) return `${m.daysRaw || ''} ${m.start}${m.end ? '–' + m.end : ''}`.trim();
+            return m.daysRaw || 'TBA';
+        }).join(' · ');
+    }
+
+    function formatTemporaryMeetingLabel(meeting) {
+        const meetings = Array.isArray(meeting?.meetings) ? meeting.meetings : [];
+        if (!meetings.length) return 'TBA';
+        return meetings.map((m) => {
+            if (m.start) return `${m.daysRaw || ''} ${m.start}${m.end ? '–' + m.end : ''}`.trim();
+            return m.daysRaw || 'TBA';
+        }).join(' · ');
+    }
+
+    function buildSectionMeetingPayload(courseCode, section) {
+        return {
+            code: normalizeCourseKey(courseCode),
+            section: section.section || '',
+            classNbr: section.classNbr || '',
+            meetings: section.meetings || [],
+            temporary: true,
+        };
+    }
+
+    function createSectionCardElement(courseCode, section, opts = {}) {
+        const code = normalizeCourseKey(courseCode);
+        const payload = buildSectionMeetingPayload(code, section);
+        const planned = isMeetingAlreadyPlanned(payload);
+        const timeText = formatSectionMeetingLabel(section);
+        let tone = 'unknown';
+        let badge = 'Unknown';
+        if (section.closed || section.isOpen === false) {
+            tone = 'closed';
+            badge = /wait\s*list/i.test(String(section.statusRaw || '')) ? 'Waitlist' : 'Closed';
+        } else if (section.fits) {
+            tone = 'fits';
+            badge = 'Fits';
+        } else if (section.conflict) {
+            tone = 'conflict';
+            badge = 'Conflict';
+        } else if (!section.meetings?.length) {
+            tone = 'fits';
+            badge = 'TBA';
+        }
+
+        const searchText = [
+            code,
+            section.section,
+            section.classNbr,
+            section.component,
+            section.statusRaw,
+            timeText,
+            badge,
+        ].filter(Boolean).join(' ').toLowerCase();
+
+        const card = document.createElement('div');
+        card.className = 'thr-sec-card thr-sec-card--' + tone +
+            (planned ? ' thr-sec-card--planned' : '') +
+            (opts.highlight ? ' thr-sec-card--highlight' : '');
+        card.setAttribute('draggable', 'true');
+        card.dataset.course = code;
+        card.dataset.section = section.section || '';
+        card.dataset.classNbr = section.classNbr || '';
+        card.dataset.meeting = JSON.stringify(payload);
+        card.dataset.thrSearch = searchText;
+        card.title = [code, section.section, section.classNbr ? '#' + section.classNbr : '', timeText]
+            .filter(Boolean).join(' · ');
+
+        card.innerHTML =
+            '<span class="thr-sec-card__course">' + escapeHtml(code) + '</span>' +
+            '<span class="thr-sec-card__id">' + escapeHtml(section.section || 'Section') + '</span>' +
+            '<span class="thr-sec-card__time">' + escapeHtml(timeText) + '</span>' +
+            '<span class="thr-sec-card__badge">' + escapeHtml(badge) + '</span>' +
+            '<button type="button" class="thr-sec-card__search" title="Filter by this section">' +
+            ICON.search + '</button>' +
+            '<button type="button" class="thr-sec-card__add"' + (planned ? ' disabled' : '') +
+            ' title="' + (planned ? 'In cart' : 'Add to cart') + '">' +
+            ICON.calendar + '</button>' +
+            '<span class="thr-sec-card__drag" title="Drag onto the calendar icon">⋮⋮</span>';
+
+        card.addEventListener('dragstart', (e) => {
+            const json = card.dataset.meeting || '';
+            e.dataTransfer?.setData('text/thr-meeting', json);
+            e.dataTransfer?.setData('text/plain', json);
+            e.dataTransfer.effectAllowed = 'copy';
+            getCalendarLauncher()?.classList.add('thr-cal-drop-armed');
+        });
+        card.addEventListener('dragend', () => {
+            getCalendarLauncher()?.classList.remove('thr-cal-drop-armed', 'thr-cal-drop-over');
+        });
+        card.querySelector('.thr-sec-card__add')?.addEventListener('click', (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            if (planned) return;
+            addTemporaryMeeting(payload, { announce: true });
+        });
+        card.querySelector('.thr-sec-card__search')?.addEventListener('click', (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            const seed = String(section.classNbr || code || section.section || '').trim();
+            if (typeof opts.onSearch === 'function') opts.onSearch(seed, card);
+        });
+        return card;
+    }
+
+    function annotateSectionsForCourse(courseCode, mod, busy) {
+        const sections = getCachedSectionsForCourse(courseCode);
+        if (!sections.length) return [];
+        return mod?.annotateSectionFits
+            ? mod.annotateSectionFits(sections, busy, { openOnly: true })
+            : sections.map((s) => ({ ...s, fits: false, conflict: false, closed: s.isOpen === false }));
+    }
+
+    function collectCategorySectionRows(focus, mod, busy) {
+        const rows = [];
+        getScanStatus(focus.courseCodes).scanned.forEach((code) => {
+            annotateSectionsForCourse(code, mod, busy).forEach((section) => {
+                rows.push({ code, section });
+            });
+        });
+        rows.sort((a, b) => {
+            const byCourse = a.code.localeCompare(b.code);
+            if (byCourse) return byCourse;
+            return String(a.section.section || '').localeCompare(String(b.section.section || ''));
+        });
+        return rows;
+    }
+
+    function buildSectionsScanNoteEl(scan, { truncated = false, loadingCourse = '', allowCheckMissing = true } = {}) {
+        // Keep this minimal — only surface incomplete-scan / loading states.
+        // "empty" courses were checked and have no offerings; they are not missing.
+        const loadingCode = normalizeCourseKey(loadingCourse);
+        const stillLoading = loadingCode && scan.missing.includes(loadingCode);
+        let line = '';
+        if (stillLoading) {
+            line = `Searching ${loadingCode}…`;
+        } else if (scan.noneScanned) {
+            line = `${scan.codes.length} course${scan.codes.length === 1 ? '' : 's'} not scanned yet`;
+        } else if (scan.missing.length) {
+            line = `${scan.missing.length} not scanned yet`;
+        } else if (scan.empty?.length && !scan.scanned.length) {
+            line = 'Checked — no sections offered this term';
+        } else if (truncated) {
+            line = 'List capped at 24 courses';
+        }
+        if (!line) return null;
+
+        const note = document.createElement('div');
+        note.className = 'thr-sections-scan-note';
+        note.innerHTML =
+            '<div class="thr-sections-scan-note__text">' + escapeHtml(line) + '</div>' +
+            (scan.missing.length && allowCheckMissing
+                ? '<button type="button" class="thr-sections-scan-note__action">Check unchecked</button>'
+                : '');
+        note.querySelector('.thr-sections-scan-note__action')?.addEventListener('click', (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            startSectionsCourseCheck(scan.missing);
+        });
+        return note;
+    }
+
+    function applySectionsCategoryFilter(categoryEl, query) {
+        if (!categoryEl) return;
+        const q = String(query || '').trim().toLowerCase();
+        const cards = [...categoryEl.querySelectorAll('.thr-sec-card')];
+        let visible = 0;
+        cards.forEach((card) => {
+            const hay = card.dataset.thrSearch || '';
+            const match = !q || hay.includes(q);
+            card.hidden = !match;
+            if (match) visible += 1;
+        });
+        const empty = categoryEl.querySelector('.thr-sections-category__filter-empty');
+        if (empty) empty.hidden = !q || visible > 0;
+        const countEl = categoryEl.querySelector('.thr-sections-category__filter-count');
+        if (countEl) {
+            countEl.textContent = q
+                ? `${visible}/${cards.length}`
+                : `${cards.length}`;
+        }
+    }
+
+    function buildSectionsCategoryMeta(focus, scan, rows) {
+        if (focus.kind === 'idea_search') {
+            const value = focus.genEdValues?.[0] || focus.searchSpec?.attributeValue || 'IDEA';
+            return value.length > 22 ? 'IDEA' : value;
+        }
+        if (rows.length) return String(rows.length);
+        if (scan.missing.length) return `${scan.missing.length} left`;
+        if (scan.empty.length && !scan.scanned.length) return 'empty';
+        return '0';
+    }
+
+    function buildSectionsIdeaBodyEl(focus) {
+        const values = (focus.genEdValues || []).filter(Boolean);
+        const primary = values[0] || focus.searchSpec?.attributeValue || '';
+        const body = document.createElement('div');
+        body.className = 'thr-sections-idea';
+
+        const copy = document.createElement('div');
+        copy.className = 'thr-sections-idea__copy';
+        copy.textContent = primary
+            ? `Gen Ed / university requirement — Class Search only (IDEA → ${primary}). Section cards are not listed here.`
+            : 'Gen Ed / university requirement — Class Search only. Open IDEA search; section cards are not listed here.';
+        body.appendChild(copy);
+
+        if (values.length > 1) {
+            const list = document.createElement('div');
+            list.className = 'thr-sections-idea__values';
+            list.textContent = values.join(' · ');
+            body.appendChild(list);
+        }
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'thr-sections-idea__btn';
+        btn.innerHTML = ICON.search + '<span>Open IDEA search</span>';
+        btn.addEventListener('click', (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            handleRequirementClick(focus.title, {
+                cardKey: focus.reqKey || '',
+                searchSpec: focus.searchSpec || (primary ? { type: 'IDEA', attributeValue: primary } : null),
+                genEdValues: values,
+            });
+        });
+        body.appendChild(btn);
+        return body;
+    }
+
+    function buildSectionsCategoryEl(focus, mod, busy, { overview = false, focused = false } = {}) {
+        const isIdea = focus.kind === 'idea_search';
+        const scan = getScanStatus(focus.courseCodes || []);
+        const catKey = `cat:${focus.reqKey || focus.title}`;
+        const defaultOpen = !!focused ||
+            (!!sectionsPanelCourse && (focus.courseCodes || []).includes(normalizeCourseKey(sectionsPanelCourse)));
+        const open = getSectionsAccordionOpen(catKey, defaultOpen);
+        const rows = isIdea ? [] : collectCategorySectionRows(focus, mod, busy);
+        const loadingCode = normalizeCourseKey(sectionsPanelLoadingCourse);
+        const initialFilter = normalizeCourseKey(sectionsPanelCourse) || sectionsCategoryFilters.get(catKey) || '';
+
+        const box = document.createElement('article');
+        box.className = 'thr-sections-category' +
+            (focused ? ' thr-sections-category--focused' : '') +
+            (open ? ' thr-sections-category--open' : '') +
+            (isIdea ? ' thr-sections-category--idea' : '');
+        box.dataset.reqKey = focus.reqKey || '';
+        box.dataset.thrCatKey = catKey;
+        box.dataset.thrKind = focus.kind || 'courses';
+
+        const header = document.createElement('div');
+        header.className = 'thr-sections-category__header';
+
+        const toggle = document.createElement('button');
+        toggle.type = 'button';
+        toggle.className = 'thr-sections-category__toggle';
+        toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+        toggle.innerHTML =
+            '<span class="thr-sections-chevron" aria-hidden="true">' + ICON.chevronDown + '</span>' +
+            '<span class="thr-sections-category__title">' + escapeHtml(focus.title) + '</span>' +
+            '<span class="thr-sections-category__meta">' + escapeHtml(buildSectionsCategoryMeta(focus, scan, rows)) + '</span>';
+        toggle.addEventListener('click', (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            const currentlyOpen = box.classList.contains('thr-sections-category--open');
+            const next = !currentlyOpen;
+            setSectionsAccordionOpen(catKey, next);
+            box.classList.toggle('thr-sections-category--open', next);
+            toggle.setAttribute('aria-expanded', next ? 'true' : 'false');
+        });
+        header.appendChild(toggle);
+
+        if (overview) {
+            const drill = document.createElement('button');
+            drill.type = 'button';
+            drill.className = 'thr-sections-category__drill';
+            drill.title = 'Open category';
+            drill.textContent = 'Open';
+            drill.addEventListener('click', (e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                setSectionsAccordionOpen(catKey, true);
+                openSectionsPanelForCategory(focus);
+            });
+            header.appendChild(drill);
+        }
+
+        box.appendChild(header);
+
+        const body = document.createElement('div');
+        body.className = 'thr-sections-category__body';
+
+        if (isIdea) {
+            body.appendChild(buildSectionsIdeaBodyEl(focus));
+            box.appendChild(body);
+            return box;
+        }
+
+        const note = buildSectionsScanNoteEl(scan, {
+            truncated: !!focus.truncated,
+            loadingCourse: focused ? loadingCode : '',
+            allowCheckMissing: !!focused,
+        });
+        if (note) body.appendChild(note);
+
+        if (!rows.length && !loadingCode) {
+            const empty = document.createElement('div');
+            empty.className = 'thr-sections-category__empty';
+            if (!scan.codes.length) {
+                empty.textContent = 'No courses listed.';
+            } else if (scan.missing.length) {
+                empty.textContent = 'No sections yet — use Check unchecked above.';
+            } else {
+                empty.textContent = 'No sections offered for these courses this term.';
+            }
+            body.appendChild(empty);
+            box.appendChild(body);
+            return box;
+        }
+
+        const filterRow = document.createElement('div');
+        filterRow.className = 'thr-sections-category__filter';
+        filterRow.innerHTML =
+            '<span class="thr-sections-category__filter-icon" aria-hidden="true">' + ICON.search + '</span>' +
+            '<input type="search" class="thr-sections-category__filter-input" placeholder="Filter by course, section, class #, time…" autocomplete="off">' +
+            '<span class="thr-sections-category__filter-count"></span>';
+        const filterInput = filterRow.querySelector('.thr-sections-category__filter-input');
+        if (filterInput && initialFilter) filterInput.value = initialFilter;
+        filterInput?.addEventListener('input', () => {
+            const value = filterInput.value || '';
+            sectionsCategoryFilters.set(catKey, value);
+            applySectionsCategoryFilter(box, value);
+        });
+        filterInput?.addEventListener('click', (e) => e.stopPropagation());
+        body.appendChild(filterRow);
+
+        const grid = document.createElement('div');
+        grid.className = 'thr-sections-category__grid';
+
+        const onSearch = (seed) => {
+            if (!filterInput) return;
+            filterInput.value = seed;
+            sectionsCategoryFilters.set(catKey, seed);
+            applySectionsCategoryFilter(box, seed);
+            filterInput.focus();
+            filterInput.select();
+        };
+
+        rows.forEach(({ code, section }) => {
+            grid.appendChild(createSectionCardElement(code, section, {
+                highlight: normalizeCourseKey(code) === normalizeCourseKey(sectionsPanelCourse),
+                onSearch,
+            }));
+        });
+
+        if (loadingCode && scan.missing.includes(loadingCode)) {
+            const loadingEl = document.createElement('div');
+            loadingEl.className = 'thr-sections-category__empty';
+            loadingEl.textContent = `Searching ${loadingCode}…`;
+            grid.appendChild(loadingEl);
+        }
+
+        body.appendChild(grid);
+
+        const filterEmpty = document.createElement('div');
+        filterEmpty.className = 'thr-sections-category__filter-empty';
+        filterEmpty.hidden = true;
+        filterEmpty.textContent = 'No sections match that filter.';
+        body.appendChild(filterEmpty);
+
+        box.appendChild(body);
+        applySectionsCategoryFilter(box, initialFilter);
+        return box;
+    }
+
+    function getTrackerTabButtons() {
+        return [...(getTrackerSidebar()?.querySelectorAll('.thr-tracker-tab[data-tab]') || [])];
+    }
+
+    function getTrackerPanel(tab) {
+        return document.getElementById('thr-tracker-panel-' + tab);
+    }
+
+    function updateTrackerCartBadge() {
+        const badge = getTrackerSidebar()?.querySelector('.thr-tracker-tab__badge');
+        if (!badge) return;
+        const count = temporaryMeetingsForTerm.length;
+        badge.textContent = String(count);
+        badge.hidden = count < 1;
+    }
+
+    function syncTrackerTabChrome() {
+        const sidebar = getTrackerSidebar();
+        if (!sidebar) return;
+        getTrackerTabButtons().forEach((btn) => {
+            const active = btn.getAttribute('data-tab') === trackerTab;
+            btn.classList.toggle('thr-tracker-tab--active', active);
+            btn.setAttribute('aria-selected', active ? 'true' : 'false');
+        });
+        TRACKER_TABS.forEach((tab) => {
+            const panel = getTrackerPanel(tab);
+            if (!panel) return;
+            const active = tab === trackerTab;
+            panel.classList.toggle('thr-tracker-panel--active', active);
+            panel.hidden = !active;
+        });
+        updateTrackerCartBadge();
+    }
+
+    function setTrackerTab(tab, opts = {}) {
+        const next = TRACKER_TABS.includes(tab) ? tab : 'tracker';
+        trackerTab = next;
+        setClassSearchTrackerOpen(true);
+        syncTrackerTabChrome();
+        if (next === 'sections') {
+            renderSectionsPanel(opts);
+        } else if (next === 'cart') {
+            renderCartPanel();
+        }
+    }
+
+    function openSectionsOverview() {
+        sectionsPanelMode = 'overview';
+        sectionsPanelFocus = null;
+        sectionsPanelCourse = '';
+        sectionsPanelLoadingCourse = '';
+        setTrackerTab('sections');
+    }
+
+    function openSectionsPanelForCategory(cardOrFocus, opts = {}) {
+        let focus = null;
+        if (cardOrFocus && (cardOrFocus.kind === 'courses' || cardOrFocus.kind === 'idea_search')) {
+            focus = cardOrFocus;
+        } else if (cardOrFocus && Array.isArray(cardOrFocus.courseCodes) && typeof cardOrFocus.getAttribute !== 'function') {
+            focus = { kind: 'courses', truncated: false, ...cardOrFocus };
+        } else {
+            focus = buildSectionsFocusFromCard(cardOrFocus);
+        }
+        if (!focus) {
+            setTrackerSearchStatus('No Class Search / sections action for this requirement.', 'warning', false);
+            return;
+        }
+        if (focus.kind === 'courses' && !(focus.courseCodes || []).length) {
+            setTrackerSearchStatus('No browseable course list for this requirement.', 'warning', false);
+            return;
+        }
+        sectionsPanelMode = 'category';
+        sectionsPanelFocus = focus;
+        sectionsPanelCourse = normalizeCourseKey(opts.courseCode || '');
+        if (opts.loading === true) {
+            sectionsPanelLoadingCourse = sectionsPanelCourse;
+        } else if (opts.loading === false) {
+            sectionsPanelLoadingCourse = '';
+        }
+        setTrackerTab('sections', opts);
+    }
+
+    function openSectionsPanelForCourse(courseCode, opts = {}) {
+        const code = normalizeCourseKey(courseCode);
+        if (!code) {
+            openSectionsOverview();
+            return;
+        }
+        const focus = findSectionsFocusForCourse(code, opts.reqKey || opts.cardKey || '');
+        openSectionsPanelForCategory(focus, {
+            ...opts,
+            courseCode: code,
+            loading: !!opts.loading,
+        });
+    }
+
+    // Back-compat alias used by older call sites / chip search completion.
+    function openSectionsPanel(courseCode, opts = {}) {
+        if (opts.groupCodes) {
+            openSectionsPanelForCategory({
+                reqKey: opts.reqKey || opts.cardKey || '',
+                title: opts.title || normalizeCourseKey(courseCode) || 'Sections',
+                programTitle: opts.programTitle || '',
+                sectionLabel: opts.sectionLabel || '',
+                courseCodes: opts.groupCodes.map(normalizeCourseKey).filter(Boolean),
+                truncated: false,
+            }, { ...opts, courseCode });
+            return;
+        }
+        openSectionsPanelForCourse(courseCode, opts);
+    }
+
+    function openSectionsPanelForGroup(cardEl) {
+        openSectionsPanelForCategory(cardEl);
+    }
+
+    async function renderSectionsPanel(opts = {}) {
+        const panel = getTrackerPanel('sections');
+        if (!panel || trackerTab !== 'sections') return;
+
+        if (opts.courseCode) sectionsPanelCourse = normalizeCourseKey(opts.courseCode);
+        if (opts.loading === true) {
+            sectionsPanelLoadingCourse = normalizeCourseKey(opts.courseCode || sectionsPanelCourse || sectionsPanelLoadingCourse);
+        } else if (opts.loading === false || opts.clearLoading) {
+            sectionsPanelLoadingCourse = '';
+        }
+
+        // Refresh focus course lists from live records when possible.
+        if (sectionsPanelMode === 'category' && sectionsPanelFocus?.reqKey) {
+            const refreshed = buildSectionsFocusFromRecord(
+                sectionsPanelFocus.reqKey,
+                requirementRecordsByKey.get(sectionsPanelFocus.reqKey),
+                sectionsPanelFocus.programTitle
+            );
+            if (refreshed) sectionsPanelFocus = refreshed;
+        }
+
+        const backBtn = panel.querySelector('.thr-sections-panel__back');
+        const titleEl = panel.querySelector('.thr-sections-panel__title');
+        const subEl = panel.querySelector('.thr-sections-panel__sub');
+        const toolbarEl = panel.querySelector('.thr-sections-panel__toolbar');
+        const emptyEl = panel.querySelector('.thr-sections-panel__empty');
+        const contentEl = panel.querySelector('.thr-sections-panel__content');
+        const termLabel = classSearchTermKey || 'This term';
+
+        if (backBtn) {
+            const showBack = sectionsPanelMode === 'category';
+            backBtn.hidden = !showBack;
+            backBtn.onclick = (e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                openSectionsOverview();
+            };
+        }
+
+        const mod = await loadScheduleConflict();
+        // Async gap: a course may have finished (incl. empty) while we awaited.
+        if (sectionsPanelLoadingCourse && isCourseScanChecked(sectionsPanelLoadingCourse)) {
+            sectionsPanelLoadingCourse = '';
+        }
+        if (opts.clearLoading || opts.loading === false) {
+            sectionsPanelLoadingCourse = '';
+        }
+        const busy = getBusyMeetings();
+
+        const fillToolbar = (courseCodes, ideaCount = 0) => {
+            if (!toolbarEl) return;
+            toolbarEl.hidden = false;
+            toolbarEl.innerHTML = '';
+            toolbarEl.appendChild(buildSectionsCheckToolbarEl(courseCodes, { ideaCount }));
+        };
+
+        if (sectionsPanelMode === 'category' && sectionsPanelFocus) {
+            const focus = sectionsPanelFocus;
+            if (titleEl) titleEl.textContent = focus.title;
+            if (subEl) {
+                const bits = [focus.programTitle, termLabel].filter(Boolean);
+                if (focus.kind === 'idea_search') bits.push('IDEA search');
+                else {
+                    const summary = formatSectionsScanSummary(getScanStatus(focus.courseCodes || []));
+                    if (summary) bits.push(summary);
+                }
+                subEl.textContent = bits.join(' · ');
+            }
+            if (focus.kind === 'idea_search') {
+                fillToolbar([], 1);
+            } else {
+                fillToolbar(focus.courseCodes || [], 0);
+            }
+            if (emptyEl) emptyEl.hidden = true;
+            if (!contentEl) return;
+            contentEl.hidden = false;
+            contentEl.innerHTML = '';
+            contentEl.appendChild(buildSectionsCategoryEl(focus, mod, busy, { focused: true }));
+
+            if (sectionsPanelCourse) {
+                const target = contentEl.querySelector(
+                    `.thr-sec-card[data-course="${CSS.escape(normalizeCourseKey(sectionsPanelCourse))}"]:not([hidden])`
+                );
+                target?.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+            }
+            return;
+        }
+
+        // Overview
+        sectionsPanelMode = 'overview';
+        const programs = buildSectionsOverviewModel();
+        const allCodes = programs.flatMap((p) => p.categories.flatMap((c) => c.courseCodes || []));
+        const ideaCount = programs.reduce(
+            (n, p) => n + p.categories.filter((c) => c.kind === 'idea_search').length,
+            0
+        );
+        const overviewScan = getScanStatus(allCodes);
+
+        if (titleEl) titleEl.textContent = 'Sections';
+        if (subEl) {
+            const summary = formatSectionsScanSummary(overviewScan);
+            const ideaBit = ideaCount ? `${ideaCount} IDEA (search only)` : '';
+            subEl.textContent = [termLabel, summary, ideaBit].filter(Boolean).join(' · ');
+        }
+        fillToolbar(allCodes, ideaCount);
+
+        if (!programs.length) {
+            if (toolbarEl) toolbarEl.hidden = true;
+            if (emptyEl) {
+                emptyEl.hidden = false;
+                emptyEl.textContent = classSearchMissingRequirements.length
+                    ? 'No browseable categories yet.'
+                    : 'Nothing on My Tracker yet.';
+            }
+            if (contentEl) {
+                contentEl.hidden = true;
+                contentEl.innerHTML = '';
+            }
+            return;
+        }
+
+        if (emptyEl) emptyEl.hidden = true;
+        if (!contentEl) return;
+        contentEl.hidden = false;
+        contentEl.innerHTML = '';
+
+        programs.forEach((program) => {
+            if (!program.categories.length) return;
+
+            const section = document.createElement('section');
+            section.className = 'thr-sections-program';
+            section.innerHTML =
+                '<div class="thr-sections-program__header">' +
+                '<div class="thr-sections-program__title">' + escapeHtml(program.title) + '</div>' +
+                '</div>';
+            const stack = document.createElement('div');
+            stack.className = 'thr-sections-program__categories';
+            program.categories.forEach((focus) => {
+                stack.appendChild(buildSectionsCategoryEl(focus, mod, busy, { overview: true }));
+            });
+            section.appendChild(stack);
+            contentEl.appendChild(section);
+        });
+    }
+
+    function refreshCartPanel() {
+        if (trackerTab === 'cart') renderCartPanel();
+        updateTrackerCartBadge();
+    }
+
+    function renderCartPanel() {
+        const panel = getTrackerPanel('cart');
+        if (!panel) return;
+
+        const emptyEl = panel.querySelector('.thr-cart-panel__empty');
+        const listEl = panel.querySelector('.thr-cart-panel__list');
+        const subEl = panel.querySelector('.thr-cart-panel__sub');
+        const items = temporaryMeetingsForTerm.slice();
+
+        if (subEl) {
+            subEl.textContent = (classSearchTermKey || 'This term') +
+                ' · planning only · yellow on week calendar · add in CC Shopping Cart to Validate';
+        }
+
+        if (!items.length) {
+            if (emptyEl) {
+                emptyEl.hidden = false;
+                emptyEl.textContent = 'Add sections from the Sections tab. This is a planning cart for your week calendar — also add them in ConnectCarolina Shopping Cart before Validate.';
+            }
+            if (listEl) {
+                listEl.hidden = true;
+                listEl.innerHTML = '';
+            }
+            updateTrackerCartBadge();
+            return;
+        }
+
+        if (emptyEl) emptyEl.hidden = true;
+        if (!listEl) return;
+        listEl.hidden = false;
+        listEl.innerHTML = '';
+
+        items.forEach((meeting) => {
+            const id = meeting.id || `${meeting.code || ''}|${meeting.section || ''}|${meeting.classNbr || ''}`;
+            const row = document.createElement('div');
+            row.className = 'thr-cart-row';
+            row.dataset.id = id;
+            row.innerHTML =
+                '<div class="thr-cart-row__main">' +
+                '<div class="thr-cart-row__code">' + escapeHtml(meeting.code || 'Section') + '</div>' +
+                '<div class="thr-cart-row__meta">' +
+                escapeHtml(meeting.section || '') +
+                (meeting.classNbr ? ' · #' + escapeHtml(meeting.classNbr) : '') +
+                '</div>' +
+                '<div class="thr-cart-row__time">' + escapeHtml(formatTemporaryMeetingLabel(meeting)) + '</div>' +
+                '</div>' +
+                '<button type="button" class="thr-cart-row__remove" title="Remove from cart" aria-label="Remove from cart">&times;</button>';
+            row.querySelector('.thr-cart-row__remove')?.addEventListener('click', (e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                removeTemporaryMeeting(id);
+            });
+            listEl.appendChild(row);
+        });
+
+        updateTrackerCartBadge();
+    }
+
+    function wireTrackerTabBar(sidebar) {
+        sidebar.querySelector('.thr-tracker-tabs')?.addEventListener('click', (e) => {
+            const btn = e.target.closest('.thr-tracker-tab[data-tab]');
+            if (!btn) return;
+            e.stopPropagation();
+            const tab = btn.getAttribute('data-tab');
+            if (tab === 'sections') {
+                // Preserve last category focus when returning to Sections; else overview.
+                setTrackerTab('sections');
+                return;
+            }
+            setTrackerTab(tab);
+        });
+
+        sidebar.querySelector('.thr-cart-panel__open-cc')?.addEventListener('click', (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            try { window.open(SHOPPING_CART_URL, '_blank'); } catch (_) { /* ignore */ }
+            setTrackerSearchStatus('Opened Shopping Cart. Add your cart sections there, then Validate.', 'info', false);
+        });
+
+        sidebar.querySelector('.thr-cart-panel__validate')?.addEventListener('click', (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            runValidateBridge();
+        });
     }
 
     function setNativeInputValue(input, text) {
@@ -2043,6 +4086,9 @@
         classSearchTrackerOpen = !!open;
         if (classSearchTrackerOpen) {
             classSearchTrackerPeek = false;
+        } else {
+            trackerTab = 'tracker';
+            syncTrackerTabChrome();
         }
         syncClassSearchTrackerChrome();
         queueClassSearchTutorialRefresh();
@@ -2054,6 +4100,99 @@
 
     function removeClassSearchHeaderLauncher() {
         getClassSearchTrackerLauncher()?.remove();
+        getCalendarLauncher()?.remove();
+        getCalendarModal()?.remove();
+        calendarModalOpen = false;
+        trackerTab = 'tracker';
+        clearSectionsPanelFocus();
+        document.getElementById('thr-speedrun-progress')?.remove();
+    }
+
+    function getSpeedrunProgressPill() {
+        return document.getElementById('thr-speedrun-progress');
+    }
+
+    function ensureSpeedrunProgressPill() {
+        ensureClassSearchHeaderLauncher();
+        const launcher = getClassSearchTrackerLauncher();
+        if (!launcher?.parentElement) return null;
+
+        let pill = getSpeedrunProgressPill();
+        if (!pill) {
+            pill = document.createElement('div');
+            pill.id = 'thr-speedrun-progress';
+            pill.className = 'thr-speedrun-progress';
+            pill.setAttribute('role', 'status');
+            pill.setAttribute('aria-live', 'polite');
+            pill.innerHTML =
+                '<div class="thr-speedrun-progress__copy">' +
+                '<span class="thr-speedrun-progress__label">Checking</span>' +
+                '<span class="thr-speedrun-progress__count">0/0</span>' +
+                '</div>' +
+                '<div class="thr-speedrun-progress__bar" aria-hidden="true"><span class="thr-speedrun-progress__fill"></span></div>' +
+                '<button type="button" class="thr-speedrun-progress__stop" title="Stop checking" aria-label="Stop checking">' +
+                ICON.stop +
+                '</button>';
+
+            pill.querySelector('.thr-speedrun-progress__stop')?.addEventListener('click', (event) => {
+                event.preventDefault();
+                event.stopPropagation();
+                requestSpeedrunCancel();
+            });
+        }
+
+        if (pill.parentElement !== launcher.parentElement || pill.nextElementSibling !== launcher) {
+            launcher.parentElement.insertBefore(pill, launcher);
+        }
+        return pill;
+    }
+
+    function requestSpeedrunCancel() {
+        if (!speedrunActive) return;
+        speedrunCancelRequested = true;
+        const pill = getSpeedrunProgressPill();
+        if (pill) {
+            pill.classList.add('thr-speedrun-progress--stopping');
+            const label = pill.querySelector('.thr-speedrun-progress__label');
+            if (label) label.textContent = 'Stopping…';
+        }
+        setTrackerSearchStatus('Stopping class check…', 'warning', true);
+    }
+
+    function showSpeedrunProgress(done, total, course, etaSeconds = null) {
+        const pill = ensureSpeedrunProgressPill();
+        if (!pill) return;
+        const safeTotal = Math.max(total || 0, 1);
+        const safeDone = Math.max(0, Math.min(done || 0, safeTotal));
+        const pct = Math.round((safeDone / safeTotal) * 100);
+        const remaining = Math.max(0, (total || 0) - safeDone);
+        const etaText = etaSeconds == null ? '' : formatSpeedrunEta(etaSeconds);
+
+        pill.classList.add('thr-speedrun-progress--visible');
+        pill.classList.toggle('thr-speedrun-progress--stopping', !!speedrunCancelRequested);
+        const label = pill.querySelector('.thr-speedrun-progress__label');
+        const count = pill.querySelector('.thr-speedrun-progress__count');
+        const fill = pill.querySelector('.thr-speedrun-progress__fill');
+        if (label) {
+            if (speedrunCancelRequested) label.textContent = 'Stopping…';
+            else if (course && etaText) label.textContent = `Checking ${course} · ${etaText} left`;
+            else if (course) label.textContent = `Checking ${course}`;
+            else if (etaText) label.textContent = `Checking · ${etaText} left`;
+            else label.textContent = 'Checking';
+        }
+        if (count) count.textContent = `${safeDone}/${total || 0}`;
+        if (fill) fill.style.width = `${pct}%`;
+        pill.title = course
+            ? `Checking ${course} (${safeDone}/${total || 0}${etaText ? `, ${etaText} left` : ''})`
+            : `Checking classes (${safeDone}/${total || 0}${remaining && etaText ? `, ${etaText} left` : ''})`;
+    }
+
+    function hideSpeedrunProgress() {
+        const pill = getSpeedrunProgressPill();
+        if (!pill) return;
+        pill.classList.remove('thr-speedrun-progress--visible', 'thr-speedrun-progress--stopping');
+        const fill = pill.querySelector('.thr-speedrun-progress__fill');
+        if (fill) fill.style.width = '0%';
     }
 
     function ensureClassSearchHeaderLauncher() {
@@ -2072,6 +4211,7 @@
         mount.classList.add('thr-class-search-header-actions');
 
         let launcher = getClassSearchTrackerLauncher();
+        const createdLauncher = !launcher;
         if (!launcher) {
             launcher = document.createElement('button');
             launcher.id = CLASS_SEARCH_TRACKER_LAUNCHER_ID;
@@ -2091,8 +4231,37 @@
             mount.insertBefore(launcher, preferencesButton);
         }
 
+        let calendarLauncher = getCalendarLauncher();
+        if (!calendarLauncher) {
+            calendarLauncher = document.createElement('button');
+            calendarLauncher.id = CLASS_SEARCH_CALENDAR_LAUNCHER_ID;
+            calendarLauncher.className = 'thr-class-search-launcher thr-class-search-calendar-launcher';
+            calendarLauncher.type = 'button';
+            calendarLauncher.setAttribute('aria-label', 'Open weekly calendar');
+            calendarLauncher.title = 'Open weekly calendar';
+            calendarLauncher.innerHTML = ICON.calendar;
+            calendarLauncher.addEventListener('click', (event) => {
+                event.preventDefault();
+                event.stopPropagation();
+                toggleCalendarModal();
+            });
+        }
+
+        if (calendarLauncher.parentElement !== mount || calendarLauncher.nextElementSibling !== launcher) {
+            mount.insertBefore(calendarLauncher, launcher);
+        }
+
+        wireCalendarLauncherDropTarget(calendarLauncher);
         syncClassSearchTrackerChrome();
+        // Only when the launcher first appears — never on every CX mutation.
+        if (createdLauncher && featureTutorialStep === CLASS_SEARCH_TUTORIAL_TOGGLE_STEP) {
+            queueClassSearchTutorialRefresh();
+        }
         return launcher;
+    }
+
+    function getCalendarLauncher() {
+        return document.getElementById(CLASS_SEARCH_CALENDAR_LAUNCHER_ID);
     }
 
     function ensureClassSearchTrackerBindings() {
@@ -2110,7 +4279,7 @@
                 return;
             }
 
-            if (launcher?.matches(':hover') || container?.matches(':hover')) {
+            if (launcher?.matches(':hover') || container?.matches(':hover') || getSpeedrunProgressPill()?.matches(':hover') || getCalendarLauncher()?.matches(':hover')) {
                 setClassSearchTrackerPeek(true);
                 return;
             }
@@ -2128,7 +4297,12 @@
             if (!isClassSearchPage() || !classSearchTrackerOpen) return;
             const container = getTrackerContainer();
             const launcher = getClassSearchTrackerLauncher();
-            if (container?.contains(event.target) || launcher?.contains(event.target)) return;
+            const progress = getSpeedrunProgressPill();
+            const calLauncher = getCalendarLauncher();
+            const calModal = getCalendarModal();
+            // Drawer lives inside the tracker container — clicks there must not close the sidebar.
+            if (container?.contains(event.target) || launcher?.contains(event.target) || progress?.contains(event.target)
+                || calLauncher?.contains(event.target) || calModal?.contains(event.target)) return;
             setClassSearchTrackerOpen(false);
         });
 
@@ -2276,7 +4450,13 @@
             let startsWithMatch = null;
             let tokenMatch = null;
             let shortCodeOptionMatch = null;
+            let knownLabelMatch = null;
             let partialMatch = null;
+
+            const knownLabels = shortCodeMatch
+                ? (SUBJECT_AUTOCOMPLETE_LABEL_ALIASES[String(matchText || '').trim().toUpperCase()] || [])
+                    .map((label) => normalizeSearchText(label))
+                : [];
 
             for (const opt of options) {
                 const optText = normalizeSearchText(opt.textContent);
@@ -2285,13 +4465,25 @@
                     break;
                 }
 
-                if (!startsWithMatch && optText.startsWith(normalMatch)) {
+                if (knownLabels.length && !knownLabelMatch) {
+                    if (knownLabels.some((label) => optText === label || optText.startsWith(label) || label.startsWith(optText))) {
+                        knownLabelMatch = opt;
+                    }
+                }
+
+                // For short subject codes, never accept prefix matches like
+                // COMP → Comparative Literature. Prefer known labels / signatures.
+                if (!shortCodeMatch && !startsWithMatch && optText.startsWith(normalMatch)) {
                     startsWithMatch = opt;
                 }
 
                 if (!tokenMatch && matchTokens.length === 1) {
                     const optionTokens = tokenizeSearchText(optText);
-                    if (optionTokens.some((token) => token === matchTokens[0] || token.startsWith(matchTokens[0]))) {
+                    if (shortCodeMatch) {
+                        if (optionTokens.includes(matchTokens[0])) {
+                            tokenMatch = opt;
+                        }
+                    } else if (optionTokens.some((token) => token === matchTokens[0] || token.startsWith(matchTokens[0]))) {
                         tokenMatch = opt;
                     }
                 }
@@ -2306,12 +4498,18 @@
                 // Allow a longer desired label to match a shorter rendered option,
                 // but do not let a short fallback like "research" match
                 // "High-Impact: Research".
-                if (!partialMatch && normalMatch.includes(optText)) {
+                if (!partialMatch && !shortCodeMatch && normalMatch.includes(optText)) {
                     partialMatch = opt;
                 }
             }
 
-            const match = exactMatch || startsWithMatch || tokenMatch || shortCodeOptionMatch || partialMatch;
+            const match = exactMatch
+                || knownLabelMatch
+                || (shortCodeMatch ? (tokenMatch || shortCodeOptionMatch) : null)
+                || startsWithMatch
+                || tokenMatch
+                || shortCodeOptionMatch
+                || partialMatch;
             if (match) {
                 match.scrollIntoView?.({ block: 'nearest' });
                 clickAutocompleteOption(match);
@@ -2650,6 +4848,18 @@
                 window.clearTimeout(saveTimer);
                 saveTimer = window.setTimeout(() => {
                     saveClassSearchPreference(key, input.value);
+                    if (key === CLASS_SEARCH_PREF_KEYS.term) {
+                        refreshUnavailableCoursesForTerm(() => {
+                            loadBusyMeetingsForTerm(() => {
+                                recolorAllCourseChips();
+                                applyUnavailableCourseStyles();
+                                queueEnhanceClassSearchResultCards();
+                                if (trackerTab === 'sections') renderSectionsPanel();
+                                if (trackerTab === 'cart') renderCartPanel();
+                                updateTrackerCartBadge();
+                            });
+                        });
+                    }
                 }, 250);
             };
 
@@ -2666,9 +4876,23 @@
         window.open(searchUrl, '_blank');
     }
 
+    function clearSectionsPanelLoadingForCourse(courseCode) {
+        const code = normalizeCourseKey(courseCode);
+        if (!code) return;
+        if (normalizeCourseKey(sectionsPanelLoadingCourse) === code) {
+            sectionsPanelLoadingCourse = '';
+        }
+    }
+
+    function clearSectionsPanelLoading() {
+        sectionsPanelLoadingCourse = '';
+    }
+
     function reportClassSearchFailure(searchTitle, message) {
         const errorMessage = message || `Couldn't stabilize Class Search filters for ${searchTitle}. Please retry.`;
         console.warn('[TarHeelRatings]', errorMessage);
+        clearSectionsPanelLoading();
+        if (trackerTab === 'sections') renderSectionsPanel({ clearLoading: true });
         setTrackerSearchStatus(errorMessage, 'error', true);
     }
 
@@ -2882,7 +5106,6 @@
             const subject = subjects[0];
             return {
                 mode: 'direct-search',
-                note: `Runs a ${subject} department search. ConnectCarolina cannot directly filter ${rule.summary} in this form.`,
                 searchSpec: {
                     type: 'subject_only',
                     subject,
@@ -2893,7 +5116,6 @@
 
         return {
             mode: 'button-actions',
-            note: `Choose a department search. ConnectCarolina cannot directly filter ${rule.summary} in this form.`,
             choiceConfig: {
                 label: 'Choose a Department Search',
                 sourceNote: 'Open the most relevant department and narrow further from there.',
@@ -2908,14 +5130,49 @@
         };
     }
 
+    let sharedTrackerResolverPromise = null;
+
+    // Load the shared, browser-agnostic resolver (extension/tracker-resolve.mjs).
+    // It is the single source of truth for how requirements map to Class Search
+    // actions, shared with scripts/test-tracker-pipeline.mjs.
+    function loadSharedTrackerResolver() {
+        if (sharedTrackerResolverPromise) return sharedTrackerResolverPromise;
+        const moduleUrl = safeRuntimeGetUrl('extension/tracker-resolve.mjs');
+        sharedTrackerResolverPromise = import(moduleUrl).catch((error) => {
+            console.warn('[TarHeelRatings] Falling back to legacy resolver; shared module failed to load:', error);
+            return null;
+        });
+        return sharedTrackerResolverPromise;
+    }
+
     async function resolveRequirementActionDescriptor(requirement, trackerContext) {
+        try {
+            const resolver = await loadSharedTrackerResolver();
+            if (resolver?.resolveRequirementAction) {
+                const [programIndex, lookupEntries] = await Promise.all([
+                    loadProgramIndexData(),
+                    loadRequirementLookupEntries(),
+                ]);
+                const descriptor = resolver.resolveRequirementAction(requirement, {
+                    activePrograms: Array.isArray(trackerContext?.activePrograms) ? trackerContext.activePrograms : [],
+                    programIndex,
+                    lookupEntries,
+                });
+                if (descriptor?.mode) return descriptor;
+            }
+        } catch (error) {
+            console.warn('[TarHeelRatings] Shared resolver error; using legacy resolver:', error);
+        }
+        return resolveRequirementActionDescriptorLegacy(requirement, trackerContext);
+    }
+
+    async function resolveRequirementActionDescriptorLegacy(requirement, trackerContext) {
         const rawTitle = String(requirement?.title || '').trim();
         const searchTitle = stripRequirementPrefix(rawTitle) || rawTitle;
         const genEdValues = findGenEdValue(rawTitle).length ? findGenEdValue(rawTitle) : findGenEdValue(searchTitle);
         if (genEdValues.length) {
             return {
                 mode: 'direct-search',
-                note: `Runs a direct Class Search for ${genEdValues[0]}.`,
             };
         }
 
@@ -2928,7 +5185,6 @@
         if (standaloneCourse) {
             return {
                 mode: 'direct-search',
-                note: `Runs a direct Class Search for ${standaloneCourse.subject} ${standaloneCourse.catalog}.`,
             };
         }
 
@@ -2936,7 +5192,6 @@
         if (choiceConfig?.options?.length) {
             return {
                 mode: 'button-actions',
-                note: 'Use one of the search actions below.',
                 choiceConfig,
             };
         }
@@ -2945,7 +5200,6 @@
         if (staticCourses?.length) {
             return {
                 mode: 'button-actions',
-                note: 'Use one of the search actions below.',
                 courses: staticCourses,
                 metadata: {
                     label: 'Fulfilling Courses',
@@ -2958,7 +5212,6 @@
         if (resolved?.courses?.length) {
             return {
                 mode: 'button-actions',
-                note: 'Use one of the search actions below.',
                 courses: resolved.courses,
                 metadata: resolved,
             };
@@ -2972,23 +5225,59 @@
 
     function buildTrackerRequirementCardHtml(requirement, reqKey, actionDescriptor = {}) {
         const actionMode = actionDescriptor.mode || 'disabled';
+        const drillable = isSectionsDrillable(requirement, actionDescriptor);
         const sectionMeta = requirement.sectionLabel &&
             normalizeProgramMatchText(requirement.sectionLabel) !== normalizeProgramMatchText(requirement.title)
             ? '<div class="thr-tracker-card-meta">' + escapeHtml(requirement.sectionLabel) + '</div>'
             : '';
         const subHtml = actionDescriptor.choiceConfig
             ? buildRequirementChoiceSectionHtml(actionDescriptor.choiceConfig)
-            : (actionDescriptor.courses?.length ? buildSubcourseSectionHtml(actionDescriptor.courses, actionDescriptor.metadata) : '');
+            : (getCourseCodesForActionDescriptor(requirement, actionDescriptor).length
+                ? buildSubcourseSectionHtml(
+                    getCourseCodesForActionDescriptor(requirement, actionDescriptor),
+                    actionDescriptor.metadata,
+                    { reqKey, title: requirement.title }
+                )
+                : '');
         const actionNote = actionDescriptor.note
             ? '<div class="thr-tracker-card-action-note">' + escapeHtml(actionDescriptor.note) + '</div>'
             : '';
-        const titleText = actionMode === 'direct-search'
-            ? 'Click to run Class Search for this requirement'
-            : (actionMode === 'button-actions'
-                ? 'Use one of the search actions below'
-                : 'Direct Class Search is not available for this requirement');
+        const isDirectSearch = actionMode === 'direct-search';
+        const ideaSearch = isIdeaSearchRequirement(requirement, actionDescriptor);
+        const isSubjectOnly = actionDescriptor?.searchSpec?.type === 'subject_only';
+        const hasChoice = !!actionDescriptor?.choiceConfig?.options?.length;
+        const isConstraintKind = actionDescriptor?.kind === 'constraint';
 
-        return '<div class="thr-tracker-card" data-req-key="' + escapeHtml(reqKey) + '" data-req-title="' + escapeHtml(requirement.title) + '" data-thr-action-mode="' + escapeHtml(actionMode) + '" title="' + escapeHtml(titleText) + '">' +
+        let eyebrow = '';
+        if (ideaSearch) {
+            eyebrow = '<div class="thr-tracker-card-eyebrow">' + ICON.search + '<span>IDEA search — Class Search only</span></div>';
+        } else if (isSubjectOnly) {
+            eyebrow = '<div class="thr-tracker-card-eyebrow">' + ICON.search + '<span>Department search</span></div>';
+        } else if (hasChoice) {
+            eyebrow = '<div class="thr-tracker-card-eyebrow">' + ICON.search + '<span>Pick an option to search</span></div>';
+        } else if (isDirectSearch) {
+            eyebrow = '<div class="thr-tracker-card-eyebrow">' + ICON.search + '<span>Searchable requirement</span></div>';
+        } else if (isConstraintKind) {
+            eyebrow = '<div class="thr-tracker-card-eyebrow"><span>Tracked on your record</span></div>';
+        }
+
+        const searchCta = isDirectSearch
+            ? '<button type="button" class="thr-tracker-search-cta">' + ICON.search + '<span>Search Class Search</span></button>'
+            : '';
+        const titleText = ideaSearch
+            ? 'Open in Sections for IDEA Class Search'
+            : (isSubjectOnly
+                ? 'Runs a department Class Search — narrow by course number there'
+                : (drillable
+                    ? 'Click to browse sections for this category'
+                    : (hasChoice || actionMode === 'button-actions'
+                        ? 'Pick a course or option below to search'
+                        : (isConstraintKind
+                            ? 'Tracked on your record — not a Class Search'
+                            : 'Direct Class Search is not available for this requirement'))));
+
+        return '<div class="thr-tracker-card' + (drillable ? ' thr-tracker-card--sections' : '') + '" data-req-key="' + escapeHtml(reqKey) + '" data-req-title="' + escapeHtml(requirement.title) + '" data-thr-action-mode="' + escapeHtml(actionMode) + '"' + (drillable ? ' data-thr-sections-drillable="1"' : '') + (actionDescriptor.kind ? ' data-thr-action-kind="' + escapeHtml(actionDescriptor.kind) + '"' : '') + ' title="' + escapeHtml(titleText) + '">' +
+            eyebrow +
             '<div class="thr-tracker-card-top">' +
             '<span class="thr-tracker-card-title">' + escapeHtml(requirement.title) + '</span>' +
             '<span class="thr-tracker-card-status">' + ICON.warning + '</span>' +
@@ -2996,6 +5285,7 @@
             sectionMeta +
             '<div class="thr-tracker-card-details">' + escapeHtml(requirement.details || '') + '</div>' +
             actionNote +
+            searchCta +
             subHtml +
             '</div>';
     }
@@ -3089,14 +5379,64 @@
         return { ok: true };
     }
 
+    async function fillClassSearchSubjectField(searchTitle, subject) {
+        const subjectCandidates = buildSubjectAutocompleteCandidates(subject);
+        setTrackerSearchStatus(`Setting Subject to ${subject}…`, 'info', true);
+        const subjectSet = await selectAnyAutocompleteOption('Subject', subjectCandidates, ['input#SUBJECT']);
+        if (!subjectSet) {
+            return {
+                ok: false,
+                failureMessage: `Couldn't set Subject to ${subject} for ${searchTitle}. Please retry.`,
+            };
+        }
+
+        const subjectConfirmed = await waitForFieldValue('Subject', ['input#SUBJECT'], subjectCandidates, 2200);
+        if (!subjectConfirmed) {
+            return {
+                ok: false,
+                failureMessage: `Subject would not stay on ${subject} for ${searchTitle}. Please retry.`,
+            };
+        }
+
+        return { ok: true };
+    }
+
     async function runCourseSearchAttempt(searchTitle, subject, catalog) {
-        setTrackerSearchStatus(`Opening Class Search for ${subject} ${catalog}…`, 'info', true);
-        navigateClassSearch({
-            subject,
-            catalog,
-            courseAttribute: '',
-            courseAttributeValue: '',
-        });
+        setTrackerSearchStatus(`Setting up Class Search for ${subject} ${catalog}…`, 'info', true);
+        const reset = await resetClassSearchFilters();
+        if (reset) {
+            await ensureClassSearchDefaults();
+        }
+
+        const subjectResult = await fillClassSearchSubjectField(searchTitle, subject);
+        if (!subjectResult.ok) return subjectResult;
+
+        setTrackerSearchStatus(`Setting Catalog Nbr to ${catalog}…`, 'info', true);
+        const catalogSet = await selectAnyAutocompleteOption('Catalog Nbr', [catalog], ['input#CATALOG_NBR']);
+        if (!catalogSet) {
+            return {
+                ok: false,
+                failureMessage: `Couldn't set Catalog Nbr to ${catalog} for ${searchTitle}. Please retry.`,
+            };
+        }
+
+        const catalogConfirmed = await waitForFieldValue('Catalog Nbr', ['input#CATALOG_NBR'], [catalog], 1800);
+        if (!catalogConfirmed) {
+            return {
+                ok: false,
+                failureMessage: `Catalog Nbr would not stay on ${catalog} for ${searchTitle}. Please retry.`,
+            };
+        }
+
+        setTrackerSearchStatus('Running Class Search…', 'info', true);
+        const searched = await clickSearchButton();
+        if (!searched) {
+            return {
+                ok: false,
+                failureMessage: `Couldn't trigger Class Search for ${searchTitle}. Please retry.`,
+            };
+        }
+
         return { ok: true };
     }
 
@@ -3108,12 +5448,23 @@
             'info',
             true
         );
-        navigateClassSearch({
-            subject,
-            catalog: '',
-            courseAttribute: '',
-            courseAttributeValue: '',
-        });
+        const reset = await resetClassSearchFilters();
+        if (reset) {
+            await ensureClassSearchDefaults();
+        }
+
+        const subjectResult = await fillClassSearchSubjectField(searchTitle, subject);
+        if (!subjectResult.ok) return subjectResult;
+
+        setTrackerSearchStatus('Running Class Search…', 'info', true);
+        const searched = await clickSearchButton();
+        if (!searched) {
+            return {
+                ok: false,
+                failureMessage: `Couldn't trigger Class Search for ${subject}. Please retry.`,
+            };
+        }
+
         return { ok: true };
     }
 
@@ -3142,7 +5493,14 @@
             }
 
             await ensureClassSearchDefaults();
-            const matchedValues = findGenEdValue(rawTitle).length ? findGenEdValue(rawTitle) : findGenEdValue(searchTitle);
+            const matchedValuesFromTitle = findGenEdValue(rawTitle).length
+                ? findGenEdValue(rawTitle)
+                : findGenEdValue(searchTitle);
+            const matchedValues = matchedValuesFromTitle.length
+                ? matchedValuesFromTitle
+                : (searchSpec?.type === 'IDEA' && searchSpec.attributeValue
+                    ? [searchSpec.attributeValue]
+                    : (Array.isArray(options?.genEdValues) ? options.genEdValues.filter(Boolean) : []));
 
             if (searchSpec?.type === 'subject_only' && searchSpec.subject) {
                 console.log('[TarHeelRatings] Subject-only department search:', searchSpec.subject, searchSpec.summary || '');
@@ -3195,22 +5553,40 @@
             if (standaloneCourse) {
                 const subject = standaloneCourse.subject;
                 const catalog = standaloneCourse.catalog;
-                console.log('[TarHeelRatings] Course search:', subject, catalog);
-                setTrackerSearchStatus(`Searching Class Search for ${subject} ${catalog}.`, 'info', true);
-                let attemptResult = null;
-                for (let attempt = 0; attempt < 2; attempt++) {
-                    if (attempt > 0) {
-                        setTrackerSearchStatus(`Retrying Class Search for ${subject} ${catalog}…`, 'info', true);
-                    }
-                    attemptResult = await runCourseSearchAttempt(searchTitle, subject, catalog);
-                    if (attemptResult?.ok) break;
-                    await delay(250);
-                }
-                if (!attemptResult?.ok) {
-                    reportClassSearchFailure(searchTitle, attemptResult?.failureMessage);
+                const check = await runSingleCourseCheck(subject, catalog, searchTitle, { announce: true });
+                if (check.error || check.parseFailed) {
+                    reportClassSearchFailure(
+                        searchTitle,
+                        check.failureMessage || `Couldn't finish Class Search for ${subject} ${catalog}.`
+                    );
                     return;
                 }
-
+                if (check.state === 'empty') {
+                    clearSectionsPanelLoadingForCourse(`${subject} ${catalog}`);
+                    if (options.openSectionsPanel) {
+                        openSectionsPanelForCourse(`${subject} ${catalog}`, {
+                            reqKey: options.cardKey || '',
+                            loading: false,
+                        });
+                    }
+                    clearTrackerSearchStatus();
+                    return;
+                }
+                if (check.state === 'unknown' || !check.sections?.length) {
+                    reportClassSearchFailure(
+                        searchTitle,
+                        check.failureMessage || `Couldn't confirm sections for ${subject} ${catalog}.`
+                    );
+                    return;
+                }
+                const courseLabel = `${subject} ${catalog}`;
+                renderCourseSectionChips(options.cardKey, courseLabel, check.sections);
+                if (options.openSectionsPanel) {
+                    openSectionsPanelForCourse(courseLabel, {
+                        reqKey: options.cardKey || '',
+                        loading: false,
+                    });
+                }
                 setTrackerSearchStatus(`Class Search updated for ${subject} ${catalog}.`, 'success', false);
                 return;
             }
@@ -3218,11 +5594,640 @@
             reportClassSearchFailure(searchTitle, 'Direct Class Search is not available for this requirement yet.');
         } catch (err) {
             console.error('[TarHeelRatings] Auto-search error:', err);
+            clearSectionsPanelLoading();
+            if (trackerTab === 'sections') renderSectionsPanel({ clearLoading: true });
             setTrackerSearchStatus(err?.message || 'That search did not complete cleanly.', 'error', true);
         } finally {
             window.setTimeout(() => {
                 clearTrackerCardSearching();
             }, 1200);
+        }
+    }
+
+    // Search one course, detect availability, parse sections, classify red/yellow/green.
+    // Returns { state, sections, error, failureMessage }.
+    async function runSingleCourseCheck(subject, catalog, searchTitle, opts = {}) {
+        const label = `${subject} ${catalog}`;
+        if (opts.announce) setTrackerSearchStatus(`Searching Class Search for ${label}.`, 'info', true);
+        setCourseChipChecking(label, true);
+
+        try {
+            let attemptResult = null;
+            for (let attempt = 0; attempt < 2; attempt++) {
+                if (attempt > 0 && opts.announce) {
+                    setTrackerSearchStatus(`Retrying Class Search for ${label}…`, 'info', true);
+                }
+                attemptResult = await runCourseSearchAttempt(searchTitle || label, subject, catalog);
+                if (attemptResult?.ok) break;
+                await delay(250);
+            }
+            if (!attemptResult?.ok) {
+                classSearchCourseStates.set(normalizeCourseKey(label), 'unknown');
+                applyUnavailableCourseStyles();
+                clearSectionsPanelLoadingForCourse(label);
+                if (trackerTab === 'sections') renderSectionsPanel({ clearLoading: false });
+                return { state: 'unknown', sections: [], error: true, failureMessage: attemptResult?.failureMessage };
+            }
+
+            const outcome = await detectCourseSearchOutcome(subject, catalog);
+            if (outcome === 'empty') {
+                setCourseAvailability(subject, catalog, true);
+                classSearchCourseStates.delete(normalizeCourseKey(label));
+                // Persist [] so Sections knows this course was checked (not "unscanned").
+                classSearchCourseSections.set(normalizeCourseKey(label), []);
+                persistCourseSectionsForTerm(label, []);
+                applyUnavailableCourseStyles();
+                clearSectionsPanelLoadingForCourse(label);
+                if (trackerTab === 'sections') renderSectionsPanel();
+                return { state: 'empty', sections: [] };
+            }
+
+            if (outcome === 'unknown') {
+                // Timed out with no empty banner and no real result nodes for this course.
+                classSearchCourseStates.set(normalizeCourseKey(label), 'unknown');
+                applyUnavailableCourseStyles();
+                clearSectionsPanelLoadingForCourse(label);
+                if (trackerTab === 'sections') renderSectionsPanel();
+                return { state: 'unknown', sections: [], error: true, failureMessage: `Couldn't confirm Class Search results for ${label}.` };
+            }
+
+            setCourseAvailability(subject, catalog, false);
+            const sections = await waitForParsedSections(subject, catalog);
+            if (!sections.length) {
+                console.warn('[TarHeelRatings] Class Search showed', label, 'but section parse returned empty after wait');
+                classSearchCourseStates.set(normalizeCourseKey(label), 'unknown');
+                applyUnavailableCourseStyles();
+                queueEnhanceClassSearchResultCards();
+                clearSectionsPanelLoadingForCourse(label);
+                if (trackerTab === 'sections') renderSectionsPanel();
+                return {
+                    state: 'unknown',
+                    sections: [],
+                    parseFailed: true,
+                    error: true,
+                    failureMessage: `Found ${label}, but couldn't read its sections. Try Check unchecked again.`,
+                };
+            }
+            const state = await classifyCourseFromSections(label, sections);
+            queueEnhanceClassSearchResultCards();
+            return { state, sections };
+        } finally {
+            setCourseChipChecking(label, false);
+        }
+    }
+
+    // Collect the unique, searchable course chips that belong to ONE requirement
+    // card's Possible Courses panel. Guarded so it can never pull chips from a
+    // sibling card in the same program section.
+    function collectCardSpeedrunCourses(cardEl) {
+        const panel = cardEl?.querySelector?.('.thr-subcourses');
+        if (!panel) return [];
+
+        const unique = [];
+        const seen = new Set();
+        panel.querySelectorAll('.thr-subcourse-btn[data-course]').forEach((btn) => {
+            // Hard guard: never accept a chip that isn't inside this card.
+            if (!cardEl.contains(btn)) return;
+            const code = btn.getAttribute('data-course');
+            const parsed = extractStandaloneCourseSearch(code);
+            if (!parsed) return;
+            const key = normalizeCourseKey(code);
+            if (seen.has(key)) return;
+            seen.add(key);
+            unique.push({ code, parsed });
+        });
+        return unique;
+    }
+
+    // "Check sections" for the course chips of a single requirement card only.
+    async function runCardSpeedrun(cardEl) {
+        const panelEl = cardEl?.querySelector?.('.thr-subcourses');
+        if (!cardEl || !panelEl || panelEl.dataset.thrSpeedrunning === '1' || speedrunActive) return;
+
+        const unique = collectCardSpeedrunCourses(cardEl);
+        if (!unique.length) {
+            setTrackerSearchStatus('No searchable course chips in this requirement.', 'warning', false);
+            return;
+        }
+
+        panelEl.dataset.thrSpeedrunning = '1';
+        const btn = panelEl.querySelector('.thr-card-speedrun');
+        if (btn) { btn.disabled = true; btn.classList.add('thr-card-speedrun--busy'); }
+
+        try {
+            await runTrackerCourseSpeedrun(unique, {
+                onFinish: () => {
+                    if (btn) { btn.disabled = false; btn.classList.remove('thr-card-speedrun--busy'); }
+                    panelEl.dataset.thrSpeedrunning = '0';
+                },
+            });
+        } catch (_) {
+            if (btn) { btn.disabled = false; btn.classList.remove('thr-card-speedrun--busy'); }
+            panelEl.dataset.thrSpeedrunning = '0';
+        }
+    }
+
+    async function runTrackerCourseSpeedrun(courseItems, opts = {}) {
+        const unique = Array.isArray(courseItems) ? courseItems : [];
+        if (!unique.length || speedrunActive) {
+            if (!unique.length) {
+                setTrackerSearchStatus(opts.emptyMessage || 'Nothing left to check.', 'info', false);
+            }
+            return;
+        }
+
+        speedrunActive = true;
+        speedrunCancelRequested = false;
+        showSpeedrunProgress(0, unique.length, '', unique.length * SPEEDRUN_DEFAULT_SECONDS_PER_COURSE);
+        setTrackerToggleBusyState(true);
+        setClassSearchTrackerOpen(true);
+
+        const finish = (message, tone) => {
+            speedrunActive = false;
+            speedrunCancelRequested = false;
+            hideSpeedrunProgress();
+            setTrackerToggleBusyState(false);
+            sectionsPanelLoadingCourse = '';
+            if (typeof opts.onFinish === 'function') opts.onFinish();
+            if (message) setTrackerSearchStatus(message, tone || 'success', false);
+            renderScheduleCalendar();
+            if (trackerTab === 'sections') renderSectionsPanel({ clearLoading: true });
+            updateTrackerCartBadge();
+        };
+
+        await loadBusyMeetingsForTerm();
+        const formReady = await waitForClassSearchFormReady(8000);
+        if (!formReady) {
+            finish('Class Search is still loading. Try again in a moment.', 'error');
+            return;
+        }
+
+        let done = 0;
+        let stopped = false;
+        let totalElapsedMs = 0;
+        for (const { code, parsed } of unique) {
+            if (speedrunCancelRequested) {
+                stopped = true;
+                break;
+            }
+            const remaining = unique.length - done;
+            const avgSec = done > 0
+                ? (totalElapsedMs / done) / 1000
+                : SPEEDRUN_DEFAULT_SECONDS_PER_COURSE;
+            showSpeedrunProgress(done, unique.length, code, remaining * avgSec);
+            setTrackerSearchStatus(
+                `Checking ${code} (${done + 1}/${unique.length}) · ${formatSpeedrunEta(remaining * avgSec)} left…`,
+                'info',
+                true
+            );
+            if (trackerTab === 'sections' && sectionsPanelMode === 'category') {
+                sectionsPanelLoadingCourse = normalizeCourseKey(code);
+                renderSectionsPanel({ courseCode: code, loading: true });
+            }
+            const started = Date.now();
+            try {
+                await runSingleCourseCheck(parsed.subject, parsed.catalog, code, { announce: false });
+            } catch (err) {
+                console.warn('[TarHeelRatings] Speedrun error for', code, err);
+            }
+            if (normalizeCourseKey(sectionsPanelLoadingCourse) === normalizeCourseKey(code)) {
+                sectionsPanelLoadingCourse = '';
+            }
+            totalElapsedMs += Math.max(250, Date.now() - started);
+            done++;
+            const nextRemaining = unique.length - done;
+            const nextAvg = (totalElapsedMs / done) / 1000;
+            showSpeedrunProgress(done, unique.length, code, nextRemaining * nextAvg);
+            if (speedrunCancelRequested) {
+                stopped = true;
+                break;
+            }
+            await delay(150);
+        }
+
+        if (stopped) {
+            finish(`Stopped after ${done} of ${unique.length} course${unique.length === 1 ? '' : 's'}.`, 'warning');
+        } else {
+            finish(`Checked ${unique.length} course${unique.length === 1 ? '' : 's'}.`, 'success');
+        }
+    }
+
+    function startSectionsCourseCheck(courseCodes) {
+        const unique = collectTrackerSpeedrunCourses(courseCodes, { missingOnly: true });
+        if (!unique.length) {
+            const all = collectTrackerSpeedrunCourses(courseCodes, { missingOnly: false });
+            setTrackerSearchStatus(
+                all.length
+                    ? 'All listed courses are already checked for this term.'
+                    : 'No courses to check in this view.',
+                'info',
+                false
+            );
+            return;
+        }
+        const eta = formatSpeedrunEta(unique.length * SPEEDRUN_DEFAULT_SECONDS_PER_COURSE);
+        setTrackerSearchStatus(`Checking ${unique.length} course${unique.length === 1 ? '' : 's'} · ${eta}…`, 'info', true);
+        runTrackerCourseSpeedrun(unique);
+    }
+
+    // Render selectable section chips beneath a course after a search.
+    function renderCourseSectionChips(cardKey, courseCode, sections) {
+        const card = cardKey
+            ? document.querySelector(`.thr-tracker-card[data-req-key="${escapeSelectorAttrValue(cardKey)}"]`)
+            : null;
+        const host = card || document.querySelector('.thr-tracker-card--searching');
+        if (!host) return;
+
+        host.querySelector('.thr-course-sections')?.remove();
+        if (!Array.isArray(sections) || !sections.length) return;
+
+        const wrap = document.createElement('div');
+        wrap.className = 'thr-course-sections';
+        wrap.innerHTML = '<div class="thr-course-sections__label">' + escapeHtml(courseCode) + ' sections — green fits · yellow conflicts</div>';
+
+        const grid = document.createElement('div');
+        grid.className = 'thr-course-sections__grid';
+
+        sections.forEach((section) => {
+            if (!section.meetings || !section.meetings.length) return;
+            const m = section.meetings[0];
+            const timeText = m.start ? `${m.daysRaw} ${m.start}${m.end ? '–' + m.end : ''}` : (m.daysRaw || 'TBA');
+            const chip = document.createElement('button');
+            chip.type = 'button';
+            chip.className = 'thr-section-chip' + (section.isOpen === false ? ' thr-section-chip--closed' : '');
+            chip.setAttribute('draggable', 'true');
+            chip.dataset.course = courseCode;
+            chip.dataset.section = section.section || '';
+            chip.dataset.classNbr = section.classNbr || '';
+            chip.dataset.component = section.component || '';
+            chip.dataset.meeting = JSON.stringify({ code: courseCode, section: section.section, classNbr: section.classNbr, meetings: section.meetings });
+            chip.innerHTML = '<span class="thr-section-chip__id">' + escapeHtml(section.section || 'Section') + '</span>' +
+                '<span class="thr-section-chip__time">' + escapeHtml(timeText) + '</span>';
+
+            chip.addEventListener('dragstart', (e) => {
+                e.dataTransfer?.setData('text/thr-meeting', chip.dataset.meeting);
+                e.dataTransfer?.setData('text/plain', chip.dataset.meeting);
+            });
+            chip.addEventListener('click', (e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                addTemporaryMeetingFromChip(chip);
+            });
+
+            grid.appendChild(chip);
+        });
+
+        wrap.appendChild(grid);
+        host.appendChild(wrap);
+
+        // Apply green/yellow markers immediately from current busy set.
+        loadScheduleConflict().then((mod) => {
+            if (mod) applySectionChipFitStyles(courseCode, sections, getBusyMeetings(), mod);
+        });
+    }
+
+    function addTemporaryMeetingFromChip(chip) {
+        try {
+            const data = JSON.parse(chip.dataset.meeting || '{}');
+            addTemporaryMeeting({
+                code: data.code,
+                section: data.section,
+                classNbr: data.classNbr,
+                meetings: data.meetings,
+                temporary: true,
+            }, { announce: true });
+        } catch (_) { /* ignore */ }
+    }
+
+    /* ── Week calendar modal ── */
+
+    const CALENDAR_DAYS = ['Mo', 'Tu', 'We', 'Th', 'Fr'];
+    const CALENDAR_START_MIN = 7 * 60;    // 7:00 am
+    const CALENDAR_END_MIN = 19 * 60;     // 7:00 pm
+    const CALENDAR_START_HOUR = 7;
+    const CALENDAR_END_HOUR = 19;
+    let calendarModalOpen = false;
+    let calendarEscBound = false;
+
+    function getCalendarModal() {
+        return document.getElementById(CALENDAR_MODAL_ID);
+    }
+
+    function buildCalendarHourRail() {
+        const hourRows = [];
+        for (let h = CALENDAR_START_HOUR; h <= CALENDAR_END_HOUR; h++) {
+            const label = h === 12 ? '12 pm' : (h < 12 ? `${h} am` : `${h - 12} pm`);
+            hourRows.push('<div class="thr-cal-hour"><span>' + label + '</span></div>');
+        }
+        return hourRows.join('');
+    }
+
+    // Paint enrolled (green) + temporary (yellow) blocks into a calendar body element.
+    async function paintWeekGrid(bodyEl) {
+        if (!bodyEl) return;
+        const mod = await loadScheduleConflict();
+        const dayLabel = (code) => (mod ? mod.dayLabel(code) : code);
+        const norm = (m) => (mod ? mod.normalizeMeeting(m) : null);
+        const timeLabel = (min) => (mod ? mod.minutesToLabel(min) : '');
+        const formatRange = (n) => {
+            const start = timeLabel(n.startMin);
+            const end = timeLabel(n.endMin);
+            if (!start && !end) return '';
+            if (start && end) return `${start}–${end}`;
+            return start || end;
+        };
+
+        const enrolled = enrolledMeetingsForTerm
+            .map((m) => ({ raw: m, n: norm(m) }))
+            .filter((x) => x.n);
+        const temporary = temporaryMeetingsForTerm
+            .flatMap((t) => (t.meetings || [t]).map((m) => ({ raw: t, n: norm(m) })))
+            .filter((x) => x.n);
+
+        const totalMin = CALENDAR_END_MIN - CALENDAR_START_MIN;
+        // Clamp meetings that spill past the 7am–7pm window so layout stays sane.
+        const clampTop = (min) => Math.min(Math.max(min, CALENDAR_START_MIN), CALENDAR_END_MIN);
+        const pctTop = (min) => `${((clampTop(min) - CALENDAR_START_MIN) / totalMin) * 100}%`;
+        const pctHeight = (a, b) => `${((clampTop(b) - clampTop(a)) / totalMin) * 100}%`;
+        const spills = (n) => n.startMin < CALENDAR_START_MIN || n.endMin > CALENDAR_END_MIN;
+
+        const columns = CALENDAR_DAYS.map((day) => {
+            const blocks = [];
+            enrolled.forEach(({ raw, n }) => {
+                if (!n.days.includes(day)) return;
+                const range = formatRange(n);
+                const code = raw.code || 'Enrolled';
+                blocks.push(
+                    '<div class="thr-cal-block thr-cal-block--enrolled' + (spills(n) ? ' thr-cal-block--spill' : '') + '" style="top:' + pctTop(n.startMin) + ';height:' + pctHeight(n.startMin, n.endMin) + '" title="' + escapeHtml(code + (range ? ' · ' + range : '')) + '">' +
+                    '<span class="thr-cal-block__code">' + escapeHtml(code) + '</span>' +
+                    (range ? '<span class="thr-cal-block__time">' + escapeHtml(range) + '</span>' : '') +
+                    '</div>'
+                );
+            });
+            temporary.forEach(({ raw, n }) => {
+                if (!n.days.includes(day)) return;
+                const id = raw.id || `${raw.code || ''}|${raw.section || ''}|${raw.classNbr || ''}`;
+                const range = formatRange(n);
+                const code = raw.code || 'Planned';
+                const sectionBit = raw.section ? ` ${raw.section}` : '';
+                blocks.push(
+                    '<div class="thr-cal-block thr-cal-block--temp' + (spills(n) ? ' thr-cal-block--spill' : '') + '" data-temp-id="' + escapeHtml(id) + '" style="top:' + pctTop(n.startMin) + ';height:' + pctHeight(n.startMin, n.endMin) + '" title="' + escapeHtml(code + sectionBit + (range ? ' · ' + range : '')) + '">' +
+                    '<span class="thr-cal-block__code">' + escapeHtml(code) + '</span>' +
+                    (range ? '<span class="thr-cal-block__time">' + escapeHtml(range) + '</span>' : '') +
+                    '<button type="button" class="thr-cal-block__remove" aria-label="Remove">&times;</button></div>'
+                );
+            });
+            return '<div class="thr-cal-col" data-day="' + day + '">' +
+                '<div class="thr-cal-col__label">' + escapeHtml(dayLabel(day)) + '</div>' +
+                '<div class="thr-cal-col__track">' + blocks.join('') + '</div></div>';
+        }).join('');
+
+        bodyEl.innerHTML = columns;
+
+        bodyEl.querySelectorAll('.thr-cal-block__remove').forEach((btn) => {
+            btn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                const id = btn.closest('.thr-cal-block')?.getAttribute('data-temp-id');
+                if (id) removeTemporaryMeeting(id);
+            });
+        });
+
+        wireCalendarDropTargets(bodyEl);
+    }
+
+    // Refresh whatever calendar surface is currently mounted (the modal).
+    async function renderScheduleCalendar() {
+        const modal = getCalendarModal();
+        if (!modal || !calendarModalOpen) return;
+        await paintWeekGrid(modal.querySelector('.thr-cal-modal__body'));
+    }
+
+    function wireCalendarDropTargets(root) {
+        root.querySelectorAll('.thr-cal-col__track').forEach((track) => {
+            if (track.dataset.thrDropBound === '1') return;
+            track.dataset.thrDropBound = '1';
+            track.addEventListener('dragover', (e) => {
+                e.preventDefault();
+                track.classList.add('thr-cal-col__track--over');
+            });
+            track.addEventListener('dragleave', () => track.classList.remove('thr-cal-col__track--over'));
+            track.addEventListener('drop', (e) => {
+                e.preventDefault();
+                track.classList.remove('thr-cal-col__track--over');
+                const raw = e.dataTransfer?.getData('text/thr-meeting') || e.dataTransfer?.getData('text/plain');
+                if (!raw) return;
+                try {
+                    const data = JSON.parse(raw);
+                    addTemporaryMeeting({ code: data.code, section: data.section, classNbr: data.classNbr, meetings: data.meetings, temporary: true });
+                } catch (_) { /* ignore */ }
+            });
+        });
+    }
+
+    function buildCalendarModalHtml() {
+        const termLabel = classSearchTermKey ? escapeHtml(classSearchTermKey) : 'This term';
+        return '<div class="thr-cal-modal__backdrop"></div>' +
+            '<div class="thr-cal-modal__panel" role="dialog" aria-modal="true" aria-label="Weekly schedule">' +
+            '<div class="thr-cal-modal__header">' +
+            '<div class="thr-cal-modal__titles">' +
+            '<div class="thr-cal-modal__title">My Week</div>' +
+            '<div class="thr-cal-modal__sub">' + termLabel + ' · 7 am – 7 pm</div>' +
+            '</div>' +
+            '<button type="button" class="thr-cal-modal__close" aria-label="Close calendar">&times;</button>' +
+            '</div>' +
+            '<div class="thr-cal-modal__legend">' +
+            '<span class="thr-cal-legend thr-cal-legend--enrolled">Enrolled</span>' +
+            '<span class="thr-cal-legend thr-cal-legend--temp">Planned</span>' +
+            '<span class="thr-cal-modal__hint">Add a section from the Sections tab to plan it here.</span>' +
+            '</div>' +
+            '<div class="thr-cal-modal__grid">' +
+            '<div class="thr-cal-hours">' + buildCalendarHourRail() + '</div>' +
+            '<div class="thr-cal-modal__body"></div>' +
+            '</div>' +
+            '</div>';
+    }
+
+    function ensureCalendarModal() {
+        let modal = getCalendarModal();
+        if (modal) return modal;
+
+        modal = document.createElement('div');
+        modal.id = CALENDAR_MODAL_ID;
+        modal.className = 'thr-cal-modal';
+        modal.innerHTML = buildCalendarModalHtml();
+        document.body.appendChild(modal);
+
+        modal.querySelector('.thr-cal-modal__backdrop')?.addEventListener('click', () => closeCalendarModal());
+        modal.querySelector('.thr-cal-modal__close')?.addEventListener('click', () => closeCalendarModal());
+
+        if (!calendarEscBound) {
+            calendarEscBound = true;
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && calendarModalOpen) closeCalendarModal();
+            });
+        }
+        return modal;
+    }
+
+    function openCalendarModal() {
+        const modal = ensureCalendarModal();
+        // Keep the term subtitle fresh in case preferences changed since mount.
+        const sub = modal.querySelector('.thr-cal-modal__sub');
+        if (sub) sub.textContent = (classSearchTermKey || 'This term') + ' · 7 am – 7 pm';
+        calendarModalOpen = true;
+        modal.classList.add('thr-cal-modal--open');
+        getCalendarLauncher()?.classList.add('is-open');
+        loadBusyMeetingsForTerm(() => { renderScheduleCalendar(); });
+    }
+
+    function closeCalendarModal() {
+        calendarModalOpen = false;
+        getCalendarModal()?.classList.remove('thr-cal-modal--open');
+        getCalendarLauncher()?.classList.remove('is-open');
+    }
+
+    function toggleCalendarModal() {
+        if (calendarModalOpen) closeCalendarModal();
+        else openCalendarModal();
+    }
+
+    /* ── Validate bridge (Phase 3) ── */
+
+    function findCartValidateButton() {
+        const candidates = [...document.querySelectorAll('button, a[role="button"], a')];
+        return candidates.find((el) => /validate selected classes/i.test((el.textContent || '').trim())) || null;
+    }
+
+    // On the Shopping Cart page: check rows matching temporary sections, then Validate.
+    async function runValidateBridge() {
+        await loadBusyMeetingsForTerm();
+        if (!isShoppingCartPage()) {
+            reportBridgeStatus('Open your Shopping Cart, then click "Validate my cart picks".', 'warning', false);
+            const cartUrl = SHOPPING_CART_URL;
+            try { window.open(cartUrl, '_blank'); } catch (_) { /* ignore */ }
+            return;
+        }
+
+        const wanted = new Set(
+            temporaryMeetingsForTerm
+                .map((t) => String(t.classNbr || '').trim())
+                .filter(Boolean)
+        );
+        const wantedCodes = new Set(
+            temporaryMeetingsForTerm
+                .map((t) => normalizeCourseKey(t.code))
+                .filter(Boolean)
+        );
+
+        const grid = document.querySelector('[aria-label="Enrollment_Classes"]');
+        if (!grid) {
+            reportBridgeStatus('Could not find your cart rows to validate.', 'error', true);
+            return;
+        }
+
+        let checked = 0;
+        grid.querySelectorAll('[role="row"]').forEach((row) => {
+            const text = (row.textContent || '');
+            const nbrMatch = text.match(/\((\d{3,6})\)/);
+            const codeMatch = text.match(/([A-Z]{2,5})\s+(\d{3}[A-Z]?)/);
+            const rowNbr = nbrMatch ? nbrMatch[1] : '';
+            const rowCode = codeMatch ? normalizeCourseKey(`${codeMatch[1]} ${codeMatch[2]}`) : '';
+            const match = (rowNbr && wanted.has(rowNbr)) || (rowCode && wantedCodes.has(rowCode));
+            if (!match) return;
+            const checkbox = row.querySelector('input[type="checkbox"]');
+            if (checkbox && !checkbox.checked) {
+                triggerElementClick(checkbox);
+                checked++;
+            } else if (checkbox) {
+                checked++;
+            }
+        });
+
+        if (!checked) {
+            reportBridgeStatus('None of your planning-cart sections are in the Shopping Cart yet. Add them, then validate.', 'warning', false);
+            return;
+        }
+
+        const validateBtn = findCartValidateButton();
+        if (!validateBtn) {
+            reportBridgeStatus('Selected ' + checked + ' class(es), but could not find the Validate button.', 'warning', false);
+            return;
+        }
+
+        reportBridgeStatus('Validating ' + checked + ' selected class(es)…', 'info', true);
+        triggerElementClick(validateBtn);
+        window.setTimeout(surfaceValidateMessages, 2500);
+    }
+
+    let cartToastTimer = 0;
+    function showCartToast(message, tone = 'info') {
+        let toast = document.getElementById('thr-cart-toast');
+        if (!toast) {
+            toast = document.createElement('div');
+            toast.id = 'thr-cart-toast';
+            toast.className = 'thr-cart-toast';
+            document.body.appendChild(toast);
+        }
+        toast.textContent = message || '';
+        toast.dataset.tone = tone;
+        toast.classList.add('thr-cart-toast--visible');
+        window.clearTimeout(cartToastTimer);
+        cartToastTimer = window.setTimeout(() => {
+            toast.classList.remove('thr-cart-toast--visible');
+        }, 5000);
+    }
+
+    // Prefer the tracker status line; fall back to a cart toast when the
+    // sidebar is not present (e.g. on the Shopping Cart page).
+    function reportBridgeStatus(message, tone, sticky) {
+        if (getTrackerSearchStatusEl()) {
+            setTrackerSearchStatus(message, tone === 'warning' ? 'warning' : tone, sticky);
+        } else {
+            showCartToast(message, tone);
+        }
+    }
+
+    function ensureCartValidateLauncher() {
+        if (!isShoppingCartPage()) return;
+        if (document.getElementById('thr-cart-validate-launcher')) return;
+
+        loadBusyMeetingsForTerm(() => {
+            const btn = document.getElementById('thr-cart-validate-launcher');
+            if (btn) {
+                const count = temporaryMeetingsForTerm.length;
+                btn.querySelector('.thr-cart-validate-launcher__count').textContent = count ? String(count) : '';
+                btn.style.display = count ? 'inline-flex' : 'none';
+            }
+        });
+
+        const launcher = document.createElement('button');
+        launcher.id = 'thr-cart-validate-launcher';
+        launcher.type = 'button';
+        launcher.className = 'thr-cart-validate-launcher';
+        launcher.style.display = 'none';
+        launcher.innerHTML = ICON.search +
+            '<span>Validate my cart picks</span>' +
+            '<span class="thr-cart-validate-launcher__count"></span>';
+        launcher.addEventListener('click', (e) => {
+            e.stopPropagation();
+            runValidateBridge();
+        });
+        document.body.appendChild(launcher);
+    }
+
+    function surfaceValidateMessages() {
+        const grid = document.querySelector('[aria-label="Enrollment_Classes"]');
+        const text = (grid?.textContent || document.body?.innerText || '');
+        if (/prerequisite|requisite/i.test(text)) {
+            reportBridgeStatus('Validate found a prerequisite/requisite issue — see the cart rows.', 'error', true);
+        } else if (/conflict/i.test(text)) {
+            reportBridgeStatus('Validate found a time conflict — see the cart rows.', 'error', true);
+        } else if (/closed|full|wait\s*list/i.test(text)) {
+            reportBridgeStatus('Validate flagged a closed/waitlisted section — see the cart rows.', 'warning', false);
+        } else if (/ok to add|available to enroll|no error|success/i.test(text)) {
+            reportBridgeStatus('Validate passed for your selected classes.', 'success', false);
+        } else {
+            reportBridgeStatus('Validation ran — check the cart rows for results.', 'info', false);
         }
     }
 
@@ -3240,6 +6245,14 @@
 
         if (getTrackerContainer()) {
             syncClassSearchTrackerChrome();
+            syncTrackerTabChrome();
+            loadBusyMeetingsForTerm(() => {
+                recolorAllCourseChips();
+                applyUnavailableCourseStyles();
+                if (trackerTab === 'sections') renderSectionsPanel();
+                if (trackerTab === 'cart') renderCartPanel();
+                updateTrackerCartBadge();
+            });
             return;
         }
 
@@ -3247,13 +6260,19 @@
         const legacy = getTrackerSidebar();
         if (legacy && !legacy.closest(`#${CLASS_SEARCH_TRACKER_CONTAINER_ID}`)) legacy.remove();
 
-        safeLocalStorageGet(['thr_missing_requirements', 'thr_tracker_context', 'thr_tracker_status', 'thr_tracker_error'], async (result) => {
+        safeLocalStorageGet(['thr_missing_requirements', 'thr_tracker_context', 'thr_tracker_status', 'thr_tracker_error', UNAVAILABLE_COURSES_KEY, COURSE_SECTIONS_KEY, CLASS_SEARCH_PREF_KEYS.term], async (result) => {
             const reqs = Array.isArray(result.thr_missing_requirements) ? result.thr_missing_requirements : [];
             const trackerContext = result.thr_tracker_context || {};
             const status = result.thr_tracker_status || '';
             const error = result.thr_tracker_error || '';
-            const requirementRecordsByKey = new Map();
+
+            const currentTerm = getCurrentClassSearchTerm() || normalizeCourseKey(result[CLASS_SEARCH_PREF_KEYS.term]);
+            setUnavailableCoursesFromMap(result[UNAVAILABLE_COURSES_KEY] || {}, currentTerm);
+            setCourseSectionsFromMap(result[COURSE_SECTIONS_KEY] || {}, currentTerm);
+            requirementRecordsByKey = new Map();
             const requirementActionByRequirement = new WeakMap();
+            classSearchTrackerContext = trackerContext || {};
+            classSearchMissingRequirements = reqs;
             classSearchTrackerMeta = {
                 status,
                 count: reqs.length,
@@ -3263,6 +6282,11 @@
             if (getTrackerContainer()) {
                 ensureClassSearchHeaderLauncher();
                 syncClassSearchTrackerChrome();
+                loadBusyMeetingsForTerm(() => {
+                    recolorAllCourseChips();
+                    applyUnavailableCourseStyles();
+                    queueEnhanceClassSearchResultCards();
+                });
                 return;
             }
 
@@ -3302,10 +6326,16 @@
             sidebar.className = 'thr-tracker-sidebar';
 
             let html = '<div class="thr-tracker-header">' +
-                '<h3>TarHeel Tracker</h3>' +
-                '<button class="thr-tracker-close" style="background:none;border:none;color:white;cursor:pointer;font-size:24px;line-height:1;margin-top:-4px;" title="Close">&times;</button>' +
+                '<nav class="thr-tracker-tabs" role="tablist" aria-label="Tracker sections">' +
+                '<button type="button" class="thr-tracker-tab thr-tracker-tab--active" role="tab" data-tab="tracker" aria-selected="true">My Tracker</button>' +
+                '<button type="button" class="thr-tracker-tab" role="tab" data-tab="sections" aria-selected="false">Sections</button>' +
+                '<button type="button" class="thr-tracker-tab" role="tab" data-tab="cart" aria-selected="false">Cart <span class="thr-tracker-tab__badge" hidden>0</span></button>' +
+                '</nav>' +
+                '<button class="thr-tracker-close" type="button" title="Close" aria-label="Close tracker">&times;</button>' +
                 '</div>' +
                 '<div id="thr-tracker-search-status" class="thr-tracker-search-status" aria-live="polite"></div>' +
+                '<div class="thr-tracker-panels">' +
+                '<div id="thr-tracker-panel-tracker" class="thr-tracker-panel thr-tracker-panel--active" role="tabpanel">' +
                 '<div class="thr-tracker-content">';
 
             if (status === 'parsing') {
@@ -3355,14 +6385,49 @@
                 });
             }
 
-            html += '</div>';
+            html += '</div></div>' +
+                '<div id="thr-tracker-panel-sections" class="thr-tracker-panel" role="tabpanel" hidden>' +
+                '<div class="thr-sections-panel__header">' +
+                '<button type="button" class="thr-sections-panel__back" hidden>← All categories</button>' +
+                '<div class="thr-sections-panel__title">Sections</div>' +
+                '<div class="thr-sections-panel__sub"></div>' +
+                '</div>' +
+                '<div class="thr-sections-panel__toolbar" hidden></div>' +
+                '<div class="thr-sections-panel__body">' +
+                '<div class="thr-sections-panel__empty">Open a category on My Tracker or use Check unchecked.</div>' +
+                '<div class="thr-sections-panel__content" hidden></div>' +
+                '</div>' +
+                '</div>' +
+                '<div id="thr-tracker-panel-cart" class="thr-tracker-panel" role="tabpanel" hidden>' +
+                '<div class="thr-cart-panel__header">' +
+                '<div class="thr-cart-panel__title">Planning cart</div>' +
+                '<div class="thr-cart-panel__sub"></div>' +
+                '</div>' +
+                '<div class="thr-cart-panel__body">' +
+                '<div class="thr-cart-panel__empty">Add sections from the Sections tab. This is a planning cart for your week calendar — also add them in ConnectCarolina Shopping Cart before Validate.</div>' +
+                '<div class="thr-cart-panel__list" hidden></div>' +
+                '</div>' +
+                '<div class="thr-cart-panel__footer">' +
+                '<button type="button" class="thr-cart-panel__open-cc">Open Shopping Cart</button>' +
+                '<button type="button" class="thr-cart-panel__validate">Validate picks</button>' +
+                '</div>' +
+                '</div>' +
+                '</div>';
             sidebar.innerHTML = html;
 
             container.appendChild(edgeHandle);
             container.appendChild(sidebar);
             document.body.appendChild(container);
+            applyUnavailableCourseStyles();
+            loadBusyMeetingsForTerm(() => {
+                recolorAllCourseChips();
+                renderScheduleCalendar();
+                updateTrackerCartBadge();
+            });
             ensureClassSearchHeaderLauncher();
             syncClassSearchTrackerChrome();
+            syncTrackerTabChrome();
+            wireTrackerTabBar(sidebar);
 
             edgeHandle.addEventListener('click', (e) => {
                 e.stopPropagation();
@@ -3400,13 +6465,49 @@
 
             // Handle Card Clicks for Auto-Search
             sidebar.addEventListener('click', async (e) => {
+                // Section chips add to the planning cart — never re-run Class Search.
+                const sectionChip = e.target.closest('.thr-section-chip');
+                if (sectionChip) {
+                    e.stopPropagation();
+                    addTemporaryMeetingFromChip(sectionChip);
+                    return;
+                }
+
+                const viewSectionsBtn = e.target.closest('.thr-card-view-sections');
+                if (viewSectionsBtn) {
+                    e.stopPropagation();
+                    const cardEl = viewSectionsBtn.closest('.thr-tracker-card');
+                    if (cardEl) openSectionsPanelForGroup(cardEl);
+                    return;
+                }
+
+                const speedrunBtn = e.target.closest('.thr-card-speedrun');
+                if (speedrunBtn) {
+                    e.stopPropagation();
+                    const cardEl = speedrunBtn.closest('.thr-tracker-card');
+                    const panelEl = cardEl?.querySelector('.thr-subcourses');
+                    // Never fall back to a program section: require a card + its own panel.
+                    if (cardEl && panelEl) runCardSpeedrun(cardEl);
+                    return;
+                }
+
                 // Check if they clicked a sub-course button
                 const subBtn = e.target.closest('.thr-subcourse-btn');
                 if (subBtn) {
                     e.stopPropagation();
                     const c = subBtn.getAttribute('data-course');
-                    const cardKey = subBtn.closest('.thr-tracker-card')?.getAttribute('data-req-key') || '';
-                    if (c) handleRequirementClick(c, { cardKey });
+                    const cardEl = subBtn.closest('.thr-tracker-card');
+                    const cardKey = cardEl?.getAttribute('data-req-key') || '';
+                    if (!c) return;
+                    const alreadyChecked = isCourseScanChecked(c);
+                    const cached = getCachedSectionsForCourse(c);
+                    openSectionsPanelForCourse(c, {
+                        reqKey: cardKey,
+                        loading: !alreadyChecked,
+                    });
+                    // Empty [] is a finished check — do not re-run Class Search.
+                    if (alreadyChecked || cached.length) return;
+                    handleRequirementClick(c, { cardKey, openSectionsPanel: true });
                     return;
                 }
 
@@ -3433,20 +6534,54 @@
                     return;
                 }
 
-                const card = e.target.closest('.thr-tracker-card');
-                if (card) {
-                    const actionMode = card.getAttribute('data-thr-action-mode') || '';
-                    if (actionMode !== 'direct-search') return;
-
-                    const reqKey = card.getAttribute('data-req-key') || '';
+                const searchCta = e.target.closest('.thr-tracker-search-cta');
+                if (searchCta) {
+                    e.stopPropagation();
+                    const card = searchCta.closest('.thr-tracker-card');
+                    const reqKey = card?.getAttribute('data-req-key') || '';
                     const record = requirementRecordsByKey.get(reqKey);
                     const requirement = record?.requirement;
-                    const title = requirement?.title || card.getAttribute('data-req-title');
+                    const title = requirement?.title || card?.getAttribute('data-req-title');
                     if (!title) return;
                     handleRequirementClick(title, {
                         cardKey: reqKey,
                         searchSpec: record?.actionDescriptor?.searchSpec || null,
                     });
+                    return;
+                }
+
+                const card = e.target.closest('.thr-tracker-card');
+                if (card) {
+                    const actionMode = card.getAttribute('data-thr-action-mode') || '';
+                    const reqKey = card.getAttribute('data-req-key') || '';
+                    const record = requirementRecordsByKey.get(reqKey);
+
+                    if (card.getAttribute('data-thr-sections-drillable') === '1') {
+                        openSectionsPanelForCategory(card);
+                        return;
+                    }
+
+                    if (actionMode === 'direct-search') {
+                        const requirement = record?.requirement;
+                        const title = requirement?.title || card.getAttribute('data-req-title');
+                        if (!title) return;
+                        handleRequirementClick(title, {
+                            cardKey: reqKey,
+                            searchSpec: record?.actionDescriptor?.searchSpec || null,
+                        });
+                        return;
+                    }
+
+                    if (actionMode === 'disabled' || actionMode === 'button-actions') {
+                        const kind = record?.actionDescriptor?.kind || card.getAttribute('data-thr-action-kind') || '';
+                        if (kind === 'constraint' || /tracked automatically/i.test(record?.actionDescriptor?.note || '')) {
+                            setTrackerSearchStatus('Tracked on your record — not a Class Search.', 'info', false);
+                        } else if (actionMode === 'button-actions') {
+                            setTrackerSearchStatus('Pick a course or option on this card to search.', 'info', false);
+                        } else {
+                            setTrackerSearchStatus('No Class Search action for this requirement yet.', 'warning', false);
+                        }
+                    }
                 }
             });
 
@@ -3473,7 +6608,9 @@
     }
 
     function setFeatureTutorialStep(step) {
-        featureTutorialStep = String(step || '').trim();
+        const next = String(step || '').trim();
+        if (next === featureTutorialStep) return;
+        featureTutorialStep = next;
         if (featureTutorialStep) {
             safeLocalStorageSet({ [FEATURE_TUTORIAL_STORAGE_KEY]: featureTutorialStep });
         } else {
@@ -3554,7 +6691,26 @@
 
     function ensureClassSearchTutorialPanel() {
         let panel = getClassSearchTutorialPanel();
-        if (panel) return panel;
+        if (panel) {
+            if (!panel.querySelector('#thr-class-search-tour-open')) {
+                const actions = panel.querySelector('#thr-class-search-tour-actions');
+                if (actions) {
+                    const openBtn = document.createElement('button');
+                    openBtn.id = 'thr-class-search-tour-open';
+                    openBtn.className = 'thr-class-search-tour-panel__open';
+                    openBtn.type = 'button';
+                    openBtn.hidden = true;
+                    openBtn.textContent = 'Open TarHeel Tracker';
+                    openBtn.addEventListener('click', (e) => {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        openTrackerFromTutorial();
+                    });
+                    actions.insertBefore(openBtn, actions.firstChild);
+                }
+            }
+            return panel;
+        }
 
         panel = document.createElement('div');
         panel.id = 'thr-class-search-tour-panel';
@@ -3563,34 +6719,59 @@
             <div id="thr-class-search-tour-title" class="thr-tracker-sync-panel__title">Follow the next step</div>
             <div id="thr-class-search-tour-detail" class="thr-tracker-sync-panel__detail"></div>
             <div id="thr-class-search-tour-actions" class="thr-class-search-tour-panel__actions" hidden>
+                <button id="thr-class-search-tour-open" class="thr-class-search-tour-panel__open" type="button" hidden>Open TarHeel Tracker</button>
                 <button id="thr-class-search-tour-done" class="thr-class-search-tour-panel__done" type="button">Done</button>
             </div>
         `;
+        panel.querySelector('#thr-class-search-tour-open')?.addEventListener('click', (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            openTrackerFromTutorial();
+        });
         panel.querySelector('#thr-class-search-tour-done')?.addEventListener('click', finalizeClassSearchTutorial);
         document.body.appendChild(panel);
         return panel;
     }
 
+    function removeTourClickProxy() {
+        document.getElementById('thr-tour-click-proxy')?.remove();
+    }
+
+    function openTrackerFromTutorial() {
+        ensureClassSearchHeaderLauncher();
+        setClassSearchTrackerOpen(true);
+        if (featureTutorialStep === CLASS_SEARCH_TUTORIAL_TOGGLE_STEP) {
+            setFeatureTutorialStep(CLASS_SEARCH_TUTORIAL_ACTION_STEP);
+        }
+        removeTourClickProxy();
+        queueClassSearchTutorialRefresh();
+    }
+
     function removeClassSearchTutorial() {
         getClassSearchTutorialGuide()?.remove();
         getClassSearchTutorialPanel()?.remove();
+        removeTourClickProxy();
     }
 
     function hideClassSearchTutorialTarget() {
         const guide = getClassSearchTutorialGuide();
+        if (guide) guide.dataset.thrTargetSig = '';
         if (!guide) return;
         guide.querySelectorAll('.thr-tracker-guide__spotlight, .thr-tracker-guide__pulse, .thr-tracker-guide__arrow')
             .forEach((el) => {
                 el.style.display = 'none';
             });
+        removeTourClickProxy();
     }
 
-    function setClassSearchTutorialPanelState({ eyebrow, title, detail = '', showDone = false }) {
+    function setClassSearchTutorialPanelState({ eyebrow, title, detail = '', showDone = false, showOpenTracker = false }) {
         const panel = ensureClassSearchTutorialPanel();
         const eyebrowEl = panel.querySelector('#thr-class-search-tour-eyebrow');
         const titleEl = panel.querySelector('#thr-class-search-tour-title');
         const detailEl = panel.querySelector('#thr-class-search-tour-detail');
         const actionsEl = panel.querySelector('#thr-class-search-tour-actions');
+        const openBtn = panel.querySelector('#thr-class-search-tour-open');
+        const doneBtn = panel.querySelector('#thr-class-search-tour-done');
         const isCompletionState = featureTutorialStep === CLASS_SEARCH_TUTORIAL_COMPLETE_STEP;
         if (eyebrowEl) eyebrowEl.textContent = eyebrow || '';
         if (titleEl) titleEl.textContent = title || '';
@@ -3598,8 +6779,10 @@
             detailEl.textContent = detail;
             detailEl.style.display = detail ? '' : 'none';
         }
+        if (openBtn) openBtn.hidden = !showOpenTracker;
+        if (doneBtn) doneBtn.hidden = !(showDone && isCompletionState);
         if (actionsEl) {
-            actionsEl.hidden = !(showDone && isCompletionState);
+            actionsEl.hidden = !(showOpenTracker || (showDone && isCompletionState));
         }
     }
 
@@ -3702,9 +6885,23 @@
         }
 
         const rect = target.getBoundingClientRect();
+        // Skip rewrite when geometry is unchanged — CX mutates often; redrawing the
+        // full-page scrim every time freezes the tab (esp. steps 8–9).
+        const sig = [
+            featureTutorialStep,
+            Math.round(rect.top),
+            Math.round(rect.left),
+            Math.round(rect.width),
+            Math.round(rect.height),
+        ].join('|');
+        if (guide.dataset.thrTargetSig === sig) return;
+        guide.dataset.thrTargetSig = sig;
+
         const spotlight = guide.querySelector('.thr-tracker-guide__spotlight');
         const pulse = guide.querySelector('.thr-tracker-guide__pulse');
         const arrow = guide.querySelector('.thr-tracker-guide__arrow');
+        if (!spotlight || !pulse || !arrow) return;
+
         const pad = 10;
         const top = Math.max(8, rect.top - pad);
         const left = Math.max(8, rect.left - pad);
@@ -3832,13 +7029,33 @@
 
             setClassSearchTutorialPanelState({
                 eyebrow: 'Tutorial • Step 8 of 9',
-                title: launcher ? 'Click TarHeel Tracker' : 'Wait for TarHeel Tracker',
-                detail: 'Use the TarHeel Tracker button beside Preferences to open the tracker drawer.',
+                title: 'Open TarHeel Tracker',
+                detail: launcher
+                    ? 'Click Open TarHeel Tracker below, or the logo button beside Preferences.'
+                    : 'Click Open TarHeel Tracker below once Class Search finishes loading.',
+                showOpenTracker: true,
             });
-            positionClassSearchTutorialPanel(launcher, { preferredMode: 'top-left' });
+            // Keep the coach panel away from the header controls so it cannot cover them.
+            positionClassSearchTutorialPanel(null, { preferredMode: 'bottom-left' });
             bindClassSearchTutorialTarget(launcher, CLASS_SEARCH_TUTORIAL_TOGGLE_STEP, CLASS_SEARCH_TUTORIAL_ACTION_STEP);
-            if (launcher) positionClassSearchTutorialTarget(launcher);
-            else hideClassSearchTutorialTarget();
+            if (launcher) {
+                if (launcher.dataset.thrToggleTutorialBound !== '1') {
+                    launcher.dataset.thrToggleTutorialBound = '1';
+                    launcher.addEventListener('click', () => {
+                        if (featureTutorialStep !== CLASS_SEARCH_TUTORIAL_TOGGLE_STEP) return;
+                        window.setTimeout(() => {
+                            if (getTrackerContainer()?.classList.contains('thr-open')
+                                && featureTutorialStep === CLASS_SEARCH_TUTORIAL_TOGGLE_STEP) {
+                                setFeatureTutorialStep(CLASS_SEARCH_TUTORIAL_ACTION_STEP);
+                                queueClassSearchTutorialRefresh();
+                            }
+                        }, 0);
+                    });
+                }
+                positionClassSearchTutorialTarget(launcher);
+            } else {
+                hideClassSearchTutorialTarget();
+            }
             return;
         }
 
@@ -3870,12 +7087,17 @@
         }
     }
 
+    let classSearchTutorialRefreshTimer = 0;
+
     function queueClassSearchTutorialRefresh() {
-        if (classSearchTutorialRefreshFrame) return;
-        classSearchTutorialRefreshFrame = window.requestAnimationFrame(() => {
+        // Debounce hard: ConnectCarolina mutates the DOM constantly, and rewriting
+        // the tutorial spotlight scrim on every mutation freezes the page.
+        if (classSearchTutorialRefreshTimer) return;
+        classSearchTutorialRefreshTimer = window.setTimeout(() => {
+            classSearchTutorialRefreshTimer = 0;
             classSearchTutorialRefreshFrame = 0;
             refreshClassSearchTutorial();
-        });
+        }, 220);
     }
 
     addSafeStorageChangeListener((changes, namespace) => {
@@ -3894,6 +7116,8 @@
 
         const existing = getTrackerContainer();
         if (existing) {
+            trackerTab = 'tracker';
+            clearSectionsPanelFocus();
             existing.remove();
         }
         injectTrackerSidebar();
@@ -3904,7 +7128,10 @@
     function init() {
         const isCart = isShoppingCartPage();
         const isSearch = isClassSearchPage();
+        if (isSchedulePage()) scrapeAndStoreEnrolledSchedule();
         if (!isCart && !isSearch) {
+            trackerTab = 'tracker';
+            clearSectionsPanelFocus();
             getTrackerContainer()?.remove();
             removeClassSearchHeaderLauncher();
             removeClassSearchTutorial();
@@ -3923,7 +7150,10 @@
             });
             ensureClassSearchHeaderLauncher();
             injectTrackerSidebar();
+            queueEnhanceClassSearchResultCards();
         } else {
+            trackerTab = 'tracker';
+            clearSectionsPanelFocus();
             getTrackerContainer()?.remove();
             removeClassSearchHeaderLauncher();
             removeClassSearchTutorial();
@@ -3932,49 +7162,73 @@
         if (isCart) {
             injectToggle();
             styleListColumns();
+            ensureCartValidateLauncher();
             if (currentView === 'card') waitForGridRows(buildCards);
         }
     }
 
     setTimeout(init, 300);
 
-    const observer = new MutationObserver(() => {
-        const isCart = isShoppingCartPage();
-        const isSearch = isClassSearchPage();
-        if (!isCart && !isSearch) {
-            getTrackerContainer()?.remove();
-            removeClassSearchHeaderLauncher();
-            removeClassSearchTutorial();
+    let reskinObserverTimer = 0;
+    const observer = new MutationObserver((mutations) => {
+        // Ignore our own tutorial/tracker chrome so guide updates cannot re-enter init work.
+        if (mutations.length && mutations.every((mutation) => {
+            const t = mutation.target;
+            if (!(t instanceof Element)) return false;
+            return !!(
+                t.closest?.('#thr-tracker-container, #thr-class-search-tour-panel, #thr-class-search-tour-guide, #thr-calendar-modal')
+                || (typeof t.id === 'string' && /^(thr-tracker|thr-class-search-tour|thr-calendar)/.test(t.id))
+            );
+        })) {
             return;
         }
 
-        if (!document.body.classList.contains('thr-reskin'))
-            document.body.classList.add('thr-reskin');
-
-        fixSidebarIcons();
-        wireBusyButtons();
-
-        if (isSearch) {
-            ensureClassSearchTrackerBindings();
-            wireClassSearchPreferencePersistence();
-            ensureFeatureTutorialStepLoaded(() => {
-                queueClassSearchTutorialRefresh();
-            });
-            ensureClassSearchHeaderLauncher();
-            injectTrackerSidebar();
-        } else {
-            getTrackerContainer()?.remove();
-            removeClassSearchHeaderLauncher();
-            removeClassSearchTutorial();
-        }
-
-        if (isCart) {
-            injectToggle();
-            styleListColumns();
-            if (currentView === 'card' && !document.querySelector('.thr-card-grid')) {
-                waitForGridRows(buildCards, 20);
+        if (reskinObserverTimer) return;
+        reskinObserverTimer = window.setTimeout(() => {
+            reskinObserverTimer = 0;
+            const isCart = isShoppingCartPage();
+            const isSearch = isClassSearchPage();
+            if (isSchedulePage()) scrapeAndStoreEnrolledSchedule();
+            if (!isCart && !isSearch) {
+                trackerTab = 'tracker';
+                clearSectionsPanelFocus();
+                getTrackerContainer()?.remove();
+                removeClassSearchHeaderLauncher();
+                removeClassSearchTutorial();
+                return;
             }
-        }
+
+            if (!document.body.classList.contains('thr-reskin'))
+                document.body.classList.add('thr-reskin');
+
+            fixSidebarIcons();
+            wireBusyButtons();
+
+            if (isSearch) {
+                ensureClassSearchTrackerBindings();
+                wireClassSearchPreferencePersistence();
+                // Never queue tutorial refresh from the observer — that freezes step 8.
+                ensureFeatureTutorialStepLoaded();
+                ensureClassSearchHeaderLauncher();
+                injectTrackerSidebar();
+                queueEnhanceClassSearchResultCards();
+            } else {
+                trackerTab = 'tracker';
+                clearSectionsPanelFocus();
+                getTrackerContainer()?.remove();
+                removeClassSearchHeaderLauncher();
+                removeClassSearchTutorial();
+            }
+
+            if (isCart) {
+                injectToggle();
+                styleListColumns();
+                ensureCartValidateLauncher();
+                if (currentView === 'card' && !document.querySelector('.thr-card-grid')) {
+                    waitForGridRows(buildCards, 20);
+                }
+            }
+        }, 280);
     });
 
     observer.observe(document.body, { childList: true, subtree: true });

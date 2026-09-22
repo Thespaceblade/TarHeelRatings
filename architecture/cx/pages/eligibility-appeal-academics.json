@@ -1,0 +1,40 @@
+{
+  "slug": "eligibility-appeal-academics",
+  "titleNav": "Submit Eligibility Appeal",
+  "section": "Academics",
+  "kind": "peoplesoft-classic",
+  "requestedUrl": "https://cs.cc.unc.edu/psc/campus/EMPLOYEE/SA/c/NC_HPX_CUSTOM_SS2.G_NC_STUDENT_HOME.GBL?Page=G_NC_STUDENT_HOME&Action=U&G3HOMEPAGE=STDNT_SAP_APPEAL&SEQNO=1",
+  "finalUrl": "https://cs.cc.unc.edu/psc/campus/EMPLOYEE/SA/c/G_STUDENT_STD.G3FORM.GBL?Page=G3FORM_PAGE&G3FORM_ID=141457&&",
+  "httpStatus": 200,
+  "documentTitle": "Classic Config Form Component",
+  "htmlId": null,
+  "bytes": 105762,
+  "scripts": [
+    "/cs/campus/cache/c861/PT_RTE_TOOLS_DEFAULT_PLUGINS_MIN_1.js",
+    "/cs/campus/cache/c861/PT_COMMON_MIN_1.js",
+    "/cs/campus/cache/c861/PT_AJAX_NET_MIN_1.js",
+    "/cs/campus/cache/c861/PT_SAVEWARNINGSCRIPT_MIN_1.js",
+    "/cs/campus/cache/c861/PT_PAGESCRIPT_win0_MIN_1.js",
+    "/cs/campus/cache/c861/PT_EDITSCRIPT_win0_MIN_1.js",
+    "/cs/campus/cache/c861/PT_RC_JS_MIN_1.js",
+    "/cs/campus/cache/c861/PT_POPUPSCRIPT_win0_MIN_1.js",
+    "/cs/campus/cache/c861/PT_GRIDSCRIPT_win0_MIN_1.js",
+    "/cs/campus/cache/c861/PT_CTXMENU_win0_MIN_1.js"
+  ],
+  "css": [
+    "/cs/campus/cache/c861/PSSTYLEREQ_1.css",
+    "/cs/campus/cache/c861/G3RUBICON_FORM_20.css",
+    "/cs/campus/cache/c861/NC_BRAND_CLASSIC_TEMPLATE_861_4_NC_THEME_FLUID_861_4.css"
+  ],
+  "hcxBundle": null,
+  "vendorBundle": null,
+  "hasHighpointBootstrap": false,
+  "highpoint": null,
+  "textSample": "Classic Config Form Component &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; New Window &nbsp;|&nbsp; Help &nbsp;|&nbsp; Personalize Page --> TASK : Create Form Test the Config Form --> TASK : Submit an Eligibility Appeal TASK : Submit an Eligibility Appeal --> --> eForm ID: 141457 Student Eligibility Appeal Request Student Eligibility Appeal Req",
+  "markers": {
+    "reactApp": false,
+    "peoplesoftClassic": true,
+    "materialUi": false,
+    "iframeShell": true
+  }
+}

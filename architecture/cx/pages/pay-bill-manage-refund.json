@@ -1,0 +1,25 @@
+{
+  "slug": "pay-bill-manage-refund",
+  "titleNav": "Pay Bill/Manage Refund",
+  "section": "Student Accounts",
+  "kind": "unc-newwin",
+  "requestedUrl": "https://pa.cc.unc.edu/psp/paprd_newwin/EMPLOYEE/SA/c/NC_CUSTOM_SS_FL.NC_TOUCHNET_DUO_FL.GBL?1=1",
+  "finalUrl": "https://pa.cc.unc.edu/psp/paprd_7/EMPLOYEE/SA/c/NC_CUSTOM_SS_FL.NC_TOUCHNET_DUO_FL.GBL?1=1",
+  "httpStatus": 200,
+  "documentTitle": "Employee-facing registry content",
+  "htmlId": null,
+  "bytes": 864,
+  "scripts": [],
+  "css": [],
+  "hcxBundle": null,
+  "vendorBundle": null,
+  "hasHighpointBootstrap": false,
+  "highpoint": null,
+  "textSample": "Employee-facing registry content",
+  "markers": {
+    "reactApp": false,
+    "peoplesoftClassic": false,
+    "materialUi": false,
+    "iframeShell": false
+  }
+}

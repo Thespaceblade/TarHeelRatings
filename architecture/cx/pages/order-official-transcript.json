@@ -1,0 +1,52 @@
+{
+  "slug": "order-official-transcript",
+  "titleNav": "Order Official Transcript",
+  "section": "Academics",
+  "kind": "unc-newwin",
+  "requestedUrl": "https://pa.cc.unc.edu/psp/paprd_newwin/EMPLOYEE/SA/s/WEBLIB_NC_HPX.ISCRIPT1.FieldFormula.IScript_OrderTranscripts",
+  "finalUrl": "https://pa.cc.unc.edu/psp/paprd_4/EMPLOYEE/SA/s/WEBLIB_NC_HPX.ISCRIPT1.FieldFormula.IScript_OrderTranscripts",
+  "httpStatus": 200,
+  "documentTitle": "Employee-facing registry content",
+  "htmlId": null,
+  "bytes": 32429,
+  "scripts": [
+    "https://pa.cc.unc.edu/cs/paprd/cache/c861/PT_COMMON_MIN_1.js",
+    "https://pa.cc.unc.edu/cs/paprd/cache/c861/PT_AJAX_NET_MIN_1.js",
+    "https://pa.cc.unc.edu/cs/paprd/cache/c861/PT_ISCROSSDOMAINNS6_MIN_1.js",
+    "https://pa.cc.unc.edu/cs/paprd/cache/c861/PT_SAVEWARNINGSCRIPT_MIN_1.js",
+    "https://pa.cc.unc.edu/cs/paprd/cache/c861/PT_IFRAME_HDR_JS_MIN_40.js",
+    "https://pa.cc.unc.edu/cs/paprd/cache/c861/PT_RC_SERVICE_JS_MIN_1.js",
+    "https://pa.cc.unc.edu/cs/paprd/cache/c861/PT_RC_JS_MIN_1.js",
+    "https://pa.cc.unc.edu/cs/paprd/cache/c861/PT_RC_MENU_JS_MIN_1.js",
+    "https://pa.cc.unc.edu/cs/paprd/cache/c861/PT_COMMON_MIN_1.js",
+    "https://pa.cc.unc.edu/cs/paprd/cache/c861/PT_AJAX_NET_MIN_1.js",
+    "https://pa.cc.unc.edu/cs/paprd/cache/c861/PT_IFRAME_HDR_JS_MIN_40.js",
+    "https://pa.cc.unc.edu/cs/paprd/cache/c861/PT_ISCROSSDOMAINNS6_MIN_1.js",
+    "https://pa.cc.unc.edu/cs/paprd/cache/c861/PT_SAVEWARNINGSCRIPT_MIN_1.js",
+    "https://pa.cc.unc.edu/cs/paprd/cache/c861/PTMAF_PUSH_JS_MIN_1.js",
+    "https://pa.cc.unc.edu/cs/paprd/cache/c861/PT_HNAV_JS_MIN_1.js",
+    "https://pa.cc.unc.edu/cs/paprd/cache/c861/NC_FLUID_USER_DIV_JS_MIN_1.js"
+  ],
+  "css": [
+    "https://pa.cc.unc.edu/cs/paprd/cache/c861/PSSTYLEREQ_1.css",
+    "https://pa.cc.unc.edu/cs/paprd/cache/c861/PSSTYLEDEF_TANGERINE_1.css",
+    "https://pa.cc.unc.edu/cs/paprd/cache/c861/PT_PRCS_USER_NOTIFY_CSS_1.css",
+    "https://pa.cc.unc.edu/cs/paprd/cache/c861/PT_QAB_POPUP_CSS_1.css",
+    "https://pa.cc.unc.edu/cs/paprd/cache/c861/PTPN_NOTIFYWIN_CSS_1.css",
+    "https://pa.cc.unc.edu/cs/paprd/cache/c861/PTNUI_PINTO_CSS_1.css",
+    "https://pa.cc.unc.edu/cs/paprd/cache/c861/PTNUI_NAVBAR_CSS_1.css",
+    "https://pa.cc.unc.edu/cs/paprd/cache/c861/PTNUI_NAVBAR_CSS_1.css",
+    "https://pa.cc.unc.edu/cs/paprd/cache/c861/NC_BRAND_CLASSIC_TEMPLATE_861_4_NC_THEME_FLUID_861_4.css"
+  ],
+  "hcxBundle": null,
+  "vendorBundle": null,
+  "hasHighpointBootstrap": false,
+  "highpoint": null,
+  "textSample": "Employee-facing registry content Favorites &nbsp; Main Menu &nbsp; Menu not sorted. Click to sort in ascending order. &nbsp; NC Portal Custom &nbsp; &nbsp; PeopleTools &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; Recent Search Results Refine Search Search Prompt Popup &nbsp; mrs &nbsp; Skip to Main Content &nbsp; &nbsp; jch",
+  "markers": {
+    "reactApp": false,
+    "peoplesoftClassic": true,
+    "materialUi": false,
+    "iframeShell": true
+  }
+}

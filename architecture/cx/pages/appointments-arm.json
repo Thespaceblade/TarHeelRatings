@@ -1,0 +1,25 @@
+{
+  "slug": "appointments-arm",
+  "titleNav": "Appointments",
+  "section": "Advising",
+  "kind": "h-server-spa",
+  "requestedUrl": "https://cs.cc.unc.edu/psc/campus/EMPLOYEE/SA/s/WEBLIB_H_SERVER.ISCRIPT1.FieldFormula.IScript_Server?initPortalUrl=/arm/ui/my-appointments/upcoming&pslnkid=H_CX_AR_ADVISEE_APPOINTMENTS",
+  "finalUrl": "https://cs.cc.unc.edu/psc/campus/EMPLOYEE/SA/s/WEBLIB_H_SERVER.ISCRIPT1.FieldFormula.IScript_Server?initPortalUrl=/arm/ui/my-appointments/upcoming&pslnkid=H_CX_AR_ADVISEE_APPOINTMENTS",
+  "httpStatus": 200,
+  "documentTitle": null,
+  "htmlId": null,
+  "bytes": 11988,
+  "scripts": [],
+  "css": [],
+  "hcxBundle": null,
+  "vendorBundle": null,
+  "hasHighpointBootstrap": false,
+  "highpoint": null,
+  "textSample": "",
+  "markers": {
+    "reactApp": false,
+    "peoplesoftClassic": false,
+    "materialUi": false,
+    "iframeShell": false
+  }
+}

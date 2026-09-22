@@ -1,0 +1,25 @@
+{
+  "slug": "view-financial-aid",
+  "titleNav": "View Financial Aid",
+  "section": "Student Accounts",
+  "kind": "hcx-iscript",
+  "requestedUrl": "https://cs.cc.unc.edu/psc/campus/EMPLOYEE/SA/s/WEBLIB_HCX_FA.H_VIEW_FIN_AID.FieldFormula.IScript_Main",
+  "finalUrl": "https://cs.cc.unc.edu/psc/campus/EMPLOYEE/SA/s/WEBLIB_HCX_FA.H_VIEW_FIN_AID.FieldFormula.IScript_Main",
+  "httpStatus": 403,
+  "documentTitle": null,
+  "htmlId": null,
+  "bytes": 636,
+  "scripts": [],
+  "css": [],
+  "hcxBundle": null,
+  "vendorBundle": null,
+  "hasHighpointBootstrap": false,
+  "highpoint": null,
+  "textSample": "Access Denied: To access this resource you must be connected to UNC's wired network (Ethernet), Eduroam Wi-Fi network , or Off-Campus VPN . If you have any questions or issues please contact the UNC Help Desk at 919-962-HELP (962-4357).",
+  "markers": {
+    "reactApp": false,
+    "peoplesoftClassic": false,
+    "materialUi": false,
+    "iframeShell": false
+  }
+}

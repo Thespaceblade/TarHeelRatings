@@ -1,0 +1,38 @@
+{
+  "slug": "todo-lists",
+  "titleNav": "To-Do Lists",
+  "section": "My Information",
+  "kind": "peoplesoft-classic",
+  "requestedUrl": "https://cs.cc.unc.edu/psc/campus/EMPLOYEE/SA/c/SA_LEARNER_SERVICES.SSS_STUDENT_CENTER.GBL?6=6",
+  "finalUrl": "https://cs.cc.unc.edu/psc/campus/EMPLOYEE/SA/c/SA_LEARNER_SERVICES.SSS_STUDENT_CENTER.GBL?6=6",
+  "httpStatus": 200,
+  "documentTitle": "Student Center",
+  "htmlId": null,
+  "bytes": 92480,
+  "scripts": [
+    "/cs/campus/cache/c861/PT_COMMON_MIN_1.js",
+    "/cs/campus/cache/c861/PT_AJAX_NET_MIN_1.js",
+    "/cs/campus/cache/c861/PT_SAVEWARNINGSCRIPT_MIN_1.js",
+    "/cs/campus/cache/c861/PT_PAGESCRIPT_win0_MIN_1.js",
+    "/cs/campus/cache/c861/PT_EDITSCRIPT_win0_MIN_1.js",
+    "/cs/campus/cache/c861/PT_RC_JS_MIN_1.js",
+    "/cs/campus/cache/c861/PT_POPUPSCRIPT_win0_MIN_1.js",
+    "/cs/campus/cache/c861/PT_GRIDSCRIPT_win0_MIN_1.js"
+  ],
+  "css": [
+    "/cs/campus/cache/c861/PSSTYLEREQ_1.css",
+    "/cs/campus/cache/c861/SCC_OVERRIDE_TANGERINE_13.css",
+    "/cs/campus/cache/c861/NC_BRAND_CLASSIC_TEMPLATE_861_4_NC_THEME_FLUID_861_4.css"
+  ],
+  "hcxBundle": null,
+  "vendorBundle": null,
+  "hasHighpointBootstrap": false,
+  "highpoint": null,
+  "textSample": "Student Center &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; Go back to previous page PIN &nbsp; 0512 Jason&#039;s Student Center &nbsp;Academics&nbsp; Deadlines URL Click this link to see instruction modes and to select your choice for classes that offer both an in person and remote option. Class Instruction Mode Details 2026 Fall Schedule Clas",
+  "markers": {
+    "reactApp": false,
+    "peoplesoftClassic": true,
+    "materialUi": false,
+    "iframeShell": true
+  }
+}

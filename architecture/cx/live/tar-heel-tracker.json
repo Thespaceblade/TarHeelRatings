@@ -1,0 +1,105 @@
+{
+  "slug": "tar-heel-tracker",
+  "dumpKind": "live-dom",
+  "href": "https://cs.cc.unc.edu/psc/campus/EMPLOYEE/SA/s/WEBLIB_HCX_RE.H_DEGREE_PROGRESS.FieldFormula.IScript_Main",
+  "title": "Tar Heel Tracker",
+  "htmlId": "hcx-degree-progress",
+  "hasHighpoint": true,
+  "highpointKeys": [
+    "showGradeColor",
+    "hideSatisfiedRequirementsDefault",
+    "showGetAllCoursesButton",
+    "show_schedule_builder",
+    "add_to_schedule_builder_url",
+    "enrollment_terms",
+    "isGuest",
+    "careers",
+    "wish_list_enabled",
+    "wish_list_label",
+    "wishlistLabel",
+    "institution",
+    "institution_descr",
+    "acad_career",
+    "acad_career_descr",
+    "term",
+    "term_descr",
+    "aid_year",
+    "branding",
+    "about",
+    "appTitle",
+    "isStaff",
+    "messages",
+    "showFeedback",
+    "displayErrorMessages",
+    "isUsingLocal",
+    "institutions",
+    "urls"
+  ],
+  "appTitle": "Tar Heel Tracker",
+  "term_descr": "2026 Fall",
+  "hcxPageBundle": "https://cs.cc.unc.edu/cs/campus/cache/c861/H_CX_DEGREE_PROGRESS_JS_MIN_451201.js",
+  "vendorBundle": "https://cs.cc.unc.edu/cs/campus/cache/c861/H_CX_VENDOR_JS_MIN_451201.js",
+  "scripts": [
+    "https://cs.cc.unc.edu/cs/campus/cache/c861/H_CX_VENDOR_JS_MIN_451201.js",
+    "https://cs.cc.unc.edu/cs/campus/cache/c861/H_CX_DEGREE_PROGRESS_JS_MIN_451201.js",
+    "https://cs.cc.unc.edu/cs/campus/cache/c861/PT_COMMON_MIN_1.js",
+    "https://cs.cc.unc.edu/cs/campus/cache/c861/PT_SAVEWARNINGSCRIPT_MIN_1.js",
+    "https://cs.cc.unc.edu/cs/campus/cache/c861/H_SET_TIMEOUT_MIN_451201.js"
+  ],
+  "reactComponentNames": [
+    "t",
+    "n",
+    "Ae",
+    "v",
+    "en",
+    "Wt",
+    "div",
+    "i"
+  ],
+  "grids": [
+    {
+      "role": "navigation",
+      "ariaLabel": "breadcrumb",
+      "rows": 0
+    },
+    {
+      "role": null,
+      "ariaLabel": "Preferences Menu",
+      "rows": 0
+    },
+    {
+      "role": null,
+      "ariaLabel": "Requirement Groups",
+      "rows": 0
+    }
+  ],
+  "enrollmentFiber": null,
+  "headings": [
+    "Current page Tar Heel Tracker",
+    "22 of 31 Requirements Satisfied",
+    "Events"
+  ],
+  "buttons": [
+    "Preferences Menu",
+    "View PDF",
+    "View All",
+    "Graduation Clearance (Expand for Important Message and Advising Contacts)",
+    "Global Limits SATISFIED - IP",
+    "Degree Requirements SATISFIED - IP",
+    "In-Progress Courses/Temporary Grades NOT SATISFIED",
+    "You are following the \"IDEAs in Action\" General Education Curriculum SATISFIED",
+    "First-Year Foundations SATISFIED",
+    "Focus Capacities NOT SATISFIED",
+    "Empirical Investigative Lab SATISFIED",
+    "Reflection and Integration: Research & Discovery; LFIT SATISFIED - IP",
+    "Reflection and Integration: High Impact SATISFIED - IP",
+    "Reflection and Integration: Communication Beyond Carolina SATISFIED",
+    "Disciplinary Distribution SATISFIED",
+    "Major: Data Science (BS) NOT SATISFIED",
+    "Additional: Data Science (BS) SATISFIED",
+    "Major: Statistics and Analytics (BS) NOT SATISFIED",
+    "Additional: Statistics and Analytics SATISFIED - IP",
+    "Minor: Religious Studies NOT SATISFIED"
+  ],
+  "textSample": "Current page Tar Heel Tracker Careers View PDF 22 of 31 Requirements Satisfied Complete 99% *Progress based on Units Complete 99% Hide Satisfied Requirements View All Catalog Year 2024-2025 (Expand for Important Advisement Report Information) (RG1770) These requirements are based on the 2024-2025 The following are important things to note regarding"
+}

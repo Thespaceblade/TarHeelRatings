@@ -1,0 +1,38 @@
+{
+  "slug": "gpa-calculator",
+  "titleNav": "GPA Calculator",
+  "section": "Academics",
+  "kind": "peoplesoft-classic",
+  "requestedUrl": "https://cs.cc.unc.edu/psc/campus/EMPLOYEE/SA/c/NC_HPX_CUSTOM_SS.NC_HPX_SS_GPA_CALC.GBL",
+  "finalUrl": "https://cs.cc.unc.edu/psc/campus/EMPLOYEE/SA/c/NC_HPX_CUSTOM_SS.NC_HPX_SS_GPA_CALC.GBL",
+  "httpStatus": 200,
+  "documentTitle": "GPA Calculator",
+  "htmlId": null,
+  "bytes": 28916,
+  "scripts": [
+    "/cs/campus/cache/c861/PT_COMMON_MIN_1.js",
+    "/cs/campus/cache/c861/PT_AJAX_NET_MIN_1.js",
+    "/cs/campus/cache/c861/PT_SAVEWARNINGSCRIPT_MIN_1.js",
+    "/cs/campus/cache/c861/PT_PAGESCRIPT_win0_MIN_1.js",
+    "/cs/campus/cache/c861/PT_EDITSCRIPT_win0_MIN_1.js",
+    "/cs/campus/cache/c861/PT_RC_JS_MIN_1.js",
+    "/cs/campus/cache/c861/PT_POPUPSCRIPT_win0_MIN_1.js",
+    "/cs/campus/cache/c861/PT_GRIDSCRIPT_win0_MIN_1.js"
+  ],
+  "css": [
+    "/cs/campus/cache/c861/PSSTYLEREQ_1.css",
+    "/cs/campus/cache/c861/PSSTYLEDEF_TANGERINE_1.css",
+    "/cs/campus/cache/c861/NC_BRAND_CLASSIC_TEMPLATE_861_4_NC_THEME_FLUID_861_4.css"
+  ],
+  "hcxBundle": null,
+  "vendorBundle": null,
+  "hasHighpointBootstrap": false,
+  "highpoint": null,
+  "textSample": "GPA Calculator &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; GPA Calculator Target GPA Calculator Other GPA Calculator Empl ID: 730753916 Academic Career: UGRD Cumulative GPA: 3.535 Total Grade Points: 220.950 Total Taken Toward GPA: 62.500 Current Semester GPA: &nbsp; &nbsp; Description * Official Grade * Total Credits &nbsp; &nbsp; GPA Calcula",
+  "markers": {
+    "reactApp": false,
+    "peoplesoftClassic": true,
+    "materialUi": false,
+    "iframeShell": true
+  }
+}

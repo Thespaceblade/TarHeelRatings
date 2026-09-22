@@ -1,0 +1,79 @@
+{
+  "slug": "test-scores",
+  "dumpKind": "live-dom",
+  "href": "https://cs.cc.unc.edu/psc/campus/EMPLOYEE/SA/s/WEBLIB_HCX_RE.H_TEST_SCORES.FieldFormula.IScript_Main",
+  "title": "Test Scores",
+  "htmlId": null,
+  "hasHighpoint": true,
+  "highpointKeys": [
+    "test_ids",
+    "showGradeColor",
+    "placementMessages",
+    "student_id",
+    "student_name",
+    "institution",
+    "institution_descr",
+    "acad_career",
+    "acad_career_descr",
+    "term",
+    "term_descr",
+    "aid_year",
+    "branding",
+    "about",
+    "appTitle",
+    "isStaff",
+    "student_avatar_initials",
+    "showFeedback",
+    "displayErrorMessages",
+    "isUsingLocal",
+    "institutions",
+    "urls"
+  ],
+  "appTitle": "Test Scores",
+  "term_descr": "2026 Fall",
+  "hcxPageBundle": "https://cs.cc.unc.edu/cs/campus/cache/c861/H_CX_TEST_SCORES_JS_MIN_451201.js",
+  "vendorBundle": "https://cs.cc.unc.edu/cs/campus/cache/c861/H_CX_VENDOR_JS_MIN_451201.js",
+  "scripts": [
+    "https://cs.cc.unc.edu/cs/campus/cache/c861/H_CX_VENDOR_JS_MIN_451201.js",
+    "https://cs.cc.unc.edu/cs/campus/cache/c861/H_CX_TEST_SCORES_JS_MIN_451201.js",
+    "https://cs.cc.unc.edu/cs/campus/cache/c861/PT_COMMON_MIN_1.js",
+    "https://cs.cc.unc.edu/cs/campus/cache/c861/PT_SAVEWARNINGSCRIPT_MIN_1.js",
+    "https://cs.cc.unc.edu/cs/campus/cache/c861/H_SET_TIMEOUT_MIN_451201.js",
+    "https://cs.cc.unc.edu/psc/campus/EMPLOYEE/SA/s/WEBLIB_HCX_RE.H_TEST_SCORES.FieldFormula.IScript_Main"
+  ],
+  "reactComponentNames": [
+    "le",
+    "l",
+    "_",
+    "v",
+    "en",
+    "Wt",
+    "div",
+    "i"
+  ],
+  "grids": [
+    {
+      "role": "navigation",
+      "ariaLabel": "Breadcrumb",
+      "rows": 0
+    },
+    {
+      "role": null,
+      "ariaLabel": "Preferences Menu",
+      "rows": 0
+    }
+  ],
+  "enrollmentFiber": null,
+  "headings": [
+    "Test Scores",
+    "AP - Advanced Placement",
+    "SAT I - SAT"
+  ],
+  "buttons": [
+    "Preferences Menu",
+    "AP - Advanced Placement",
+    "SAT I - SAT"
+  ],
+  "textSample": "Current page Test Scores AP - Advanced Placement SAT I - SAT",
+  "httpHint": "ok"
+}

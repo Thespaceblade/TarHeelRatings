@@ -1,0 +1,78 @@
+ConnectCarolina CX Architecture Dump
+=====================================
+Captured: 2026-07-18T15:54:59.037Z (remaining HCX: 2026-07-18T15:59:09.337Z)
+
+LAYOUT
+------
+architecture/cx/
+  nav-tree.json       Full CX nav (59 pages)
+  crawl-queue.json    Flattened crawl list
+  fetch-crawl.json    Authenticated HTML fetch of all nav pages
+  pages/*.json        Per-page fetch dumps (59)
+  index.json          Catalog
+  live/               Live React DOM dumps for all HCX IScript pages
+    _full-dump.json   Combined live dump
+    index.json        Live dump catalog
+    *.json            Per-page live dumps (26)
+
+FETCH CRAWL
+-----------
+58/59 OK (view-financial-aid = 403)
+26 pages with window.highpoint bootstrap in initial HTML
+
+LIVE DOM DUMPS (26 HCX pages)
+---------------
+- shopping-cart: Shopping Cart | H_CX_SHOPPING_CART_JS_MIN_451201.js
+- class-search: Class Search | H_CX_CLASS_SEARCH_JS_MIN_451201.js
+- browse-classes: Browse Classes | H_CX_BROWSE_CLASSES_JS_MIN_451201.js
+- course-catalog: Course Catalog | H_CX_COURSE_CATALOG_JS_MIN_451201.js
+- schedule: Schedule | H_CX_SCHEDULE_JS_MIN_451201.js
+- edit-enrollment: Edit Enrollment | H_CX_EDIT_ENROLLMENT_JS_MIN_451201.js
+- drop-classes: Drop Classes | H_CX_DROP_CLASSES_JS_MIN_451201.js
+- swap-classes: Swap Classes | H_CX_SWAP_CLASSES_JS_MIN_451201.js
+- view-wait-list: View Wait List | H_CX_WAITLIST_JS_MIN_451201.js
+- grades: Grades | H_CX_GRADES_JS_MIN_451201.js
+- dashboard: Dashboard | H_CX_DASHBOARD_JS_MIN_451671.js
+- holds-indicators: Holds & Indicators | H_CX_HOLDS_JS_MIN_451201.js
+- programs: Major, Minor, & Degrees | H_CX_PROGRAMS_JS_MIN_451201.js
+- tar-heel-tracker: Tar Heel Tracker | H_CX_DEGREE_PROGRESS_JS_MIN_451201.js
+- enrollment-dates: Enrollment Dates | H_CX_ENROLLMENT_DATES_JS_MIN_451201.js
+- test-scores: Test Scores | H_CX_TEST_SCORES_JS_MIN_451201.js
+- what-if: What-If | H_CX_WHAT_IF_JS_MIN_451201.js
+- course-list: Course List | H_CX_COURSE_LIST_JS_MIN_451201.js
+- student-milestones: Student Milestones | H_CX_STUDENT_MILESTONES_JS_MIN_451201.js
+- unofficial-transcript: View Unofficial Transcript | H_CX_VIEW_TRANSCRIPT_JS_MIN_451201.js
+- transfer-test-credit: Transfer/Test Credit | H_CX_TRANSFER_CREDIT_JS_MIN_451201.js
+- advisor-information: Advisor Information | H_CX_ADVISORS_JS_MIN_451201.js
+- honors-and-awards: Honors and Awards | H_CX_HONORS_AND_AWARDS_JS_MIN_451201.js
+- what-i-owe: What I Owe | H_CX_WHAT_I_OWE_JS_MIN_451201.js
+- account-activity: Account Activity | H_CX_ACCOUNT_ACTIVITY_JS_MIN_451201.js
+- view-financial-aid: ? | no-document
+
+EXTENSION HOOKS (Shopping Cart)
+-------------------------------
+- Content frame: cs.cc.unc.edu (not just shell)
+- htmlId: hcx-shopping-cart
+- Grid: [aria-label="Enrollment_Classes"] (treegrid)
+- React: ShoppingCartAppWrapper + classInfoData on fiber
+- Prefer fiber/classInfoData / window.highpoint.shopping_cart over DOM text
+
+NOTES
+-----
+- view-financial-aid: HTTP 403 / no-document (both fetch + live)
+- Classic PeopleSoft / UNC new-window pages have fetch dumps only (no React CX bundle)
+
+INSTRUCTOR SURFACES (for TarHeelRatings)
+----------------------------------------
+See instructor-surfaces.json — shopping cart is only one of several.
+
+P0:
+  shopping-cart  Enrollment_Classes gridcell[4]  (ext nth-child(6) is WRONG → units)
+  schedule       Class Schedule gridcell[1]
+  class-search   CX results still need a post-Search dump (classic td[_INSTRUCTOR] stale)
+
+P1:
+  drop-classes   Classes gridcell[5]
+  browse-classes results after search
+
+P2/P3: swap (no instr col), wait-list, grades

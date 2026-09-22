@@ -1,0 +1,38 @@
+{
+  "slug": "request-deferment",
+  "titleNav": "Request Deferment",
+  "section": "Student Accounts",
+  "kind": "peoplesoft-classic",
+  "requestedUrl": "https://cs.cc.unc.edu/psc/campus/EMPLOYEE/SA/c/SA_LEARNER_SERVICES.NC_SSF_SS_DEFERRAL.GBL?1=1",
+  "finalUrl": "https://cs.cc.unc.edu/psc/campus/EMPLOYEE/SA/c/SA_LEARNER_SERVICES.NC_SSF_SS_DEFERRAL.GBL?1=1",
+  "httpStatus": 200,
+  "documentTitle": "Self-sevice deferment.",
+  "htmlId": null,
+  "bytes": 27142,
+  "scripts": [
+    "/cs/campus/cache/c861/PT_COMMON_MIN_1.js",
+    "/cs/campus/cache/c861/PT_AJAX_NET_MIN_1.js",
+    "/cs/campus/cache/c861/PT_SAVEWARNINGSCRIPT_MIN_1.js",
+    "/cs/campus/cache/c861/PT_PAGESCRIPT_win0_MIN_1.js",
+    "/cs/campus/cache/c861/PT_EDITSCRIPT_win0_MIN_1.js",
+    "/cs/campus/cache/c861/PT_RC_JS_MIN_1.js",
+    "/cs/campus/cache/c861/PT_POPUPSCRIPT_win0_MIN_1.js",
+    "/cs/campus/cache/c861/PT_GRIDSCRIPT_win0_MIN_1.js"
+  ],
+  "css": [
+    "/cs/campus/cache/c861/PSSTYLEREQ_1.css",
+    "/cs/campus/cache/c861/SSS_STYLESHEET_1.css",
+    "/cs/campus/cache/c861/NC_BRAND_CLASSIC_TEMPLATE_861_4_NC_THEME_FLUID_861_4.css"
+  ],
+  "hcxBundle": null,
+  "vendorBundle": null,
+  "hasHighpointBootstrap": false,
+  "highpoint": null,
+  "textSample": "Self-sevice deferment. &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; Account Inquiry My Academics Student Center go to ... * Go To Jason Charwin Select Deferral Options SF Payment Flag 8 You have no Charges eligible for Deferment at this time. Deferred Go to top t &nbsp; Help test &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; Request Deferment &nbsp",
+  "markers": {
+    "reactApp": false,
+    "peoplesoftClassic": true,
+    "materialUi": false,
+    "iframeShell": true
+  }
+}

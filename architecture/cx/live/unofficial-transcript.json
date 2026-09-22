@@ -1,0 +1,169 @@
+{
+  "slug": "unofficial-transcript",
+  "dumpKind": "live-dom",
+  "href": "https://cs.cc.unc.edu/psc/campus/EMPLOYEE/SA/s/WEBLIB_HCX_RE.H_VW_UNOFF_TRANSCR.FieldFormula.IScript_Main",
+  "title": "View Unofficial Transcript",
+  "htmlId": null,
+  "hasHighpoint": true,
+  "highpointKeys": [
+    "transcript_types",
+    "institutions",
+    "showGradeColor",
+    "student_id",
+    "student_name",
+    "institution",
+    "institution_descr",
+    "acad_career",
+    "acad_career_descr",
+    "term",
+    "term_descr",
+    "aid_year",
+    "branding",
+    "about",
+    "appTitle",
+    "isStaff",
+    "messages",
+    "student_avatar_initials",
+    "showFeedback",
+    "displayErrorMessages",
+    "isUsingLocal",
+    "urls"
+  ],
+  "appTitle": "View Unofficial Transcript",
+  "term_descr": "2026 Fall",
+  "hcxPageBundle": "https://cs.cc.unc.edu/cs/campus/cache/c861/H_CX_VIEW_TRANSCRIPT_JS_MIN_451201.js",
+  "vendorBundle": "https://cs.cc.unc.edu/cs/campus/cache/c861/H_CX_VENDOR_JS_MIN_451201.js",
+  "scripts": [
+    "https://cs.cc.unc.edu/cs/campus/cache/c861/H_CX_VENDOR_JS_MIN_451201.js",
+    "https://cs.cc.unc.edu/cs/campus/cache/c861/H_CX_VIEW_TRANSCRIPT_JS_MIN_451201.js",
+    "https://cs.cc.unc.edu/cs/campus/cache/c861/PT_COMMON_MIN_1.js",
+    "https://cs.cc.unc.edu/cs/campus/cache/c861/PT_SAVEWARNINGSCRIPT_MIN_1.js",
+    "https://cs.cc.unc.edu/cs/campus/cache/c861/H_SET_TIMEOUT_MIN_451201.js",
+    "https://cs.cc.unc.edu/psc/campus/EMPLOYEE/SA/s/WEBLIB_HCX_RE.H_VW_UNOFF_TRANSCR.FieldFormula.IScript_Main"
+  ],
+  "reactComponentNames": [
+    "n",
+    "gn",
+    "l",
+    "zt",
+    "v",
+    "en",
+    "Wt",
+    "div",
+    "i"
+  ],
+  "grids": [
+    {
+      "role": "navigation",
+      "ariaLabel": "Breadcrumb",
+      "rows": 0
+    },
+    {
+      "role": null,
+      "ariaLabel": "Preferences Menu",
+      "rows": 0
+    },
+    {
+      "role": "treegrid",
+      "ariaLabel": "2024 Fall Enrollments",
+      "rows": 8
+    },
+    {
+      "role": "treegrid",
+      "ariaLabel": "2024 Fall totals",
+      "rows": 4
+    },
+    {
+      "role": "treegrid",
+      "ariaLabel": "2025 Spring Enrollments",
+      "rows": 7
+    },
+    {
+      "role": "treegrid",
+      "ariaLabel": "2025 Spring totals",
+      "rows": 4
+    },
+    {
+      "role": "treegrid",
+      "ariaLabel": "2025 Fall Enrollments",
+      "rows": 6
+    },
+    {
+      "role": "treegrid",
+      "ariaLabel": "2025 Fall totals",
+      "rows": 4
+    },
+    {
+      "role": "treegrid",
+      "ariaLabel": "2026 Spring Enrollments",
+      "rows": 7
+    },
+    {
+      "role": "treegrid",
+      "ariaLabel": "2026 Spring totals",
+      "rows": 4
+    },
+    {
+      "role": "treegrid",
+      "ariaLabel": "2026 Fall Enrollments",
+      "rows": 7
+    },
+    {
+      "role": "treegrid",
+      "ariaLabel": "AS Bachelor of Arts Transfer Totals",
+      "rows": 2
+    },
+    {
+      "role": "treegrid",
+      "ariaLabel": "AS Bachelor of Arts Transfer Totals",
+      "rows": 2
+    },
+    {
+      "role": "treegrid",
+      "ariaLabel": "AS Bachelor Transfer Totals",
+      "rows": 2
+    },
+    {
+      "role": "treegrid",
+      "ariaLabel": "2024 Fall Test Credits",
+      "rows": 14
+    },
+    {
+      "role": "treegrid",
+      "ariaLabel": "AS Bachelor Transfer Totals",
+      "rows": 2
+    },
+    {
+      "role": "treegrid",
+      "ariaLabel": "Programs",
+      "rows": 8
+    }
+  ],
+  "enrollmentFiber": null,
+  "headings": [
+    "View Unofficial Transcript",
+    "Milestones",
+    "Enrollments",
+    "Test Scores",
+    "Degrees",
+    "Transfer Credit",
+    "Test Credit",
+    "Programs",
+    "Other Credit"
+  ],
+  "buttons": [
+    "Preferences Menu",
+    "View PDF",
+    "Expand All",
+    "Milestones",
+    "Enrollments",
+    "Test Scores",
+    "Degrees",
+    "Transfer Credit",
+    "Test Credit",
+    "Programs",
+    "Other Credit"
+  ],
+  "textSample": "Current page View Unofficial Transcript Transcript Type Careers View PDF TRANSFER TOTALS Cumulative GPA: 0.000 Attempted: 41.000 Earned: 41.000 GPA Units: 0.000 Points: 0.000 COMBINED TOTALS Cumulative GPA: 3.535 Attempted: 105.500 Earned: 105.500 GPA Units: 62.500 Points: 220.950 Expand All Milestones Enrollments Test Scores Degrees Transfer Credit Test Credit Programs Other Credit Finished Loading",
+  "httpHint": "ok"
+}

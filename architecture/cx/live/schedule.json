@@ -1,0 +1,148 @@
+{
+  "slug": "schedule",
+  "dumpKind": "live-dom",
+  "href": "https://cs.cc.unc.edu/psc/campus/EMPLOYEE/SA/s/WEBLIB_HCX_EN.H_SCHEDULE.FieldFormula.IScript_Main",
+  "title": "Schedule",
+  "htmlId": null,
+  "hasHighpoint": true,
+  "highpointKeys": [
+    "default_view",
+    "list_view_label",
+    "no_days_label",
+    "calendarItems",
+    "startTime",
+    "endTime",
+    "from",
+    "thru",
+    "isGuest",
+    "showViewDeadlines",
+    "has_friends",
+    "social_settings",
+    "utc_offset",
+    "institution",
+    "institution_descr",
+    "acad_career",
+    "acad_career_descr",
+    "term",
+    "term_descr",
+    "aid_year",
+    "branding",
+    "about",
+    "appTitle",
+    "isStaff",
+    "messages",
+    "showFeedback",
+    "displayErrorMessages",
+    "isUsingLocal",
+    "institutions",
+    "urls"
+  ],
+  "appTitle": "Schedule",
+  "term_descr": "2026 Fall",
+  "hcxPageBundle": "https://cs.cc.unc.edu/cs/campus/cache/c861/H_CX_SCHEDULE_JS_MIN_451201.js",
+  "vendorBundle": "https://cs.cc.unc.edu/cs/campus/cache/c861/H_CX_VENDOR_JS_MIN_451201.js",
+  "scripts": [
+    "https://cs.cc.unc.edu/cs/campus/cache/c861/H_CX_VENDOR_JS_MIN_451201.js",
+    "https://cs.cc.unc.edu/cs/campus/cache/c861/H_CX_SCHEDULE_JS_MIN_451201.js",
+    "https://cs.cc.unc.edu/cs/campus/cache/c861/PT_COMMON_MIN_1.js",
+    "https://cs.cc.unc.edu/cs/campus/cache/c861/PT_SAVEWARNINGSCRIPT_MIN_1.js",
+    "https://cs.cc.unc.edu/cs/campus/cache/c861/H_SET_TIMEOUT_MIN_451201.js"
+  ],
+  "reactComponentNames": [
+    "of",
+    "t",
+    "Ym",
+    "v",
+    "en",
+    "Wt",
+    "div",
+    "i"
+  ],
+  "grids": [
+    {
+      "role": "navigation",
+      "ariaLabel": "Breadcrumb",
+      "rows": 0
+    },
+    {
+      "role": "tab",
+      "ariaLabel": "List View",
+      "rows": 0
+    },
+    {
+      "role": "tab",
+      "ariaLabel": "Calendar View",
+      "rows": 0
+    },
+    {
+      "role": null,
+      "ariaLabel": "Preferences Menu",
+      "rows": 0
+    },
+    {
+      "role": "tablist",
+      "ariaLabel": "schedule tabs",
+      "rows": 0
+    },
+    {
+      "role": "treegrid",
+      "ariaLabel": "Class Schedule",
+      "rows": 7
+    },
+    {
+      "role": null,
+      "ariaLabel": "Not Waitlisted",
+      "rows": 0
+    },
+    {
+      "role": null,
+      "ariaLabel": "Not Waitlisted",
+      "rows": 0
+    },
+    {
+      "role": null,
+      "ariaLabel": "Not Waitlisted",
+      "rows": 0
+    },
+    {
+      "role": null,
+      "ariaLabel": "Not Waitlisted",
+      "rows": 0
+    },
+    {
+      "role": null,
+      "ariaLabel": "Not Waitlisted",
+      "rows": 0
+    },
+    {
+      "role": null,
+      "ariaLabel": "Not Waitlisted",
+      "rows": 0
+    }
+  ],
+  "enrollmentFiber": null,
+  "headings": [
+    "Schedule",
+    "STOR 565",
+    "STOR 415",
+    "STOR 445",
+    "DATA 493",
+    "DATA 520",
+    "DATA 521"
+  ],
+  "buttons": [
+    "Download (.ics)",
+    "List View",
+    "Calendar View",
+    "Preferences Menu",
+    "Print Schedule",
+    "Class Schedule",
+    "Open menu",
+    "Open menu",
+    "Open menu",
+    "Open menu",
+    "Open menu",
+    "Open menu"
+  ],
+  "textSample": "Current page Schedule Download (.ics) Term * Print Schedule Class Schedule CLASS DESCRIPTION INSTRUCTOR DAYS START END DATES ROOM WAIT LIST POSITION UNITS ACTIONS STOR 565 001-LEC (7926) STOR 565, LEC section 001, class number 7926 MACHINE LEARNING Fan Yao MoWeFr 1:25 pm 2:15 pm 08/17 - 12/11 Gardner Hall-Rm 0105 - 3 Open menu STOR 415 002-LEC (941"
+}

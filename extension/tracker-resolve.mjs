@@ -1,0 +1,586 @@
+/* ── Shared Tar Heel Tracker → Class Search resolver ──
+ *
+ * Source of truth for turning an unmet requirement into a Class Search action,
+ * shared by scripts/test-tracker-pipeline.mjs and extension/reskin.js (dynamic import).
+ *
+ * PURE: no chrome APIs, no DOM, no fetch. Callers pass in the loaded program index
+ * and requirement lookup so this module stays environment-agnostic.
+ *
+ * Program matching (matchTrackerPrograms / enrichRequirements) is duplicated in
+ * extension/rmp.js because the MV3 service worker is a classic script and cannot
+ * import ES modules. Keep the two implementations in sync.
+ */
+
+import {
+    classifyRequirement,
+    extractExplicitSubjectCodes,
+    normalizeText,
+    stripRequirementPrefix,
+} from './tracker-classify.mjs';
+
+const PROGRAM_MATCH_STOP_WORDS = new Set([
+    'a', 'an', 'and', 'at', 'by', 'for', 'from', 'in', 'of', 'on', 'or', 'the', 'to', 'with',
+    'course', 'courses', 'requirement', 'requirements', 'major', 'minor', 'program', 'check',
+]);
+
+const DEGREE_TOKENS = new Set(['bs', 'ba', 'bfa', 'bsph', 'baed', 'bmus', 'ab', 'bsba', 'bsn', 'bsbme']);
+
+const GROUP_MATCH_THRESHOLD = 72;
+const LOOKUP_MATCH_THRESHOLD = 60;
+
+/* ── Text helpers ── */
+
+function normalizeProgramMatchText(text) {
+    return normalizeText(text)
+        .toLowerCase()
+        .replace(/[–—-]/g, ' ')
+        .replace(/[^\w\s]/g, ' ')
+        .replace(/\bb\s*s\b/g, 'bs')
+        .replace(/\bb\s*a\b/g, 'ba')
+        .replace(/\bb\s*f\s*a\b/g, 'bfa')
+        .replace(/\bb\s*s\s*p\s*h\b/g, 'bsph')
+        .replace(/\bb\s*a\s*e\s*d\b/g, 'baed')
+        .replace(/\bb\s*m\s*u\s*s\b/g, 'bmus')
+        .replace(/\s+/g, ' ')
+        .trim();
+}
+
+function tokenizeProgramMatchText(text) {
+    return normalizeProgramMatchText(text)
+        .split(' ')
+        .map((token) => token.trim())
+        .filter((token) => token && token.length > 1 && !PROGRAM_MATCH_STOP_WORDS.has(token));
+}
+
+function dedupeStrings(values) {
+    return [...new Set((Array.isArray(values) ? values : [])
+        .map((value) => String(value || '').trim())
+        .filter(Boolean))];
+}
+
+function extractSubjectFromCourseCode(code) {
+    const match = String(code || '').trim().match(/^([A-Z]{2,5})\s+\d/i);
+    return match ? match[1].toUpperCase() : '';
+}
+
+/* Program label stem: normalized tokens with trailing degree designators removed. */
+function programStem(label) {
+    return tokenizeProgramMatchText(label)
+        .filter((token) => !DEGREE_TOKENS.has(token))
+        .join(' ')
+        .trim();
+}
+
+/* ── Program matching (mirror of extension/rmp.js) ── */
+
+function getProgramKindsForMatching(kind) {
+    const normalized = String(kind || '').toLowerCase();
+    if (!normalized) return [];
+    if (normalized === 'majors') return ['major'];
+    if (normalized === 'minors') return ['minor'];
+    if (normalized === 'additional') {
+        return ['track', 'concentration', 'certificate', 'program', 'major', 'minor'];
+    }
+    return [normalized];
+}
+
+function scoreProgramMatch(label, program) {
+    const normalizedLabel = normalizeProgramMatchText(label);
+    const aliases = (Array.isArray(program?.normalizedAliases) && program.normalizedAliases.length
+        ? program.normalizedAliases
+        : [program?.title, program?.pageTitle])
+        .map(normalizeProgramMatchText)
+        .filter(Boolean);
+
+    if (!normalizedLabel || !aliases.length) return 0;
+    if (aliases.includes(normalizedLabel)) return 100;
+    if (aliases.some((alias) => alias.includes(normalizedLabel) || normalizedLabel.includes(alias))) return 88;
+
+    const labelTokens = tokenizeProgramMatchText(normalizedLabel);
+    if (!labelTokens.length) return 0;
+
+    let best = 0;
+    for (const alias of aliases) {
+        const aliasTokens = tokenizeProgramMatchText(alias);
+        if (!aliasTokens.length) continue;
+        const overlap = labelTokens.filter((token) => aliasTokens.includes(token)).length;
+        if (!overlap) continue;
+        best = Math.max(best, Math.round((overlap / Math.max(labelTokens.length, aliasTokens.length)) * 78));
+    }
+    return best;
+}
+
+/*
+ * Match each tracker program declaration to a catalog program slug.
+ * "Additional:" declarations prefer an already-matched major/minor sharing the
+ * same label stem, so e.g. "Additional: Statistics and Analytics" binds to an
+ * active Statistics major rather than a same-named minor.
+ */
+export function matchTrackerPrograms(activePrograms, programIndex) {
+    const candidates = Object.values(programIndex?.programs || {});
+    const programs = Array.isArray(activePrograms) ? activePrograms : [];
+
+    const matched = programs.map((trackerProgram) => {
+        const candidateKinds = getProgramKindsForMatching(trackerProgram.kind);
+        const scoped = candidates.filter((candidate) => candidateKinds.includes(candidate.kind));
+        let best = null;
+        let bestScore = 0;
+        let second = 0;
+
+        scoped.forEach((candidate) => {
+            const score = scoreProgramMatch(trackerProgram.label, candidate);
+            if (score > bestScore) {
+                second = bestScore;
+                bestScore = score;
+                best = candidate;
+            } else if (score > second) {
+                second = score;
+            }
+        });
+
+        const confident = !!best && bestScore >= 72 && (bestScore >= 96 || (bestScore - second) >= 8);
+        return {
+            ...trackerProgram,
+            matched: confident,
+            programSlug: confident ? best.slug : '',
+            programTitle: confident ? best.title : '',
+            programKind: confident ? best.kind : '',
+            matchScore: confident ? bestScore : 0,
+        };
+    });
+
+    // Rebind "additional" declarations onto an already-matched non-additional plan
+    // with the same label stem (prevents Additional → wrong minor when the major exists).
+    matched.forEach((program) => {
+        if (String(program.kind).toLowerCase() !== 'additional') return;
+        const stem = programStem(program.label);
+        if (!stem) return;
+
+        const twin = matched.find((other) =>
+            other !== program &&
+            other.matched &&
+            String(other.kind).toLowerCase() !== 'additional' &&
+            programStem(other.label) === stem
+        );
+        if (!twin) return;
+        if (program.matched && program.programSlug === twin.programSlug) return;
+
+        program.matched = true;
+        program.programSlug = twin.programSlug;
+        program.programTitle = twin.programTitle;
+        program.programKind = twin.programKind;
+        program.matchScore = twin.matchScore;
+        program.reboundFrom = 'additional-twin';
+    });
+
+    return matched;
+}
+
+export function enrichRequirements(requirements, matchedPrograms) {
+    const programs = Array.isArray(matchedPrograms) ? matchedPrograms : [];
+    return (Array.isArray(requirements) ? requirements : []).map((requirement) => {
+        if (!requirement?.programLabel) {
+            return { ...requirement, programSlug: '' };
+        }
+        const match = programs.find((program) =>
+            program.label === requirement.programLabel &&
+            (!requirement.programKind || program.kind === requirement.programKind)
+        ) || programs.find((program) => program.label === requirement.programLabel);
+        return {
+            ...requirement,
+            programSlug: match?.matched ? match.programSlug : '',
+            programMatchedTitle: match?.matched ? match.programTitle : '',
+            programMatchScore: match?.matchScore || 0,
+        };
+    });
+}
+
+/* ── Program group / lookup scoring ── */
+
+function getRequirementProgramContext(requirement, activePrograms) {
+    const programs = Array.isArray(activePrograms) ? activePrograms : [];
+    const found = programs.find((program) =>
+        program.label === requirement?.programLabel &&
+        program.kind === requirement?.programKind
+    ) || programs.find((program) => program.label === requirement?.programLabel);
+
+    if (found) {
+        return {
+            matched: !!found.matched || !!requirement?.programSlug,
+            programSlug: found.programSlug || requirement?.programSlug || '',
+            programTitle: found.programTitle || found.label,
+            kind: found.kind,
+            label: found.label,
+            order: found.order ?? 0,
+        };
+    }
+
+    if (requirement?.programSlug) {
+        return {
+            matched: true,
+            programSlug: requirement.programSlug,
+            programTitle: requirement.programMatchedTitle || requirement.programLabel,
+            kind: requirement.programKind || '',
+            label: requirement.programLabel || '',
+            order: 0,
+        };
+    }
+
+    return null;
+}
+
+function buildRequirementSearchVariants(requirement) {
+    const title = normalizeText(requirement?.title || '');
+    const strippedTitle = stripRequirementPrefix(title) || title;
+    const sectionLabel = stripRequirementPrefix(requirement?.sectionLabel || '');
+    return dedupeStrings([
+        title,
+        strippedTitle,
+        sectionLabel,
+        sectionLabel && strippedTitle ? `${sectionLabel}: ${strippedTitle}` : '',
+    ]).filter((value) => !/^(Major Rules|Minor Courses|Major Courses|Minor Rules|Core Courses|Electives):?$/i.test(value));
+}
+
+function scoreTextVariants(searchVariants, targetVariants) {
+    let best = 0;
+
+    for (const searchVariant of searchVariants) {
+        const normalizedSearch = normalizeProgramMatchText(searchVariant);
+        if (!normalizedSearch) continue;
+        const searchTokens = tokenizeProgramMatchText(normalizedSearch);
+
+        for (const targetVariant of targetVariants) {
+            const normalizedTarget = normalizeProgramMatchText(targetVariant);
+            if (!normalizedTarget) continue;
+
+            if (normalizedSearch === normalizedTarget) return 100;
+            if (normalizedSearch.includes(normalizedTarget) || normalizedTarget.includes(normalizedSearch)) {
+                best = Math.max(best, 90);
+                continue;
+            }
+
+            const targetTokens = tokenizeProgramMatchText(normalizedTarget);
+            if (!searchTokens.length || !targetTokens.length) continue;
+
+            const overlap = searchTokens.filter((token) => targetTokens.includes(token));
+            if (!overlap.length) continue;
+
+            const smaller = searchTokens.length <= targetTokens.length ? searchTokens : targetTokens;
+            const larger = searchTokens.length <= targetTokens.length ? targetTokens : searchTokens;
+            const subset = smaller.every((token) => larger.includes(token));
+            if (subset && smaller.length >= 2) {
+                best = Math.max(best, 86);
+                continue;
+            }
+
+            if (overlap.length === 1 && Math.min(searchTokens.length, targetTokens.length) > 1) continue;
+            best = Math.max(best, Math.round((overlap.length / Math.max(searchTokens.length, targetTokens.length)) * 78));
+        }
+    }
+
+    return best;
+}
+
+function findProgramGroupMatches(program, requirement) {
+    const groups = Array.isArray(program?.groups) ? program.groups : [];
+    const searchVariants = buildRequirementSearchVariants(requirement);
+    if (!groups.length || !searchVariants.length) return [];
+
+    const scored = groups
+        .map((group) => {
+            const groupVariants = dedupeStrings([
+                group.title,
+                group.header,
+                group.header && group.title ? `${group.header}: ${group.title}` : '',
+            ]);
+            return { group, score: scoreTextVariants(searchVariants, groupVariants) };
+        })
+        .filter(({ group, score }) => score >= GROUP_MATCH_THRESHOLD && Array.isArray(group?.courses) && group.courses.length > 0)
+        .sort((a, b) => b.score - a.score);
+
+    if (!scored.length) return [];
+    const bestScore = scored[0].score;
+    return scored.filter(({ score }) => score >= Math.max(GROUP_MATCH_THRESHOLD, bestScore - 6));
+}
+
+function inferSubjectCodesFromProgram(program) {
+    const groups = Array.isArray(program?.groups) ? program.groups : [];
+    if (!groups.length) return [];
+
+    const counts = new Map();
+    groups.forEach((group) => {
+        (Array.isArray(group?.courses) ? group.courses : []).forEach((course) => {
+            const subject = extractSubjectFromCourseCode(course);
+            if (!subject) return;
+            counts.set(subject, (counts.get(subject) || 0) + 1);
+        });
+    });
+
+    const ranked = [...counts.entries()]
+        .map(([subject, count]) => ({ subject, count }))
+        .sort((a, b) => b.count - a.count);
+    if (!ranked.length) return [];
+
+    const topCount = ranked[0].count;
+    return ranked
+        .filter(({ count }) => count >= Math.max(3, Math.ceil(topCount * 0.45)))
+        .map(({ subject }) => subject)
+        .slice(0, 3);
+}
+
+function normalizeLookupTitle(text) {
+    return normalizeProgramMatchText(stripRequirementPrefix(text));
+}
+
+function scoreLookupEntry(title, entry) {
+    return scoreTextVariants([title], dedupeStrings([entry?.title, entry?.normalizedTitle]));
+}
+
+function findLookupMatch(title, lookupEntries) {
+    const entries = Array.isArray(lookupEntries) ? lookupEntries : [];
+    let best = null;
+    let bestScore = 0;
+    entries.forEach((entry) => {
+        const score = scoreLookupEntry(title, entry);
+        if (score > bestScore) {
+            bestScore = score;
+            best = entry;
+        }
+    });
+    if (!best || bestScore < LOOKUP_MATCH_THRESHOLD || !Array.isArray(best.courses) || !best.courses.length) {
+        return null;
+    }
+    return { entry: best, score: bestScore };
+}
+
+/* ── Candidate courses (program-scoped preferred, global lookup fallback) ── */
+
+function resolveProgramScopedCourses(requirement, program, programIndex, activePrograms) {
+    const matches = findProgramGroupMatches(program, requirement);
+    if (!matches.length) return null;
+
+    const courses = dedupeStrings(matches.flatMap(({ group }) => group.courses)).slice(0, 24);
+    if (!courses.length) return null;
+
+    const sharedPrograms = [];
+    (Array.isArray(activePrograms) ? activePrograms : []).forEach((other) => {
+        if (!other?.matched || !other.programSlug || other.programSlug === program.slug) return;
+        const otherProgram = programIndex?.programs?.[other.programSlug];
+        if (!otherProgram) return;
+        const otherMatches = findProgramGroupMatches(otherProgram, requirement);
+        if (!otherMatches.length) return;
+        const otherCourses = dedupeStrings(otherMatches.flatMap(({ group }) => group.courses));
+        const overlap = courses.filter((course) => otherCourses.includes(course));
+        if (!overlap.length) return;
+        sharedPrograms.push({
+            title: other.programTitle || otherProgram.title || other.label,
+            overlapCount: overlap.length,
+        });
+    });
+
+    return {
+        courses,
+        source: 'program_catalog',
+        label: 'Possible Courses',
+        matchTitle: matches[0].group.title,
+        matchTitles: dedupeStrings(matches.map(({ group }) => group.title)),
+        score: matches[0].score,
+        programs: [{ slug: program.slug, title: program.title, kind: program.kind }],
+        sharedPrograms,
+    };
+}
+
+/* ── Action descriptors ── */
+
+function directSearchAction(kind, note, extra = {}) {
+    return { mode: 'direct-search', kind, note, ...extra };
+}
+
+function buttonActionsAction(kind, note, extra = {}) {
+    return { mode: 'button-actions', kind, note, ...extra };
+}
+
+function disabledAction(kind, note) {
+    return { mode: 'disabled', kind, note };
+}
+
+function resolveLevelRuleAction(classification, requirement, activePrograms, programIndex) {
+    const { rule } = classification;
+    let subjects = dedupeStrings(classification.subjects || []);
+
+    if (!subjects.length) {
+        const context = getRequirementProgramContext(requirement, activePrograms);
+        const program = context?.programSlug ? programIndex?.programs?.[context.programSlug] : null;
+        if (program) subjects = inferSubjectCodesFromProgram(program);
+    }
+    subjects = dedupeStrings(subjects);
+
+    if (!subjects.length) {
+        return disabledAction('level_rule', `This is a course-numbering rule (${rule.summary}). Pick a department in Class Search and narrow by course number.`);
+    }
+
+    // Never emit pseudo-codes like "STOR (500)" — those are not Class Search course chips
+    // and incorrectly mark the card as Sections-drillable.
+    if (subjects.length === 1) {
+        const subject = subjects[0];
+        return directSearchAction('level_rule', '', {
+            searchSpec: { type: 'subject_only', subject, summary: rule.summary },
+        });
+    }
+
+    return buttonActionsAction('level_rule', '', {
+        choiceConfig: {
+            label: 'Choose a Department Search',
+            sourceNote: 'Open the most relevant department and narrow further from there.',
+            options: subjects.map((subject) => ({
+                label: `${subject} ${rule.label}`,
+                searchMode: 'subject_only',
+                searchSubject: subject,
+                searchSummary: rule.summary,
+                searchTitle: `${subject} ${rule.label}`,
+            })),
+        },
+    });
+}
+
+function collectProgramCourses(program, limit = 24) {
+    const groups = Array.isArray(program?.groups) ? program.groups : [];
+    return dedupeStrings(groups.flatMap((group) => (Array.isArray(group?.courses) ? group.courses : []))).slice(0, limit);
+}
+
+function resolveProgramGroupFallback(program) {
+    const courses = collectProgramCourses(program, 24);
+    if (courses.length) {
+        return buttonActionsAction('program_catalog', 'No exact group match — showing courses from this program.', {
+            courses,
+            metadata: {
+                source: 'program_catalog_fallback',
+                label: 'Program Courses',
+                matchTitle: program.title || '',
+                score: 0,
+                programs: [{ slug: program.slug, title: program.title, kind: program.kind }],
+            },
+        });
+    }
+
+    const subjects = inferSubjectCodesFromProgram(program);
+    if (subjects.length === 1) {
+        return directSearchAction('program_group', `Open ${subjects[0]} in Class Search to browse this program.`, {
+            searchSpec: { type: 'subject_only', subject: subjects[0], summary: program.title || '' },
+        });
+    }
+    if (subjects.length > 1) {
+        return buttonActionsAction('program_group', 'No exact group match — choose a department to browse.', {
+            choiceConfig: {
+                label: 'Choose a Department Search',
+                sourceNote: 'Open the most relevant department and browse from there.',
+                options: subjects.map((subject) => ({
+                    label: subject,
+                    searchMode: 'subject_only',
+                    searchSubject: subject,
+                    searchSummary: program.title || '',
+                    searchTitle: subject,
+                })),
+            },
+        });
+    }
+
+    return disabledAction('program_group', 'No confident catalog group match — open the department in Class Search and browse.');
+}
+
+/*
+ * Resolve one requirement into a Class Search action descriptor.
+ * context = { activePrograms, programIndex, lookupEntries }
+ */
+export function resolveRequirementAction(requirement, context = {}) {
+    const activePrograms = Array.isArray(context.activePrograms) ? context.activePrograms : [];
+    const programIndex = context.programIndex || { programs: {} };
+    const lookupEntries = Array.isArray(context.lookupEntries) ? context.lookupEntries : [];
+
+    const classification = classifyRequirement(requirement);
+
+    switch (classification.kind) {
+        case 'ignore_noise':
+            return disabledAction('ignore_noise', 'Informational line — not a searchable requirement.');
+
+        case 'gen_ed': {
+            if (classification.optionConfig?.options?.length) {
+                return buttonActionsAction('gen_ed', '', {
+                    choiceConfig: classification.optionConfig,
+                });
+            }
+            const value = classification.genEdValues?.[0] || '';
+            return directSearchAction('gen_ed', '', {
+                searchSpec: { type: 'IDEA', attributeValue: value },
+                genEdValues: classification.genEdValues,
+            });
+        }
+
+        case 'constraint':
+            return disabledAction('constraint', 'Tracked automatically — this rule is checked from your record, not a Class Search.');
+
+        case 'course_code': {
+            const { subject, catalog } = classification.course;
+            return directSearchAction('course_code', '', {
+                searchSpec: { type: 'course', subject, catalog },
+                courses: [`${subject} ${catalog}`],
+            });
+        }
+
+        case 'or_choice':
+            return buttonActionsAction('or_choice', '', {
+                courses: classification.courses,
+                metadata: { label: 'Choose a Course', source: 'or_choice' },
+            });
+
+        case 'level_rule':
+            return resolveLevelRuleAction(classification, requirement, activePrograms, programIndex);
+
+        case 'program_group': {
+            const programContext = getRequirementProgramContext(requirement, activePrograms);
+            if (!programContext?.matched || !programContext.programSlug) {
+                return disabledAction('unmatched_program', `Catalog match unavailable for ${requirement.programLabel || 'this program'} yet.`);
+            }
+            const program = programIndex?.programs?.[programContext.programSlug];
+            if (!program) {
+                return disabledAction('unmatched_program', `Catalog data unavailable for ${programContext.programTitle || requirement.programLabel} yet.`);
+            }
+            const scoped = resolveProgramScopedCourses(requirement, program, programIndex, activePrograms);
+            if (scoped?.courses?.length) {
+                return buttonActionsAction('program_catalog', '', {
+                    courses: scoped.courses,
+                    metadata: scoped,
+                });
+            }
+            // Generic titles like "Minor Courses" often fail group match — fall back to
+            // the program course list / department browse instead of a dead disabled card.
+            return resolveProgramGroupFallback(program);
+        }
+
+        case 'lookup':
+        default: {
+            const match = findLookupMatch(classification.searchTitle || requirement?.title || '', lookupEntries);
+            if (match?.entry?.courses?.length) {
+                return buttonActionsAction('catalog', '', {
+                    courses: match.entry.courses.slice(0, 18),
+                    metadata: {
+                        source: 'catalog',
+                        label: 'Possible Courses',
+                        matchTitle: match.entry.title,
+                        score: match.score,
+                        programs: Array.isArray(match.entry.programs) ? match.entry.programs : [],
+                    },
+                });
+            }
+            return disabledAction('unresolved', 'No direct Class Search is available for this requirement yet.');
+        }
+    }
+}
+
+export {
+    getRequirementProgramContext,
+    findProgramGroupMatches,
+    scoreTextVariants,
+    programStem,
+    normalizeProgramMatchText,
+};

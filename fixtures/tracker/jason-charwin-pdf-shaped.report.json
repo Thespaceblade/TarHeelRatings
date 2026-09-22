@@ -1,0 +1,813 @@
+{
+  "generatedAt": "2026-08-09T23:42:39.158Z",
+  "input": "fixtures/tracker/jason-charwin-pdf-shaped.txt",
+  "chars": 1734,
+  "catalogYear": "2026-2027",
+  "trackerCatalogYear": "",
+  "programs": [
+    {
+      "kind": "major",
+      "label": "Data Science (BS)",
+      "order": 0,
+      "matched": true,
+      "programSlug": "data-science-major-bs",
+      "programTitle": "Data Science Major, B.S.",
+      "matchScore": 100
+    },
+    {
+      "kind": "major",
+      "label": "Statistics and Analytics (BS)",
+      "order": 1,
+      "matched": true,
+      "programSlug": "statistics-analytics-majors-bs",
+      "programTitle": "Statistics and Analytics, B.S.",
+      "matchScore": 100
+    },
+    {
+      "kind": "minor",
+      "label": "Religious Studies",
+      "order": 2,
+      "matched": true,
+      "programSlug": "religious-studies-minor",
+      "programTitle": "Religious Studies Minor",
+      "matchScore": 100
+    }
+  ],
+  "requirements": [
+    {
+      "title": "Creative Expression, Practice, and Production",
+      "status": "Not Satisfied",
+      "details": "",
+      "programKind": "",
+      "programLabel": "",
+      "sectionLabel": "Focus Capacities",
+      "programSlug": ""
+    },
+    {
+      "title": "Global Understanding and Engagement",
+      "status": "Not Satisfied",
+      "details": "",
+      "programKind": "",
+      "programLabel": "",
+      "sectionLabel": "Focus Capacities",
+      "programSlug": ""
+    },
+    {
+      "title": "Six Upper Division Electives",
+      "status": "Not Satisfied",
+      "details": "",
+      "programKind": "major",
+      "programLabel": "Data Science (BS)",
+      "sectionLabel": "",
+      "programSlug": "data-science-major-bs",
+      "programMatchedTitle": "Data Science Major, B.S.",
+      "programMatchScore": 100
+    },
+    {
+      "title": "STOR 320 or STOR 520",
+      "status": "Not Satisfied",
+      "details": "",
+      "programKind": "major",
+      "programLabel": "Statistics and Analytics (BS)",
+      "sectionLabel": "",
+      "programSlug": "statistics-analytics-majors-bs",
+      "programMatchedTitle": "Statistics and Analytics, B.S.",
+      "programMatchScore": 100
+    },
+    {
+      "title": "STOR 455",
+      "status": "Not Satisfied",
+      "details": "",
+      "programKind": "major",
+      "programLabel": "Statistics and Analytics (BS)",
+      "sectionLabel": "",
+      "programSlug": "statistics-analytics-majors-bs",
+      "programMatchedTitle": "Statistics and Analytics, B.S.",
+      "programMatchScore": 100
+    },
+    {
+      "title": "One STOR course at the 500 level",
+      "status": "Not Satisfied",
+      "details": "",
+      "programKind": "major",
+      "programLabel": "Statistics and Analytics (BS)",
+      "sectionLabel": "",
+      "programSlug": "statistics-analytics-majors-bs",
+      "programMatchedTitle": "Statistics and Analytics, B.S.",
+      "programMatchScore": 100
+    },
+    {
+      "title": "Minor Courses",
+      "status": "Not Satisfied",
+      "details": "",
+      "programKind": "minor",
+      "programLabel": "Religious Studies",
+      "sectionLabel": "Minor Courses",
+      "programSlug": "religious-studies-minor",
+      "programMatchedTitle": "Religious Studies Minor",
+      "programMatchScore": 100
+    },
+    {
+      "title": "Course Check: Two minor courses must be numbered above 400",
+      "status": "Not Satisfied",
+      "details": "",
+      "programKind": "minor",
+      "programLabel": "Religious Studies",
+      "sectionLabel": "Course Check: Two minor courses must be numbered above 400",
+      "programSlug": "religious-studies-minor",
+      "programMatchedTitle": "Religious Studies Minor",
+      "programMatchScore": 100
+    },
+    {
+      "title": "Subfield Check: Religion in the Americas",
+      "status": "Not Satisfied",
+      "details": "",
+      "programKind": "minor",
+      "programLabel": "Religious Studies",
+      "sectionLabel": "Subfield Check: Religion in the Americas",
+      "programSlug": "religious-studies-minor",
+      "programMatchedTitle": "Religious Studies Minor",
+      "programMatchScore": 100
+    },
+    {
+      "title": "Subfield Check: Religion and Culture",
+      "status": "Not Satisfied",
+      "details": "",
+      "programKind": "minor",
+      "programLabel": "Religious Studies",
+      "sectionLabel": "Subfield Check: Religion and Culture",
+      "programSlug": "religious-studies-minor",
+      "programMatchedTitle": "Religious Studies Minor",
+      "programMatchScore": 100
+    },
+    {
+      "title": "Subfield Check: Asian Religions-Islamic Studies",
+      "status": "Not Satisfied",
+      "details": "",
+      "programKind": "minor",
+      "programLabel": "Religious Studies",
+      "sectionLabel": "Subfield Check: Asian Religions-Islamic Studies",
+      "programSlug": "religious-studies-minor",
+      "programMatchedTitle": "Religious Studies Minor",
+      "programMatchScore": 100
+    },
+    {
+      "title": "Subfield Check: Medieval and Early Modern Studies",
+      "status": "Not Satisfied",
+      "details": "",
+      "programKind": "minor",
+      "programLabel": "Religious Studies",
+      "sectionLabel": "Subfield Check: Medieval and Early Modern Studies",
+      "programSlug": "religious-studies-minor",
+      "programMatchedTitle": "Religious Studies Minor",
+      "programMatchScore": 100
+    },
+    {
+      "title": "Nine Hours at UNC-CH",
+      "status": "Not Satisfied",
+      "details": "10 required, 6 completed, 4 needed",
+      "programKind": "minor",
+      "programLabel": "Religious Studies",
+      "sectionLabel": "Subfield Check: Medieval and Early Modern Studies",
+      "programSlug": "religious-studies-minor",
+      "programMatchedTitle": "Religious Studies Minor",
+      "programMatchScore": 100
+    },
+    {
+      "title": "Campus Life Experience",
+      "status": "Not Satisfied",
+      "details": "10 required, 6 completed, 4 needed",
+      "programKind": "",
+      "programLabel": "",
+      "sectionLabel": "",
+      "programSlug": ""
+    }
+  ],
+  "actions": [
+    {
+      "requirement": {
+        "title": "Creative Expression, Practice, and Production",
+        "status": "Not Satisfied",
+        "details": "",
+        "programKind": "",
+        "programLabel": "",
+        "sectionLabel": "Focus Capacities",
+        "programSlug": ""
+      },
+      "action": {
+        "mode": "direct-search",
+        "kind": "gen_ed",
+        "classSearch": {
+          "type": "IDEA",
+          "attributeValue": "Creative Expression, Practice"
+        },
+        "note": "IDEA → Creative Expression, Practice",
+        "courses": []
+      }
+    },
+    {
+      "requirement": {
+        "title": "Global Understanding and Engagement",
+        "status": "Not Satisfied",
+        "details": "",
+        "programKind": "",
+        "programLabel": "",
+        "sectionLabel": "Focus Capacities",
+        "programSlug": ""
+      },
+      "action": {
+        "mode": "direct-search",
+        "kind": "gen_ed",
+        "classSearch": {
+          "type": "IDEA",
+          "attributeValue": "Global Understanding & Engmt"
+        },
+        "note": "IDEA → Global Understanding & Engmt",
+        "courses": []
+      }
+    },
+    {
+      "requirement": {
+        "title": "Six Upper Division Electives",
+        "status": "Not Satisfied",
+        "details": "",
+        "programKind": "major",
+        "programLabel": "Data Science (BS)",
+        "sectionLabel": "",
+        "programSlug": "data-science-major-bs",
+        "programMatchedTitle": "Data Science Major, B.S.",
+        "programMatchScore": 100
+      },
+      "action": {
+        "mode": "button-actions",
+        "kind": "program_catalog",
+        "classSearch": {
+          "type": "course_list",
+          "courses": [
+            "BIOS 645",
+            "BIOS 664",
+            "COMP 421",
+            "COMP 488",
+            "COMP 550",
+            "COMP 560",
+            "COMP 562",
+            "COMP 586",
+            "COMP 664",
+            "COMP 683",
+            "DATA 440",
+            "DATA 441",
+            "DATA 442",
+            "DATA 481",
+            "DATA 493",
+            "DATA 495",
+            "DATA 496",
+            "DATA 510",
+            "DATA 520",
+            "DATA 521",
+            "DATA 522",
+            "DATA 523",
+            "DATA 543",
+            "DATA 590"
+          ]
+        },
+        "note": "program_catalog: Upper-Division Electives",
+        "matchScore": 82,
+        "courses": [
+          "BIOS 645",
+          "BIOS 664",
+          "COMP 421",
+          "COMP 488",
+          "COMP 550",
+          "COMP 560",
+          "COMP 562",
+          "COMP 586",
+          "COMP 664",
+          "COMP 683",
+          "DATA 440",
+          "DATA 441",
+          "DATA 442",
+          "DATA 481",
+          "DATA 493",
+          "DATA 495",
+          "DATA 496",
+          "DATA 510",
+          "DATA 520",
+          "DATA 521",
+          "DATA 522",
+          "DATA 523",
+          "DATA 543",
+          "DATA 590"
+        ]
+      }
+    },
+    {
+      "requirement": {
+        "title": "STOR 320 or STOR 520",
+        "status": "Not Satisfied",
+        "details": "",
+        "programKind": "major",
+        "programLabel": "Statistics and Analytics (BS)",
+        "sectionLabel": "",
+        "programSlug": "statistics-analytics-majors-bs",
+        "programMatchedTitle": "Statistics and Analytics, B.S.",
+        "programMatchScore": 100
+      },
+      "action": {
+        "mode": "button-actions",
+        "kind": "or_choice",
+        "classSearch": {
+          "type": "course_choice",
+          "courses": [
+            "STOR 320",
+            "STOR 520"
+          ]
+        },
+        "note": "OR choice: STOR 320 | STOR 520",
+        "courses": [
+          "STOR 320",
+          "STOR 520"
+        ]
+      }
+    },
+    {
+      "requirement": {
+        "title": "STOR 455",
+        "status": "Not Satisfied",
+        "details": "",
+        "programKind": "major",
+        "programLabel": "Statistics and Analytics (BS)",
+        "sectionLabel": "",
+        "programSlug": "statistics-analytics-majors-bs",
+        "programMatchedTitle": "Statistics and Analytics, B.S.",
+        "programMatchScore": 100
+      },
+      "action": {
+        "mode": "direct-search",
+        "kind": "course_code",
+        "classSearch": {
+          "type": "course",
+          "subject": "STOR",
+          "catalog": "455"
+        },
+        "note": "STOR 455",
+        "courses": [
+          "STOR 455"
+        ]
+      }
+    },
+    {
+      "requirement": {
+        "title": "One STOR course at the 500 level",
+        "status": "Not Satisfied",
+        "details": "",
+        "programKind": "major",
+        "programLabel": "Statistics and Analytics (BS)",
+        "sectionLabel": "",
+        "programSlug": "statistics-analytics-majors-bs",
+        "programMatchedTitle": "Statistics and Analytics, B.S.",
+        "programMatchScore": 100
+      },
+      "action": {
+        "mode": "disabled",
+        "kind": "unresolved",
+        "classSearch": null,
+        "note": "No Gen Ed / course code / catalog group match",
+        "courses": []
+      }
+    },
+    {
+      "requirement": {
+        "title": "Minor Courses",
+        "status": "Not Satisfied",
+        "details": "",
+        "programKind": "minor",
+        "programLabel": "Religious Studies",
+        "sectionLabel": "Minor Courses",
+        "programSlug": "religious-studies-minor",
+        "programMatchedTitle": "Religious Studies Minor",
+        "programMatchScore": 100
+      },
+      "action": {
+        "mode": "disabled",
+        "kind": "unresolved",
+        "classSearch": null,
+        "note": "No Gen Ed / course code / catalog group match",
+        "courses": []
+      }
+    },
+    {
+      "requirement": {
+        "title": "Course Check: Two minor courses must be numbered above 400",
+        "status": "Not Satisfied",
+        "details": "",
+        "programKind": "minor",
+        "programLabel": "Religious Studies",
+        "sectionLabel": "Course Check: Two minor courses must be numbered above 400",
+        "programSlug": "religious-studies-minor",
+        "programMatchedTitle": "Religious Studies Minor",
+        "programMatchScore": 100
+      },
+      "action": {
+        "mode": "disabled",
+        "kind": "unresolved",
+        "classSearch": null,
+        "note": "No Gen Ed / course code / catalog group match",
+        "courses": []
+      }
+    },
+    {
+      "requirement": {
+        "title": "Subfield Check: Religion in the Americas",
+        "status": "Not Satisfied",
+        "details": "",
+        "programKind": "minor",
+        "programLabel": "Religious Studies",
+        "sectionLabel": "Subfield Check: Religion in the Americas",
+        "programSlug": "religious-studies-minor",
+        "programMatchedTitle": "Religious Studies Minor",
+        "programMatchScore": 100
+      },
+      "action": {
+        "mode": "button-actions",
+        "kind": "program_catalog",
+        "classSearch": {
+          "type": "course_list",
+          "courses": [
+            "ANTH 342",
+            "ASIA 445",
+            "JWST 107",
+            "JWST 143",
+            "JWST 243",
+            "JWST 343",
+            "JWST 444",
+            "RELI 130",
+            "RELI 135",
+            "RELI 140",
+            "RELI 141",
+            "RELI 142",
+            "RELI 151",
+            "RELI 235",
+            "RELI 240",
+            "RELI 241",
+            "RELI 242",
+            "RELI 245",
+            "RELI 246",
+            "RELI 247",
+            "RELI 248",
+            "RELI 332",
+            "RELI 338",
+            "RELI 340"
+          ]
+        },
+        "note": "program_catalog: Religion in the Americas",
+        "matchScore": 82,
+        "courses": [
+          "ANTH 342",
+          "ASIA 445",
+          "JWST 107",
+          "JWST 143",
+          "JWST 243",
+          "JWST 343",
+          "JWST 444",
+          "RELI 130",
+          "RELI 135",
+          "RELI 140",
+          "RELI 141",
+          "RELI 142",
+          "RELI 151",
+          "RELI 235",
+          "RELI 240",
+          "RELI 241",
+          "RELI 242",
+          "RELI 245",
+          "RELI 246",
+          "RELI 247",
+          "RELI 248",
+          "RELI 332",
+          "RELI 338",
+          "RELI 340"
+        ]
+      }
+    },
+    {
+      "requirement": {
+        "title": "Subfield Check: Religion and Culture",
+        "status": "Not Satisfied",
+        "details": "",
+        "programKind": "minor",
+        "programLabel": "Religious Studies",
+        "sectionLabel": "Subfield Check: Religion and Culture",
+        "programSlug": "religious-studies-minor",
+        "programMatchedTitle": "Religious Studies Minor",
+        "programMatchScore": 100
+      },
+      "action": {
+        "mode": "button-actions",
+        "kind": "program_catalog",
+        "classSearch": {
+          "type": "course_list",
+          "courses": [
+            "ANTH 428",
+            "ANTH 688",
+            "CMPL 270",
+            "HIST 263",
+            "JWST 100",
+            "JWST 343",
+            "JWST 533",
+            "PHIL 134",
+            "RELI 101",
+            "RELI 102",
+            "RELI 121",
+            "RELI 122",
+            "RELI 125",
+            "RELI 127",
+            "RELI 130",
+            "RELI 134",
+            "RELI 135",
+            "RELI 138",
+            "RELI 163",
+            "RELI 166",
+            "RELI 167",
+            "RELI 205",
+            "RELI 220",
+            "RELI 222"
+          ]
+        },
+        "note": "program_catalog: Religion and Culture",
+        "matchScore": 82,
+        "courses": [
+          "ANTH 428",
+          "ANTH 688",
+          "CMPL 270",
+          "HIST 263",
+          "JWST 100",
+          "JWST 343",
+          "JWST 533",
+          "PHIL 134",
+          "RELI 101",
+          "RELI 102",
+          "RELI 121",
+          "RELI 122",
+          "RELI 125",
+          "RELI 127",
+          "RELI 130",
+          "RELI 134",
+          "RELI 135",
+          "RELI 138",
+          "RELI 163",
+          "RELI 166",
+          "RELI 167",
+          "RELI 205",
+          "RELI 220",
+          "RELI 222"
+        ]
+      }
+    },
+    {
+      "requirement": {
+        "title": "Subfield Check: Asian Religions-Islamic Studies",
+        "status": "Not Satisfied",
+        "details": "",
+        "programKind": "minor",
+        "programLabel": "Religious Studies",
+        "sectionLabel": "Subfield Check: Asian Religions-Islamic Studies",
+        "programSlug": "religious-studies-minor",
+        "programMatchedTitle": "Religious Studies Minor",
+        "programMatchScore": 100
+      },
+      "action": {
+        "mode": "button-actions",
+        "kind": "program_catalog",
+        "classSearch": {
+          "type": "course_list",
+          "courses": [
+            "ANTH 574",
+            "ARAB 681",
+            "ASIA 180",
+            "ASIA 181",
+            "ASIA 183",
+            "ASIA 280",
+            "ASIA 284",
+            "ASIA 285",
+            "ASIA 300",
+            "ASIA 301",
+            "ASIA 302",
+            "ASIA 303",
+            "ASIA 382",
+            "ASIA 383",
+            "ASIA 384",
+            "ASIA 386",
+            "ASIA 387",
+            "ASIA 445",
+            "ASIA 482",
+            "ASIA 486",
+            "ASIA 487",
+            "ASIA 488",
+            "ASIA 489",
+            "ASIA 581"
+          ]
+        },
+        "note": "program_catalog: Asian Religions-Islamic Studies",
+        "matchScore": 82,
+        "courses": [
+          "ANTH 574",
+          "ARAB 681",
+          "ASIA 180",
+          "ASIA 181",
+          "ASIA 183",
+          "ASIA 280",
+          "ASIA 284",
+          "ASIA 285",
+          "ASIA 300",
+          "ASIA 301",
+          "ASIA 302",
+          "ASIA 303",
+          "ASIA 382",
+          "ASIA 383",
+          "ASIA 384",
+          "ASIA 386",
+          "ASIA 387",
+          "ASIA 445",
+          "ASIA 482",
+          "ASIA 486",
+          "ASIA 487",
+          "ASIA 488",
+          "ASIA 489",
+          "ASIA 581"
+        ]
+      }
+    },
+    {
+      "requirement": {
+        "title": "Subfield Check: Medieval and Early Modern Studies",
+        "status": "Not Satisfied",
+        "details": "",
+        "programKind": "minor",
+        "programLabel": "Religious Studies",
+        "sectionLabel": "Subfield Check: Medieval and Early Modern Studies",
+        "programSlug": "religious-studies-minor",
+        "programMatchedTitle": "Religious Studies Minor",
+        "programMatchScore": 100
+      },
+      "action": {
+        "mode": "button-actions",
+        "kind": "program_catalog",
+        "classSearch": {
+          "type": "course_list",
+          "courses": [
+            "ASIA 180",
+            "ASIA 284",
+            "ASIA 301",
+            "ASIA 303",
+            "ASIA 488",
+            "ASIA 581",
+            "EURO 270",
+            "GERM 227",
+            "GSLL 218",
+            "HIST 263",
+            "HIST 454",
+            "RELI 108",
+            "RELI 161",
+            "RELI 162",
+            "RELI 163",
+            "RELI 164",
+            "RELI 165",
+            "RELI 166",
+            "RELI 184",
+            "RELI 209",
+            "RELI 215",
+            "RELI 220",
+            "RELI 266",
+            "RELI 362"
+          ]
+        },
+        "note": "program_catalog: Medieval and Early Modern/Historical Studies",
+        "matchScore": 56,
+        "courses": [
+          "ASIA 180",
+          "ASIA 284",
+          "ASIA 301",
+          "ASIA 303",
+          "ASIA 488",
+          "ASIA 581",
+          "EURO 270",
+          "GERM 227",
+          "GSLL 218",
+          "HIST 263",
+          "HIST 454",
+          "RELI 108",
+          "RELI 161",
+          "RELI 162",
+          "RELI 163",
+          "RELI 164",
+          "RELI 165",
+          "RELI 166",
+          "RELI 184",
+          "RELI 209",
+          "RELI 215",
+          "RELI 220",
+          "RELI 266",
+          "RELI 362"
+        ]
+      }
+    },
+    {
+      "requirement": {
+        "title": "Nine Hours at UNC-CH",
+        "status": "Not Satisfied",
+        "details": "10 required, 6 completed, 4 needed",
+        "programKind": "minor",
+        "programLabel": "Religious Studies",
+        "sectionLabel": "Subfield Check: Medieval and Early Modern Studies",
+        "programSlug": "religious-studies-minor",
+        "programMatchedTitle": "Religious Studies Minor",
+        "programMatchScore": 100
+      },
+      "action": {
+        "mode": "button-actions",
+        "kind": "program_catalog",
+        "classSearch": {
+          "type": "course_list",
+          "courses": [
+            "ASIA 180",
+            "ASIA 284",
+            "ASIA 301",
+            "ASIA 303",
+            "ASIA 488",
+            "ASIA 581",
+            "EURO 270",
+            "GERM 227",
+            "GSLL 218",
+            "HIST 263",
+            "HIST 454",
+            "RELI 108",
+            "RELI 161",
+            "RELI 162",
+            "RELI 163",
+            "RELI 164",
+            "RELI 165",
+            "RELI 166",
+            "RELI 184",
+            "RELI 209",
+            "RELI 215",
+            "RELI 220",
+            "RELI 266",
+            "RELI 362"
+          ]
+        },
+        "note": "program_catalog: Medieval and Early Modern/Historical Studies",
+        "matchScore": 56,
+        "courses": [
+          "ASIA 180",
+          "ASIA 284",
+          "ASIA 301",
+          "ASIA 303",
+          "ASIA 488",
+          "ASIA 581",
+          "EURO 270",
+          "GERM 227",
+          "GSLL 218",
+          "HIST 263",
+          "HIST 454",
+          "RELI 108",
+          "RELI 161",
+          "RELI 162",
+          "RELI 163",
+          "RELI 164",
+          "RELI 165",
+          "RELI 166",
+          "RELI 184",
+          "RELI 209",
+          "RELI 215",
+          "RELI 220",
+          "RELI 266",
+          "RELI 362"
+        ]
+      }
+    },
+    {
+      "requirement": {
+        "title": "Campus Life Experience",
+        "status": "Not Satisfied",
+        "details": "10 required, 6 completed, 4 needed",
+        "programKind": "",
+        "programLabel": "",
+        "sectionLabel": "",
+        "programSlug": ""
+      },
+      "action": {
+        "mode": "disabled",
+        "kind": "unresolved",
+        "classSearch": null,
+        "note": "No Gen Ed / course code / catalog group match",
+        "courses": []
+      }
+    }
+  ],
+  "summary": {
+    "unmet": 14,
+    "directSearch": 3,
+    "buttonActions": 7,
+    "disabled": 4
+  }
+}

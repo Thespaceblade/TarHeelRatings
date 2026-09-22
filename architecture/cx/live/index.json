@@ -1,0 +1,513 @@
+{
+  "capturedAt": "2026-07-18T15:54:59.037Z",
+  "remainingCapturedAt": "2026-07-18T15:59:09.337Z",
+  "method": "live-iframe-batch",
+  "pageCount": 26,
+  "vendorBundle": "https://cs.cc.unc.edu/cs/campus/cache/c861/H_CX_VENDOR_JS_MIN_451201.js",
+  "pages": [
+    {
+      "slug": "shopping-cart",
+      "title": "Shopping Cart",
+      "htmlId": "hcx-shopping-cart",
+      "hcxPageBundle": "https://cs.cc.unc.edu/cs/campus/cache/c861/H_CX_SHOPPING_CART_JS_MIN_451201.js",
+      "error": null,
+      "httpHint": null,
+      "reactComponentNames": [
+        "ShoppingCartAppWrapper",
+        "n",
+        "bd",
+        "v",
+        "en",
+        "Wt",
+        "e"
+      ],
+      "hasEnrollmentFiber": true,
+      "file": "live/shopping-cart.json"
+    },
+    {
+      "slug": "class-search",
+      "title": "Class Search",
+      "htmlId": null,
+      "hcxPageBundle": "https://cs.cc.unc.edu/cs/campus/cache/c861/H_CX_CLASS_SEARCH_JS_MIN_451201.js",
+      "error": null,
+      "httpHint": null,
+      "reactComponentNames": [
+        "vi",
+        "n",
+        "N",
+        "v",
+        "en",
+        "Wt",
+        "div",
+        "i"
+      ],
+      "hasEnrollmentFiber": false,
+      "file": "live/class-search.json"
+    },
+    {
+      "slug": "browse-classes",
+      "title": "Browse Classes",
+      "htmlId": null,
+      "hcxPageBundle": "https://cs.cc.unc.edu/cs/campus/cache/c861/H_CX_BROWSE_CLASSES_JS_MIN_451201.js",
+      "error": null,
+      "httpHint": null,
+      "reactComponentNames": [
+        "Us",
+        "n",
+        "Ns",
+        "v",
+        "en",
+        "Wt",
+        "div",
+        "i"
+      ],
+      "hasEnrollmentFiber": false,
+      "file": "live/browse-classes.json"
+    },
+    {
+      "slug": "course-catalog",
+      "title": "Course Catalog",
+      "htmlId": "hcx-course-catalog",
+      "hcxPageBundle": "https://cs.cc.unc.edu/cs/campus/cache/c861/H_CX_COURSE_CATALOG_JS_MIN_451201.js",
+      "error": null,
+      "httpHint": null,
+      "reactComponentNames": [
+        "c",
+        "p",
+        "v",
+        "en",
+        "Wt",
+        "s",
+        "div",
+        "i"
+      ],
+      "hasEnrollmentFiber": false,
+      "file": "live/course-catalog.json"
+    },
+    {
+      "slug": "schedule",
+      "title": "Schedule",
+      "htmlId": null,
+      "hcxPageBundle": "https://cs.cc.unc.edu/cs/campus/cache/c861/H_CX_SCHEDULE_JS_MIN_451201.js",
+      "error": null,
+      "httpHint": null,
+      "reactComponentNames": [
+        "of",
+        "t",
+        "Ym",
+        "v",
+        "en",
+        "Wt",
+        "div",
+        "i"
+      ],
+      "hasEnrollmentFiber": false,
+      "file": "live/schedule.json"
+    },
+    {
+      "slug": "edit-enrollment",
+      "title": "Edit Enrollment",
+      "htmlId": null,
+      "hcxPageBundle": "https://cs.cc.unc.edu/cs/campus/cache/c861/H_CX_EDIT_ENROLLMENT_JS_MIN_451201.js",
+      "error": null,
+      "httpHint": null,
+      "reactComponentNames": [
+        "EditEnrollmentWrapper",
+        "n",
+        "en",
+        "Wt",
+        "Ri",
+        "e",
+        "EditEnrollmentApp"
+      ],
+      "hasEnrollmentFiber": false,
+      "file": "live/edit-enrollment.json"
+    },
+    {
+      "slug": "drop-classes",
+      "title": "Drop Classes",
+      "htmlId": null,
+      "hcxPageBundle": "https://cs.cc.unc.edu/cs/campus/cache/c861/H_CX_DROP_CLASSES_JS_MIN_451201.js",
+      "error": null,
+      "httpHint": null,
+      "reactComponentNames": [
+        "n",
+        "r",
+        "I",
+        "v",
+        "t",
+        "en",
+        "Wt",
+        "div",
+        "i"
+      ],
+      "hasEnrollmentFiber": false,
+      "file": "live/drop-classes.json"
+    },
+    {
+      "slug": "swap-classes",
+      "title": "Swap Classes",
+      "htmlId": null,
+      "hcxPageBundle": "https://cs.cc.unc.edu/cs/campus/cache/c861/H_CX_SWAP_CLASSES_JS_MIN_451201.js",
+      "error": null,
+      "httpHint": null,
+      "reactComponentNames": [
+        "si",
+        "e",
+        "A",
+        "v",
+        "en",
+        "Wt",
+        "div",
+        "i"
+      ],
+      "hasEnrollmentFiber": false,
+      "file": "live/swap-classes.json"
+    },
+    {
+      "slug": "view-wait-list",
+      "title": "View Wait List",
+      "htmlId": null,
+      "hcxPageBundle": "https://cs.cc.unc.edu/cs/campus/cache/c861/H_CX_WAITLIST_JS_MIN_451201.js",
+      "error": null,
+      "httpHint": null,
+      "reactComponentNames": [
+        "t",
+        "n",
+        "P",
+        "v",
+        "en",
+        "Wt",
+        "div",
+        "i"
+      ],
+      "hasEnrollmentFiber": false,
+      "file": "live/view-wait-list.json"
+    },
+    {
+      "slug": "grades",
+      "title": "Grades",
+      "htmlId": null,
+      "hcxPageBundle": "https://cs.cc.unc.edu/cs/campus/cache/c861/H_CX_GRADES_JS_MIN_451201.js",
+      "error": null,
+      "httpHint": null,
+      "reactComponentNames": [
+        "n",
+        "Al",
+        "v",
+        "gl",
+        "en",
+        "Wt",
+        "div",
+        "i"
+      ],
+      "hasEnrollmentFiber": false,
+      "file": "live/grades.json"
+    },
+    {
+      "slug": "dashboard",
+      "title": "Dashboard",
+      "htmlId": null,
+      "hcxPageBundle": "https://cs.cc.unc.edu/cs/campus/cache/c861/H_CX_DASHBOARD_JS_MIN_451671.js",
+      "error": null,
+      "httpHint": null,
+      "reactComponentNames": [
+        "cl",
+        "il",
+        "r",
+        "Hr",
+        "v",
+        "en",
+        "Wt",
+        "div",
+        "i"
+      ],
+      "hasEnrollmentFiber": false,
+      "file": "live/dashboard.json"
+    },
+    {
+      "slug": "holds-indicators",
+      "title": "Holds & Indicators",
+      "htmlId": null,
+      "hcxPageBundle": "https://cs.cc.unc.edu/cs/campus/cache/c861/H_CX_HOLDS_JS_MIN_451201.js",
+      "error": null,
+      "httpHint": null,
+      "reactComponentNames": [
+        "n",
+        "Pn",
+        "r",
+        "fn",
+        "v",
+        "en",
+        "Wt",
+        "div",
+        "i"
+      ],
+      "hasEnrollmentFiber": false,
+      "file": "live/holds-indicators.json"
+    },
+    {
+      "slug": "programs",
+      "title": "Major, Minor, & Degrees",
+      "htmlId": null,
+      "hcxPageBundle": "https://cs.cc.unc.edu/cs/campus/cache/c861/H_CX_PROGRAMS_JS_MIN_451201.js",
+      "error": null,
+      "httpHint": null,
+      "reactComponentNames": [
+        "n",
+        "M",
+        "v",
+        "en",
+        "Wt"
+      ],
+      "hasEnrollmentFiber": false,
+      "file": "live/programs.json"
+    },
+    {
+      "slug": "tar-heel-tracker",
+      "title": "Tar Heel Tracker",
+      "htmlId": "hcx-degree-progress",
+      "hcxPageBundle": "https://cs.cc.unc.edu/cs/campus/cache/c861/H_CX_DEGREE_PROGRESS_JS_MIN_451201.js",
+      "error": null,
+      "httpHint": null,
+      "reactComponentNames": [
+        "t",
+        "n",
+        "Ae",
+        "v",
+        "en",
+        "Wt",
+        "div",
+        "i"
+      ],
+      "hasEnrollmentFiber": false,
+      "file": "live/tar-heel-tracker.json"
+    },
+    {
+      "slug": "enrollment-dates",
+      "title": "Enrollment Dates",
+      "htmlId": null,
+      "hcxPageBundle": "https://cs.cc.unc.edu/cs/campus/cache/c861/H_CX_ENROLLMENT_DATES_JS_MIN_451201.js",
+      "error": null,
+      "httpHint": "ok",
+      "reactComponentNames": [
+        "n",
+        "T",
+        "v",
+        "en",
+        "Wt",
+        "un"
+      ],
+      "hasEnrollmentFiber": false,
+      "file": "live/enrollment-dates.json"
+    },
+    {
+      "slug": "test-scores",
+      "title": "Test Scores",
+      "htmlId": null,
+      "hcxPageBundle": "https://cs.cc.unc.edu/cs/campus/cache/c861/H_CX_TEST_SCORES_JS_MIN_451201.js",
+      "error": null,
+      "httpHint": "ok",
+      "reactComponentNames": [
+        "le",
+        "l",
+        "_",
+        "v",
+        "en",
+        "Wt",
+        "div",
+        "i"
+      ],
+      "hasEnrollmentFiber": false,
+      "file": "live/test-scores.json"
+    },
+    {
+      "slug": "what-if",
+      "title": "What-If",
+      "htmlId": null,
+      "hcxPageBundle": "https://cs.cc.unc.edu/cs/campus/cache/c861/H_CX_WHAT_IF_JS_MIN_451201.js",
+      "error": null,
+      "httpHint": "ok",
+      "reactComponentNames": [
+        "t",
+        "en",
+        "Wt",
+        "div",
+        "i"
+      ],
+      "hasEnrollmentFiber": false,
+      "file": "live/what-if.json"
+    },
+    {
+      "slug": "course-list",
+      "title": "Course List",
+      "htmlId": null,
+      "hcxPageBundle": "https://cs.cc.unc.edu/cs/campus/cache/c861/H_CX_COURSE_LIST_JS_MIN_451201.js",
+      "error": null,
+      "httpHint": "ok",
+      "reactComponentNames": [
+        "So",
+        "t",
+        "io",
+        "v",
+        "en",
+        "Wt",
+        "div",
+        "i"
+      ],
+      "hasEnrollmentFiber": false,
+      "file": "live/course-list.json"
+    },
+    {
+      "slug": "student-milestones",
+      "title": "Student Milestones",
+      "htmlId": null,
+      "hcxPageBundle": "https://cs.cc.unc.edu/cs/campus/cache/c861/H_CX_STUDENT_MILESTONES_JS_MIN_451201.js",
+      "error": null,
+      "httpHint": "ok",
+      "reactComponentNames": [
+        "n",
+        "P",
+        "v",
+        "en",
+        "Wt",
+        "nn"
+      ],
+      "hasEnrollmentFiber": false,
+      "file": "live/student-milestones.json"
+    },
+    {
+      "slug": "unofficial-transcript",
+      "title": "View Unofficial Transcript",
+      "htmlId": null,
+      "hcxPageBundle": "https://cs.cc.unc.edu/cs/campus/cache/c861/H_CX_VIEW_TRANSCRIPT_JS_MIN_451201.js",
+      "error": null,
+      "httpHint": "ok",
+      "reactComponentNames": [
+        "n",
+        "gn",
+        "l",
+        "zt",
+        "v",
+        "en",
+        "Wt",
+        "div",
+        "i"
+      ],
+      "hasEnrollmentFiber": false,
+      "file": "live/unofficial-transcript.json"
+    },
+    {
+      "slug": "transfer-test-credit",
+      "title": "Transfer/Test Credit",
+      "htmlId": null,
+      "hcxPageBundle": "https://cs.cc.unc.edu/cs/campus/cache/c861/H_CX_TRANSFER_CREDIT_JS_MIN_451201.js",
+      "error": null,
+      "httpHint": "ok",
+      "reactComponentNames": [
+        "oe",
+        "o",
+        "O",
+        "v",
+        "en",
+        "Wt",
+        "div",
+        "i"
+      ],
+      "hasEnrollmentFiber": false,
+      "file": "live/transfer-test-credit.json"
+    },
+    {
+      "slug": "advisor-information",
+      "title": "Advisor Information",
+      "htmlId": null,
+      "hcxPageBundle": "https://cs.cc.unc.edu/cs/campus/cache/c861/H_CX_ADVISORS_JS_MIN_451201.js",
+      "error": null,
+      "httpHint": "ok",
+      "reactComponentNames": [
+        "oe",
+        "o",
+        "k",
+        "v",
+        "en",
+        "Wt",
+        "div",
+        "i"
+      ],
+      "hasEnrollmentFiber": false,
+      "file": "live/advisor-information.json"
+    },
+    {
+      "slug": "honors-and-awards",
+      "title": "Honors and Awards",
+      "htmlId": null,
+      "hcxPageBundle": "https://cs.cc.unc.edu/cs/campus/cache/c861/H_CX_HONORS_AND_AWARDS_JS_MIN_451201.js",
+      "error": null,
+      "httpHint": "ok",
+      "reactComponentNames": [
+        "Fe",
+        "Pe",
+        "a",
+        "X",
+        "v",
+        "en",
+        "Wt",
+        "div",
+        "i"
+      ],
+      "hasEnrollmentFiber": false,
+      "file": "live/honors-and-awards.json"
+    },
+    {
+      "slug": "what-i-owe",
+      "title": "What I Owe",
+      "htmlId": null,
+      "hcxPageBundle": "https://cs.cc.unc.edu/cs/campus/cache/c861/H_CX_WHAT_I_OWE_JS_MIN_451201.js",
+      "error": null,
+      "httpHint": "ok",
+      "reactComponentNames": [
+        "n",
+        "Wn",
+        "d",
+        "An",
+        "v",
+        "en",
+        "Wt",
+        "div",
+        "i"
+      ],
+      "hasEnrollmentFiber": false,
+      "file": "live/what-i-owe.json"
+    },
+    {
+      "slug": "account-activity",
+      "title": "Account Activity",
+      "htmlId": null,
+      "hcxPageBundle": "https://cs.cc.unc.edu/cs/campus/cache/c861/H_CX_ACCOUNT_ACTIVITY_JS_MIN_451201.js",
+      "error": null,
+      "httpHint": "ok",
+      "reactComponentNames": [
+        "ie",
+        "i",
+        "_",
+        "v",
+        "en",
+        "Wt",
+        "div"
+      ],
+      "hasEnrollmentFiber": false,
+      "file": "live/account-activity.json"
+    },
+    {
+      "slug": "view-financial-aid",
+      "title": null,
+      "htmlId": null,
+      "hcxPageBundle": null,
+      "error": "no-document",
+      "httpHint": null,
+      "reactComponentNames": [],
+      "hasEnrollmentFiber": false,
+      "file": "live/view-financial-aid.json"
+    }
+  ]
+}

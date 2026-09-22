@@ -1,0 +1,160 @@
+{
+  "slug": "shopping-cart",
+  "dumpKind": "live-dom",
+  "href": "https://cs.cc.unc.edu/psc/campus/EMPLOYEE/SA/s/WEBLIB_HCX_EN.H_SHOPPING_CART.FieldFormula.IScript_Main",
+  "title": "Shopping Cart",
+  "htmlId": "hcx-shopping-cart",
+  "hasHighpoint": true,
+  "highpointKeys": [
+    "shopping_cart",
+    "cs_base_url",
+    "social_settings",
+    "isGuest",
+    "scheduleLabel",
+    "classSearchLabel",
+    "plannerLabel",
+    "scheduleBuilderLabel",
+    "cartInfoMsg",
+    "showViewDeadlines",
+    "wish_list_enabled",
+    "wish_list_label",
+    "wishlistLabel",
+    "institution",
+    "institution_descr",
+    "acad_career",
+    "acad_career_descr",
+    "term",
+    "term_descr",
+    "aid_year",
+    "branding",
+    "about",
+    "appTitle",
+    "isStaff",
+    "messages",
+    "showFeedback",
+    "displayErrorMessages",
+    "isUsingLocal",
+    "institutions",
+    "urls"
+  ],
+  "appTitle": "Shopping Cart",
+  "term_descr": "2026 Fall",
+  "hcxPageBundle": "https://cs.cc.unc.edu/cs/campus/cache/c861/H_CX_SHOPPING_CART_JS_MIN_451201.js",
+  "vendorBundle": "https://cs.cc.unc.edu/cs/campus/cache/c861/H_CX_VENDOR_JS_MIN_451201.js",
+  "scripts": [
+    "https://cs.cc.unc.edu/cs/campus/cache/c861/H_CX_VENDOR_JS_MIN_451201.js",
+    "https://cs.cc.unc.edu/cs/campus/cache/c861/H_CX_SHOPPING_CART_JS_MIN_451201.js",
+    "https://cs.cc.unc.edu/cs/campus/cache/c861/PT_COMMON_MIN_1.js",
+    "https://cs.cc.unc.edu/cs/campus/cache/c861/PT_SAVEWARNINGSCRIPT_MIN_1.js",
+    "https://cs.cc.unc.edu/cs/campus/cache/c861/H_SET_TIMEOUT_MIN_451201.js"
+  ],
+  "reactComponentNames": [
+    "ShoppingCartAppWrapper",
+    "n",
+    "bd",
+    "v",
+    "en",
+    "Wt",
+    "e"
+  ],
+  "grids": [
+    {
+      "role": "navigation",
+      "ariaLabel": "breadcrumb",
+      "rows": 0
+    },
+    {
+      "role": null,
+      "ariaLabel": "Preferences Menu",
+      "rows": 0
+    },
+    {
+      "role": null,
+      "ariaLabel": "Search",
+      "rows": 0
+    },
+    {
+      "role": "table",
+      "ariaLabel": "Classes",
+      "rows": 7
+    },
+    {
+      "role": "treegrid",
+      "ariaLabel": "Enrollment_Classes",
+      "rows": 7
+    }
+  ],
+  "enrollmentFiber": {
+    "dataLen": 6,
+    "rowKeys": [
+      "isRelated",
+      "classSort",
+      "descriptionSort",
+      "daysSort",
+      "startSort",
+      "endSort",
+      "instructionSort",
+      "unitsSort",
+      "statusSort",
+      "class",
+      "description",
+      "days",
+      "start",
+      "end",
+      "instructor",
+      "units",
+      "status",
+      "uniqueId",
+      "classInfoData",
+      "relatedItems"
+    ],
+    "classInfoKeys": [
+      "subject",
+      "catalog_nbr",
+      "class_section",
+      "class_nbr",
+      "descr",
+      "component",
+      "unt_taken",
+      "related",
+      "crse_id",
+      "meetings",
+      "combined_section",
+      "wait_tot",
+      "wait_cap",
+      "enrl_tot",
+      "enrl_cap",
+      "enrl_stat_code",
+      "enrl_stat",
+      "relate_class_nbr_1",
+      "relate_class_nbr_2",
+      "reserve_caps"
+    ]
+  },
+  "headings": [
+    "Current page Shopping Cart"
+  ],
+  "buttons": [
+    "Preferences Menu",
+    "Go to Schedule",
+    "Add Class to cart",
+    "Save Selections",
+    "Delete Selected Classes",
+    "Validate Selected Classes",
+    "Enroll In Selected Classes",
+    "CLASS",
+    "DESCRIPTION",
+    "DAYS",
+    "START",
+    "END",
+    "INSTRUCTOR",
+    "UNITS",
+    "STATUS",
+    "Additional actions for COMP 560",
+    "Additional actions for COMP 562",
+    "Additional actions for STOR 415",
+    "Additional actions for STOR 445",
+    "Additional actions for STOR 566"
+  ],
+  "textSample": "Current page Shopping Cart Term Go to Schedule Add Class to cart Save Selections Delete Selected Classes Validate Selected Classes Enroll In Selected Classes CLASS DESCRIPTION DAYS START END INSTRUCTOR UNITS STATUS COMP 560 001-LEC (12780) ARTIFICIAL INTELLIGENCE TuTh Tuesday Thursday 5:00 pm 6:15 pm Jorge Silva 3 Open 51/120 , some seat(s) reserve"
+}

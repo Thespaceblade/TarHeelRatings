@@ -1,0 +1,1973 @@
+<!-- thr-tracker-fixture {"href":"https://cs.cc.unc.edu/psc/campus/EMPLOYEE/SA/s/WEBLIB_HCX_RE.H_DEGREE_PROGRESS.FieldFormula.IScript_Main/group/__all__","frame":"iframe","frameName":"TargetContent","capturedAt":"2026-08-09T23:48:35.073Z","chars":44828,"hasNotSatisfied":true,"hasViewAll":true} -->
+Tar Heel Tracker
+Current page
+Requirement Group
+Careers
+View PDF
+22 of 31 Requirements Satisfied
+Complete 99%
+
+*Progress based on Units
+
+Complete 99%
+Hide Satisfied Requirements
+
+View All
+
+Catalog Year 2024-2025 (Expand for Important Advisement Report Information)
+
+(RG1770) These requirements are based on the 2024-2025
+The following are important things to note regarding the advisement report.
+
+1) An in progress course may be used to satisfy a requirement. However, this is dependent on the successful completion of the course. In progress courses include those you are enrolled in for the current term and those you are enrolled in for future terms.
+
+2) Cross listed courses appear in the courses lists.
+
+Graduation Clearance (Expand for Important Message and Advising Contacts)
+
+Graduation Clearance (Expand for Important Message and Advising Contacts)
+
+Global Limits
+
+SATISFIED - IP
+
+(RG1026) This section contains all of the global limit requirements. Courses used in a global limit are excluded from all requirements in the Tar Heel Tracker. Any courses used in a global limit will appear in the Non-Degree Applicable requirement group at the bottom of the report.
+
+Degree Requirements
+
+SATISFIED - IP
+
+(RG2085) This section contains all of the degree level requirements.
+
+In-Progress Courses/Temporary Grades
+
+NOT SATISFIED
+
+(RG4046) Courses listed below must be resolved with final permanent grades before graduation.
+
+You are following the "IDEAs in Action" General Education Curriculum
+
+SATISFIED
+
+You are following the "IDEAs in Action" General Education Curriculum. (RG3233).
+
+First-Year Foundations
+
+SATISFIED
+
+First-Year Foundations (RG1001)
+Reminder: courses (except LFIT) declared P/F cannot fulfill any general education requirement. If you have declared a course P/F, it may appear here; once a final grade (PS, L, LP, F) is posted, it will no longer fulfill the gen ed.
+
+Focus Capacities
+
+NOT SATISFIED
+
+Focus Capacities (RG1002)
+Reminder: courses (except LFIT) declared P/F cannot fulfill any general education requirement. If you have declared a course P/F, it may appear here; once a final grade (PS, L, LP, F) is posted, it will no longer fulfill the gen ed.
+
+Empirical Investigative Lab
+
+SATISFIED
+
+(RG3620)
+
+Reflection and Integration: Research & Discovery; LFIT
+
+SATISFIED - IP
+
+RG4416
+Reminder: courses (except LFIT) declared P/F cannot fulfill any general education requirement. If you have declared a course P/F, it may appear here; once a final grade (PS, L, LP, F) is posted, it will no longer fulfill the gen ed.
+
+Reflection and Integration: High Impact
+
+SATISFIED - IP
+
+RG4417
+Reminder: courses (except LFIT) declared P/F cannot fulfill any general education requirement. If you have declared a course P/F, it may appear here; once a final grade (PS, L, LP, F) is posted, it will no longer fulfill the gen ed.
+
+Reflection and Integration: Communication Beyond Carolina
+
+SATISFIED
+
+RG4418
+Reminder: courses (except LFIT) declared P/F cannot fulfill any general education requirement. If you have declared a course P/F, it may appear here; once a final grade (PS, L, LP, F) is posted, it will no longer fulfill the gen ed.
+
+Disciplinary Distribution
+
+SATISFIED
+
+(RG3173). Only courses that fulfill general education requirements can be used in disciplinary distribution. Cross listed courses with subjects (i.e., HIST/AMST) in more than one division may count in either division but can only be used in one division.
+
+Major: Data Science (BS)
+
+NOT SATISFIED
+
+(RG4143) Students must complete the following requirements for the major in Data Science.
+
+Major Rules:
+• More than half the credits/courses used in the major must be exclusively used in the major.
+• At least half of the courses and credit hours in the major must be completed at UNC-CH.
+• Only 2 courses (6-8 hours) of BE credit may be used in the major.
+
+Additional: Data Science (BS)
+
+SATISFIED
+
+(RG4144) Additional Requirements for the Major in Data Science (BS)
+
+Major: Statistics and Analytics (BS)
+
+NOT SATISFIED
+
+(RG1730) Students must complete the following requirements for the major in statistics and analytics:
+
+Major Rules:
+• More than half the credits/courses used in the major must be exclusively used in the major.
+• At least half of the courses and credit hours in the major must be completed at UNC-CH.
+• Only 2 courses (6-8 hours) of BE credit may be used in the major.
+• Only 2 courses of online credit may be used in the major.
+
+Additional: Statistics and Analytics
+
+SATISFIED - IP
+
+(RG1731) Additional courses required for the major in statistics and analytics:
+
+Minor: Religious Studies
+
+NOT SATISFIED
+
+(RG2138) Students must complete the following requirements for the minor in religious studies.
+
+Minor Rules:
+•More than half the credits/courses used in the minor must be exclusively used in the minor.
+•At least 9 hours of the courses used in the minor must be UNC-CH courses.
+•Only 1 course (3-4 hours) of BE credit may be used in the minor.
+•Only 2 courses of online credit may be used in the minor.
+•At least 2 courses must be numbered above 400. (RELI 401, 402, 403, 404, 409, and 410 do not count toward the minor in religious studies).
+
+Electives
+
+(RG2117) This requirement group contains all courses used as electives.
+
+Non-Degree Applicable Courses
+
+(RG2116) This group contains the non-degree applicable requirement.
+• For more information on UNC grades, see the Undergraduate Catalog.
+
+Focus Capacities Tally
+
+(RG3174) This section is for informational purposes only. Below is a list of Focus Capacities and which courses you have completed that meet each. Reminder! A course may be used to fulfill only one Focus Capacity (and empirical lab, if appropriate).
+
+Campus Life Experience
+
+Undergraduate students must complete two Campus Life Experiences (CLE) for every Fall/Spring term of full-time enrollment (part-time students must complete one CLE per term). The CLE requirement is managed by Student Affairs. All inquiries must be sent to cle@unc.edu.
+
+Required	Completed	Needed
+10	6	4
+Events
+Event	Date
+CS Alumni Q&A Panel & Networking Session	11/11/2025
+UNC CS Career Panel: Jobs in ML and AI	09/24/2025
+Jobs & Internships Career Fair 2025	09/10/2025
+The 26th Annual Celebration of Undergraduate	04/23/2025
+Economic Realities of Asian America	03/20/2025
+College 101: How to Succeed at UNC	09/10/2024
+
+Graduation Clearance (Expand for Important Message and Advising Contacts)
+Collapse Lines
+Collapse All
+Graduation Clearance
+
+Important Message and Advising Contacts (RQ2312)
+
+ Graduation Clearance
+
+No Courses
+
+(RQ2312) The Tar Heel Tracker is the student's official record of graduation requirements.* In order to be approved for graduation, your THT report must be fully "closed" indicating that you have completed all courses and all University graduation requirements. Students are encouraged to meet with their academic advisor to confirm their graduation status.
+
+*For students who entered UNC in Fall 2009 or later. Students who entered UNC before Fall 2009 must meet with an academic advisor to discuss their graduation requirements.
+
+ Academic Advising Contacts
+
+No Courses
+
+(RQ2312) For THT adjustments, contact the academic department of your major/minor.
+
+ACADEMIC ADVISING CONTACTS
+College of Arts & Sciences
+Hussman School of Media and Journalism
+Kenan-Flagler School of Business
+School of Nursing
+School of Information and Library Science
+Gillings School of Global Public Health
+Allied Sciences (CLSC, RADI, SPHS)
+Dental Hygiene
+Eshelman School of Pharmacy
+School of Education
+
+Expand You Are Eligible to Apply To Graduate details
+
+ You Are Eligible to Apply To Graduate
+
+No Courses
+
+RQ2312:LN0030. If you plan on graduating this term or next, please be sure to apply to graduate.
+
+Units
+
+126.5/87
+
+Global Limits
+Collapse Lines
+Repeated Courses
+
+(RQ2455) Repeated courses are not applicable to your degree requirements and are excluded from all degree requirements in your audit with the exception of the Minimum GPA requirement.
+
+ Repeated Courses: Courses Excluded from Degree
+
+No Courses
+
+(RQ2455:LN0003) The following courses/units are being excluded from degree requirements.
+
+Sequential Restrictions
+
+Sequential Restrictions
+(RQ4182)
+
+ MATH 118/231
+
+No Courses
+SATISFIED
+
+(RQ4182:LN0005). Effective Fall 2022: A student cannot receive credit for MATH 118 after receiving credit for MATH 231 or higher. If MATH 118 displays in this requirement, you received credit for MATH 118 after already having earned credit for MATH 231.This course is being excluded from degree requirements.
+
+ MATH 130/231
+
+No Courses
+SATISFIED
+
+(RQ4182:LN0006). A student cannot receive credit for MATH 130 after receiving credit for MATH 231 or higher. If MATH 130 displays in this requirement, you received credit for MATH 130 after already having earned credit for MATH 231. This course is being excluded from degree requirements.
+
+ MATH 210/347
+
+No Courses
+SATISFIED
+
+(RQ4182:LN0007) A student cannot receive credit for MATH 210 after receiving credit for MATH 347. If MATH 210 displays in this requirement, you received credit for MATH 210 after already having earned credit for MATH 347. This course is being excluded from degree requirements.
+
+ MATH 152/231
+
+No Courses
+SATISFIED
+
+(RQ4182:LN0010) A student cannot receive credit for MATH 152 after receiving credit for MATH 231. If MATH 152 displays in this requirement, you received credit for MATH 152 after already having earned credit for MATH 231. This course is being excluded from degree requirements.
+
+ MATH 152/241
+
+No Courses
+SATISFIED
+
+(RQ4182:LN0020) A student cannot receive credit for MATH 152 after receiving credit for MATH 241. If MATH 152 displays in this requirement, you received credit for MATH 152 after already having earned credit for MATH 241. This course is being excluded from degree requirements.
+
+ COMP 411/311
+
+No Courses
+SATISFIED
+
+(RQ4182:LN0030) A student cannot receive credit for COMP 411 after receiving credit for COMP 311. If COMP 411 displays in this requirement, you received credit for COMP 411 after already having earned credit for COMP 311. This course is being excluded from degree requirements.
+
+ MATH 110/231
+
+No Courses
+SATISFIED
+
+(RQ4182:LN0040) A student cannot receive credit for MATH 110 after receiving credit for MATH 231 or higher. If MATH 110 displays in this requirement, you received credit for MATH 110 after already having earned credit for MATH 231. This course is being excluded from degree requirements.
+
+ STOR 305/STOR 415
+
+No Courses
+SATISFIED
+
+(RQ4182:LN0050) Effective Fall 2024: A student cannot receive credit for STOR 305 after receiving credit for STOR 415. If STOR 305 displays in this requirement, you received credit for/enrolled in STOR 305 after already having earned credit for STOR 415. This course is being excluded from degree requirements.
+
+ STOR 151/ECON 400
+
+No Courses
+SATISFIED
+
+(RQ4182:LN0060) STOR 151 may not be taken for credit by students who have credit for ECON 400 or PSYC 210. If STOR 151 displays in this requirement, you received credit for/enrolled in STOR 151 after already having earned credit for ECON 400. This course is being excluded from degree requirements.
+
+ STOR 151/PSYC 210
+
+No Courses
+SATISFIED
+
+(RQ4182:LN0070) STOR 151 may not be taken for credit by students who have credit for PSYC 210. If STOR 151 displays in this requirement, you received credit for/enrolled in STOR 151 after already having earned credit for PSYC 210. This course is being excluded from degree requirements.
+
+ COMP 301/COMP 401
+
+No Courses
+SATISFIED
+
+(RQ4182:LN0080) Students may not receive credit for COMP 401 after receiving credit for COMP 301.. If COMP 401 displays in this requirement, you received credit for/enrolled in COMP 401 after already having earned credit for COMP 301. This course is being excluded from degree requirements.
+
+Paired Courses
+
+(RQ2817)
+Paired courses are courses that are similar in nature or cover a lot of the same material such that a student may not use both toward their degree. This requirement identifies when a student has a paired course and only allows one course in that pairing to count toward their degree requirements. The course(s) with the lower grade will be excluded from degree requirements.
+
+Courses that show up in this requirement will not be used toward any other degree requirements; these courses will show up in the Non-Degree Applicable group at the bottom of the report.
+
+ ASIA 138/ASIA 180/RELI 180
+
+No Courses
+SATISFIED
+
+(RQ2817:LN0118)
+
+ ASIA 139/ASIA 181/RELI 181
+
+No Courses
+SATISFIED
+
+(RQ2817:LN0119)
+
+ *BIOL 480/ BIOL 481
+
+No Courses
+SATISFIED
+
+(RQ2817:LN1200)
+
+ *BUSI 534 / STOR 305
+
+No Courses
+SATISFIED
+
+(RQ2817:LN1210)
+
+ *BUSI 536/ MBA 710
+
+No Courses
+SATISFIED
+
+(RQ2817:LN1220)
+
+ *BUSI 537/ MBA 708
+
+No Courses
+SATISFIED
+
+(RQ2817:LN1230)
+
+ *COMP 110/110H /COMP 210
+
+No Courses
+SATISFIED
+
+(RQ2817:LN1240)
+
+ *COMP 401/ COMP 301
+
+No Courses
+SATISFIED
+
+(RQ2817:LN1250)
+
+ *COMP 411 / COMP 311
+
+No Courses
+SATISFIED
+
+(RQ2817:LN1260)
+
+ *COMP 435/ COMP 535
+
+No Courses
+SATISFIED
+
+(RQ2817:LN1270)
+
+ *EMES 220/ ENEC 220/ ENEC 222
+
+No Courses
+SATISFIED
+
+(RQ2817:LN1280)
+
+ *ENGL 102/102I
+
+No Courses
+SATISFIED
+
+(RQ2817:LN1290)
+
+ *ENGL 136 / ENGL 351
+
+No Courses
+SATISFIED
+
+(RQ2817:LN1300)
+
+ *GLBL 381/ POLI 381
+
+No Courses
+SATISFIED
+
+(RQ2817:LN1310)
+
+ * LATN 101/ LATN 601
+
+No Courses
+SATISFIED
+
+(RQ2817:LN1320)
+
+ * LATN 102/ LATN 601
+
+No Courses
+SATISFIED
+
+(RQ2817:LN1330)
+
+ * LATN 203/ LATN 602
+
+No Courses
+SATISFIED
+
+(RQ2817:LN1340)
+
+ * LATN 204/ LATN 602
+
+No Courses
+SATISFIED
+
+(RQ2817:LN1350)
+
+ LING 561/303
+
+No Courses
+SATISFIED
+
+(RQ2817:LN1360)
+
+ *MATH 116/152
+
+No Courses
+SATISFIED
+
+(RQ2817:LN1370)
+
+ *MATH 116/231
+
+No Courses
+SATISFIED
+
+(RQ2817:LN1380)
+
+ *MATH 130/231
+
+No Courses
+SATISFIED
+
+(RQ2817:LN1390)
+
+ *PORT 401/105
+
+No Courses
+SATISFIED
+
+(RQ2817:LN1400)
+
+ *SOCI 129/RELI 429
+
+No Courses
+SATISFIED
+
+(RQ2817:LN1410)
+
+ *SOCI 129/SOCI 429
+
+No Courses
+SATISFIED
+
+(RQ2817:LN1420)
+
+ *SOCI 273/274
+
+No Courses
+SATISFIED
+
+(RQ2817:LN1430)
+
+ *SPAN 204/205
+
+No Courses
+SATISFIED
+
+(RQ2817:LN1440)
+
+ *SPAN 301/260
+
+No Courses
+SATISFIED
+
+(RQ2817:LN1450)
+
+ *SPAN 301/302
+
+No Courses
+SATISFIED
+
+(RQ2817:LN1460)
+
+ *SPAN 302/260
+
+No Courses
+SATISFIED
+
+(RQ2817:LN1470)
+
+ *SPAN 302/301
+
+No Courses
+SATISFIED
+
+(RQ2817:LN1480)
+
+ *SPAN 405/203
+
+No Courses
+SATISFIED
+
+(RQ2817:LN1490)
+
+ *SWAH 403/404
+
+No Courses
+SATISFIED
+
+(RQ2817:LN1500)
+
+Lifetime Fitness (LFIT) Course Limit
+
+(RQ0097) No more than one lifetime fitness course can be counted toward the minimum hours needed for graduation. Courses that exceed this limit are not applicable to your degree requirements and will be excluded from all degree requirements in your audit.
+
+This requirement will first tally up all LFIT courses leading up to the limit. Any courses over the limit will be excluded from the student's degree.
+
+ Lifetime Fitness Course Tally
+
+View Courses
+for Lifetime Fitness Course Tally
+SATISFIED
+
+Special Studies and/or Departmental Independent Study Limit
+SATISFIED - IP
+
+(RQ0025) A maximum of 12 hours of graded special studies and/or departmental independent study, directed readings, and internship credit may be counted toward graduation.
+
+This requirement will first tally up all graded special studies and/or departmental independent study courses leading up to the limit. Any courses over the limit will be excluded from the student's degree.
+
+ Limit Reached: The following courses are excluded from your degree requirements.
+
+No Courses
+SATISFIED
+
+(RQ0025:LN0010) The following courses have exceeded the limit for graded special studies and/or departmental independent study / directed readings / research / internship courses that you may apply to your degree program. (RQ0025:LN0010)
+
+ Special or Departmental Independent Studies Tally
+
+View Courses
+for Special Or Departmental Independent Studies Tally
+SATISFIED - IP
+
+Transfer Credits
+SATISFIED
+
+(RQ1347) A maximum of 75 credits of transfer course work may apply to a student's undergraduate degree.
+
+Pass/Fail Limits
+
+(RQ3626) Students may elect to take some courses on the Pass/Fail option. Per the Undergraduate Catalog there are limits on what courses may be taken Pass/Fail and how many credits of Pass/Fail a student may use toward their degree.
+
+• No more than 23 total credit hours of Pass/Fail credit hours will be allowed in a student's undergraduate career.
+• No more than 16 hours (of the 23) from student-elected Pass/Fail classes
+• No more than 13 hours (of the 23) from established Pass/Fail courses.
+
+NOTE In-progress courses on the Pass/Fail grading scale are not included. Only completed courses will be listed here. Pass/Fail courses completed during the Covid grading accommodations period (spring 2020 through spring 2021) are exempted from these limits.
+
+Expand Established Pass/Fail Courses/Credit Completed details
+
+ Established Pass/Fail Courses/Credit Completed
+
+No Courses
+SATISFIED
+
+(RQ3626:LN0010). No more than 13 hours of established Pass/Fail courses may be applied to a student's degree. Established Pass/Fail courses are those in which all students are graded on the Pass/Fail scale.
+*In-progress Pass/Fail courses are not included here; only completed courses will be listed.
+
+Units
+
+0/0
+
+Expand Student-Elected Pass/Fail Courses/Credit Completed details
+
+ Student-Elected Pass/Fail Courses/Credit Completed
+
+No Courses
+SATISFIED
+
+(RQ3626:LN0020) No more than 16 hours of student-elected Pass/Fail courses may be applied to a student's degree.
+IMPORTANT! Review the rules governing which courses student may elect to use the Pass/Fail grading scale.
+*In-progress Pass/Fail courses are not included here; only completed Pass/Fail courses are listed.
+
+Units
+
+0/0
+
+Expand Cumulative Total of Pass/Fail Courses/Credit Completed details
+
+ Cumulative Total of Pass/Fail Courses/Credit Completed
+
+No Courses
+SATISFIED
+
+(RQ3626:LN0030)No more than 23 hours of all Pass/Fail courses may be applied to a student's degree.
+*In-progress Pass/Fail courses are not included here; only completed Pass/Fail courses are listed.
+
+Units
+
+0/0
+
+Degree Requirements
+Collapse Lines
+Minimum Cumulative Grade Point Average (GPA)
+SATISFIED - IP
+
+(RQ0024) Student must earn a 2.000 average on all work attempted at UNC-CH. The School of Education and the School of Nursing may have higher GPA requirements for admission and/or graduation; check with those schools for details.
+
+Expand Minimum Cumulative Grade Point Average (GPA) of 2.000 details
+
+ Minimum Cumulative Grade Point Average (GPA) of 2.000
+
+View Courses
+for Minimum Cumulative Grade Point Average (GPA) Of 2.000
+SATISFIED - IP
+
+(RQ0024:LN0010) The following courses are being used to calculate your cumulative grade point average (GPA).
+
+GPA
+
+3.535/2.000
+
+Minimum Degree Hours
+SATISFIED - IP
+
+(RQ1875) Students must complete a minimum number of semester hours for their appropriate degree.
+
+
+
+
+In-progress UNCO (UNC-Online) courses are NOT included in these totals. Earned credit for UNCO courses will be applied to the student's degree only after successful transfer of the credit from the other UNC institution.
+
+
+Courses with grades of IN or AB are considered in-progress and count toward earned hours pending the posting of permanent letter grades.
+
+Expand Minimum Degree Hours (120) details
+
+ Minimum Degree Hours (120)
+
+View Courses
+for Minimum Degree Hours (120)
+
+(RQ1875:LN0010) Students must complete a minimum of 120 hours toward their degree.
+
+Units
+
+123.5/120
+
+Minimum 45 Hours at UNC
+SATISFIED - IP
+
+(RQ0020) Students must earn at least 45 hours of courses at UNC-CH.
+
+Expand Course Check: 45 Hours at UNC-CH details
+
+ Course Check: 45 Hours at UNC-CH
+
+View Courses
+for Course Check: 45 Hours At UNC-CH
+SATISFIED - IP
+
+(RQ0020:LN0010) A minimum of 45 academic credit hours must be earned from UNC-CH courses.
+
+Units
+
+82.5/45
+
+Expand In Progress details
+
+ In Progress
+
+View Courses
+for In Progress
+SATISFIED - IP
+
+In Progress
+
+Units
+
+18/0
+
+Expand Completed Courses details
+
+ Completed Courses
+
+View Courses
+for Completed Courses
+SATISFIED
+
+Completed Courses
+
+Units
+
+64.5/0
+
+In-Progress Courses/Temporary Grades
+Collapse Lines
+In-Progress Courses
+NOT SATISFIED
+
+(RG4241:LN0010)
+
+View Courses
+for In-Progress Courses
+You are following the "IDEAs in Action" General Education Curriculum
+Collapse Lines
+Major/Minor Requirements Based on the 2024-2025 Catalog (Open for Link)
+
+These requirements are based on the 2024-2025 Carolina Undergraduate Catalog.
+
+IDEAs in Action Curriculum -- Important Information Regarding FY Foundations
+
+(RQ3910:LN0010)
+First-year students are expected to complete the following requirements within their first two semesters at UNC:
+• Writing at the Research University
+• College Thriving
+• First-Year Seminar or First-Year Launch
+• Triple-I
+• Data Literacy
+
+It is strongly recommended that first-year students begin a Global language sequence in their first two semesters at UNC if they have not already completed the requirement.
+
+Transfer students who have not completed the Writing at the Research University requirement should complete it within their first two semesters at UNC. Transfer students who have not completed their Global Language requirement should begin their sequence within their first two semesters at UNC.
+
+Note: All first-year foundations, except for Writing at the Research University (ENGL 105) and Global Language, must be completed at UNC-Chapel Hill. Transfer, placement, by-examination and study abroad credit may not be used (UNC faculty-led/taught first-year seminars awarding UNC graded credit in study abroad programs may count).
+
+Important Information on By-Examination (BE) Credit
+
+Per the Undergraduate Catalog
+
+By-Examination (BE) credit awarded based on a student's scores on the Advanced Placement, International Baccalaureate, SAT Subject Tests, or departmental examinations may be used to fulfill General Education requirements. For students admitted as new first-year or transfer students beginning in fall 2009 or later, the following limitations apply to the use of By-Examination (BE) credit in a major or minor:
+• No more than two courses (six to eight credit hours) of BE credit may be used as part of the major core.
+• No more than one BE credit course (three to four credit hours) may be used as part of a minor.
+
+General Education Course Sharing Rules
+
+(RQ3911:LN0010) The following indicates which courses may overlap with other General Education requirements.
+
+FY-Seminar/Launch may also satisfy
+• One Focus Capacity (and lab)
+• Research & Discovery
+• High-Impact Experience
+
+Focus Capacity (and lab) may also satisfy
+• FY-Seminar/Launch
+• Research & Discovery
+• High-Impact Experience
+• Communication Beyond Carolina
+
+Research or High-Impact may also satisfy
+• FY Seminar/Launch
+• OneFocus Capacity (and lab)
+• Communication Beyond Carolina
+• Supplemental Education
+
+Communication Beyond Carolina may also satisfy
+• One Focus Capacity (and lab)
+• Research & Discovery
+• Supplemental Education
+
+Supplemental Education may also satisfy
+• Research & Discovery
+• High-Impact Experience
+• Communication Beyond Carolina
+
+First-Year Foundations
+Collapse Lines
+ENGL 105 or ENGL 105i
+SATISFIED
+
+(RQ0001:LN0030) Student must complete either ENGL 105 or 105I Writing at the Research University.
+
+Courses
+
+1/1
+
+View Courses
+for ENGL 105 Or ENGL 105i
+College Thriving (IDST 101)
+SATISFIED
+
+(RQ3377:LN0010)Students must complete "College Thriving" (IDST 101). Honors students may use HNRS 101.
+
+Courses
+
+1/1
+
+View Courses
+for College Thriving (IDST 101)
+First Year Seminar or Launch
+SATISFIED
+
+(RQ3737:LN0010) All first-year foundations, except for ENGL 105 and global language, must be completed at UNC-Chapel Hill. Transfer, placement, by-examination and study abroad credit may not be used (except UNC faculty-led/taught first-year seminars awarding UNC graded credit in study abroad programs may count).
+
+Courses
+
+1/1
+
+View Courses
+for First Year Seminar Or Launch
+Triple-I: Ideas, Information, & Inquiry
+SATISFIED
+
+(RQ3738:LN0010)Student must complete one Triple-I course. Effective Fall 2025, students may complete a course with the "Interdisciplinary" general education attribute to meet this requirement. The data literacy lab is separate and must be completed as an additional course.
+
+Courses
+
+1/1
+
+View Courses
+for Triple-I: Ideas, Information, & Inquiry
+Data Literacy
+SATISFIED
+
+(RQ3738:LN0030) All first-year foundations, except for ENGL 105, must be completed at UNC-Chapel Hill. Transfer, placement, by-examination and study abroad credit may not be used.
+
+Courses
+
+1/1
+
+View Courses
+for Data Literacy
+Global Language Level 2
+SATISFIED
+
+(RQ3402:LN0020)This line collects all completed level 2 global language courses.
+
+Courses
+
+1/1
+
+View Courses
+for Global Language Level 2
+Global Language Level 3 or Higher
+SATISFIED
+
+(RQ3402:LN0030)This line collects all completed level 3 (or higher) global language courses.
+
+Courses
+
+1/1
+
+View Courses
+for Global Language Level 3 Or Higher
+Focus Capacities
+Collapse Lines
+Aesthetic and Interpretive Analysis
+SATISFIED
+
+(RQ3311:LN0010)
+
+Courses
+
+1/1
+
+View Courses
+for Aesthetic And Interpretive Analysis
+Creative Expression, Practice, and Production
+NOT SATISFIED
+
+(RQ3311:LN0020)
+
+Courses
+
+0/1
+
+Engagement with the Human Past
+SATISFIED
+
+(RQ3311LN0030)
+
+Courses
+
+1/1
+
+View Courses
+for Engagement With The Human Past
+Ethical and Civic Values
+SATISFIED
+
+(RQ3311:LN0040)
+
+Courses
+
+1/1
+
+View Courses
+for Ethical And Civic Values
+Global Understanding and Engagement
+NOT SATISFIED
+
+(RQ3311:LN0050)
+
+Courses
+
+0/1
+
+Natural Scientific Investigation
+SATISFIED
+
+(RQ3311:LN0070)
+
+Courses
+
+1/1
+
+View Courses
+for Natural Scientific Investigation
+Power, Difference, and Inequality
+SATISFIED
+
+(RQ3311:LN0075)
+
+Courses
+
+1/1
+
+View Courses
+for Power, Difference, And Inequality
+Quantitative Reasoning
+SATISFIED
+
+(RQ3311:LN0085)
+
+Courses
+
+1/1
+
+View Courses
+for Quantitative Reasoning
+Ways of Knowing
+SATISFIED
+
+(RQ3311:LN0090)
+
+Courses
+
+1/1
+
+View Courses
+for Ways Of Knowing
+Empirical Investigative Lab
+Collapse Lines
+Empirical Investigative Laboratory
+SATISFIED
+
+(RQ4749:LN0010)
+
+Courses
+
+1/1
+
+View Courses
+for Empirical Investigative Laboratory
+Reflection and Integration: Research & Discovery; LFIT
+Collapse Lines
+Research and Discovery
+SATISFIED - IP
+
+(RQ3905:LN0010)
+
+Courses
+
+1/1
+
+View Courses
+for Research And Discovery
+Lifetime Fitness (LFIT)
+SATISFIED
+
+(RQ0004:LN0010) Lifetime Fitness (LFIT)
+
+Courses
+
+1/1
+
+View Courses
+for Lifetime Fitness (LFIT)
+Reflection and Integration: High Impact
+Collapse Lines
+High Impact Experience
+SATISFIED - IP
+
+(RQ3906:LN0010)
+
+Courses
+
+1/1
+
+View Courses
+for High Impact Experience
+Reflection and Integration: Communication Beyond Carolina
+Collapse Lines
+Communication Beyond Carolina
+SATISFIED
+
+(RQ3907)
+
+Expand Communication Beyond Carolina details
+
+ Communication Beyond Carolina
+
+View Courses
+for Communication Beyond Carolina
+SATISFIED
+
+(RQ3907:LN0010)
+
+Courses
+
+1/1
+
+Disciplinary Distribution
+Collapse Lines
+Division of Humanities and Fine Arts
+SATISFIED
+
+(RQ3379:LN0010) This line collects all the completed general education courses in the Division of Humanities and Fine Arts (other than ENGL 105/105i)
+
+Courses
+
+1/1
+
+View Courses
+for Division Of Humanities And Fine Arts
+Division of Mathematics and Natural Sciences
+SATISFIED
+
+(RQ3379:LN0020) This line collects all the completed general education courses in the Division of Mathematics and Natural Sciences
+
+Courses
+
+1/1
+
+View Courses
+for Division Of Mathematics And Natural Sciences
+Division of Social Sciences
+SATISFIED
+
+(RQ3379:LN0030) This line collects all the completed general education courses in the Division of Social Sciences
+
+Courses
+
+1/1
+
+View Courses
+for Division Of Social Sciences
+Major: Data Science (BS)
+Collapse Lines
+Requirement overview
+Courses
+
+2 courses needed
+
+11/13
+Major/Minor Requirements Based on the 2025-2026 Catalog (Open for Link)
+
+These requirements are based on the 2025-2026 Carolina Undergraduate Catalog.
+
+Required Major Courses Fulfilling General Education Requirements
+
+(RQ4289) IDEAs in Action Curriculum: the following general education requirements can be met by required courses in your major. General education requirements fulfilled are based on the term in which the course is taken.
+Note: a course may list more than one Focus Capacity but can be used to fulfill only one Focus Capacity.
+
+ Courses Taken Fall 2022 or Later
+
+No Courses
+
+(RQ4289:LN0010)
+• MATH 231: FC-QUANT
+• MATH 232: FC-QUANT
+• COMP 110 or STOR 120: FC-QUANT
+• MATH 233 or 235: FC-QUANT
+• COMP 283 or STOR 315: FC-QUANT
+
+Core Courses
+SATISFIED - IP
+
+(RQ4269) Students must complete the following requirements.
+
+Expand DATA 110 details
+
+ DATA 110
+
+View Courses
+for DATA 110
+SATISFIED
+
+(RQ4269:LN0010) Students must earn a grade of C or better.
+
+Courses
+
+1/1
+
+Expand DATA 120 details
+
+ DATA 120
+
+View Courses
+for DATA 120
+SATISFIED
+
+(RQ4269:LN0020)
+
+Courses
+
+1/1
+
+Expand Communications Course details
+
+ Communications Course
+
+View Courses
+for Communications Course
+SATISFIED
+
+(RQ4269:LN0030) Students must complete one Communications competency course.
+
+Courses
+
+1/1
+
+Expand Mathematical and Statistical Foundations Course details
+
+ Mathematical and Statistical Foundations Course
+
+View Courses
+for Mathematical And Statistical Foundations Course
+SATISFIED
+
+(RQ4269:LN0040) Students must complete one Mathematical and Statistical Foundations competency course.
+
+Courses
+
+1/1
+
+Expand Optimization and Multivariate Thinking Course details
+
+ Optimization and Multivariate Thinking Course
+
+View Courses
+for Optimization And Multivariate Thinking Course
+SATISFIED - IP
+
+(RQ4269:LN0050) Students must complete one Optimization and Multivariate Thinking competency course.
+
+Courses
+
+1/1
+
+Expand Machine Learning and AI Course details
+
+ Machine Learning and AI Course
+
+View Courses
+for Machine Learning And AI Course
+SATISFIED - IP
+
+(RQ4269:LN0060) Students must complete one Machine Learning and AI competency course.
+
+Courses
+
+1/1
+
+Expand Computational Thinking Course details
+
+ Computational Thinking Course
+
+View Courses
+for Computational Thinking Course
+SATISFIED
+
+(RQ4269:LN0070) Students must complete one Computational Thinking competency course.
+
+Courses
+
+1/1
+
+Six Upper Division Electives
+NOT SATISFIED
+
+(RQ4291:LN0010) Students must complete six upper division elective courses. Any upper division courses from the above competencies can be used if it is not counted towards the fulfillment of the competency.
+
+Courses
+
+4/6
+
+View Courses
+for Six Upper Division Electives
+University Requirements for Majors
+SATISFIED - IP
+
+(RQ4290) University Requirements for Majors
+
+Standard Major Rules:
+• Cumulative GPA of at least 2.000 in major courses
+• No more than 50% transfer credit in the major
+• No more than 2 courses (6-8 credits) of test credit in the major
+
+Expand Major Courses In-Progress details
+
+ Major Courses In-Progress
+
+View Courses
+for Major Courses In-Progress
+
+(RQ4290:LN0005) These courses are "in-progress." Once each course is completed, the final permanent grade will be calculated into your overall major GPA, which must be at least 2.000.
+
+Courses
+
+6/0
+
+Expand A Cumulative GPA of at Least 2.000 is Required in Major Courses details
+
+ A Cumulative GPA of at Least 2.000 is Required in Major Courses
+
+View Courses
+for A Cumulative GPA Of At Least 2.000 Is Required In Major Courses
+
+(RQ4290:LN0020) A minimum cumulative GPA of 2.000 in coursework taken at UNC-Chapel Hill in the major core is required. Only graded courses used in the major count toward the GPA requirement. Transfer, by-examination and most study abroad courses do not count toward the GPA requirement.
+
+GPA
+
+3.740/2.000
+
+Additional: Data Science (BS)
+Collapse Lines
+Requirement overview
+Courses
+
+0 courses needed
+
+6/6
+Additional Requirements
+SATISFIED
+
+(RQ4280) Students must complete the following additional courses.
+
+Expand MATH 231 details
+
+ MATH 231
+
+View Courses
+for MATH 231
+SATISFIED
+
+(RQ4280:LN0010) Students must earn a grade of C or better.
+
+Courses
+
+1/1
+
+Expand MATH 232 details
+
+ MATH 232
+
+View Courses
+for MATH 232
+SATISFIED
+
+(RQ4280:LN0020) Students must earn a grade of C or better.
+
+Courses
+
+1/1
+
+Expand MATH 347 details
+
+ MATH 347
+
+View Courses
+for MATH 347
+SATISFIED
+
+(RQ4280:LN0030) Students must earn a grade of C or better.
+
+Courses
+
+1/1
+
+Expand COMP 110 or COMP 116 or STOR 120 details
+
+ COMP 110 or COMP 116 or STOR 120
+
+View Courses
+for COMP 110 Or COMP 116 Or STOR 120
+SATISFIED
+
+(RQ4280:LN0040) Students must earn a grade of C or better.
+
+Courses
+
+1/1
+
+Expand MATH 233 or 235 details
+
+ MATH 233 or 235
+
+View Courses
+for MATH 233 Or 235
+SATISFIED
+
+(RQ4280:LN0050) Students must earn a grade of C or better.
+
+Courses
+
+1/1
+
+Expand MATH 381 or STOR 315 or COMP 283 details
+
+ MATH 381 or STOR 315 or COMP 283
+
+View Courses
+for MATH 381 Or STOR 315 Or COMP 283
+SATISFIED
+
+(RQ4280:LN0060) Students must earn a grade of C or better.
+
+Courses
+
+1/1
+
+Major: Statistics and Analytics (BS)
+Collapse Lines
+Requirement overview
+Courses
+
+3 courses needed
+
+5/8
+Major/Minor Requirements Based on the 2025-2026 Catalog (Open for Link)
+
+These requirements are based on the 2025-2026 Carolina Undergraduate Catalog.
+
+Required Major Courses Fulfilling General Education Requirements
+
+(RQ3726) IDEAs in Action Curriculum: the following general education requirements can be met by required courses in your major. General education requirements fulfilled are based on the term in which the course is taken.
+Note: a course may list more than one Focus Capacity but can be used to fulfill only one Focus Capacity.
+
+ Courses Taken Fall 2022 or Later
+
+No Courses
+
+(RQ3726:LN0010)
+• MATH 231: FC-QUANT
+
+Core Courses
+NOT SATISFIED
+
+(RQ0991) Students must complete the following requirements.
+
+Expand MATH/STOR 235 or MATH 233 details
+
+ MATH/STOR 235 or MATH 233
+
+View Courses
+for MATH/STOR 235 Or MATH 233
+SATISFIED
+
+(RQ0991:LN0010) Students must complete MATH/STOR 235 or MATH 233.
+
+Courses
+
+1/1
+
+Expand STOR 315 or MATH 381 or COMP 283 details
+
+ STOR 315 or MATH 381 or COMP 283
+
+View Courses
+for STOR 315 Or MATH 381 Or COMP 283
+SATISFIED
+
+(RQ0991:LN0020) Students must complete STOR 315 or MATH 381 or COMP 283.
+
+Courses
+
+1/1
+
+Expand STOR 320 or STOR 520 details
+
+ STOR 320 or STOR 520
+
+View Courses
+for STOR 320 Or STOR 520
+NOT SATISFIED
+
+(RQ0991:LN0030) Students must complete STOR 320 or STOR 520.
+
+Courses
+
+0/1
+
+Expand STOR 415 details
+
+ STOR 415
+
+View Courses
+for STOR 415
+SATISFIED - IP
+
+(RQ0991:LN0040) Students must complete STOR 415.
+
+Courses
+
+1/1
+
+Expand STOR 435 or STOR 535 details
+
+ STOR 435 or STOR 535
+
+View Courses
+for STOR 435 Or STOR 535
+SATISFIED
+
+(RQ0991:LN0050) Students must complete STOR 435 or STOR 535 (students may not receive credit for both STOR 435 and STOR 535).
+
+Courses
+
+1/1
+
+Expand STOR 445 details
+
+ STOR 445
+
+View Courses
+for STOR 445
+SATISFIED - IP
+
+(RQ0991:LN0060) Students must complete STOR 445.
+
+Courses
+
+1/1
+
+Expand STOR 455 details
+
+ STOR 455
+
+View Courses
+for STOR 455
+NOT SATISFIED
+
+(RQ0991:LN0070) Students must complete STOR 455.
+
+Courses
+
+0/1
+
+Expand One STOR course at the 500 level details
+
+ One STOR course at the 500 level
+
+View Courses
+for One STOR Course At The 500 Level
+NOT SATISFIED
+
+(RQ0991:LN0080) Students must complete one STOR course at the 500 level.
+
+Courses
+
+0/1
+
+University Requirements for Majors
+SATISFIED - IP
+
+(RQ2488) University Requirements for Majors
+
+Standard Major Rules:
+• Cumulative GPA of at least 2.000 in graded major courses
+• No more than 50% transfer credit in the major
+• No more than 2 courses (6-8 credits) of test credit in the major
+
+Expand Major Courses In-Progress details
+
+ Major Courses In-Progress
+
+View Courses
+for Major Courses In-Progress
+SATISFIED - IP
+
+(RQ2488:LN0010) These courses are "in-progress." Once each course is completed, the final permanent grade will be calculated into your overall major GPA, which must be at least 2.000.
+
+Courses
+
+2/0
+
+Expand A Cumulative GPA of at least 2.000 is Required in the Major details
+
+ A Cumulative GPA of at least 2.000 is Required in the Major
+
+View Courses
+for A Cumulative GPA Of At Least 2.000 Is Required In The Major
+SATISFIED
+
+(RQ2488:LN0020) A minimum cumulative GPA of 2.000 in coursework taken at UNC-Chapel Hill in the major core is required. Only graded courses used in the major count toward the GPA requirement. Transfer, by-examination and most study abroad courses do not count toward the GPA requirement.
+
+GPA
+
+3.320/2.000
+
+Expand Course Check: Overlap Check. Expand to See Shared Major Courses details
+
+ Course Check: Overlap Check. Expand to See Shared Major Courses
+
+View Courses
+for Course Check: Overlap Check. Expand To See Shared Major Courses
+SATISFIED - IP
+
+(RQ2488:LN0050) More than half of the major courses must be unique to this major. The following are courses that are shared between this major and another major. If this line is Not Satisfied, then you have exceeded the maximum number of courses you may share across other plans. Please see an advisor for help with this issue.
+
+Units
+
+9/0
+
+Courses
+
+3/0
+
+Additional: Statistics and Analytics
+Collapse Lines
+Requirement overview
+Courses
+
+0 courses needed
+
+8/8
+Additional Courses
+SATISFIED - IP
+
+(RQ2489)
+
+Expand COMP 116 details
+
+ COMP 116
+
+View Courses
+for COMP 116
+SATISFIED
+
+(RQ2489:LN0010) COMP 110 may be substituted.
+
+Courses
+
+1/1
+
+Expand MATH 231 details
+
+ MATH 231
+
+View Courses
+for MATH 231
+SATISFIED
+
+(RQ2489:LN0020) Students must complete MATH 231.
+
+Courses
+
+1/1
+
+Expand MATH 232 details
+
+ MATH 232
+
+View Courses
+for MATH 232
+SATISFIED
+
+(RQ2489:LN0030) Students must complete MATH 232.
+
+Courses
+
+1/1
+
+Expand MATH 347 details
+
+ MATH 347
+
+View Courses
+for MATH 347
+SATISFIED
+
+(RQ2489:LN0040) Students must complete MATH 347.
+
+Courses
+
+1/1
+
+Expand STOR 155 or STOR 120 details
+
+ STOR 155 or STOR 120
+
+View Courses
+for STOR 155 Or STOR 120
+SATISFIED
+
+(RQ2489:LN0050) Students must complete STOR 155 or STOR 120
+
+Courses
+
+1/1
+
+Expand Three Additional Courses details
+
+ Three Additional Courses
+
+View Courses
+for Three Additional Courses
+SATISFIED - IP
+
+(RQ2489:LN0060) Students must complete three courses from the list A or B.
+
+Courses
+
+3/3
+
+Minor: Religious Studies
+Collapse Lines
+Major/Minor Requirements Based on the 2025-2026 Catalog (Open for Link)
+
+These requirements are based on the 2025-2026 Carolina Undergraduate Catalog.
+
+Minor Courses
+NOT SATISFIED
+
+(RQ1527) Of the 5 courses used in the minor:
+
+• At least 2 courses must be numbered 400 and above
+• Students must take at least 1 course from at least 2 subfields (see Subfield Check requirement below for subfields.)
+
+Expand Minor Courses details
+
+ Minor Courses
+
+View Courses
+for Minor Courses
+NOT SATISFIED
+
+(RQ1527:LN0020) Students must take 5 courses.
+
+Note: No more than 3 courses numbered below 400 will fall into this line.
+
+Courses
+
+2/5
+
+Expand Course Check: Two minor courses must be numbered above 400 details
+
+ Course Check: Two minor courses must be numbered above 400
+
+No Courses
+NOT SATISFIED
+
+(RQ1527:LN0030) This line checks that two of the minor courses are numbered above 400.
+
+Courses
+
+0/2
+
+Subfield Check
+NOT SATISFIED
+
+(RQ1868) Students must take at least 1 course from 2 of the subfields listed below.
+
+Expand Subfield Check: Religion in the Americas details
+
+ Subfield Check: Religion in the Americas
+
+View Courses
+for Subfield Check: Religion In The Americas
+NOT SATISFIED
+
+(RQ1868:LN0010) Students may take at least 1 course from the religion in the Americas subfield.
+
+Courses
+
+0/1
+
+Expand Subfield Check: Religion and Culture details
+
+ Subfield Check: Religion and Culture
+
+View Courses
+for Subfield Check: Religion And Culture
+NOT SATISFIED
+
+(RQ1868:LN0020) Students may take at least 1 course from the religion and culture subfield.
+
+Courses
+
+0/1
+
+Expand Subfield Check: Asian Religions-Islamic Studies details
+
+ Subfield Check: Asian Religions-Islamic Studies
+
+View Courses
+for Subfield Check: Asian Religions-Islamic Studies
+NOT SATISFIED
+
+(RQ1868:LN0030) Students may take at least 1 course from the Asian religions-Islamic studies subfield.
+
+Courses
+
+0/1
+
+Expand Subfield Check: Ancient Mediterranean Religions details
+
+ Subfield Check: Ancient Mediterranean Religions
+
+View Courses
+for Subfield Check: Ancient Mediterranean Religions
+SATISFIED
+
+(RQ1868:LN0040) Students may take at least 1 course from the ancient Mediterranean religions subfield.
+
+Courses
+
+2/1
+
+Expand Subfield Check: Medieval and Early Modern Studies details
+
+ Subfield Check: Medieval and Early Modern Studies
+
+View Courses
+for Subfield Check: Medieval And Early Modern Studies
+NOT SATISFIED
+
+(RQ1868:LN0050) Students may take at least 1 course from the medieval and early modern studies subfield.
+
+Courses
+
+0/1
+
+University Requirements for Minors
+NOT SATISFIED
+
+(RQ1521) University Requirements for Minors
+
+Standard Minor Rules:
+• A minimum cumulative GPA of 2.000 in coursework taken at UNC-Chapel Hill in the minor core is required
+• At least nine hours of core requirements in the minor must be completed at UNC-Chapel Hill
+• No more than one course (3-4 credits) of test credit in the minor
+
+Expand A GPA of at Least 2.000 is Required in the Minor details
+
+ A GPA of at Least 2.000 is Required in the Minor
+
+View Courses
+for A GPA Of At Least 2.000 Is Required In The Minor
+SATISFIED
+
+(RQ1521:LN0020) Only graded courses used in the minor count toward the GPA requirement. Transfer, by-examination and most study abroad courses do not count toward the GPA requirement.
+
+GPA
+
+4.000/2.000
+
+Expand Nine Hours at UNC-CH details
+
+ Nine Hours at UNC-CH
+
+View Courses
+for Nine Hours At UNC-CH
+NOT SATISFIED
+
+(RQ1521:LN0030) At least nine hours of core requirements in the minor must be completed at UNC-Chapel Hill and not at other academic institutions.
+
+Units
+
+6/9
+
+Electives
+Collapse Lines
+Electives
+
+(RQ0023:LN0010) The following courses are being used as electives.
+
+View Courses
+for Electives
+Non-Degree Applicable Courses
+Collapse Lines
+Non-Degree Applicable Courses
+
+(RQ1024:LN0010) The following courses cannot be used in the requirements for the student's degree.
+
+View Courses
+for Non-Degree Applicable Courses
+Focus Capacities Tally
+Collapse Lines
+Focus Capacities Tally
+
+(RQ3289) This area gathers all of the student's completed Focus Capacities courses to let people know how many and which courses can count in a given capacity. This does NOT imply that a Focus Capacity is satisfied. To determine if a given Focus Capacity course is satisfied please review the appropriate requirement above.
+
+Expand Aesthetic and Interpretive Analysis details
+
+ Aesthetic and Interpretive Analysis
+
+View Courses
+for Aesthetic And Interpretive Analysis
+
+(RQ3289:LN0010) This line collects all the completed Aesthetic and Interpretive Analysis courses.
+
+Courses
+
+2/0
+
+Expand Creative Expression, Practice, and Production details
+
+ Creative Expression, Practice, and Production
+
+No Courses
+
+(RQ3289:LN0020) This line collects all completed Creative Expression, Practice, and Production courses
+
+Courses
+
+0/0
+
+Expand Engagement with the Human Past details
+
+ Engagement with the Human Past
+
+View Courses
+for Engagement With The Human Past
+
+(RQ3289:LN0030) This line collects all completed Engagement with the Human Past courses.
+
+Courses
+
+3/0
+
+Expand Ethical and Civic Values details
+
+ Ethical and Civic Values
+
+View Courses
+for Ethical And Civic Values
+
+(RQ3289:LN0040) This line collects all completed Ethical and Civic Values courses.
+
+Courses
+
+2/0
+
+Expand Global Understanding and Engagement details
+
+ Global Understanding and Engagement
+
+View Courses
+for Global Understanding And Engagement
+
+(RQ3289:LN0050) This line collects all completed Global Understanding and Engagement courses.
+
+Courses
+
+1/0
+
+Expand Natural Scientific Investigation details
+
+ Natural Scientific Investigation
+
+View Courses
+for Natural Scientific Investigation
+
+(RQ3289:LN0060) This line collects all completed Natural Scientific Investigation courses.
+
+Courses
+
+3/0
+
+Expand Power, Difference and Inequality details
+
+ Power, Difference and Inequality
+
+View Courses
+for Power, Difference And Inequality
+
+(RQ3289:LN0070) This line collects all completed Power, Difference and Inequality courses
+
+Courses
+
+1/0
+
+Expand Quantitative Reasoning details
+
+ Quantitative Reasoning
+
+View Courses
+for Quantitative Reasoning
+
+(RQ3289:LN0080) This line collects all completed Quantitative Reasoning courses.
+
+Courses
+
+7/0
+
+Expand Ways of Knowing details
+
+ Ways of Knowing
+
+View Courses
+for Ways Of Knowing
+
+(RQ3289:LN0090) This line collects all completed Ways of Knowing courses.
+
+Courses
+
+2/0
+
+Expand Empirical Investigation Lab details
+
+ Empirical Investigation Lab
+
+View Courses
+for Empirical Investigation Lab
+SATISFIED
+
+(RQ3289:LN0100) This line collects all completed Empirical Investigation Lab courses.
+
+Courses
+
+3/0
+
+Navigated to the View All Page
+Finished Loading
+SYNCED
+Tracker captured
+15 missing requirements loaded from this page.
+Hop over to Class Search and the fresh list should be waiting there.
+Sync Again

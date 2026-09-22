@@ -70,6 +70,10 @@ const TRACKER_PAGE_IGNORE_PATTERNS = [
     /^Minimum of \d+ credits?\b/i,
     /^Psychology Program Areas(?:\s*\([^)]*\))?$/i,
     /^(?:Major|Minor|MEJO) Courses In-Progress$/i,
+    /:\s*FC-[A-Z0-9]+$/i,
+    /^Required [A-Za-z ]+Fulfilling General Education/i,
+    /\bBased on the\s+\d{4}-\d{4}\s+Catalog\b/i,
+    /^Major\/Minor Requirements\b/i,
 ];
 
 const TRACKER_CONTAINER_SUMMARY_PATTERNS = [

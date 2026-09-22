@@ -1,0 +1,38 @@
+{
+    "capturedAt": "2026-08-09T20:05:29.769Z",
+    "href": "https://cs.cc.unc.edu/psc/campus/EMPLOYEE/SA/s/WEBLIB_HCX_CM.H_CLASS_SEARCH.FieldFormula.IScript_Main?institution=UNCCH&term=2269&x_acad_career=UGRD&enrl_stat=O&crse_attr=&crse_attr_value=&page=1",
+    "origin": "https://cs.cc.unc.edu",
+    "title": "Class Search",
+    "readyState": "complete",
+    "htmlId": null,
+    "htmlClasses": "chrome mac pc standard psc_dir-ltr psc_form-xlarge",
+    "bodyClasses": "thr-reskin",
+    "pageKind": {
+        "isIScript": true,
+        "isClassicGBL": false,
+        "isPspShell": false,
+        "isPscContent": true,
+        "hasMainIframe": false,
+        "hasHighpoint": true,
+        "hasReactFiber": true
+    },
+    "frames": [],
+    "hcxBundle": "https://cs.cc.unc.edu/cs/campus/cache/c861/H_CX_VENDOR_JS_MIN_451201.js",
+    "vendorBundle": "https://cs.cc.unc.edu/cs/campus/cache/c861/H_CX_VENDOR_JS_MIN_451201.js",
+    "reactComponentNames": ["vi", "n", "N", "v", "en", "Wt", "ii", "i", "div"],
+    "headings": [
+        "Class Search",
+        "Introduction to Africa | AAAD 101",
+        "Introduction to African American and Diaspora Studies | AAAD 130"
+    ],
+    "grids": "see original paste — no Enrollment_Classes / no classic instructor table; pagination + breadcrumb only",
+    "enrollmentFiber": null,
+    "analysis": {
+        "resultUi": "CX React card layout (cx-MuiCard ~50), not classic PeopleSoft table",
+        "extensionReskinActive": true,
+        "classicInstructorSelectorLikely": false,
+        "cartEnrollmentClassesGridPresent": false,
+        "needsInstructorProbe": true
+    },
+    "textSample": "Current page Class Search ... Introduction to Africa | AAAD 101 002-LEC (6204) ... Section: 002 Session: Session A Units: 3 Status: Open 16/45 ... Days: WeFr ... Start: 3:35 pm"
+}

@@ -1,0 +1,25 @@
+{
+  "slug": "message-center",
+  "titleNav": "Message Center v2",
+  "section": "My Information",
+  "kind": "h-server-spa",
+  "requestedUrl": "https://cs.cc.unc.edu/psc/campus/EMPLOYEE/SA/s/WEBLIB_H_SERVER.ISCRIPT1.FieldFormula.IScript_Server?initPortalUrl=/message-center/ui/student-center&pslnkid=HPT_CX_MC_STUDENT_CENTER",
+  "finalUrl": "https://cs.cc.unc.edu/psc/campus/EMPLOYEE/SA/s/WEBLIB_H_SERVER.ISCRIPT1.FieldFormula.IScript_Server?initPortalUrl=/message-center/ui/student-center&pslnkid=HPT_CX_MC_STUDENT_CENTER",
+  "httpStatus": 200,
+  "documentTitle": null,
+  "htmlId": null,
+  "bytes": 11988,
+  "scripts": [],
+  "css": [],
+  "hcxBundle": null,
+  "vendorBundle": null,
+  "hasHighpointBootstrap": false,
+  "highpoint": null,
+  "textSample": "",
+  "markers": {
+    "reactApp": false,
+    "peoplesoftClassic": false,
+    "materialUi": false,
+    "iframeShell": false
+  }
+}

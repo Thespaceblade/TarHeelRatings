@@ -1,0 +1,41 @@
+{
+  "capturedAt": "2026-08-09T20:08:55.818Z",
+  "href": "https://cs.cc.unc.edu/psc/campus/EMPLOYEE/SA/s/WEBLIB_HCX_CM.H_CLASS_SEARCH.FieldFormula.IScript_Main?institution=UNCCH&term=2269&x_acad_career=UGRD&enrl_stat=O&crse_attr=&crse_attr_value=&page=1",
+  "title": "Class Search",
+  "thrReskin": true,
+  "classicInstructorCount": 0,
+  "classicSample": [],
+  "cartSelectorCount": 0,
+  "cartSample": [],
+  "instructorLabelHits": [],
+  "instructorNameRegexHits": [
+    "Kevin Irakoze",
+    "samba camara",
+    "Robert Porter",
+    "Charlene Regester",
+    "Alicia Monroe",
+    "Shakirah Hudani",
+    "Alejandro Ibrahim",
+    "Brandi Brimmer",
+    "DAVID PIER",
+    "KENNETH JANKEN",
+    "Nadia Mosquera Muriel",
+    "LYDIA BOYD",
+    "Mohamed Mwamzandi"
+  ],
+  "thr": {
+    "badges": 0,
+    "links": 0,
+    "multi": 0,
+    "sample": []
+  },
+  "iframeCount": 0,
+  "verdict": {
+    "rmpBadgesOnClassSearch": false,
+    "classicSelectorMatches": false,
+    "cartSelectorMatches": false,
+    "instructorsPresentInDomText": true,
+    "reskinActive": true,
+    "implication": "Main #1 does not inject RMP on CX Class Search results. Reskin runs; badges do not. Instructors exist in page text/cards but not under current selectors."
+  }
+}
