@@ -1,0 +1,72 @@
+@font-face { font-family: Poppins; font-weight: 400; font-display: swap; src: url(fonts/poppins-400.woff2) format("woff2"); }
+@font-face { font-family: Poppins; font-weight: 500; font-display: swap; src: url(fonts/poppins-500.woff2) format("woff2"); }
+@font-face { font-family: Poppins; font-weight: 700; font-display: swap; src: url(fonts/poppins-700.woff2) format("woff2"); }
+
+:root {
+    --navy: #13294b;
+    --blue: #4b9cd3;
+    --sky: #dcedf8;
+    --muted: #4a5d7c;
+    --line: #c9dcea;
+    --good: #15803d;
+    --okay: #a16207;
+    --poor: #b91c1c;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; background: var(--sky); color: var(--navy); font: 400 17px/1.6 Poppins, sans-serif; }
+a { color: inherit; text-underline-offset: 3px; }
+:focus-visible { outline: 3px solid var(--navy); outline-offset: 3px; }
+header, main, footer { width: min(1120px, 100% - 48px); margin-inline: auto; }
+header { padding: 28px 0; }
+.brand { display: inline-flex; align-items: center; gap: 12px; font-weight: 700; text-decoration: none; }
+.brand img { width: 40px; height: 40px; border-radius: 10px; }
+
+.home { flex: 1; display: grid; grid-template-columns: 1fr 1.05fr; gap: 64px; align-items: center; padding: 32px 0 72px; }
+h1 { margin: 0 0 20px; font-size: clamp(2.3rem, 4.6vw, 3.7rem); line-height: 1.08; letter-spacing: -0.035em; text-wrap: balance; }
+.home p { margin: 0; max-width: 40ch; color: var(--muted); }
+.install { display: inline-block; margin: 32px 0 14px; padding: 15px 28px; border-radius: 12px; background: var(--navy); color: #fff; font-weight: 500; text-decoration: none; transition: background .15s; }
+.install:hover { background: #1f4175; }
+.home .small { font-size: 14px; }
+
+.demo { margin: 0; }
+.classes { overflow: hidden; border-radius: 16px; background: #fff; box-shadow: 0 24px 60px -24px rgba(19, 41, 75, .4); }
+.classes h2 { margin: 0; padding: 18px 22px; background: var(--navy); color: #fff; font-size: 16px; font-weight: 500; }
+.class { display: grid; grid-template-columns: 4.2em 1fr auto; gap: 14px; align-items: center; width: 100%; padding: 17px 22px; border: 0; border-bottom: 1px solid var(--line); background: none; color: inherit; font: inherit; font-size: 15px; text-align: left; cursor: pointer; }
+.class span:first-child { color: var(--muted); }
+.class:hover, .class[aria-pressed=true] { background: #f1f8fd; }
+.class[aria-pressed=true] .prof { text-decoration: underline; text-decoration-color: var(--blue); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.class:focus-visible { outline-offset: -3px; }
+.prof { font-weight: 500; }
+.score { font-weight: 700; }
+.score::before { content: "★ "; }
+.good { color: var(--good); } .okay { color: var(--okay); } .poor { color: var(--poor); }
+.detail { display: grid; grid-template-columns: auto repeat(3, 1fr); gap: 20px; align-items: end; padding: 22px; }
+.detail div { font-size: 13px; line-height: 1.4; color: var(--muted); }
+.detail strong { display: block; font-size: 20px; color: var(--navy); }
+.detail .big strong { font-size: 44px; line-height: 1; letter-spacing: -.03em; color: inherit; }
+.detail .big { color: var(--good); } .detail .big.okay { color: var(--okay); } .detail .big.poor { color: var(--poor); }
+figcaption { margin-top: 14px; font-size: 13px; color: var(--muted); }
+
+footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; padding: 22px 0 28px; border-top: 1px solid #b4d0e3; font-size: 14px; color: var(--muted); }
+footer nav { display: flex; gap: 22px; }
+
+.policy { flex: 1; padding: 32px 0 72px; }
+.policy > * { max-width: 700px; }
+.policy h1 { font-size: clamp(2rem, 4vw, 2.8rem); }
+.policy h2 { margin: 40px 0 8px; font-size: 20px; letter-spacing: -.01em; }
+.policy p { margin: 0 0 14px; }
+.policy ul { margin: 0 0 14px; padding-left: 22px; }
+.policy li { margin-bottom: 6px; }
+.policy .date { color: var(--muted); }
+
+@media (max-width: 860px) {
+    .home { grid-template-columns: 1fr; gap: 44px; padding-top: 16px; }
+}
+@media (max-width: 480px) {
+    header, main, footer { width: calc(100% - 36px); }
+    .classes h2, .class { padding-inline: 16px; }
+    .class { gap: 10px; }
+    .detail { grid-template-columns: repeat(3, 1fr); padding: 18px 16px; gap: 16px 10px; align-items: start; }
+    .detail .big { grid-column: 1 / -1; }
+}
