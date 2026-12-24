@@ -4,6 +4,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import process from 'node:process';
 import { fileURLToPath } from 'node:url';
+import { addProgramFamilies } from './program-families.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -631,7 +632,7 @@ async function main() {
         source: PROGRAMS_INDEX_URL,
         catalogYear,
         count: parsedPrograms.length,
-        programs: buildProgramIndex(parsedPrograms),
+        programs: addProgramFamilies(buildProgramIndex(parsedPrograms)),
     };
 
     const catalogPath = path.join(args.outputDir, 'unc-program-catalog.json');

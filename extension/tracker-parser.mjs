@@ -36,7 +36,7 @@ const TRACKER_PAGE_IGNORE_PATTERNS = [
     /^Degree Requirements$/i,
     /^In-Progress Courses(?:\/Temporary Grades)?$/i,
     /^General Education Notices$/i,
-    /^Major Rules:?$/i,
+    /^(?:Major|Minor|Additional) Rules:?$/i,
     /^First-Year Foundations$/i,
     /^Courses Taken\b.*\bLater$/i,
     /^Focus Capacities$/i,
@@ -390,6 +390,8 @@ function extractInlineTrackerRequirementDetails(lines, statusIndex) {
     return '';
 }
 
+const NOT_A_COURSE_LINE = /\bGPA\b|grade point|\blimits?\b|in[- ]progress|grades pending|^(?:Expand|Collapse|View|Hide)\b|^(?:Major|Minor|Additional): |\(R[GQ]\d+/i;
+
 function findTrackerRequirementTitle(lines, statusIndex, lineContexts) {
     const scanStart = Math.max(0, statusIndex - 10);
 
@@ -413,6 +415,14 @@ function findTrackerRequirementTitle(lines, statusIndex, lineContexts) {
         };
     }
 
+    // An unmet course line worded like prose ("Select one of the following:") is still a
+    // requirement. Only lines carry an LN number; sections list theirs separately.
+    const own = normalizeTrackerPageTitle(lines[statusIndex - 1] || '');
+    if (/^\(RQ\d+:LN\d+\)/i.test(lines[statusIndex + 1] || '') && lineContexts?.[statusIndex - 1]?.programLabel &&
+        !isTrackerRequirementDetailLine(own) && !NOT_A_COURSE_LINE.test(own)) {
+        return { title: own, details: '', context: lineContexts[statusIndex - 1], explicit: true };
+    }
+
     return {
         title: '',
         details: '',
@@ -420,9 +430,9 @@ function findTrackerRequirementTitle(lines, statusIndex, lineContexts) {
     };
 }
 
-function pushRequirement(requirements, title, details = '', context = {}) {
+function pushRequirement(requirements, title, details = '', context = {}, explicit = false) {
     let normalizedTitle = normalizeTrackerPageTitle(title);
-    if (!normalizedTitle || isTrackerPageNoiseLine(normalizedTitle)) {
+    if (!normalizedTitle || (!explicit && isTrackerPageNoiseLine(normalizedTitle))) {
         return;
     }
     // Limits on what may count (transfer credits, repeats) are not courses to take.
@@ -498,9 +508,9 @@ export function parseTrackerPageData(fullText) {
             continue;
         }
 
-        const { title, details, context } = findTrackerRequirementTitle(lines, i, lineContexts);
+        const { title, details, context, explicit } = findTrackerRequirementTitle(lines, i, lineContexts);
         if (title) {
-            pushRequirement(requirements, title, details, context);
+            pushRequirement(requirements, title, details, context, explicit);
         }
     }
 

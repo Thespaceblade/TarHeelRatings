@@ -1200,6 +1200,7 @@
     let classSearchCourseSections = new Map();
     // Busy meetings for the current term.
     let enrolledMeetingsForTerm = [];
+    let scheduleReadForTerm = false;
     let temporaryMeetingsForTerm = [];
     let scheduleConflictModulePromise = null;
     let speedrunCancelRequested = false;
@@ -2218,7 +2219,9 @@
             if (unavailable) {
                 btn.title = `No sections found for ${classSearchTermKey || 'this term'}`;
             } else if (state === 'fits') {
-                btn.title = `Open, non-conflicting section available for ${classSearchTermKey || 'this term'}`;
+                btn.title = canJudgeFit()
+                    ? `Open, non-conflicting section available for ${classSearchTermKey || 'this term'}`
+                    : `Open section available. ${OPEN_ONLY_HINT}`;
             } else if (state === 'conflict') {
                 btn.title = `Offered, but every section conflicts with your schedule`;
             } else if (state === 'full') {
@@ -2614,9 +2617,11 @@
             if (annotated?.closed) {
                 tone = 'closed';
                 label = /wait\s*list/i.test(parsed.section.statusRaw || '') ? 'Waitlist' : 'Closed';
+            } else if (annotated?.noTime) {
+                label = 'No set time';
             } else if (annotated?.fits) {
-                tone = 'fits';
-                label = 'Fits your week';
+                tone = canJudgeFit() ? 'fits' : 'unknown';
+                label = canJudgeFit() ? 'Fits your week' : 'Open';
             } else if (annotated?.conflict) {
                 tone = 'conflict';
                 label = 'Conflicts with your week';
@@ -2630,7 +2635,7 @@
             bar.dataset.tone = tone;
             bar.dataset.planned = planned ? '1' : '0';
             bar.innerHTML =
-                '<span class="thr-result-fit__badge" title="' + escapeHtml(label) + '">' +
+                '<span class="thr-result-fit__badge" title="' + escapeHtml(label === 'Open' ? OPEN_ONLY_HINT : label) + '">' +
                 '<span class="thr-result-fit__dot"></span>' +
                 '<span class="thr-result-fit__label">' + escapeHtml(label) + '</span>' +
                 '</span>' +
@@ -2764,6 +2769,7 @@
             safeLocalStorageSet({ [ENROLLED_MEETINGS_KEY]: map });
             if (normalizeTermKey(term) === normalizeTermKey(classSearchTermKey || getCurrentClassSearchTerm())) {
                 enrolledMeetingsForTerm = meetings;
+                scheduleReadForTerm = true;
                 recolorAllCourseChips();
                 queueEnhanceClassSearchResultCards();
                 if (calendarModalOpen) renderScheduleCalendar();
@@ -2782,12 +2788,19 @@
                 const term = getCurrentClassSearchTerm() || normalizeTermKey(result[CLASS_SEARCH_PREF_KEYS.term]);
                 classSearchTermKey = term || classSearchTermKey;
                 enrolledMeetingsForTerm = (result[ENROLLED_MEETINGS_KEY] || {})[term] || [];
+                scheduleReadForTerm = !!(result[ENROLLED_MEETINGS_KEY] || {})[term];
                 temporaryMeetingsForTerm = (result[TEMPORARY_MEETINGS_KEY] || {})[term] || [];
                 setCourseSectionsFromMap(result[COURSE_SECTIONS_KEY] || {}, term);
                 callback?.();
                 resolve();
             });
         });
+    }
+
+    // Until the student has opened their schedule there is nothing to compare with.
+    const OPEN_ONLY_HINT = 'Open your Schedule page once to check for conflicts';
+    function canJudgeFit() {
+        return scheduleReadForTerm || temporaryMeetingsForTerm.length > 0;
     }
 
     function getBusyMeetings() {
@@ -2902,7 +2915,7 @@
             chip.classList.toggle('thr-section-chip--fits', !!(info && info.fits));
             chip.classList.toggle('thr-section-chip--conflict', !!(info && info.conflict));
             chip.classList.toggle('thr-section-chip--closed', !!(info && info.closed) || chip.classList.contains('thr-section-chip--closed'));
-            if (info?.fits) chip.title = 'Fits your schedule';
+            if (info?.fits) chip.title = canJudgeFit() ? 'Fits your schedule' : OPEN_ONLY_HINT;
             else if (info?.conflict) chip.title = 'Conflicts with your schedule';
             else if (info?.closed) chip.title = 'Section is closed';
         });
@@ -3296,15 +3309,14 @@
         if (section.closed || section.isOpen === false) {
             tone = 'closed';
             badge = /wait\s*list/i.test(String(section.statusRaw || '')) ? 'Waitlist' : 'Closed';
+        } else if (section.noTime) {
+            badge = 'No set time';
         } else if (section.fits) {
-            tone = 'fits';
-            badge = 'Fits';
+            tone = canJudgeFit() ? 'fits' : 'unknown';
+            badge = canJudgeFit() ? 'Fits' : 'Open';
         } else if (section.conflict) {
             tone = 'conflict';
             badge = 'Conflict';
-        } else if (!section.meetings?.length) {
-            tone = 'fits';
-            badge = 'TBA';
         }
 
         const searchText = [

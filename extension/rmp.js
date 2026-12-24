@@ -1,4 +1,5 @@
-import { parseTrackerPageData, normalizeTrackerPageTitle, normalizeSearchScopeKind } from './tracker-parser.mjs';
+import { parseTrackerPageData } from './tracker-parser.mjs';
+import { matchTrackerPrograms } from './tracker-resolve.mjs';
 
 const CACHE_DURATION = 3 * 24 * 60 * 60 * 1000; // 3 day cache
 const CACHE_SIZE = 100;
@@ -33,83 +34,8 @@ function normForMatch(str) {
         .trim();
 }
 
-function normalizeProgramMatchText(text) {
-    return normalizeTrackerPageTitle(text)
-        .toLowerCase()
-        .replace(/[–—-]/g, ' ')
-        .replace(/[^\w\s]/g, ' ')
-        .replace(/\bb\s*s\b/g, 'bs')
-        .replace(/\bb\s*a\b/g, 'ba')
-        .replace(/\bb\s*f\s*a\b/g, 'bfa')
-        .replace(/\bb\s*s\s*p\s*h\b/g, 'bsph')
-        .replace(/\bb\s*a\s*e\s*d\b/g, 'baed')
-        .replace(/\bb\s*m\s*u\s*s\b/g, 'bmus')
-        .replace(/\s+/g, ' ')
-        .trim();
-}
-
-function tokenizeProgramMatchText(text) {
-    return normalizeProgramMatchText(text)
-        .split(' ')
-        .map((token) => token.trim())
-        .filter((token) => token && token.length > 1 && !PROGRAM_MATCH_STOP_WORDS.has(token));
-}
-
-const PROGRAM_MATCH_STOP_WORDS = new Set([
-    'a', 'an', 'and', 'at', 'by', 'for', 'from', 'in', 'of', 'on', 'or', 'the', 'to', 'with',
-    'major', 'minor', 'program',
-]);
 let programIndexPromise = null;
 let programIndexData = null;
-
-const PROGRAM_DEGREE_TOKENS = new Set(['bs', 'ba', 'bfa', 'bsph', 'baed', 'bmus', 'ab', 'bsba', 'bsn', 'bsbme']);
-
-// Normalized program label with trailing degree designators (BS/BA/…) dropped.
-function programLabelStem(label) {
-    return tokenizeProgramMatchText(label)
-        .filter((token) => !PROGRAM_DEGREE_TOKENS.has(token))
-        .join(' ')
-        .trim();
-}
-
-function getProgramKindsForMatching(kind) {
-    const normalized = normalizeSearchScopeKind(kind);
-    if (!normalized) return [];
-    if (normalized === 'additional') {
-        return ['track', 'concentration', 'certificate', 'program', 'major', 'minor'];
-    }
-    return [normalized];
-}
-
-function scoreProgramMatch(label, program) {
-    const normalizedLabel = normalizeProgramMatchText(label);
-    const aliases = Array.isArray(program?.normalizedAliases) && program.normalizedAliases.length
-        ? program.normalizedAliases.map((alias) => normalizeProgramMatchText(alias)).filter(Boolean)
-        : [program?.title, program?.pageTitle].map(normalizeProgramMatchText).filter(Boolean);
-
-    if (!normalizedLabel || !aliases.length) return 0;
-    if (aliases.includes(normalizedLabel)) return 100;
-    if (aliases.some((alias) => alias.includes(normalizedLabel) || normalizedLabel.includes(alias))) return 88;
-
-    const labelTokens = tokenizeProgramMatchText(normalizedLabel);
-    if (!labelTokens.length) return 0;
-
-    let bestScore = 0;
-    for (const alias of aliases) {
-        const aliasTokens = tokenizeProgramMatchText(alias);
-        if (!aliasTokens.length) continue;
-
-        const overlapCount = labelTokens.filter((token) => aliasTokens.includes(token)).length;
-        if (overlapCount === 0) continue;
-
-        const tokenScore = Math.round((overlapCount / Math.max(labelTokens.length, aliasTokens.length)) * 78);
-        if (tokenScore > bestScore) {
-            bestScore = tokenScore;
-        }
-    }
-
-    return bestScore;
-}
 
 async function loadProgramIndexData() {
     if (programIndexData) return programIndexData;
@@ -136,68 +62,6 @@ async function loadProgramIndexData() {
     return programIndexPromise;
 }
 
-async function matchTrackerPrograms(context) {
-    const programIndex = await loadProgramIndexData();
-    const programsBySlug = programIndex?.programs || {};
-    const candidates = Object.values(programsBySlug);
-
-    const matched = (Array.isArray(context?.activePrograms) ? context.activePrograms : []).map((trackerProgram) => {
-        const candidateKinds = getProgramKindsForMatching(trackerProgram.kind);
-        const scopedCandidates = candidates.filter((candidate) => candidateKinds.includes(candidate.kind));
-        let bestMatch = null;
-        let bestScore = 0;
-        let secondScore = 0;
-
-        scopedCandidates.forEach((candidate) => {
-            const score = scoreProgramMatch(trackerProgram.label, candidate);
-            if (score > bestScore) {
-                secondScore = bestScore;
-                bestScore = score;
-                bestMatch = candidate;
-            } else if (score > secondScore) {
-                secondScore = score;
-            }
-        });
-
-        const confident = !!bestMatch && bestScore >= 72 && (bestScore >= 96 || (bestScore - secondScore) >= 8);
-        return {
-            ...trackerProgram,
-            matched: confident,
-            programSlug: confident ? bestMatch.slug : '',
-            programTitle: confident ? bestMatch.title : '',
-            programKind: confident ? bestMatch.kind : '',
-            matchScore: confident ? bestScore : 0,
-        };
-    });
-
-    // Rebind "additional" declarations onto an already-matched non-additional plan
-    // sharing the same label stem, so e.g. "Additional: Statistics and Analytics"
-    // binds to an active Statistics major rather than a same-named minor.
-    // Keep in sync with matchTrackerPrograms in extension/tracker-resolve.mjs.
-    matched.forEach((program) => {
-        if (normalizeSearchScopeKind(program.kind) !== 'additional') return;
-        const stem = programLabelStem(program.label);
-        if (!stem) return;
-
-        const twin = matched.find((other) =>
-            other !== program &&
-            other.matched &&
-            normalizeSearchScopeKind(other.kind) !== 'additional' &&
-            programLabelStem(other.label) === stem
-        );
-        if (!twin) return;
-        if (program.matched && program.programSlug === twin.programSlug) return;
-
-        program.matched = true;
-        program.programSlug = twin.programSlug;
-        program.programTitle = twin.programTitle;
-        program.programKind = twin.programKind;
-        program.matchScore = twin.matchScore;
-    });
-
-    return matched;
-}
-
 function findMatchedTrackerProgram(activePrograms, requirement) {
     return (Array.isArray(activePrograms) ? activePrograms : []).find((program) =>
         program.label === requirement.programLabel &&
@@ -211,7 +75,7 @@ function parseCatalogYearStart(value) {
 }
 
 async function buildTrackerContext(parseResult) {
-    const matchedPrograms = await matchTrackerPrograms(parseResult?.context || {});
+    const matchedPrograms = matchTrackerPrograms(parseResult?.context?.activePrograms, await loadProgramIndexData());
     const programIndex = await loadProgramIndexData();
     const trackerCatalogYear = parseResult?.context?.catalogYear || '';
     const programCatalogYear = programIndex?.catalogYear || '';

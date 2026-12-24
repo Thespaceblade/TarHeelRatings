@@ -143,12 +143,13 @@ export function isConstraintTitle(title) {
 }
 
 /* Returns the ConnectCarolina IDEA dropdown values for a gen-ed focus capacity, or []. */
-export function findGenEdValues(title) {
+export function findGenEdValues(title, { exact = false } = {}) {
     const normalized = normalizeLoose(title);
     if (!normalized) return [];
 
     for (const [key, values] of Object.entries(GEN_ED_VALUE_MAP)) {
         const normalizedKey = normalizeLoose(key);
+        if (exact && !normalized.startsWith(normalizedKey)) continue;
         if (normalized === normalizedKey || normalized.includes(normalizedKey) || normalizedKey.includes(normalized)) {
             return Array.isArray(values) ? values : [values];
         }
@@ -274,7 +275,9 @@ export function classifyRequirement(requirement) {
         return { kind: 'ignore_noise', rawTitle, searchTitle };
     }
 
-    const genEdValues = findGenEdValues(rawTitle).length ? findGenEdValues(rawTitle) : findGenEdValues(searchTitle);
+    // Inside a major, "interdisciplinary perspectives" is not the gen-ed of that name.
+    const match = { exact: !!requirement?.programLabel };
+    const genEdValues = findGenEdValues(rawTitle, match).length ? findGenEdValues(rawTitle, match) : findGenEdValues(searchTitle, match);
     if (genEdValues.length) {
         return { kind: 'gen_ed', rawTitle, searchTitle, genEdValues };
     }

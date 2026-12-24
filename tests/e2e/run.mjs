@@ -204,6 +204,12 @@ const TESTS = [
             await until(async () => (await text(t.page, '.thr-link')).join() === 'Alice Tester', 4000, 'no rating after results changed');
         }],
     ]),
+    ['search: only claims a class fits once the schedule is known', { search: searchPage({ results: ['AAAD 101'] }), schedule: schedulePage([['STOR 320 001-LEC (6201)', 'DS', 'Alice Tester', 'Sa', '3:30 PM', '4:45 PM', '01/06 - 05/06', 'Hanes', '-', '3', 'Open menu']]) }, async (t) => {
+        const labels = async () => [...new Set(await text(t.page, '.thr-result-fit__label'))].join();
+        await t.page.goto(URLS.search); await until(async () => await labels() === 'Open', 5000, async () => `before: ${await labels()}`);
+        await t.page.goto(URLS.schedule); await until(async () => (await t.storage()).thr_enrolled_meetings_by_term, 5000, 'schedule was not saved');
+        await t.page.goto(URLS.search); await until(async () => await labels() === 'Fits your week', 5000, async () => `after: ${await labels()}`);
+    }, null, 'tracker'],
     ['schedule: ratings in instructor column', { schedule: schedulePage([['STOR 320 001-LEC (6201)', 'DS', 'Alice Tester', 'TuTh', '3:30 PM', '4:45 PM', '01/06 - 05/06', 'Hanes', '-', '3', 'Open menu'], ['STOR 455 001-LEC (6202)', 'MDA', 'BOB SAMPLE', 'MoWe', '1:25 PM', '2:15 PM', '01/06 - 05/06', 'Hanes', '-', '3', 'Open menu']]) }, async (t) => {
         await t.page.goto(URLS.schedule);
         await until(async () => (await text(t.page, '.thr-link')).join() === 'Alice Tester,Bob Sample', 5000, async () => `ratings shown: ${await text(t.page, '.thr-link')}`);

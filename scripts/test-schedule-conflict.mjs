@@ -173,5 +173,8 @@ eq(
     'single LEC overlapping busy => conflict'
 );
 
+const tba = annotateSectionFits([{ meetings: [{ days: 'TBA', start: '-', end: '-' }], isOpen: true }, { meetings: [], isOpen: true }], [{ days: 'MoWe', start: '11:00 am', end: '12:00 pm' }]);
+eq(tba.map((s) => [s.noTime, s.fits, s.conflict]), [[true, false, false], [true, false, false]], 'no set time is neither fit nor conflict');
+
 console.log(`\n${passed} passed, ${failed} failed`);
 process.exit(failed ? 1 : 0);

@@ -5,9 +5,7 @@
  *
  * PURE: no chrome APIs, no DOM, no fetch. Callers pass in the loaded program index
  * and requirement lookup so this module stays environment-agnostic.
- *
- * Program matching (matchTrackerPrograms / enrichRequirements) is duplicated in
- * extension/rmp.js. Keep the two implementations in sync.
+ * extension/rmp.js uses matchTrackerPrograms from here when it saves a sync.
  */
 
 import {
@@ -34,6 +32,7 @@ function normalizeProgramMatchText(text) {
         .toLowerCase()
         .replace(/[–—-]/g, ' ')
         .replace(/[^\w\s]/g, ' ')
+        .replace(/\bbachelor of (?:music|fine arts)\b/g, ' ')
         .replace(/\bb\s*s\b/g, 'bs')
         .replace(/\bb\s*a\b/g, 'ba')
         .replace(/\bb\s*f\s*a\b/g, 'bfa')
@@ -70,7 +69,7 @@ function programStem(label) {
         .trim();
 }
 
-/* ── Program matching (mirror of extension/rmp.js) ── */
+/* ── Program matching ── */
 
 function getProgramKindsForMatching(kind) {
     const normalized = String(kind || '').toLowerCase();
@@ -237,12 +236,12 @@ function groupSubjectTokens(text) {
     return tokenizeProgramMatchText(text).filter((token) => !GROUP_FILLER.has(token) && !/^\d+$/.test(token));
 }
 
-function buildRequirementSearchVariants(requirement) {
+function buildRequirementSearchVariants(requirement, { withSection = true } = {}) {
     const title = normalizeText(requirement?.title || '');
     const strippedTitle = stripRequirementPrefix(title) || title;
     // "Core Courses" and the like say nothing about which courses count.
     const rawSection = stripRequirementPrefix(requirement?.sectionLabel || '');
-    const sectionLabel = GENERIC_SECTION_LABELS.test(rawSection) ? '' : rawSection;
+    const sectionLabel = !withSection || GENERIC_SECTION_LABELS.test(rawSection) ? '' : rawSection;
     return dedupeStrings([
         title,
         strippedTitle,
@@ -302,8 +301,12 @@ function scoreTextVariants(searchVariants, targetVariants) {
 
 function findProgramGroupMatches(program, requirement) {
     const groups = Array.isArray(program?.groups) ? program.groups : [];
-    const searchVariants = buildRequirementSearchVariants(requirement);
-    if (!groups.length || !searchVariants.length) return [];
+    if (!groups.length) return [];
+
+    // The catalog often uses the tracker's own wording, even for "Core Requirements".
+    const wanted = normalizeProgramMatchText(requirement?.title);
+    const exact = groups.filter((group) => group.courses?.length && normalizeProgramMatchText(group.title) === wanted);
+    if (wanted && exact.length) return exact.map((group) => ({ group, score: 100 }));
 
     // "Three Additional Courses" means picking from the catalog's lists "Group A", "Group B", …
     if (/^\w+ Additional Courses$/i.test(normalizeText(requirement?.title))) {
@@ -311,6 +314,13 @@ function findProgramGroupMatches(program, requirement) {
         if (lists.length) return lists.map((group) => ({ group, score: 100 }));
     }
 
+    // The line's own title says more than the section it sits in.
+    const byTitle = scoreGroups(groups, buildRequirementSearchVariants(requirement, { withSection: false }));
+    return byTitle[0]?.score >= 86 ? byTitle : scoreGroups(groups, buildRequirementSearchVariants(requirement));
+}
+
+function scoreGroups(groups, searchVariants) {
+    if (!searchVariants.length) return [];
     const scored = groups
         .map((group) => {
             const groupVariants = dedupeStrings([
@@ -558,8 +568,15 @@ export function resolveRequirementAction(requirement, context = {}) {
                 metadata: { label: 'Choose a Course', source: 'or_choice' },
             });
 
-        case 'level_rule':
+        case 'level_rule': {
+            // A rule the catalog spells out word for word comes with its course list.
+            const program = programIndex.programs?.[getRequirementProgramContext(requirement, activePrograms)?.programSlug];
+            const listed = program && resolveProgramScopedCourses(requirement, program, programIndex, activePrograms);
+            if (listed?.score === 100) {
+                return buttonActionsAction('program_catalog', '', { courses: listed.courses, metadata: listed });
+            }
             return resolveLevelRuleAction(classification, requirement, activePrograms, programIndex);
+        }
 
         case 'program_group': {
             const programContext = getRequirementProgramContext(requirement, activePrograms);

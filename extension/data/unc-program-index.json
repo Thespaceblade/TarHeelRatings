@@ -26820,6 +26820,1907 @@
           ]
         }
       ]
+    },
+    "asian-studies-b-a-all-concentrations": {
+      "slug": "asian-studies-b-a-all-concentrations",
+      "title": "Asian Studies, B.A.",
+      "pageTitle": "Asian Studies, B.A.",
+      "url": "https://catalog.unc.edu/undergraduate/programs-study/asian-studies-major-ba-korean-concentration/",
+      "kind": "major",
+      "members": [
+        "asian-studies-major-ba-korean-concentration",
+        "asian-studies-major-ba-persian-concentration",
+        "asian-studies-major-ba-arab-cultures-concentration",
+        "asian-studies-major-ba-chinese-concentration",
+        "asian-studies-major-ba-general-concentration",
+        "asian-studies-major-ba-japanese-concentration",
+        "asian-studies-major-ba-south-asian-studies-concentration"
+      ],
+      "aliases": [
+        "Asian Studies, B.A.",
+        "Asian Studies Major, B.A."
+      ],
+      "normalizedAliases": [
+        "asian studies b a",
+        "asian studies major b a"
+      ],
+      "groups": [
+        {
+          "id": "asian-studies-major-ba-korean-concentration-t1-g2-at-least-two-korean-language-courses-beyond-kor-204",
+          "title": "At least two Korean language courses beyond KOR 204 .",
+          "header": "Core Requirements",
+          "kind": "section",
+          "selectionCount": null,
+          "courses": [
+            "KOR 305",
+            "KOR 306",
+            "KOR 407",
+            "KOR 408",
+            "KOR 409",
+            "KOR 490"
+          ]
+        },
+        {
+          "id": "asian-studies-major-ba-korean-concentration-t1-g3-at-least-one-introductory-level-course-chosen-from-the-following-list",
+          "title": "At least one introductory-level course chosen from the following list:",
+          "header": "Core Requirements",
+          "kind": "selection_rule",
+          "selectionCount": 1,
+          "courses": [
+            "ASIA 72",
+            "KOR 150",
+            "KOR 151",
+            "KOR 152"
+          ]
+        },
+        {
+          "id": "asian-studies-major-ba-korean-concentration-t1-g4-at-least-two-korean-literature-and-culture-courses-chosen-from-the-following-list",
+          "title": "At least two Korean literature and culture courses chosen from the following list:",
+          "header": "Core Requirements",
+          "kind": "selection_rule",
+          "selectionCount": 2,
+          "courses": [
+            "ASIA 350",
+            "ASIA 427",
+            "KOR 232",
+            "KOR 237",
+            "KOR 327",
+            "KOR 346",
+            "KOR 447"
+          ]
+        },
+        {
+          "id": "asian-studies-major-ba-korean-concentration-t1-g5-other-major-courses",
+          "title": "Other major courses",
+          "header": "Core Requirements",
+          "kind": "section",
+          "selectionCount": null,
+          "courses": [
+            "ASIA 229",
+            "ASIA 342",
+            "ASIA 418",
+            "ASIA 469",
+            "ASIA 692H",
+            "IDST 123I"
+          ]
+        },
+        {
+          "id": "asian-studies-major-ba-persian-concentration-t1-g2-language-requirement-two-courses",
+          "title": "Language requirement (two courses):",
+          "header": "Core Requirements",
+          "kind": "section",
+          "selectionCount": null,
+          "courses": [
+            "PRSN 305",
+            "PRSN 306"
+          ]
+        },
+        {
+          "id": "asian-studies-major-ba-persian-concentration-t1-g3-one-introductory-level-course-in-persian-studies",
+          "title": "One introductory-level course in Persian Studies:",
+          "header": "Core Requirements",
+          "kind": "section",
+          "selectionCount": null,
+          "courses": [
+            "ASIA 124",
+            "ASIA 126",
+            "ASIA 127",
+            "ASIA 69"
+          ]
+        },
+        {
+          "id": "asian-studies-major-ba-persian-concentration-t1-g4-three-upper-level-courses-in-persian-stuidies",
+          "title": "Three upper-level courses in Persian Stuidies:",
+          "header": "Core Requirements",
+          "kind": "section",
+          "selectionCount": null,
+          "courses": [
+            "ASIA 256",
+            "ASIA 258",
+            "ASIA 431",
+            "ASIA 583",
+            "ASIA 692H"
+          ]
+        },
+        {
+          "id": "asian-studies-major-ba-persian-concentration-t2-g1-south-asia-and-india-focus-courses",
+          "title": "South Asia and India Focus Courses",
+          "header": "South Asia and India Focus Courses",
+          "kind": "areaheader",
+          "selectionCount": null,
+          "courses": [
+            "ASIA 125I",
+            "ASIA 135",
+            "ASIA 136",
+            "ASIA 152",
+            "ASIA 163",
+            "ASIA 164",
+            "ASIA 167",
+            "ASIA 228",
+            "ASIA 231",
+            "ASIA 261",
+            "ASIA 262",
+            "ASIA 267",
+            "ASIA 272",
+            "ASIA 331",
+            "ASIA 332",
+            "ASIA 333",
+            "ASIA 381",
+            "ASIA 382",
+            "ASIA 383",
+            "ASIA 440",
+            "ASIA 441",
+            "ASIA 482",
+            "ASIA 522",
+            "ASIA 557",
+            "ASIA 582",
+            "ASIA 59",
+            "ASIA 61",
+            "HNUR 592"
+          ]
+        },
+        {
+          "id": "asian-studies-major-ba-persian-concentration-t2-g2-middle-east-and-the-islamicate-world",
+          "title": "Middle East and the Islamicate World",
+          "header": "Middle East and the Islamicate World",
+          "kind": "areaheader",
+          "selectionCount": null,
+          "courses": [
+            "ARAB 150",
+            "ARAB 151",
+            "ARAB 432",
+            "ARAB 434",
+            "ARAB 453",
+            "ASIA 138",
+            "ASIA 139",
+            "ASIA 180",
+            "ASIA 181",
+            "ASIA 235",
+            "ASIA 276",
+            "ASIA 277",
+            "ASIA 279",
+            "ASIA 329",
+            "ASIA 358",
+            "ASIA 359",
+            "ASIA 425",
+            "ASIA 435",
+            "ASIA 436",
+            "ASIA 442",
+            "ASIA 447I",
+            "ASIA 462",
+            "ASIA 471",
+            "ASIA 485",
+            "ASIA 486",
+            "ASIA 536",
+            "ASIA 537",
+            "ASIA 538",
+            "ASIA 581",
+            "ASIA 584",
+            "ASIA 587",
+            "ASIA 60",
+            "ASIA 681",
+            "ASIA 73",
+            "ASIA 74"
+          ]
+        },
+        {
+          "id": "asian-studies-major-ba-arab-cultures-concentration-t1-g1-core-requirements",
+          "title": "Core Requirements",
+          "header": "Core Requirements",
+          "kind": "areaheader",
+          "selectionCount": null,
+          "courses": [
+            "ARAB 300"
+          ]
+        },
+        {
+          "id": "asian-studies-major-ba-arab-cultures-concentration-t1-g3-one-of-the-following-introductory-level-classes",
+          "title": "One of the following introductory-level classes:",
+          "header": "Core Requirements",
+          "kind": "selection_rule",
+          "selectionCount": 1,
+          "courses": [
+            "ARAB 150",
+            "ARAB 151",
+            "ASIA 73",
+            "ASIA 74"
+          ]
+        },
+        {
+          "id": "asian-studies-major-ba-arab-cultures-concentration-t2-g1-at-least-three-must-be-chosen-from",
+          "title": "At least three must be chosen from:",
+          "header": "At least three must be chosen from:",
+          "kind": "areaheader",
+          "selectionCount": null,
+          "courses": [
+            "ARAB 211",
+            "ARAB 214",
+            "ARAB 255",
+            "ARAB 337",
+            "ARAB 354",
+            "ARAB 407",
+            "ARAB 408",
+            "ARAB 409",
+            "ARAB 410",
+            "ARAB 432",
+            "ARAB 434",
+            "ARAB 453",
+            "ASIA 329",
+            "ASIA 359",
+            "ASIA 425",
+            "ASIA 442",
+            "ASIA 462",
+            "ASIA 471",
+            "ASIA 692H"
+          ]
+        },
+        {
+          "id": "asian-studies-major-ba-arab-cultures-concentration-t2-g2-at-most-one-course-may-be-chosen-from",
+          "title": "At most one course may be chosen from:",
+          "header": "At most one course may be chosen from:",
+          "kind": "areaheader",
+          "selectionCount": null,
+          "courses": [
+            "ARAB 681",
+            "ASIA 138",
+            "ASIA 139",
+            "ASIA 180",
+            "ASIA 181",
+            "ASIA 276",
+            "ASIA 277",
+            "ASIA 435",
+            "ASIA 447",
+            "ASIA 536",
+            "ASIA 537",
+            "ASIA 538",
+            "ASIA 581",
+            "ASIA 582",
+            "ASIA 584",
+            "FREN 617",
+            "GEOG 448",
+            "GEOG 59",
+            "RELI 185",
+            "RELI 279",
+            "RELI 480",
+            "RELI 485",
+            "RELI 486",
+            "RELI 587",
+            "SOCI 419"
+          ]
+        },
+        {
+          "id": "asian-studies-major-ba-chinese-concentration-t1-g2-at-least-four-language-courses-above-chin-204-chosen-from",
+          "title": "At least four language courses above CHIN 204 , chosen from:",
+          "header": "Core Requirements",
+          "kind": "section",
+          "selectionCount": null,
+          "courses": [
+            "CHIN 305",
+            "CHIN 306",
+            "CHIN 407",
+            "CHIN 408",
+            "CHIN 441",
+            "CHIN 443",
+            "CHIN 445",
+            "CHIN 490",
+            "CHIN 510",
+            "CHIN 520",
+            "CHIN 521",
+            "CHIN 525",
+            "CHIN 590",
+            "CHIN 624",
+            "CHIN 631"
+          ]
+        },
+        {
+          "id": "asian-studies-major-ba-chinese-concentration-t4-g1-culture-courses",
+          "title": "Culture Courses",
+          "header": "Culture Courses",
+          "kind": "implicit_section",
+          "selectionCount": null,
+          "courses": [
+            "ASIA 418",
+            "ASIA 453",
+            "ASIA 52",
+            "ASIA 55",
+            "ASIA 56",
+            "ASIA 65",
+            "ASIA 692H",
+            "ASIA 75",
+            "ASIA 76",
+            "CHIN 150",
+            "CHIN 238",
+            "CHIN 242",
+            "CHIN 244",
+            "CHIN 247",
+            "CHIN 252",
+            "CHIN 253",
+            "CHIN 255",
+            "CHIN 265",
+            "CHIN 332",
+            "CHIN 333",
+            "CHIN 346",
+            "CHIN 356",
+            "CHIN 361",
+            "CHIN 367",
+            "CHIN 439",
+            "CHIN 463",
+            "CHIN 464",
+            "CHIN 475",
+            "CHIN 476",
+            "CHIN 480",
+            "CHIN 545",
+            "CHIN 551",
+            "CHIN 552",
+            "CHIN 562"
+          ]
+        },
+        {
+          "id": "asian-studies-major-ba-chinese-concentration-t3-g2-at-least-four-language-courses-above-chin-212-chosen-from",
+          "title": "At least four language courses above CHIN 212 , chosen from:",
+          "header": "Core Requirements",
+          "kind": "section",
+          "selectionCount": null,
+          "courses": [
+            "CHIN 313",
+            "CHIN 441",
+            "CHIN 443",
+            "CHIN 445",
+            "CHIN 490",
+            "CHIN 510",
+            "CHIN 520",
+            "CHIN 521",
+            "CHIN 525",
+            "CHIN 590",
+            "CHIN 624",
+            "CHIN 631"
+          ]
+        },
+        {
+          "id": "asian-studies-major-ba-general-concentration-t1-g2-the-major-consists-of-eight-courses-which-must-include-the-following",
+          "title": "The major consists of eight courses which must include the following:",
+          "header": "Core Requirements",
+          "kind": "selection_rule",
+          "selectionCount": 8,
+          "courses": [
+            "ASIA 150"
+          ]
+        },
+        {
+          "id": "asian-studies-major-ba-general-concentration-t2-g1-department-of-asian-and-middle-eastern-studies-courses",
+          "title": "Department of Asian and Middle Eastern Studies Courses",
+          "header": "Department of Asian and Middle Eastern Studies Courses",
+          "kind": "implicit_section",
+          "selectionCount": null,
+          "courses": [
+            "ARAB 150",
+            "ARAB 151",
+            "ARAB 211",
+            "ARAB 214",
+            "ARAB 255",
+            "ARAB 337",
+            "ARAB 354",
+            "ARAB 432",
+            "ARAB 434",
+            "ARAB 453",
+            "ASIA 124",
+            "ASIA 125I",
+            "ASIA 126",
+            "ASIA 127",
+            "ASIA 150",
+            "ASIA 152",
+            "ASIA 163",
+            "ASIA 164",
+            "ASIA 167",
+            "ASIA 211",
+            "ASIA 228",
+            "ASIA 229",
+            "ASIA 231",
+            "ASIA 233",
+            "ASIA 235",
+            "ASIA 256",
+            "ASIA 258",
+            "ASIA 261",
+            "ASIA 262",
+            "ASIA 329",
+            "ASIA 331",
+            "ASIA 332",
+            "ASIA 333",
+            "ASIA 342",
+            "ASIA 350",
+            "ASIA 358",
+            "ASIA 359",
+            "ASIA 382",
+            "ASIA 383",
+            "ASIA 388",
+            "ASIA 418",
+            "ASIA 425",
+            "ASIA 426I",
+            "ASIA 427",
+            "ASIA 431",
+            "ASIA 435",
+            "ASIA 436",
+            "ASIA 442",
+            "ASIA 453",
+            "ASIA 462",
+            "ASIA 471",
+            "ASIA 50",
+            "ASIA 52",
+            "ASIA 522",
+            "ASIA 55",
+            "ASIA 56",
+            "ASIA 57",
+            "ASIA 59",
+            "ASIA 60",
+            "ASIA 61",
+            "ASIA 65",
+            "ASIA 69",
+            "ASIA 72",
+            "ASIA 73",
+            "ASIA 74",
+            "ASIA 75",
+            "ASIA 76",
+            "ASIA 77",
+            "ASIA 89",
+            "CHIN 150",
+            "CHIN 238",
+            "CHIN 242",
+            "CHIN 244",
+            "CHIN 247",
+            "CHIN 252",
+            "CHIN 255",
+            "CHIN 265",
+            "CHIN 332",
+            "CHIN 333",
+            "CHIN 346",
+            "CHIN 356",
+            "CHIN 361",
+            "CHIN 367",
+            "CHIN 439",
+            "CHIN 463",
+            "CHIN 464",
+            "CHIN 475",
+            "CHIN 476",
+            "CHIN 480",
+            "CHIN 545",
+            "CHIN 551",
+            "CHIN 552",
+            "CHIN 562",
+            "HNUR 592",
+            "JAPN 160",
+            "JAPN 162",
+            "JAPN 231",
+            "JAPN 246",
+            "JAPN 277",
+            "JAPN 288",
+            "JAPN 375",
+            "JAPN 444",
+            "JAPN 482",
+            "JAPN 489",
+            "KOR 150",
+            "KOR 151",
+            "KOR 152",
+            "KOR 232",
+            "KOR 237",
+            "KOR 327",
+            "KOR 346",
+            "KOR 447"
+          ]
+        },
+        {
+          "id": "asian-studies-major-ba-general-concentration-t3-g1-china-courses",
+          "title": "China Courses",
+          "header": "China Courses",
+          "kind": "implicit_section",
+          "selectionCount": null,
+          "courses": [
+            "AAAD 301",
+            "ANTH 365",
+            "ANTH 682",
+            "ASIA 133",
+            "ASIA 303",
+            "ASIA 418",
+            "ASIA 453",
+            "ASIA 52",
+            "ASIA 55",
+            "ASIA 56",
+            "ASIA 65",
+            "ASIA 75",
+            "ASIA 76",
+            "CHIN 150",
+            "CHIN 238",
+            "CHIN 242",
+            "CHIN 244",
+            "CHIN 247",
+            "CHIN 252",
+            "CHIN 253",
+            "CHIN 255",
+            "CHIN 265",
+            "CHIN 332",
+            "CHIN 333",
+            "CHIN 346",
+            "CHIN 356",
+            "CHIN 361",
+            "CHIN 367",
+            "CHIN 439",
+            "CHIN 463",
+            "CHIN 464",
+            "CHIN 475",
+            "CHIN 476",
+            "CHIN 480",
+            "CHIN 545",
+            "CHIN 551",
+            "CHIN 552",
+            "CHIN 562",
+            "GEOG 270",
+            "HIST 283",
+            "HIST 284",
+            "HIST 285",
+            "HIST 550",
+            "POLI 237",
+            "SOCI 418"
+          ]
+        },
+        {
+          "id": "asian-studies-major-ba-general-concentration-t4-g1-japan-courses",
+          "title": "Japan Courses",
+          "header": "Japan Courses",
+          "kind": "implicit_section",
+          "selectionCount": null,
+          "courses": [
+            "ANTH 330",
+            "ASIA 233",
+            "ASIA 281",
+            "ASIA 286",
+            "ASIA 287",
+            "ASIA 288",
+            "ASIA 379",
+            "ASIA 380",
+            "ASIA 483",
+            "ASIA 487",
+            "ASIA 488",
+            "ASIA 489",
+            "ASIA 50",
+            "JAPN 160",
+            "JAPN 162",
+            "JAPN 231",
+            "JAPN 246",
+            "JAPN 277",
+            "JAPN 288",
+            "JAPN 375",
+            "JAPN 444",
+            "JAPN 482",
+            "JAPN 489",
+            "JAPN 563",
+            "RELI 586",
+            "RELI 73"
+          ]
+        },
+        {
+          "id": "asian-studies-major-ba-general-concentration-t5-g1-korea-courses",
+          "title": "Korea Courses",
+          "header": "Korea Courses",
+          "kind": "implicit_section",
+          "selectionCount": null,
+          "courses": [
+            "ASIA 418",
+            "ASIA 72",
+            "KOR 150",
+            "KOR 151",
+            "KOR 152",
+            "KOR 232",
+            "KOR 237",
+            "KOR 327",
+            "KOR 346",
+            "KOR 447"
+          ]
+        },
+        {
+          "id": "asian-studies-major-ba-general-concentration-t6-g1-middle-east-courses",
+          "title": "Middle East Courses",
+          "header": "Middle East Courses",
+          "kind": "implicit_section",
+          "selectionCount": null,
+          "courses": [
+            "ARAB 150",
+            "ARAB 151",
+            "ARAB 211",
+            "ARAB 214",
+            "ARAB 255",
+            "ARAB 337",
+            "ARAB 354",
+            "ARAB 432",
+            "ARAB 434",
+            "ARAB 453",
+            "ARAB 681",
+            "ASIA 138",
+            "ASIA 139",
+            "ASIA 180",
+            "ASIA 181",
+            "ASIA 235",
+            "ASIA 276",
+            "ASIA 277",
+            "ASIA 329",
+            "ASIA 358",
+            "ASIA 359",
+            "ASIA 425",
+            "ASIA 435",
+            "ASIA 436",
+            "ASIA 442",
+            "ASIA 447I",
+            "ASIA 462",
+            "ASIA 471",
+            "ASIA 536",
+            "ASIA 537",
+            "ASIA 538",
+            "ASIA 584",
+            "ASIA 60",
+            "ASIA 73",
+            "ASIA 74",
+            "FREN 617",
+            "GEOG 448",
+            "GEOG 59",
+            "IDST 134I",
+            "RELI 110",
+            "RELI 185",
+            "RELI 279",
+            "RELI 485",
+            "RELI 486",
+            "RELI 503",
+            "RELI 585",
+            "RELI 587",
+            "SOCI 419"
+          ]
+        },
+        {
+          "id": "asian-studies-major-ba-general-concentration-t7-g1-south-asia-courses",
+          "title": "South Asia Courses",
+          "header": "South Asia Courses",
+          "kind": "implicit_section",
+          "selectionCount": null,
+          "courses": [
+            "ANTH 361",
+            "ASIA 124",
+            "ASIA 126",
+            "ASIA 127",
+            "ASIA 135",
+            "ASIA 136",
+            "ASIA 152",
+            "ASIA 163",
+            "ASIA 164",
+            "ASIA 167",
+            "ASIA 228",
+            "ASIA 231",
+            "ASIA 256",
+            "ASIA 258",
+            "ASIA 261",
+            "ASIA 262",
+            "ASIA 267",
+            "ASIA 272",
+            "ASIA 280",
+            "ASIA 300",
+            "ASIA 331",
+            "ASIA 332",
+            "ASIA 333",
+            "ASIA 381",
+            "ASIA 382",
+            "ASIA 383",
+            "ASIA 431",
+            "ASIA 440",
+            "ASIA 441",
+            "ASIA 453",
+            "ASIA 482",
+            "ASIA 522",
+            "ASIA 557",
+            "ASIA 582",
+            "ASIA 583",
+            "ASIA 59",
+            "ASIA 61",
+            "ASIA 69",
+            "HIST 74",
+            "HNUR 592"
+          ]
+        },
+        {
+          "id": "asian-studies-major-ba-general-concentration-t8-g1-southeast-asia-courses",
+          "title": "Southeast Asia Courses",
+          "header": "Southeast Asia Courses",
+          "kind": "implicit_section",
+          "selectionCount": null,
+          "courses": [
+            "AMST 353",
+            "ANTH 375",
+            "ANTH 429",
+            "ASIA 131",
+            "ASIA 132",
+            "ASIA 240",
+            "ASIA 260",
+            "ASIA 285",
+            "ASIA 384",
+            "ASIA 426I",
+            "ASIA 539",
+            "ASIA 570",
+            "GEOG 266",
+            "GEOG 64"
+          ]
+        },
+        {
+          "id": "asian-studies-major-ba-general-concentration-t9-g1-other-courses",
+          "title": "Other Courses",
+          "header": "Other Courses",
+          "kind": "implicit_section",
+          "selectionCount": null,
+          "courses": [
+            "ASIA 125I",
+            "ASIA 134",
+            "ASIA 150",
+            "ASIA 183",
+            "ASIA 211",
+            "ASIA 229",
+            "ASIA 255",
+            "ASIA 265",
+            "ASIA 284",
+            "ASIA 342",
+            "ASIA 350",
+            "ASIA 360",
+            "ASIA 387",
+            "ASIA 388",
+            "ASIA 427",
+            "ASIA 445",
+            "ASIA 469",
+            "ASIA 57",
+            "ASIA 581",
+            "ASIA 692H",
+            "ASIA 77",
+            "ASIA 89",
+            "ENGL 270",
+            "ENGL 371",
+            "ENGL 79",
+            "FREN 383",
+            "GLBL 281",
+            "GLBL 484",
+            "HIST 163",
+            "HIST 274",
+            "IDST 123I",
+            "PHIL 213",
+            "RELI 103",
+            "RELI 106",
+            "RELI 107",
+            "RELI 184",
+            "RELI 206",
+            "RELI 343",
+            "RELI 480",
+            "RELI 481",
+            "RELI 512",
+            "RELI 602"
+          ]
+        },
+        {
+          "id": "asian-studies-major-ba-japanese-concentration-t1-g1-core-requirements",
+          "title": "Core Requirements",
+          "header": "Core Requirements",
+          "kind": "areaheader",
+          "selectionCount": null,
+          "courses": [
+            "JAPN 305",
+            "JAPN 306"
+          ]
+        },
+        {
+          "id": "asian-studies-major-ba-japanese-concentration-t2-g1-advanced-japanese-courses",
+          "title": "Advanced Japanese Courses",
+          "header": "Advanced Japanese Courses",
+          "kind": "implicit_section",
+          "selectionCount": null,
+          "courses": [
+            "JAPN 401",
+            "JAPN 408",
+            "JAPN 410",
+            "JAPN 411",
+            "JAPN 412",
+            "JAPN 414",
+            "JAPN 415",
+            "JAPN 416",
+            "JAPN 417",
+            "JAPN 418",
+            "JAPN 490",
+            "JAPN 590"
+          ]
+        },
+        {
+          "id": "asian-studies-major-ba-japanese-concentration-t3-g1-culture-courses",
+          "title": "Culture Courses",
+          "header": "Culture Courses",
+          "kind": "implicit_section",
+          "selectionCount": null,
+          "courses": [
+            "ASIA 233",
+            "ASIA 342",
+            "ASIA 379",
+            "ASIA 380",
+            "ASIA 483",
+            "ASIA 50",
+            "ASIA 692H",
+            "HIST 271",
+            "JAPN 160",
+            "JAPN 162",
+            "JAPN 246",
+            "JAPN 277",
+            "JAPN 288",
+            "JAPN 375",
+            "JAPN 444",
+            "JAPN 482",
+            "JAPN 489",
+            "JAPN 563"
+          ]
+        },
+        {
+          "id": "asian-studies-major-ba-south-asian-studies-concentration-t1-g3-one-of-the-following-introductory-courses",
+          "title": "One of the following introductory courses:",
+          "header": "Core Requirements",
+          "kind": "selection_rule",
+          "selectionCount": 1,
+          "courses": [
+            "ASIA 135",
+            "ASIA 136",
+            "ASIA 152",
+            "ASIA 167",
+            "ASIA 267",
+            "ASIA 59",
+            "ASIA 61",
+            "HIST 74"
+          ]
+        },
+        {
+          "id": "asian-studies-major-ba-south-asian-studies-concentration-t1-g6-hnur-through-level-4",
+          "title": "HNUR through level 4",
+          "header": "Additional Requirements",
+          "kind": "section",
+          "selectionCount": null,
+          "courses": [
+            "HNUR 220",
+            "HNUR 221"
+          ]
+        },
+        {
+          "id": "asian-studies-major-ba-south-asian-studies-concentration-t2-g1-courses",
+          "title": "Courses",
+          "header": "Courses",
+          "kind": "implicit_section",
+          "selectionCount": null,
+          "courses": [
+            "ANTH 361",
+            "ASIA 124",
+            "ASIA 125I",
+            "ASIA 126",
+            "ASIA 127",
+            "ASIA 163",
+            "ASIA 164",
+            "ASIA 228",
+            "ASIA 231",
+            "ASIA 256",
+            "ASIA 258",
+            "ASIA 261",
+            "ASIA 262",
+            "ASIA 272",
+            "ASIA 280",
+            "ASIA 285",
+            "ASIA 300",
+            "ASIA 331",
+            "ASIA 332",
+            "ASIA 333",
+            "ASIA 381",
+            "ASIA 382",
+            "ASIA 383",
+            "ASIA 431",
+            "ASIA 440",
+            "ASIA 441",
+            "ASIA 453",
+            "ASIA 482",
+            "ASIA 522",
+            "ASIA 557",
+            "ASIA 581",
+            "ASIA 582",
+            "ASIA 583",
+            "ASIA 69",
+            "ASIA 692H",
+            "HNUR 407",
+            "HNUR 408",
+            "HNUR 409",
+            "HNUR 410",
+            "HNUR 411",
+            "HNUR 490",
+            "HNUR 592",
+            "RELI 481"
+          ]
+        }
+      ]
+    },
+    "classics-b-a-all-concentrations": {
+      "slug": "classics-b-a-all-concentrations",
+      "title": "Classics, B.A.",
+      "pageTitle": "Classics, B.A.",
+      "url": "https://catalog.unc.edu/undergraduate/programs-study/classics-major-ba-classical-archaeology/",
+      "kind": "major",
+      "members": [
+        "classics-major-ba-classical-archaeology",
+        "classics-major-ba-classical-civilization",
+        "classics-major-ba-greek-latin"
+      ],
+      "aliases": [
+        "Classics, B.A.",
+        "Classics Major, B.A."
+      ],
+      "normalizedAliases": [
+        "classics b a",
+        "classics major b a"
+      ],
+      "groups": [
+        {
+          "id": "classics-major-ba-classical-archaeology-t1-g2-select-one-of-the-following-options",
+          "title": "Select one of the following options:",
+          "header": "Core Requirements",
+          "kind": "selection_rule",
+          "selectionCount": 1,
+          "courses": [
+            "CLAR 244",
+            "CLAR 247",
+            "CLAR 375",
+            "CLAR 491",
+            "CLAR 492",
+            "CLAS 391"
+          ]
+        },
+        {
+          "id": "classics-major-ba-classical-civilization-t1-g1-core-requirements",
+          "title": "Core Requirements",
+          "header": "Core Requirements",
+          "kind": "areaheader",
+          "selectionCount": null,
+          "courses": [
+            "CLAS 121",
+            "CLAS 122",
+            "CLAS 391"
+          ]
+        },
+        {
+          "id": "classics-major-ba-classical-civilization-t1-g2-one-of-the-following-courses",
+          "title": "One of the following courses:",
+          "header": "Core Requirements",
+          "kind": "selection_rule",
+          "selectionCount": 1,
+          "courses": [
+            "CLAR 244",
+            "CLAR 247"
+          ]
+        },
+        {
+          "id": "classics-major-ba-classical-civilization-t2-g1-ancient-history",
+          "title": "Ancient History",
+          "header": "Ancient History",
+          "kind": "implicit_section",
+          "selectionCount": null,
+          "courses": [
+            "HIST 225",
+            "HIST 226",
+            "HIST 227",
+            "HIST 421",
+            "HIST 422",
+            "HIST 423",
+            "HIST 424",
+            "HIST 425",
+            "HIST 427",
+            "HIST 428"
+          ]
+        },
+        {
+          "id": "classics-major-ba-classical-civilization-t3-g1-ancient-philosophy",
+          "title": "Ancient Philosophy",
+          "header": "Ancient Philosophy",
+          "kind": "implicit_section",
+          "selectionCount": null,
+          "courses": [
+            "PHIL 210",
+            "PHIL 211",
+            "PHIL 411",
+            "PHIL 412"
+          ]
+        },
+        {
+          "id": "classics-major-ba-classical-civilization-t4-g1-comparative-classics",
+          "title": "Comparative Classics",
+          "header": "Comparative Classics",
+          "kind": "implicit_section",
+          "selectionCount": null,
+          "courses": [
+            "ASIA 522"
+          ]
+        },
+        {
+          "id": "classics-major-ba-greek-latin-t1-g1-core-requirements",
+          "title": "Core Requirements",
+          "header": "Core Requirements",
+          "kind": "areaheader",
+          "selectionCount": null,
+          "courses": [
+            "CLAS 391",
+            "GREK 204"
+          ]
+        },
+        {
+          "id": "classics-major-ba-greek-latin-t1-g4-additional-requirements",
+          "title": "Additional Requirements",
+          "header": "Additional Requirements",
+          "kind": "areaheader",
+          "selectionCount": null,
+          "courses": [
+            "GREK 101",
+            "GREK 102",
+            "GREK 203"
+          ]
+        },
+        {
+          "id": "classics-major-ba-greek-latin-t2-g1-classics-major-b-a-latin",
+          "title": "Classics Major, B.A.–Latin",
+          "header": "Classics Major, B.A.–Latin",
+          "kind": "implicit_section",
+          "selectionCount": null,
+          "courses": [
+            "CLAS 391",
+            "LATN 204"
+          ]
+        },
+        {
+          "id": "classics-major-ba-greek-latin-t2-g4-additional-requirements",
+          "title": "Additional Requirements",
+          "header": "Additional Requirements",
+          "kind": "areaheader",
+          "selectionCount": null,
+          "courses": [
+            "LATN 101",
+            "LATN 102",
+            "LATN 203"
+          ]
+        },
+        {
+          "id": "classics-major-ba-greek-latin-t3-g3-greek-emphasis",
+          "title": "Greek Emphasis",
+          "header": "Greek Emphasis",
+          "kind": "areaheader",
+          "selectionCount": null,
+          "courses": [
+            "CLAS 391"
+          ]
+        },
+        {
+          "id": "classics-major-ba-greek-latin-t3-g7-latin-emphasis",
+          "title": "Latin Emphasis",
+          "header": "Latin Emphasis",
+          "kind": "areaheader",
+          "selectionCount": null,
+          "courses": [
+            "CLAS 391"
+          ]
+        },
+        {
+          "id": "classics-major-ba-greek-latin-t3-g11-additional-requirements-17",
+          "title": "Additional Requirements 17",
+          "header": "Additional Requirements 17",
+          "kind": "areaheader",
+          "selectionCount": null,
+          "courses": [
+            "GREK 101",
+            "GREK 102",
+            "GREK 203",
+            "LATN 101",
+            "LATN 102",
+            "LATN 203"
+          ]
+        },
+        {
+          "id": "classics-major-ba-greek-latin-t4-g1-courses-with-full-or-partial-emphasis-on-greek-culture",
+          "title": "Courses with Full or Partial Emphasis on Greek Culture",
+          "header": "Courses with Full or Partial Emphasis on Greek Culture",
+          "kind": "areaheader",
+          "selectionCount": null,
+          "courses": [
+            "ARTH 461",
+            "CLAR 110",
+            "CLAR 120",
+            "CLAR 243",
+            "CLAR 244",
+            "CLAR 250",
+            "CLAR 268",
+            "CLAR 270",
+            "CLAR 374",
+            "CLAR 375",
+            "CLAR 411",
+            "CLAR 464",
+            "CLAR 480",
+            "CLAR 491",
+            "CLAR 492",
+            "CLAR 50",
+            "CLAS 121",
+            "CLAS 123",
+            "CLAS 133H",
+            "CLAS 231",
+            "CLAS 240",
+            "CLAS 242",
+            "CLAS 243",
+            "CLAS 253",
+            "CLAS 254",
+            "CLAS 260",
+            "CLAS 263",
+            "CLAS 271",
+            "CLAS 300",
+            "CLAS 361",
+            "CLAS 362",
+            "CLAS 363",
+            "CLAS 364",
+            "CLAS 365",
+            "CLAS 380",
+            "CLAS 409",
+            "CLAS 51",
+            "CLAS 55",
+            "CLAS 57",
+            "CLAS 59",
+            "CLAS 61",
+            "CLAS 62"
+          ]
+        },
+        {
+          "id": "classics-major-ba-greek-latin-t5-g1-courses-with-full-or-partial-emphasis-on-roman-culture",
+          "title": "Courses with Full or Partial Emphasis on Roman Culture",
+          "header": "Courses with Full or Partial Emphasis on Roman Culture",
+          "kind": "areaheader",
+          "selectionCount": null,
+          "courses": [
+            "CLAR 110",
+            "CLAR 115",
+            "CLAR 200",
+            "CLAR 247",
+            "CLAR 248",
+            "CLAR 250",
+            "CLAR 270",
+            "CLAR 374",
+            "CLAR 380",
+            "CLAR 411",
+            "CLAR 465",
+            "CLAR 474",
+            "CLAR 476",
+            "CLAR 480",
+            "CLAS 122",
+            "CLAS 231",
+            "CLAS 241",
+            "CLAS 242",
+            "CLAS 243",
+            "CLAS 257",
+            "CLAS 258",
+            "CLAS 259",
+            "CLAS 260",
+            "CLAS 263",
+            "CLAS 271",
+            "CLAS 300",
+            "CLAS 363",
+            "CLAS 364",
+            "CLAS 365",
+            "CLAS 371",
+            "CLAS 380",
+            "CLAS 409",
+            "CLAS 415",
+            "CLAS 55",
+            "CLAS 59",
+            "CLAS 62",
+            "CLAS 65"
+          ]
+        }
+      ]
+    },
+    "exercise-and-sport-science-b-a-all-concentrations": {
+      "slug": "exercise-and-sport-science-b-a-all-concentrations",
+      "title": "Exercise and Sport Science, B.A.",
+      "pageTitle": "Exercise and Sport Science, B.A.",
+      "url": "https://catalog.unc.edu/undergraduate/programs-study/exercise-sport-science-major-ba-fitness-professional/",
+      "kind": "major",
+      "members": [
+        "exercise-sport-science-major-ba-fitness-professional",
+        "exercise-sport-science-major-ba-general",
+        "exercise-sport-science-major-ba-sport-administration"
+      ],
+      "aliases": [
+        "Exercise and Sport Science, B.A.",
+        "Exercise and Sport Science Major, B.A."
+      ],
+      "normalizedAliases": [
+        "exercise and sport science b a",
+        "exercise and sport science major b a"
+      ],
+      "groups": [
+        {
+          "id": "exercise-sport-science-major-ba-fitness-professional-t1-g1-core-requirements",
+          "title": "Core Requirements",
+          "header": "Core Requirements",
+          "kind": "areaheader",
+          "selectionCount": null,
+          "courses": [
+            "EXSS 155",
+            "EXSS 220",
+            "EXSS 256",
+            "EXSS 360",
+            "EXSS 376",
+            "EXSS 380",
+            "EXSS 408",
+            "EXSS 410",
+            "EXSS 593"
+          ]
+        },
+        {
+          "id": "exercise-sport-science-major-ba-fitness-professional-t1-g2-select-two-courses-from-the-following-options",
+          "title": "Select two courses from the following options:",
+          "header": "Core Requirements",
+          "kind": "selection_rule",
+          "selectionCount": 2,
+          "courses": [
+            "EXSS 593"
+          ]
+        },
+        {
+          "id": "exercise-sport-science-major-ba-general-t1-g2-additional-requirements",
+          "title": "Additional Requirements",
+          "header": "Additional Requirements",
+          "kind": "areaheader",
+          "selectionCount": null,
+          "courses": [
+            "BIOL 101",
+            "BIOL 101L"
+          ]
+        },
+        {
+          "id": "exercise-sport-science-major-ba-fitness-professional-t1-g5-select-one",
+          "title": "Select one:",
+          "header": "Additional Requirements",
+          "kind": "section",
+          "selectionCount": null,
+          "courses": [
+            "BIOC 107",
+            "CHEM 101",
+            "CHEM 101L"
+          ]
+        },
+        {
+          "id": "exercise-sport-science-major-ba-sport-administration-t2-g1-experiential-education-high-impact-experience",
+          "title": "Experiential Education/High-Impact Experience",
+          "header": "Experiential Education/High-Impact Experience",
+          "kind": "implicit_section",
+          "selectionCount": null,
+          "courses": [
+            "EXSS 207",
+            "EXSS 393",
+            "EXSS 395",
+            "EXSS 420",
+            "EXSS 493",
+            "EXSS 51",
+            "EXSS 593",
+            "EXSS 693H",
+            "EXSS 694H"
+          ]
+        },
+        {
+          "id": "exercise-sport-science-major-ba-general-t1-g1-core-requirements",
+          "title": "Core Requirements",
+          "header": "Core Requirements",
+          "kind": "areaheader",
+          "selectionCount": null,
+          "courses": [
+            "EXSS 155",
+            "EXSS 180",
+            "EXSS 181",
+            "EXSS 256",
+            "EXSS 273",
+            "EXSS 288",
+            "EXSS 376",
+            "EXSS 380",
+            "EXSS 385"
+          ]
+        },
+        {
+          "id": "exercise-sport-science-major-ba-sport-administration-t1-g1-core-requirements",
+          "title": "Core Requirements",
+          "header": "Core Requirements",
+          "kind": "areaheader",
+          "selectionCount": null,
+          "courses": [
+            "EXSS 221",
+            "EXSS 322",
+            "EXSS 323",
+            "EXSS 324",
+            "EXSS 326",
+            "EXSS 424"
+          ]
+        },
+        {
+          "id": "exercise-sport-science-major-ba-sport-administration-t1-g3-additional-requirements",
+          "title": "Additional Requirements",
+          "header": "Additional Requirements",
+          "kind": "areaheader",
+          "selectionCount": null,
+          "courses": [
+            "ECON 101",
+            "STOR 151"
+          ]
+        }
+      ]
+    },
+    "geological-sciences-b-a-all-concentrations": {
+      "slug": "geological-sciences-b-a-all-concentrations",
+      "title": "Geological Sciences, B.A.",
+      "pageTitle": "Geological Sciences, B.A.",
+      "url": "https://catalog.unc.edu/undergraduate/programs-study/geological-sciences-major-ba-earth-science-concentration/",
+      "kind": "major",
+      "members": [
+        "geological-sciences-major-ba-earth-science-concentration"
+      ],
+      "aliases": [
+        "Geological Sciences, B.A.",
+        "Geological Sciences Major, B.A."
+      ],
+      "normalizedAliases": [
+        "geological sciences b a",
+        "geological sciences major b a"
+      ],
+      "groups": [
+        {
+          "id": "geological-sciences-major-ba-earth-science-concentration-t1-g2-choose-two-of-the-following",
+          "title": "Choose two of the following:",
+          "header": "Core Requirements",
+          "kind": "selection_rule",
+          "selectionCount": 2,
+          "courses": [
+            "EMES 200",
+            "EMES 201",
+            "EMES 202"
+          ]
+        },
+        {
+          "id": "geological-sciences-major-ba-earth-science-concentration-t1-g3-a-minimum-of-14-credits-from-the-following-emes-courses",
+          "title": "A minimum of 14 credits from the following EMES courses:",
+          "header": "Core Requirements",
+          "kind": "selection_rule",
+          "selectionCount": 14,
+          "courses": [
+            "EMES 203",
+            "EMES 204",
+            "EMES 301",
+            "EMES 302",
+            "EMES 303",
+            "EMES 304",
+            "EMES 306",
+            "EMES 320",
+            "EMES 324",
+            "EMES 324L",
+            "EMES 440",
+            "EMES 442",
+            "EMES 484"
+          ]
+        },
+        {
+          "id": "geological-sciences-major-ba-earth-science-concentration-t1-g4-applied-learning-experience-3-6-hr",
+          "title": "Applied Learning Experience (3-6 hr)",
+          "header": "Core Requirements",
+          "kind": "section",
+          "selectionCount": null,
+          "courses": [
+            "EMES 395",
+            "EMES 396",
+            "EMES 412",
+            "EMES 485",
+            "EMES 486",
+            "EMES 691H",
+            "EMES 692H",
+            "ENEC 698"
+          ]
+        },
+        {
+          "id": "geological-sciences-major-ba-earth-science-concentration-t1-g6-additional-requirements",
+          "title": "Additional Requirements",
+          "header": "Additional Requirements",
+          "kind": "areaheader",
+          "selectionCount": null,
+          "courses": [
+            "CHEM 101",
+            "CHEM 101L",
+            "MATH 130"
+          ]
+        },
+        {
+          "id": "geological-sciences-major-ba-earth-science-concentration-t2-g1-geology-and-or-allied-science-electives-not-otherwise-required-for-the-major",
+          "title": "Geology and/or Allied Science Electives Not Otherwise Required for the Major",
+          "header": "Geology and/or Allied Science Electives Not Otherwise Required for the Major",
+          "kind": "implicit_section",
+          "selectionCount": null,
+          "courses": [
+            "ANTH 143",
+            "ANTH 220",
+            "ANTH 315",
+            "ANTH 412",
+            "ANTH 414"
+          ]
+        },
+        {
+          "id": "geological-sciences-major-ba-earth-science-concentration-t2-g3-bioc",
+          "title": "BIOC ---",
+          "header": "Geology and/or Allied Science Electives Not Otherwise Required for the Major",
+          "kind": "section",
+          "selectionCount": null,
+          "courses": [
+            "BIOL 101",
+            "BIOL 101L"
+          ]
+        },
+        {
+          "id": "geological-sciences-major-ba-earth-science-concentration-t2-g6-comp",
+          "title": "COMP ---",
+          "header": "Geology and/or Allied Science Electives Not Otherwise Required for the Major",
+          "kind": "section",
+          "selectionCount": null,
+          "courses": [
+            "ECON 101"
+          ]
+        },
+        {
+          "id": "geological-sciences-major-ba-earth-science-concentration-t2-g7-emes",
+          "title": "EMES ---",
+          "header": "Geology and/or Allied Science Electives Not Otherwise Required for the Major",
+          "kind": "section",
+          "selectionCount": null,
+          "courses": [
+            "ENEC 489",
+            "ENEC 490"
+          ]
+        },
+        {
+          "id": "geological-sciences-major-ba-earth-science-concentration-t2-g8-envr",
+          "title": "ENVR ---",
+          "header": "Geology and/or Allied Science Electives Not Otherwise Required for the Major",
+          "kind": "section",
+          "selectionCount": null,
+          "courses": [
+            "GEOG 370",
+            "GEOG 410",
+            "GEOG 412",
+            "GEOG 414",
+            "GEOG 416",
+            "GEOG 440",
+            "GEOG 441",
+            "GEOG 444"
+          ]
+        }
+      ]
+    },
+    "germanic-and-slavic-languages-and-literatures-b-a-all-concentrations": {
+      "slug": "germanic-and-slavic-languages-and-literatures-b-a-all-concentrations",
+      "title": "Germanic and Slavic Languages and Literatures, B.A.",
+      "pageTitle": "Germanic and Slavic Languages and Literatures, B.A.",
+      "url": "https://catalog.unc.edu/undergraduate/programs-study/germanic-slavic-languages-literatures-major-ba-central-european-studies-concentration/",
+      "kind": "major",
+      "members": [
+        "germanic-slavic-languages-literatures-major-ba-central-european-studies-concentration",
+        "germanic-slavic-languages-literatures-major-ba-german-literature-culture-concentration",
+        "germanic-slavic-languages-literatures-major-ba-russian-language-culture-concentration"
+      ],
+      "aliases": [
+        "Germanic and Slavic Languages and Literatures, B.A.",
+        "Germanic and Slavic Languages and Literatures Major, B.A."
+      ],
+      "normalizedAliases": [
+        "germanic and slavic languages and literatures b a",
+        "germanic and slavic languages and literatures major b a"
+      ],
+      "groups": [
+        {
+          "id": "germanic-slavic-languages-literatures-major-ba-central-european-studies-concentration-t1-g1-core-requirements",
+          "title": "Core Requirements",
+          "header": "Core Requirements",
+          "kind": "areaheader",
+          "selectionCount": null,
+          "courses": [
+            "GSLL 260",
+            "HIST 250"
+          ]
+        },
+        {
+          "id": "germanic-slavic-languages-literatures-major-ba-central-european-studies-concentration-t1-g5-students-must-establish-credit-for-level-4-four-semesters-of-one-east-or-central-european-language-3-credit-hours",
+          "title": "Students must establish credit for level 4 (four semesters) of one East or Central European language (3 credit hours):",
+          "header": "Additional Requirements",
+          "kind": "section",
+          "selectionCount": null,
+          "courses": [
+            "BCS 404",
+            "CZCH 404",
+            "GERM 204",
+            "PLSH 404",
+            "RUSS 204"
+          ]
+        },
+        {
+          "id": "germanic-slavic-languages-literatures-major-ba-central-european-studies-concentration-t2-g1-approved-electives",
+          "title": "Approved Electives",
+          "header": "Approved Electives",
+          "kind": "implicit_section",
+          "selectionCount": null,
+          "courses": [
+            "ANTH 449",
+            "HIST 140",
+            "HIST 159",
+            "HIST 262",
+            "HIST 480",
+            "HIST 485",
+            "JWST 420",
+            "JWST 465",
+            "POLI 260"
+          ]
+        },
+        {
+          "id": "germanic-slavic-languages-literatures-major-ba-german-literature-culture-concentration-t1-g2-a-minimum-of-eight-courses-24-credit-hours-three-of-these-courses-are-taught-in-german-204-301-302-the-courses-for-the-german-studies-major-include",
+          "title": "A minimum of eight courses (24 credit hours). Three of these courses are taught in German (204, 301, 302). The courses for the German Studies Major include:",
+          "header": "Core Requirements",
+          "kind": "section",
+          "selectionCount": null,
+          "courses": [
+            "GERM 204",
+            "GERM 301",
+            "GERM 302"
+          ]
+        },
+        {
+          "id": "germanic-slavic-languages-literatures-major-ba-russian-language-culture-concentration-t2-g1-course-list",
+          "title": "Course List",
+          "header": "",
+          "kind": "implicit_section",
+          "selectionCount": null,
+          "courses": [
+            "GSLL 691H",
+            "GSLL 692H",
+            "GSLL 693H"
+          ]
+        },
+        {
+          "id": "germanic-slavic-languages-literatures-major-ba-russian-language-culture-concentration-t1-g1-core-requirements",
+          "title": "Core Requirements",
+          "header": "Core Requirements",
+          "kind": "areaheader",
+          "selectionCount": null,
+          "courses": [
+            "RUSS 409",
+            "RUSS 410",
+            "RUSS 415",
+            "RUSS 445",
+            "RUSS 455"
+          ]
+        }
+      ]
+    },
+    "romance-languages-b-a-all-concentrations": {
+      "slug": "romance-languages-b-a-all-concentrations",
+      "title": "Romance Languages, B.A.",
+      "pageTitle": "Romance Languages, B.A.",
+      "url": "https://catalog.unc.edu/undergraduate/programs-study/romance-languages-major-ba-french-francophone-studies/",
+      "kind": "major",
+      "members": [
+        "romance-languages-major-ba-french-francophone-studies",
+        "romance-languages-major-ba-hispanic-linguistics",
+        "romance-languages-major-ba-hispanic-literatures-cultures",
+        "romance-languages-major-ba-italian",
+        "romance-languages-major-ba-portuguese"
+      ],
+      "aliases": [
+        "Romance Languages, B.A.",
+        "Romance Languages Major, B.A."
+      ],
+      "normalizedAliases": [
+        "romance languages b a",
+        "romance languages major b a"
+      ],
+      "groups": [
+        {
+          "id": "romance-languages-major-ba-french-francophone-studies-t1-g2-one-of-the-following-courses",
+          "title": "One of the following courses:",
+          "header": "Core Requirements",
+          "kind": "selection_rule",
+          "selectionCount": 1,
+          "courses": [
+            "FREN 255",
+            "FREN 260",
+            "FREN 262",
+            "FREN 300"
+          ]
+        },
+        {
+          "id": "romance-languages-major-ba-french-francophone-studies-t2-g1-courses-that-may-count-toward-the-french-major",
+          "title": "Courses That May Count Toward the French Major",
+          "header": "Courses That May Count Toward the French Major",
+          "kind": "implicit_section",
+          "selectionCount": null,
+          "courses": [
+            "FREN 280",
+            "FREN 285",
+            "FREN 288",
+            "FREN 305",
+            "FREN 310",
+            "FREN 311",
+            "FREN 312",
+            "FREN 315",
+            "FREN 320",
+            "FREN 325",
+            "FREN 326",
+            "FREN 330",
+            "FREN 342",
+            "FREN 350",
+            "FREN 351",
+            "FREN 353",
+            "FREN 354",
+            "FREN 355",
+            "FREN 356",
+            "FREN 357",
+            "FREN 365",
+            "FREN 369",
+            "FREN 370",
+            "FREN 372",
+            "FREN 375",
+            "FREN 376",
+            "FREN 377",
+            "FREN 378",
+            "FREN 379",
+            "FREN 383",
+            "FREN 386",
+            "FREN 387",
+            "FREN 388",
+            "FREN 389",
+            "FREN 390",
+            "FREN 395",
+            "FREN 403",
+            "FREN 421",
+            "FREN 436",
+            "FREN 437",
+            "FREN 452",
+            "FREN 489",
+            "FREN 490",
+            "FREN 500",
+            "FREN 504",
+            "FREN 505",
+            "FREN 513",
+            "FREN 515",
+            "FREN 522",
+            "FREN 530",
+            "FREN 554",
+            "FREN 555",
+            "FREN 561",
+            "FREN 562",
+            "FREN 563",
+            "FREN 564",
+            "FREN 565",
+            "FREN 566",
+            "FREN 575",
+            "FREN 576",
+            "FREN 583",
+            "FREN 585",
+            "FREN 586",
+            "FREN 590",
+            "FREN 611",
+            "FREN 617",
+            "FREN 670",
+            "FREN 675",
+            "FREN 687",
+            "FREN 690",
+            "FREN 691H"
+          ]
+        },
+        {
+          "id": "romance-languages-major-ba-portuguese-t2-g1-honors",
+          "title": "Honors",
+          "header": "Honors",
+          "kind": "implicit_section",
+          "selectionCount": null,
+          "courses": [
+            "FREN 691H",
+            "FREN 692H",
+            "ITAL 691H",
+            "ITAL 692H",
+            "PORT 691H",
+            "PORT 692H",
+            "SPAN 691H",
+            "SPAN 692H"
+          ]
+        },
+        {
+          "id": "romance-languages-major-ba-hispanic-literatures-cultures-t1-g1-core-requirements",
+          "title": "Core Requirements",
+          "header": "Core Requirements",
+          "kind": "areaheader",
+          "selectionCount": null,
+          "courses": [
+            "SPAN 300"
+          ]
+        },
+        {
+          "id": "romance-languages-major-ba-hispanic-linguistics-t1-g2-two-introductory-hispanic-linguistics-courses",
+          "title": "Two introductory Hispanic linguistics courses:",
+          "header": "Core Requirements",
+          "kind": "section",
+          "selectionCount": null,
+          "courses": [
+            "SPAN 360",
+            "SPAN 376"
+          ]
+        },
+        {
+          "id": "romance-languages-major-ba-hispanic-linguistics-t1-g3-one-course-in-a-language-relevant-to-spanish-chosen-from",
+          "title": "One course in a language relevant to Spanish chosen from:",
+          "header": "Core Requirements",
+          "kind": "section",
+          "selectionCount": null,
+          "courses": [
+            "PORT 401",
+            "ROML 461",
+            "SPAN 414",
+            "SPAN 416"
+          ]
+        },
+        {
+          "id": "romance-languages-major-ba-hispanic-linguistics-t1-g4-four-additional-courses-chosen-from-the-following",
+          "title": "Four additional courses chosen from the following:",
+          "header": "Core Requirements",
+          "kind": "selection_rule",
+          "selectionCount": 4,
+          "courses": [
+            "PORT 402",
+            "ROML 462",
+            "ROML 578",
+            "SPAN 375",
+            "SPAN 378",
+            "SPAN 397",
+            "SPAN 415",
+            "SPAN 417",
+            "SPAN 621",
+            "SPAN 676",
+            "SPAN 677",
+            "SPAN 678",
+            "SPAN 679",
+            "SPAN 680",
+            "SPAN 681",
+            "SPAN 682",
+            "SPAN 683",
+            "SPAN 684"
+          ]
+        },
+        {
+          "id": "romance-languages-major-ba-hispanic-literatures-cultures-t2-g1-one-course-from-the-following-list",
+          "title": "One course from the following list:",
+          "header": "Hispanic Literatures and Cultures",
+          "kind": "selection_rule",
+          "selectionCount": 1,
+          "courses": [
+            "SPAN 338",
+            "SPAN 340",
+            "SPAN 344",
+            "SPAN 371",
+            "SPAN 373"
+          ]
+        },
+        {
+          "id": "romance-languages-major-ba-hispanic-literatures-cultures-t3-g1-two-courses-from-one-of-the-following-pairs",
+          "title": "Two courses from one of the following pairs:",
+          "header": "Spanish for the Professions",
+          "kind": "selection_rule",
+          "selectionCount": 2,
+          "courses": [
+            "SPAN 320",
+            "SPAN 321",
+            "SPAN 323",
+            "SPAN 324",
+            "SPAN 325",
+            "SPAN 328",
+            "SPAN 329"
+          ]
+        },
+        {
+          "id": "romance-languages-major-ba-hispanic-literatures-cultures-t4-g1-three-courses-from-the-following-list",
+          "title": "Three courses from the following list:",
+          "header": "Translation and Interpreting",
+          "kind": "selection_rule",
+          "selectionCount": 3,
+          "courses": [
+            "SPAN 351",
+            "SPAN 352",
+            "SPAN 369",
+            "SPAN 370"
+          ]
+        },
+        {
+          "id": "romance-languages-major-ba-hispanic-literatures-cultures-t5-g1-hispanic-linguistics",
+          "title": "Hispanic Linguistics",
+          "header": "Hispanic Linguistics",
+          "kind": "implicit_section",
+          "selectionCount": null,
+          "courses": [
+            "SPAN 360",
+            "SPAN 376"
+          ]
+        },
+        {
+          "id": "romance-languages-major-ba-hispanic-literatures-cultures-t5-g2-one-course-from-the-following-list",
+          "title": "One course from the following list:",
+          "header": "Hispanic Linguistics",
+          "kind": "selection_rule",
+          "selectionCount": 1,
+          "courses": [
+            "SPAN 375",
+            "SPAN 378",
+            "SPAN 397"
+          ]
+        },
+        {
+          "id": "romance-languages-major-ba-italian-t1-g1-core-requirements",
+          "title": "Core Requirements",
+          "header": "Core Requirements",
+          "kind": "areaheader",
+          "selectionCount": null,
+          "courses": [
+            "ITAL 300"
+          ]
+        },
+        {
+          "id": "romance-languages-major-ba-portuguese-t1-g2-eight-courses-chosen-from-among-the-following",
+          "title": "Eight courses chosen from among the following:",
+          "header": "Core Requirements",
+          "kind": "selection_rule",
+          "selectionCount": 8,
+          "courses": [
+            "PORT 270I",
+            "PORT 296",
+            "PORT 310",
+            "PORT 316",
+            "PORT 323",
+            "PORT 370",
+            "PORT 375",
+            "PORT 382",
+            "PORT 385",
+            "PORT 387",
+            "PORT 388",
+            "PORT 396",
+            "PORT 398",
+            "PORT 408",
+            "PORT 420",
+            "PORT 501",
+            "PORT 520",
+            "PORT 521",
+            "PORT 526",
+            "PORT 535",
+            "PORT 540",
+            "PORT 691H"
+          ]
+        }
+      ]
     }
   }
 }

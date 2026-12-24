@@ -170,18 +170,21 @@ function openSections(list, openOnly) {
 }
 
 // Per-section fit flags for UI markers. Closed sections get fits:false, closed:true.
+// Sections with no set time neither fit nor conflict; they get noTime:true.
 export function annotateSectionFits(sections, busyMeetings, options = {}) {
     const openOnly = !!options.openOnly;
     return (Array.isArray(sections) ? sections : []).map((section) => {
         const closed = openOnly && section.isOpen === false;
         const meetings = section.meetings || section;
-        const fits = !closed && sectionFits(meetings, busyMeetings);
+        const noTime = ![].concat(meetings).some(normalizeMeeting);
+        const fits = !closed && !noTime && sectionFits(meetings, busyMeetings);
         return {
             ...section,
             component: sectionComponent(section),
             closed: !!closed,
             fits,
-            conflict: !closed && !fits,
+            noTime,
+            conflict: !closed && !noTime && !fits,
         };
     });
 }
