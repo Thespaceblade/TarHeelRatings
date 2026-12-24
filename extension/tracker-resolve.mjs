@@ -76,7 +76,8 @@ function programStem(label) {
 function getProgramKindsForMatching(kind) {
     const normalized = String(kind || '').toLowerCase();
     if (!normalized) return [];
-    if (normalized === 'majors') return ['major'];
+    // "Asian Studies - Chinese (BA)" is a major whose catalog page is a concentration.
+    if (normalized === 'major' || normalized === 'majors') return ['major', 'concentration', 'track'];
     if (normalized === 'minors') return ['minor'];
     if (normalized === 'additional') {
         return ['track', 'concentration', 'certificate', 'program', 'major', 'minor'];
@@ -125,7 +126,7 @@ function isAbbreviation(a, b) {
 
 function scoreAbbreviatedMatch(label, aliases) {
     const split = (text) => {
-        const tokens = tokenizeProgramMatchText(text).filter((token) => !/^(?:min|mnr)$/.test(token));
+        const tokens = tokenizeProgramMatchText(text).filter((token) => !/^(?:min|mnr|concentration|track)$/.test(token));
         return { degree: tokens.find((token) => DEGREE_TOKENS.has(token)), words: tokens.filter((token) => !DEGREE_TOKENS.has(token)) };
     };
     const wanted = split(label);
@@ -140,6 +141,38 @@ function scoreAbbreviatedMatch(label, aliases) {
     }) ? 90 : 0;
 }
 
+function matchOneProgram(trackerProgram, candidates) {
+    const candidateKinds = getProgramKindsForMatching(trackerProgram.kind);
+    const scoped = candidates.filter((candidate) => candidateKinds.includes(candidate.kind));
+    let best = null;
+    let bestScore = 0;
+    let second = 0;
+
+    scoped.forEach((candidate) => {
+        const score = scoreProgramMatch(trackerProgram.label, candidate);
+        // A whole major beats one of its concentrations with the same name.
+        const whole = !!best && score === bestScore && !candidate.title.includes('–') && best.title.includes('–');
+        if (whole) second = 0;
+        if (score > bestScore || whole) {
+            if (!whole) second = bestScore;
+            bestScore = score;
+            best = candidate;
+        } else if (score > second) {
+            second = score;
+        }
+    });
+
+    const confident = !!best && bestScore >= 72 && (bestScore >= 96 || (bestScore - second) >= 8);
+    return {
+        ...trackerProgram,
+        matched: confident,
+        programSlug: confident ? best.slug : '',
+        programTitle: confident ? best.title : '',
+        programKind: confident ? best.kind : '',
+        matchScore: confident ? bestScore : 0,
+    };
+}
+
 /*
  * Match each tracker program declaration to a catalog program slug.
  * "Additional:" declarations prefer an already-matched major/minor sharing the
@@ -151,35 +184,11 @@ export function matchTrackerPrograms(activePrograms, programIndex) {
     const programs = Array.isArray(activePrograms) ? activePrograms : [];
 
     const matched = programs.map((trackerProgram) => {
-        const candidateKinds = getProgramKindsForMatching(trackerProgram.kind);
-        const scoped = candidates.filter((candidate) => candidateKinds.includes(candidate.kind));
-        let best = null;
-        let bestScore = 0;
-        let second = 0;
-
-        scoped.forEach((candidate) => {
-            const score = scoreProgramMatch(trackerProgram.label, candidate);
-            // A whole major beats one of its concentrations with the same name.
-            const whole = score === bestScore && candidate.members && !best?.members;
-            if (whole) second = 0;
-            if (score > bestScore || whole) {
-                if (!whole) second = bestScore;
-                bestScore = score;
-                best = candidate;
-            } else if (score > second) {
-                second = score;
-            }
-        });
-
-        const confident = !!best && bestScore >= 72 && (bestScore >= 96 || (bestScore - second) >= 8);
-        return {
-            ...trackerProgram,
-            matched: confident,
-            programSlug: confident ? best.slug : '',
-            programTitle: confident ? best.title : '',
-            programKind: confident ? best.kind : '',
-            matchScore: confident ? bestScore : 0,
-        };
+        const found = matchOneProgram(trackerProgram, candidates);
+        // "Global Studies - Asia (BA)": the catalog may only know the major itself.
+        const [, major, degree] = String(trackerProgram.label).match(/^(.*?) - .*?(\([A-Za-z]+\))?$/) || [];
+        if (found.matched || !major) return found;
+        return { ...matchOneProgram({ ...trackerProgram, label: `${major} ${degree || ''}`.trim() }, candidates), label: trackerProgram.label };
     });
 
     // Rebind "additional" declarations onto an already-matched non-additional plan
@@ -321,7 +330,9 @@ function scoreTextVariants(searchVariants, targetVariants) {
             const smaller = searchTokens.length <= targetTokens.length ? searchTokens : targetTokens;
             const larger = searchTokens.length <= targetTokens.length ? targetTokens : searchTokens;
             const subset = smaller.every((token) => larger.includes(token));
-            if (subset && smaller.length >= 2) {
+            // "Additional" and "two" say nothing about the subject.
+            const shared = new Set(smaller.filter((token) => !GROUP_FILLER.has(token) && !/^\d+$/.test(token)));
+            if (subset && shared.size >= 2) {
                 best = Math.max(best, 86);
                 continue;
             }

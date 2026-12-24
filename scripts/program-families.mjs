@@ -18,7 +18,7 @@ const CONNECT_CAROLINA_NAMES = {
     'human-development-sustainability-rights-africa-african-diaspora-minor': ['Hum,Devel,Sustain&Rights Minor'],
     'latin-american-studies-major-ba': ['Latin Amer & Caribbean Studies'],
     'medieval-early-modern-studies-minor': ['Medieval/Early Mod Studies Min'],
-    'music-major-bmus': ['Music (Performing)'],
+    'music-major-bmus': ['Music (Performing)', 'Music - Performance'],
     'philosophy-politics-economics-minor': ['Phil, Politics, and Econ Minor'],
     'slavic-east-european-languages-cultures-minor': ['Slav&East Euro Cultures Minor'],
 };

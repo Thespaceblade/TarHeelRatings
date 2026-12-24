@@ -1,0 +1,23 @@
+{
+  "note": "Requirement wording from ConnectCarolina's What-If reports: program line, requirement title, courses that must be offered. An empty list means no specific courses may be claimed.",
+  "programs": {
+    "Biology - Biology (BS)": "Biology, B.S.",
+    "Classics - Classical Civilization (BA)": "Classics, B.A.–Classical Civilization",
+    "Romance Languages (BA) - Hispanic Linguistics": "Romance Languages, B.A.–Hispanic Linguistics",
+    "Music - Performance": "Music, Bachelor of Music (B.Mus.)",
+    "Asian Studies - Chinese (BA)": "Asian Studies, B.A.–Chinese Concentration",
+    "Nursing": "Nursing, B.S.N.",
+    "Business Administration": "Business Administration, B.S.B.A.",
+    "Studio Art (BFA)": "Studio Art, Bachelor of Fine Arts (B.F.A)"
+  },
+  "requirements": [
+    ["Biology - Biology (BS)", "PHYS 114 or 118", ["PHYS 114", "PHYS 118"]],
+    ["Biology - Biology (BS)", "CHEM 102 and 102L", ["CHEM 102", "CHEM 102L"]],
+    ["Biology - Biology (BS)", "One of COMP 110, 116, or BIOL 222", ["COMP 110", "COMP 116", "BIOL 222"]],
+    ["Music - Performance", "Critical Approaches (MUSC 270, 271 and 351)", ["MUSC 270", "MUSC 271", "MUSC 351"]],
+    ["Business Administration", "BUSI 402 or ECON 410", ["BUSI 402", "ECON 410"]],
+    ["Psychology (BA)", "Clinical Psychology", ["PSYC 242", "PSYC 245"]],
+    ["Psychology (BA)", "One Additional Psychology Course", []],
+    ["Studio Art (BFA)", "Four Tier II Courses", []]
+  ]
+}

@@ -36,7 +36,7 @@ const TRACKER_PAGE_IGNORE_PATTERNS = [
     /^Degree Requirements$/i,
     /^In-Progress Courses(?:\/Temporary Grades)?$/i,
     /^General Education Notices$/i,
-    /^(?:Major|Minor|Additional) Rules:?$/i,
+    /^(?:Standard )?(?:Major|Minor|Additional) Rules:?$/i,
     /^First-Year Foundations$/i,
     /^Courses Taken\b.*\bLater$/i,
     /^Focus Capacities$/i,

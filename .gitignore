@@ -13,4 +13,5 @@ fixtures/tracker/*
 !fixtures/tracker/README.md
 !fixtures/tracker/cases/
 !fixtures/tracker/program-names.json
+!fixtures/tracker/real-wording.json
 architecture/
