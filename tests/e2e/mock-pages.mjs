@@ -1,0 +1,112 @@
+// Synthetic ConnectCarolina pages. No real student data belongs in this file.
+// Shapes follow the live site as seen on 2026-12-22.
+const BASE = 'https://cs.cc.unc.edu/psc/campus/EMPLOYEE/SA/s/';
+export const URLS = {
+    search: `${BASE}WEBLIB_HCX_CM.H_CLASS_SEARCH.FieldFormula.IScript_Main?institution=UNCCH&term=2272`,
+    cart: `${BASE}WEBLIB_HCX_EN.H_SHOPPING_CART.FieldFormula.IScript_Main`,
+    schedule: `${BASE}WEBLIB_HCX_EN.H_SCHEDULE.FieldFormula.IScript_Main`,
+    tracker: `${BASE}WEBLIB_HCX_RE.H_DEGREE_PROGRESS.FieldFormula.IScript_Main`,
+};
+
+const page = (title, body, script = '') => `<!doctype html><html><head><title>${title}</title>
+<style>body{font:14px sans-serif;margin:0;padding:16px}.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.cx-MuiCard-root{border:1px solid #ccc;padding:12px;margin:8px 0}[role=row]{display:flex}[role=gridcell],[role=columnheader],[role=rowheader]{width:130px;padding:6px}
+[role=option]{padding:4px;background:#eef}</style></head><body>
+<header><h1>${title}</h1><div><button aria-label="Preferences Menu">Preferences Menu</button></div></header>
+${body}<script>${script}</script></body></html>`;
+
+// Each course maps to its sections: [section, classNbr, days, start, end, instructor, status, seats].
+const sec = (n, nbr, days, start, end, prof, status = 'Open', seats = '16/45') => ({ n, nbr, days, start, end, prof, status, seats });
+export const COURSES = {
+    'AAAD 101': { title: 'Introduction to Africa', sections: [sec('001', 6204, 'MoWeFr', '9:05 am', '9:55 am', 'Kevin Example')] },
+    'STOR 320': { title: 'Introduction to Data Science', sections: [sec('001', 6201, 'TuTh', '3:30 pm', '4:45 pm', 'Alice Tester')] },
+    'STOR 455': { title: 'Methods of Data Analysis', sections: [sec('001', 6202, 'TuTh', '3:30 pm', '4:45 pm', 'BOB SAMPLE,Carol Mock'), sec('003', 6203, 'MoWeFr', '12:20 pm', '1:10 pm', 'Alice Tester')] },
+    // The real site returns 455H when you search for 455.
+    'STOR 455H': { title: 'Methods of Data Analysis', sections: [sec('001', 7349, 'TuTh', '2:00 pm', '3:15 pm', 'Kevin Example', 'Waitlisted', '0/24')] },
+    // Offered, but every section is full: hidden while "Show Open Classes Only" is ticked.
+    'STOR 415': { title: 'Introduction to Optimization', sections: [sec('001', 6300, 'TuTh', '11:00 am', '12:15 pm', 'Carol Mock', 'Closed', '0/40')] },
+    // First-year seminars have two-digit numbers, and some first-year sections look like "03F".
+    'AMST 65': { title: 'First-Year Seminar', sections: [sec('03F', 6400, 'TuTh', '9:30 am', '10:45 am', 'Alice Tester')] },
+    // STOR 520 is deliberately not offered.
+};
+const SUBJECTS = ['AFRICAN, AFR-AMER, DIASPORA', 'BIOSTATISTICS', 'STATS AND OPERATIONS RESEARCH', 'COMPUTER SCIENCE'];
+const CODE_FOR = { [SUBJECTS[0]]: 'AAAD', [SUBJECTS[1]]: 'BIOS', [SUBJECTS[2]]: 'STOR', [SUBJECTS[3]]: 'COMP' };
+
+// Shapes below were checked against the live site on 2026-12-22: a treegrid table in wide
+// windows, cards below ~1150px, the course code only in the heading, and most values
+// repeated for screen readers. Reset leaves old results up; clicking Search clears them.
+export function searchPage({ latency = 300, results = [], layout = 'table' } = {}) {
+    const ids = { TERM: 'bd30e068-9add', ACAD_CAREER: '27a88226-e48b', SUBJECT: '66d9bc1c-2ef3', CATALOG_NBR: 'CATALOG_NBR' };
+    const field = (key, label) => `<div class="cx-MuiFormControl-root"><label for="${ids[key]}">${label}</label><input id="${ids[key]}" autocomplete="off"></div>`;
+    return page('Class Search', `
+<form onsubmit="return false">${field('TERM', 'Term *')}${field('ACAD_CAREER', 'Acad Career *')}${field('SUBJECT', 'Subject')}${field('CATALOG_NBR', 'Catalog #')}
+<button type="submit" id="go">Search</button><button type="button" id="reset">Reset Filters</button>
+<label class="cx-MuiFormControlLabel-root"><span><input type="checkbox" id="openOnly" value="true" checked></span><span>Show Open Classes Only</span></label></form>
+<div id="options"></div><div id="results"><p>Select search criteria to view classes.</p></div>`, `
+const COURSES=${JSON.stringify(COURSES)},CODE_FOR=${JSON.stringify(CODE_FOR)},IDS=${JSON.stringify(ids)};
+const OPT={TERM:['2027 Spring'],ACAD_CAREER:['Undergraduate','Graduate'],SUBJECT:${JSON.stringify(SUBJECTS)}};
+const $=id=>document.getElementById(IDS[id]||id); window.searches=[]; window.openOnlySeen=[];
+$('TERM').value='2027 Spring'; $('ACAD_CAREER').value='Undergraduate';
+const DAY={Mo:'Monday',Tu:'Tuesday',We:'Wednesday',Th:'Thursday',Fr:'Friday'};
+const twice=(v,sr)=>'<span aria-hidden="true">'+v+'</span><span class="sr-only">'+(sr||v)+'</span>';
+const days=d=>twice(d,d.match(/../g).map(x=>DAY[x]).join(' '));
+const stat=s=>'<div><span>'+s.status+'</span> <span>'+(s.status==='Waitlisted'?'985/999':s.seats)+'</span>'+(s.status==='Waitlisted'?' <span>Open</span> <span>'+s.seats+'</span>':'')+' <span class="sr-only">'+s.status+', '+s.seats.replace('/',' of ')+' seats available</span></div>';
+const row=s=>'<tbody class="cx-MuiTableBody-root"><tr class="cx-MuiTableRow-root"><td><button aria-expanded="false" aria-label="Expand"></button></td><td>'+s.n+' - LEC ('+s.nbr+') <span class="sr-only">Lecture Section '+s.n+', Class Number '+s.nbr+'</span></td><td>'+twice('A','Session A')+'</td><td>'+days(s.days)+'</td><td>'+twice(s.start)+'</td><td>'+twice(s.end)+'</td><td>'+twice('Hanes Hall-Rm 0120')+'</td><td><div class="instr"><span>'+s.prof+'</span></div></td><td>01/06 - 05/06</td><td>'+stat(s)+'</td><td><span class="sr-only">Lecture Section '+s.n+', Class Number '+s.nbr+' Additional Actions</span><button>...</button></td></tr></tbody>';
+const HEADS=['SECTION','SESSION','DAYS','START','END','ROOM','INSTRUCTOR','DATES','STATUS'];
+const table=(c)=>'<table role="treegrid" class="cx-MuiTable-root"><thead><tr><th><span class="sr-only">Expand/Collapse</span></th>'+HEADS.map(h=>'<th role="columnheader"><div>'+h+'</div></th>').join('')+'<th><span class="sr-only">Actions</span></th></tr></thead><tbody><tr><td></td></tr></tbody>'+c.sections.map(row).join('')+'</table>';
+const cards=(c)=>c.sections.map(s=>'<div class="cx-MuiPaper-root cx-MuiCard-root"><div class="cx-MuiCardHeader-root"><span aria-hidden="true">'+s.n+'-LEC ('+s.nbr+')</span> <span class="sr-only">Lecture Section '+s.n+', Class Number '+s.nbr+'</span></div><div class="cx-MuiCardContent-root"><div>Section: '+s.n+'</div><div>Session: Session A</div><div>Status: '+stat(s)+'</div><div>Days: '+days(s.days)+'</div><div>Start: '+twice(s.start)+'</div><div>End: '+twice(s.end)+'</div><div>Room: '+twice('Hanes Hall-Rm 0120')+'</div><div class="f"><span>Instructor:</span><span class="nm">'+s.prof+'</span></div><div>Dates: 01/06 - 05/06</div></div></div>').join('');
+window.showCourses=codes=>{const open=$('openOnly').checked;const list=codes.map(c=>[c,COURSES[c]]).filter(([,c])=>c).map(([code,c])=>[code,{...c,sections:c.sections.filter(s=>!open||s.status==='Open')}]).filter(([,c])=>c.sections.length);
+ $('results').innerHTML=list.length?list.map(([code,c])=>'<div class="cx-MuiGrid-root cx-MuiGrid-item"><h2 class="cx-MuiTypography-root cx-MuiTypography-h2">'+c.title+' <span class="cx-MuiTypography-root">| '+code+'</span></h2>'+('${layout}'==='cards'?cards(c):table(c))+'</div>').join(''):"<p>We're sorry, no classes were found that match your search criteria. Try adjusting your search criteria.</p>"};
+for(const id in OPT){$(id).addEventListener('input',e=>{const q=e.target.value.toLowerCase();$('options').innerHTML='';
+ if(!q)return; OPT[id].filter(o=>o.toLowerCase().includes(q)).forEach(o=>{const d=document.createElement('div');d.setAttribute('role','option');d.textContent=o;
+ d.onclick=()=>{$(id).value=o;$('options').innerHTML=''};$('options').append(d)})})}
+$('reset').onclick=()=>{for(const id of ['SUBJECT','CATALOG_NBR'])$(id).value=''};
+$('go').onclick=()=>{const code=(CODE_FOR[$('SUBJECT').value]||'?')+' '+$('CATALOG_NBR').value;window.searches.push(code);window.openOnlySeen.push($('openOnly').checked);
+ $('results').innerHTML='<div role="progressbar"></div>';
+ setTimeout(()=>window.showCourses(Object.keys(COURSES).filter(c=>c.startsWith(code))),${latency})};
+if(${JSON.stringify(results)}.length)window.showCourses(${JSON.stringify(results)});`);
+}
+
+// Narrow windows: the Schedule and Shopping Cart lists turn into labelled cards.
+const fields = (pairs) => pairs.map(([k, v]) => `<div><dt>${k}<span aria-hidden="true">:</span></dt><dd><div>${v}</div></dd></div>`).join('');
+export const scheduleCardsPage = (rows) => page('Schedule', `<div class="cx-MuiFormControl-root"><label for="t1">Term *</label><input id="t1" value="2027 Spring"></div><ul aria-label="Class Schedule">
+${rows.map(([code, prof, days, start, end, wait]) => `<li><div class="cx-MuiPaper-root cx-MuiCard-root"><div class="cx-MuiCardHeader-root"><h3>${code}</h3><button>View Details<span class="sr-only">for ${code}</span></button></div><div class="cx-MuiCardContent-root"><dl>${fields([['Section', '001'], ['Wait List Position', wait], ['Units', '3']])}</dl><dl>${fields([['Instructor', prof], ['Days', days], ['Start', start], ['End', end], ['Dates', '01/06 - 05/06']])}</dl></div></div></li>`).join('')}</ul>`);
+export const cartCardsPage = (rows) => page('Shopping Cart', `<div><input id="search" placeholder="Search"></div><ul>
+${rows.map(([code, prof]) => `<li><div class="cx-MuiPaper-root"><h3>${code}: A CLASS</h3><dl>${fields([['Section', '001-LEC (6201)'], ['Units', '3']])}</dl><dl>${fields([['Days', 'TuTh'], ['Start', '3:30 pm'], ['End', '4:45 pm'], ['Instructor', prof]])}</dl></div></li>`).join('')}</ul>`);
+
+export function schedulePage(rows) {
+    const heads = ['Class', 'Description', 'Instructor', 'Days', 'Start', 'End', 'Dates', 'Room', 'Wait List Position', 'Units', 'Actions'];
+    return page('Schedule', `<div class="cx-MuiFormControl-root"><label for="t1">Term *</label><input id="t1" value="2027 Spring"></div><div role="treegrid" aria-label="Class Schedule">
+<div role="row">${heads.map((h) => `<div role="columnheader">${h}</div>`).join('')}</div>
+${rows.map((r) => `<div role="row"><div style="display:flex">${r.map((c) => `<div role="gridcell"><span>${c}</span></div>`).join('')}</div></div>`).join('')}</div>`);
+}
+
+export function cartPage(rows) {
+    const heads = ['CLASS', 'DESCRIPTION', 'DAYS', 'START', 'END', 'INSTRUCTOR', 'UNITS', 'STATUS'];
+    return page('Shopping Cart', `<div><input id="search" placeholder="Search"></div><div role="treegrid" aria-label="Enrollment_Classes">
+<div role="row">${heads.map((h) => `<div role="columnheader">${h}</div>`).join('')}</div>
+${rows.map((r) => `<div role="row">${r.map((c) => `<div role="gridcell"><span>${c}</span></div>`).join('')}</div>`).join('')}</div>`);
+}
+
+export function trackerPage(custom) {
+    const lines = custom || ['View PDF', 'Collapse All', 'Requirement Group', '5 of 9 Requirements Satisfied',
+        'Major: Statistics and Analytics (BS)', 'NOT SATISFIED', 'Major Rules:', 'Core Courses',
+        'STOR 320 or STOR 520', 'NOT SATISFIED', 'Courses', '0/1', 'STOR 455', 'NOT SATISFIED', 'Courses', '0/1'];
+    return page('Tar Heel Tracker', lines.map((l) => (/^(View PDF|Collapse All)$/.test(l) ? `<div><button>${l}</button></div>` : `<div>${l}</div>`)).join('\n'));
+}
+
+const HEAD = ['View PDF', 'Collapse All', 'Requirement Group', '5 of 9 Requirements Satisfied', 'Major: Statistics and Analytics (BS)', 'NOT SATISFIED', 'Major Rules:', 'Core Courses'];
+export const TRACKER = {
+    withFull: [...HEAD, 'STOR 320 or STOR 520', 'NOT SATISFIED', 'Courses', '0/1', 'STOR 415', 'NOT SATISFIED', 'Courses', '0/1', 'STOR 455', 'NOT SATISFIED', 'Courses', '0/1'],
+    // STOR 455 finished since the first sync.
+    after455: [...HEAD, 'STOR 320 or STOR 520', 'NOT SATISFIED', 'Courses', '0/1', 'STOR 455', 'SATISFIED', 'Courses', '1/1'],
+    // A page that rendered its header and one satisfied group, but not the rest yet.
+    halfLoaded: ['View PDF', 'Collapse All', 'Requirement Group', '5 of 9 Requirements Satisfied', 'First-Year Foundations', 'SATISFIED'],
+    // One group open, the group holding STOR 320/455 closed by hand.
+    partlyCollapsed: ['View PDF', 'Collapse All', 'Requirement Group', '5 of 9 Requirements Satisfied', 'Major: Statistics and Analytics (BS)', 'NOT SATISFIED', 'Major Rules:', 'Core Courses', 'NOT SATISFIED',
+        'Minor: Religious Studies', 'NOT SATISFIED', '(RQ2002) Requirements for the minor.', 'Minor Rules:', 'Core Courses', 'RELI 101', 'NOT SATISFIED', '(RQ2002:LN0010)', 'Courses', '0/1'],
+    // 65 electives, more than fit without "Show all".
+    longList: ['View PDF', 'Collapse All', 'Requirement Group', '5 of 9 Requirements Satisfied', 'Major: Data Science (BS)', 'NOT SATISFIED', 'Major Rules:', 'Core Courses', 'Six Upper Division Electives', 'NOT SATISFIED', 'Courses', '0/6', 'Optimization and Multivariate Thinking', 'NOT SATISFIED', 'Courses', '0/1'],
+    // Seen on the live site: a limit that is not a requirement, and a pick-from-lists line.
+    limitsAndLists: ['View PDF', 'Collapse All', 'Requirement Group', '5 of 9 Requirements Satisfied', 'Global Limits', 'NOT SATISFIED', '(RG1026) Limits.', 'Transfer Credits', 'NOT SATISFIED', '(RQ1347) A limit.', 'Major: Statistics and Analytics (BS)', 'NOT SATISFIED', '(RG1730) Major.', 'Major Rules:', 'Additional Courses', 'NOT SATISFIED', '(RQ2489)', 'Three Additional Courses', 'NOT SATISFIED', '(RQ2489:LN0060) From list A or B.', 'Courses', '0/3'],
+};

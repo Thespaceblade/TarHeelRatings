@@ -1,6 +1,12 @@
+import { parseTrackerPageData } from './tracker-parser.mjs';
+import { matchTrackerPrograms } from './tracker-resolve.mjs';
+
 const CACHE_DURATION = 3 * 24 * 60 * 60 * 1000; // 3 day cache
 const CACHE_SIZE = 100;
-const CACHE_VERSION = 'v4'; // bumped to invalidate stale overrides
+const CACHE_VERSION = 'v5'; // bumped: v4 could hold another professor's rating or a failed lookup
+const PROGRAM_INDEX_DATA_URL = chrome?.runtime?.getURL
+    ? chrome.runtime.getURL('extension/data/unc-program-index.json')
+    : '';
 const REPLACEMENTS = {
     // Add UNC-specific name overrides here if needed
     // e.g. "Portal Name": "RMP Name"
@@ -26,6 +32,81 @@ function normForMatch(str) {
         .trim()
         .replace(SUFFIXES_RE, '')
         .trim();
+}
+
+let programIndexPromise = null;
+let programIndexData = null;
+
+async function loadProgramIndexData() {
+    if (programIndexData) return programIndexData;
+    if (!PROGRAM_INDEX_DATA_URL) return null;
+    if (!programIndexPromise) {
+        programIndexPromise = fetch(PROGRAM_INDEX_DATA_URL)
+            .then((response) => {
+                if (!response.ok) {
+                    throw new Error(`Program index request failed with ${response.status}`);
+                }
+                return response.json();
+            })
+            .then((payload) => {
+                programIndexData = payload || { programs: {} };
+                return programIndexData;
+            })
+            .catch((error) => {
+                console.warn('[TarHeelRatings] Failed to load program index data:', error);
+                programIndexData = { programs: {} };
+                return programIndexData;
+            });
+    }
+
+    return programIndexPromise;
+}
+
+function findMatchedTrackerProgram(activePrograms, requirement) {
+    return (Array.isArray(activePrograms) ? activePrograms : []).find((program) =>
+        program.label === requirement.programLabel &&
+        program.kind === requirement.programKind
+    ) || null;
+}
+
+function parseCatalogYearStart(value) {
+    const match = String(value || '').match(/(20\d{2})-(20\d{2})/);
+    return match ? Number.parseInt(match[1], 10) : 0;
+}
+
+async function buildTrackerContext(parseResult) {
+    const matchedPrograms = matchTrackerPrograms(parseResult?.context?.activePrograms, await loadProgramIndexData());
+    const programIndex = await loadProgramIndexData();
+    const trackerCatalogYear = parseResult?.context?.catalogYear || '';
+    const programCatalogYear = programIndex?.catalogYear || '';
+
+    return {
+        catalogYear: trackerCatalogYear,
+        catalogSourceYear: programCatalogYear,
+        usesApproximateCatalogYear:
+            !!trackerCatalogYear &&
+            !!programCatalogYear &&
+            parseCatalogYearStart(trackerCatalogYear) > 0 &&
+            parseCatalogYearStart(programCatalogYear) > parseCatalogYearStart(trackerCatalogYear),
+        activePrograms: matchedPrograms,
+    };
+}
+
+function enrichRequirementsWithProgramMatches(requirements, trackerContext) {
+    return (Array.isArray(requirements) ? requirements : []).map((requirement) => {
+        if (!requirement?.programLabel) {
+            return {
+                ...requirement,
+                programSlug: '',
+            };
+        }
+
+        const matchedProgram = findMatchedTrackerProgram(trackerContext?.activePrograms, requirement);
+        return {
+            ...requirement,
+            programSlug: matchedProgram?.matched ? matchedProgram.programSlug : '',
+        };
+    });
 }
 
 /* ── Cache management ── */
@@ -57,144 +138,169 @@ function namesMatch(searchName, rmpFirstName, rmpLastName) {
     const search = normForMatch(searchName);
     const rmpFirst = normForMatch(rmpFirstName);
     const rmpLast  = normForMatch(rmpLastName);
-    const fullRMP  = `${rmpFirst} ${rmpLast}`;
+    if (search === `${rmpFirst} ${rmpLast}`) return true;
 
-    // 1. Exact full-name match
-    if (search === fullRMP) return true;
-
-    // 2. Split into tokens
     const searchTokens = search.split(/\s+/);
     if (searchTokens.length < 2) return false; // need at least first + last
 
-    const searchLast  = searchTokens[searchTokens.length - 1];
-    const searchFirst = searchTokens[0];
+    // Last name: the final word, or a longer tail for names like "Mosquera Muriel".
+    const lastMatches = searchTokens.slice(1).some((_, i) => searchTokens.slice(i + 1).join(' ') === rmpLast);
+    if (!lastMatches) return false;
 
-    // 3. Last name must match
-    if (searchLast !== rmpLast) return false;
-
-    // 4. First name matching (flexible)
-    //    - If either side is 1-2 chars (initial), just check first letter
-    //    - Otherwise require one to be a prefix of the other
-    if (searchFirst.length <= 2 || rmpFirst.length <= 2) {
-        // Initial match: first characters must agree
-        return searchFirst.charAt(0) === rmpFirst.charAt(0);
-    }
-
-    if (rmpFirst.startsWith(searchFirst) || searchFirst.startsWith(rmpFirst)) {
-        return true;
-    }
-
-    return false;
+    // First name: initials compare by letter, otherwise one must start the other
+    // or both must be forms of the same name.
+    const searchFirst = searchTokens[0].replace(/\./g, '');
+    const rmpFirstWord = rmpFirst.split(/\s+/)[0].replace(/\./g, '');
+    if (!searchFirst || !rmpFirstWord) return false;
+    if (searchFirst.length <= 2 || rmpFirstWord.length <= 2) return searchFirst[0] === rmpFirstWord[0];
+    return rmpFirstWord.startsWith(searchFirst) || searchFirst.startsWith(rmpFirstWord) ||
+        NICKNAMES.some((group) => group.includes(searchFirst) && group.includes(rmpFirstWord));
 }
+
+const NICKNAMES = [
+    ['william', 'bill', 'billy', 'will', 'liam'], ['robert', 'bob', 'bobby', 'rob'], ['richard', 'rick', 'dick', 'rich'],
+    ['james', 'jim', 'jimmy', 'jamie'], ['john', 'jack', 'johnny'], ['michael', 'mike'], ['thomas', 'tom'],
+    ['joseph', 'joe'], ['charles', 'charlie', 'chuck'], ['edward', 'ed', 'eddie', 'ted'], ['anthony', 'tony'],
+    ['elizabeth', 'liz', 'beth', 'betsy', 'eliza'], ['katherine', 'catherine', 'kathryn', 'kate', 'katie', 'kathy', 'cathy'],
+    ['margaret', 'maggie', 'meg', 'peggy'], ['jennifer', 'jen', 'jenny'], ['rebecca', 'becky'], ['patricia', 'pat', 'patty', 'tricia'],
+    ['deborah', 'debra', 'debbie'], ['susan', 'sue'], ['stephen', 'steven', 'steve'], ['lawrence', 'larry'], ['andrew', 'andy', 'drew'],
+];
 
 /* ── RMP Query ── */
 
+const RMP_TEACHER_QUERY = `
+    query ($text: String!, $schoolID: ID!) {
+        newSearch {
+            teachers(query: { text: $text, schoolID: $schoolID }) {
+                edges {
+                    node {
+                        legacyId
+                        firstName
+                        lastName
+                        avgRating
+                        avgDifficulty
+                        wouldTakeAgainPercent
+                        numRatings
+                        department
+                        ratings(first: 1) {
+                            edges { node { date } }
+                        }
+                    }
+                }
+            }
+        }
+    }`;
+const UNC_SCHOOL_ID = 'U2Nob29sLTEyMzI=';
+
+/**
+ * Look up one professor. Resolves to null when RMP answered and has no match;
+ * throws when RMP could not answer, so failures are never cached as "not found".
+ */
 async function queryRMP(name) {
     const resolvedName = REPLACEMENTS[name] || name;
     const cacheKey = `rmp_${CACHE_VERSION}_${resolvedName.toLowerCase().trim()}`;
 
-    // Check cache
     const stored = await chrome.storage.local.get(cacheKey);
     const cached = stored[cacheKey];
     if (cached && (Date.now() - cached.timestamp) < CACHE_DURATION) {
         return cached.data;
     }
 
-    // Query RMP GraphQL
-    const headers = {
-        "User-Agent": "Mozilla/5.0 (Linux; Android 6.0; Nexus 5 Build/MRA58N) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Mobile Safari/537.36",
-        "Content-Type": "application/json",
-        "Origin": "https://www.ratemyprofessors.com",
-        "Referer": "https://www.ratemyprofessors.com"
-    };
+    const response = await fetch('https://www.ratemyprofessors.com/graphql', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+            query: RMP_TEACHER_QUERY,
+            variables: { text: resolvedName, schoolID: UNC_SCHOOL_ID },
+        }),
+    });
+    if (!response.ok) throw new Error(`RateMyProfessors returned ${response.status}`);
+    const professors = (await response.json())?.data?.newSearch?.teachers?.edges;
+    if (!Array.isArray(professors)) throw new Error('RateMyProfessors returned an unexpected response');
 
-    let data;
-    try {
-        const response = await fetch("https://www.ratemyprofessors.com/graphql", {
-            method: "POST",
-            headers,
-            body: JSON.stringify({
-                query: `
-                query {
-                    newSearch {
-                        teachers(query: {text: "${resolvedName}", schoolID: "U2Nob29sLTEyMzI="}) {
-                            edges {
-                                node {
-                                    legacyId
-                                    firstName
-                                    lastName
-                                    avgRating
-                                    avgDifficulty
-                                    wouldTakeAgainPercent
-                                    numRatings
-                                    department
-                                    ratings(first: 1) { 
-                                        edges { node { date } }
-                                    }   
-                                }
-                            }
-                        }
-                    }
-                }
-                `
-            })
-        });
-        data = await response.json();
-    } catch (err) {
-        // Network error — do NOT cache so we retry next time
-        console.warn('[TarHeelRatings] RMP fetch failed:', err.message);
-        return null;
-    }
-
-    // Validate response structure
-    const professors = data?.data?.newSearch?.teachers?.edges;
-    if (!professors || !professors.length) {
-        await chrome.storage.local.set({ [cacheKey]: { data: null, timestamp: Date.now() } });
-        return null;
-    }
-
-    // Filter by name match
-    const matches = professors.filter(edge =>
-        namesMatch(resolvedName, edge.node.firstName, edge.node.lastName)
-    );
-
-    let match;
-    if (matches.length) {
-        // Pick the match with the most ratings
-        match = matches.reduce((best, cur) =>
-            cur.node.numRatings > best.node.numRatings ? cur : best
-        );
-    } else if (professors.length === 1) {
-        // Fallback: if only one result came back from the school-filtered query,
-        // accept it (the RMP search already constrained to UNC)
-        match = professors[0];
-    } else {
-        await chrome.storage.local.set({ [cacheKey]: { data: null, timestamp: Date.now() } });
-        return null;
-    }
-
-    const prof = match.node;
-    prof.lastRating = prof.ratings?.edges[0]?.node?.date || null;
+    // Only accept someone whose name matches, and prefer the most-rated profile.
+    const match = professors
+        .map((edge) => edge.node)
+        .filter((node) => namesMatch(resolvedName, node.firstName, node.lastName))
+        .sort((a, b) => b.numRatings - a.numRatings)[0] || null;
+    if (match) match.lastRating = match.ratings?.edges?.[0]?.node?.date || null;
 
     await maintainCacheSize();
-    await chrome.storage.local.set({ [cacheKey]: { data: prof, timestamp: Date.now() } });
+    await chrome.storage.local.set({ [cacheKey]: { data: match, timestamp: Date.now() } });
+    return match;
+}
 
-    return prof;
+// The last good list stays in storage until a new sync succeeds.
+async function parseAndStoreTrackerText(text, url) {
+    const save = (values) => chrome.storage.local.set({
+        thr_tracker_error: '',
+        thr_tracker_source_url: url || '',
+        thr_tracker_updated_at: Date.now(),
+        ...values,
+    });
+    await save({ thr_tracker_status: 'parsing' });
+
+    try {
+        const parseResult = parseTrackerPageData(text);
+        const closed = [...new Set(parseResult.closedSections)];
+        if (closed.length) {
+            throw new Error(`Some unmet sections are closed (${closed.slice(0, 3).join(', ')}${closed.length > 3 ? '…' : ''}). Click Expand Lines on the tracker, then sync again.`);
+        }
+
+        const trackerContext = await buildTrackerContext(parseResult);
+        const requirements = enrichRequirementsWithProgramMatches(parseResult.requirements, trackerContext);
+        if (!requirements.length) {
+            if (/\bNOT SATISFIED\b/i.test(text)) {
+                throw new Error('Tracker page loaded, but requirement details were not expanded enough to sync.');
+            }
+            const summary = text.match(/\b(\d+)\s+of\s+(\d+)\s+Requirements Satisfied\b/i);
+            const allSatisfied = (summary && summary[1] === summary[2]) || /\bComplete\s+100%/i.test(text);
+            if (!allSatisfied) throw new Error('Tar Heel Tracker page is still loading.');
+        }
+
+        await save({
+            thr_missing_requirements: requirements,
+            thr_tracker_context: trackerContext,
+            thr_tracker_status: requirements.length ? 'parsed' : 'all_satisfied',
+            thr_tracker_synced_at: Date.now(),
+        });
+        return requirements;
+    } catch (error) {
+        await save({ thr_tracker_status: 'error', thr_tracker_error: error?.message || String(error) });
+        throw error;
+    }
 }
 
 /* ── Message listener ── */
 
-chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
-    if (request.professorName) {
-        queryRMP(request.professorName)
-            .then(data => {
-                if (data) {
-                    sendResponse({ success: true, data });
-                } else {
-                    sendResponse({ success: false, error: "Not found" });
-                }
-            })
-            .catch(err => sendResponse({ success: false, error: err.message }));
-        return true;
-    }
-});
+if (typeof chrome !== 'undefined' && chrome.runtime?.onMessage) {
+    chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
+        if (request.type === 'PARSE_TRACKER_TEXT' && request.text) {
+            parseAndStoreTrackerText(request.text, request.url || sender?.tab?.url || '')
+                .then(requirements => {
+                    sendResponse({ success: true, count: requirements.length });
+                })
+                .catch(err => {
+                    console.error('[TarHeelRatings] Tracker text parse error:', err);
+                    sendResponse({ success: false, error: err.message });
+                });
+            return true;
+        }
+
+        if (request.professorName) {
+            queryRMP(request.professorName)
+                .then(data => {
+                    if (data) {
+                        sendResponse({ success: true, data });
+                    } else {
+                        sendResponse({ success: false, error: "Not found" });
+                    }
+                })
+                .catch(err => {
+                    console.warn('[TarHeelRatings] RMP lookup failed:', err.message);
+                    sendResponse({ success: false, unavailable: true, error: err.message });
+                });
+            return true;
+        }
+    });
+}

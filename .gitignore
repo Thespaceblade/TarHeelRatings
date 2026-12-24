@@ -7,3 +7,9 @@ examples of pages/
 # Optional packaging artifacts
 dist/
 *.zip
+
+# Tracker captures hold real student records. Only the made-up cases are tracked.
+fixtures/tracker/*
+!fixtures/tracker/README.md
+!fixtures/tracker/cases/
+architecture/

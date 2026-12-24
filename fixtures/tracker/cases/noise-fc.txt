@@ -1,0 +1,4 @@
+Major: Statistics and Analytics (BS)
+Required Major Courses Fulfilling General Education Requirements
+Not Satisfied: MATH 231: FC-QUANT
+Not Satisfied: ENGL 105: FC-WRITE

@@ -1,0 +1,15 @@
+{
+  "name": "tarheelratings",
+  "private": true,
+  "type": "commonjs",
+  "scripts": {
+    "test": "npm run test:unit && npm run test:e2e",
+    "test:unit": "node scripts/test-tracker-cases.mjs && node scripts/test-all-programs.mjs && node scripts/test-schedule-conflict.mjs",
+    "test:e2e": "node tests/e2e/run.mjs",
+    "test:matrix": "node tests/e2e/run.mjs --ref origin/main --ref origin/fix/cx-class-search-rmp --ref WORKTREE",
+    "test:rmp-live": "node tests/e2e/rmp-live.mjs"
+  },
+  "devDependencies": {
+    "playwright": "^1.66.1"
+  }
+}
