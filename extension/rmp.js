@@ -1,5 +1,6 @@
 import { parseTrackerPageData } from './tracker-parser.mjs';
 import { matchTrackerPrograms } from './tracker-resolve.mjs';
+import { SECTION_CHECK_KEY, queueOfficialCourses, readOfficialCourses } from './official-courses.mjs';
 
 const CACHE_DURATION = 3 * 24 * 60 * 60 * 1000; // 3 day cache
 const CACHE_SIZE = 100;
@@ -231,7 +232,7 @@ async function queryRMP(name) {
 }
 
 // The last good list stays in storage until a new sync succeeds.
-async function parseAndStoreTrackerText(text, url) {
+async function parseAndStoreTrackerText(text, url, reportUrl) {
     const save = (values) => chrome.storage.local.set({
         thr_tracker_error: '',
         thr_tracker_source_url: url || '',
@@ -241,6 +242,7 @@ async function parseAndStoreTrackerText(text, url) {
     await save({ thr_tracker_status: 'parsing' });
 
     try {
+        if (/H_WHAT_IF/i.test(url || '')) throw new Error('This is a What-If report. Sync from your own Tar Heel Tracker instead.');
         const parseResult = parseTrackerPageData(text);
         const closed = [...new Set(parseResult.closedSections)];
         if (closed.length) {
@@ -258,12 +260,15 @@ async function parseAndStoreTrackerText(text, url) {
             if (!allSatisfied) throw new Error('Tar Heel Tracker page is still loading.');
         }
 
+        const syncedAt = Date.now();
+        await queueOfficialCourses(requirements, reportUrl, syncedAt);
         await save({
             thr_missing_requirements: requirements,
             thr_tracker_context: trackerContext,
             thr_tracker_status: requirements.length ? 'parsed' : 'all_satisfied',
-            thr_tracker_synced_at: Date.now(),
+            thr_tracker_synced_at: syncedAt,
         });
+        readOfficialCourses();
         return requirements;
     } catch (error) {
         await save({ thr_tracker_status: 'error', thr_tracker_error: error?.message || String(error) });
@@ -274,9 +279,15 @@ async function parseAndStoreTrackerText(text, url) {
 /* ── Message listener ── */
 
 if (typeof chrome !== 'undefined' && chrome.runtime?.onMessage) {
+    // Pick up where a stopped worker or a section check left off.
+    readOfficialCourses();
+    chrome.storage.onChanged.addListener((changes) => {
+        if (changes[SECTION_CHECK_KEY] && !changes[SECTION_CHECK_KEY].newValue) readOfficialCourses();
+    });
+
     chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
         if (request.type === 'PARSE_TRACKER_TEXT' && request.text) {
-            parseAndStoreTrackerText(request.text, request.url || sender?.tab?.url || '')
+            parseAndStoreTrackerText(request.text, request.url || sender?.tab?.url || '', request.reportUrl)
                 .then(requirements => {
                     sendResponse({ success: true, count: requirements.length });
                 })

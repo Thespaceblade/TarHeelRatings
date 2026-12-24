@@ -1879,7 +1879,8 @@ function isLikelyTrackerContentFrame() {
 
 function isTrackerPage() {
     if (!isLikelyTrackerContentFrame()) return false;
-    if (/H_DASHBOARD\.FieldFormula\.IScript_Main/i.test(location.href)) return false;
+    // A What-If report looks the same, but syncing it would replace the student's real list.
+    if (/H_DASHBOARD\.FieldFormula\.IScript_Main|H_WHAT_IF\./i.test(location.href)) return false;
     const text = getTrackerPageText();
     return /Tar Heel Tracker/i.test(text) && /(View PDF|Requirement Group|Hide Satisfied Requirements)/i.test(text);
 }
@@ -2370,7 +2371,7 @@ function getTrackerGuideState(signals, status, reqs, error) {
             title: syncedHere ? 'Tracker captured' : 'Sync again to update your list',
             detail: syncedHere ? `${count} loaded from this page.` : `Your saved list has ${count}, from ${when}.`,
             hint: syncedHere
-                ? 'Hop over to Class Search and the fresh list should be waiting there.'
+                ? 'Head to Class Search whenever you like. UNC\u2019s course lists keep loading in the background for a minute or two.'
                 : 'Anything that changed since then will not show in Class Search until you sync.',
             showButton: true,
             buttonLabel: 'Sync Requirements',
@@ -2485,6 +2486,14 @@ function queueTrackerSyncPanelRefresh(forceRead) {
     syncFeatureTutorialStepFromStorage(refresh);
 }
 
+/* The report request this page made, which the course lists are read from. */
+function findTrackerReportUrl() {
+    const entry = performance.getEntriesByType('resource').find(({ name }) => /\.IScript_DegreeProgress(?:\?|$)/.test(name));
+    if (entry) return entry.name;
+    const script = location.href.match(/^(.*\.H_DEGREE_PROGRESS\.FieldFormula\.)IScript_Main/);
+    return script ? `${script[1]}IScript_DegreeProgress?acad_career=UGRD&institution=UNCCH` : '';
+}
+
 function sendTrackerTextForParse(text, force) {
     const signature = `${location.href}|${text.length}|${text.slice(0, 2000)}`;
     if (!force && signature === lastTrackerSyncSignature) {
@@ -2498,7 +2507,7 @@ function sendTrackerTextForParse(text, force) {
     queueTrackerSyncPanelRefresh(false);
 
     return new Promise((resolve, reject) => {
-        const sent = safeRuntimeSendMessage({ type: 'PARSE_TRACKER_TEXT', text, url: location.href }, (response, error) => {
+        const sent = safeRuntimeSendMessage({ type: 'PARSE_TRACKER_TEXT', text, url: location.href, reportUrl: findTrackerReportUrl() }, (response, error) => {
             trackerSyncInFlight = false;
             queueTrackerSyncPanelRefresh(false);
 

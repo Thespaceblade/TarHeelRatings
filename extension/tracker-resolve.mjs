@@ -580,6 +580,15 @@ export function resolveRequirementAction(requirement, context = {}) {
 
     const classification = classifyRequirement(requirement);
 
+    // UNC's own list beats anything worked out from the catalog.
+    const official = context.officialCourses?.[requirement?.ref];
+    if (official?.length && !['ignore_noise', 'gen_ed', 'course_code', 'or_choice'].includes(classification.kind)) {
+        return buttonActionsAction('program_catalog', '', {
+            courses: official,
+            metadata: { label: 'Courses that count', source: 'official' },
+        });
+    }
+
     switch (classification.kind) {
         case 'ignore_noise':
             return disabledAction('ignore_noise', 'Informational line — not a searchable requirement.');
