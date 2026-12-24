@@ -9,6 +9,20 @@
 import fs from 'node:fs/promises';
 import { pathToFileURL } from 'node:url';
 
+// Names ConnectCarolina uses that cannot be worked out from the catalog title.
+const CONNECT_CAROLINA_NAMES = {
+    'african-african-american-diaspora-studies-major-ba': ['African and Afro-Amer Studies'],
+    'best-minor': ['Baccal Educ in Sci & Teaching'],
+    'general-anthropology-minor': ['Anthropology Minor'],
+    'geography-major-ba': ['Geography and Environment'],
+    'human-development-sustainability-rights-africa-african-diaspora-minor': ['Hum,Devel,Sustain&Rights Minor'],
+    'latin-american-studies-major-ba': ['Latin Amer & Caribbean Studies'],
+    'medieval-early-modern-studies-minor': ['Medieval/Early Mod Studies Min'],
+    'music-major-bmus': ['Music (Performing)'],
+    'philosophy-politics-economics-minor': ['Phil, Politics, and Econ Minor'],
+    'slavic-east-european-languages-cultures-minor': ['Slav&East Euro Cultures Minor'],
+};
+
 const baseTitle = (title) => title.split('–')[0].replace(/ Major,/, ',').trim();
 const normalize = (text) => text.toLowerCase().replace(/[^\w\s]/g, ' ').replace(/\s+/g, ' ').trim();
 
@@ -30,7 +44,7 @@ export function addProgramFamilies(programs) {
             groups.set(`${group.header}|${group.title}|${group.courses.join()}`, group);
         });
         const name = title.replace(/, [^,]*$/, '');
-        const aliases = [title, title.replace(name, `${name} Major`)];
+        const aliases = [title, title.replace(name, `${name} Major`), name, `${name} Major`];
         result[slug] = {
             slug,
             title,
@@ -42,6 +56,12 @@ export function addProgramFamilies(programs) {
             normalizedAliases: aliases.map(normalize),
             groups: [...groups.values()],
         };
+    }
+    for (const [slug, names] of Object.entries(CONNECT_CAROLINA_NAMES)) {
+        const program = result[slug];
+        if (!program) continue;
+        program.aliases = [...new Set([...program.aliases, ...names])];
+        program.normalizedAliases = [...new Set([...program.normalizedAliases, ...names.map(normalize)])];
     }
     return result;
 }

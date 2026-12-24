@@ -39,6 +39,8 @@ function normalizeProgramMatchText(text) {
         .replace(/\bb\s*s\s*p\s*h\b/g, 'bsph')
         .replace(/\bb\s*a\s*e\s*d\b/g, 'baed')
         .replace(/\bb\s*m\s*u\s*s\b/g, 'bmus')
+        .replace(/\bb\s*s\s*b\s*a\b/g, 'bsba')
+        .replace(/\bb\s*s\s*n\b/g, 'bsn')
         .replace(/\s+/g, ' ')
         .trim();
 }
@@ -92,7 +94,6 @@ function scoreProgramMatch(label, program) {
 
     if (!normalizedLabel || !aliases.length) return 0;
     if (aliases.includes(normalizedLabel)) return 100;
-    if (aliases.some((alias) => alias.includes(normalizedLabel) || normalizedLabel.includes(alias))) return 88;
 
     const labelTokens = tokenizeProgramMatchText(normalizedLabel);
     if (!labelTokens.length) return 0;
@@ -105,7 +106,38 @@ function scoreProgramMatch(label, program) {
         if (!overlap) continue;
         best = Math.max(best, Math.round((overlap / Math.max(labelTokens.length, aliasTokens.length)) * 78));
     }
-    return best;
+    return Math.max(best, scoreAbbreviatedMatch(normalizedLabel, aliases));
+}
+
+/*
+ * ConnectCarolina cuts program names to 30 characters: "Comm & Glbl Public Health (BS)",
+ * "Heritage & Global Engmnt Minor". A short word stands for a longer one that starts
+ * with the same letter and contains its letters in order.
+ */
+function isAbbreviation(a, b) {
+    const [short, long] = a.length <= b.length ? [a, b] : [b, a];
+    if (short === long) return true;
+    if (short.length < 3 || short[0] !== long[0]) return false;
+    let at = 0;
+    for (const letter of long) if (letter === short[at]) at += 1;
+    return at === short.length;
+}
+
+function scoreAbbreviatedMatch(label, aliases) {
+    const split = (text) => {
+        const tokens = tokenizeProgramMatchText(text).filter((token) => !/^(?:min|mnr)$/.test(token));
+        return { degree: tokens.find((token) => DEGREE_TOKENS.has(token)), words: tokens.filter((token) => !DEGREE_TOKENS.has(token)) };
+    };
+    const wanted = split(label);
+    const degrees = aliases.map((alias) => split(alias).degree).filter(Boolean);
+    if (wanted.degree && degrees.length && !degrees.some((degree) => degree.startsWith(wanted.degree))) return 0;
+
+    // Every word has to pair up, in order, or it is a different program.
+    return aliases.some((alias) => {
+        const { words } = split(alias);
+        return words.length > 0 && words.length === wanted.words.length &&
+            words.every((word, i) => word === wanted.words[i] || (words.length > 1 && isAbbreviation(wanted.words[i], word)));
+    }) ? 90 : 0;
 }
 
 /*
@@ -127,8 +159,11 @@ export function matchTrackerPrograms(activePrograms, programIndex) {
 
         scoped.forEach((candidate) => {
             const score = scoreProgramMatch(trackerProgram.label, candidate);
-            if (score > bestScore) {
-                second = bestScore;
+            // A whole major beats one of its concentrations with the same name.
+            const whole = score === bestScore && candidate.members && !best?.members;
+            if (whole) second = 0;
+            if (score > bestScore || whole) {
+                if (!whole) second = bestScore;
                 bestScore = score;
                 best = candidate;
             } else if (score > second) {

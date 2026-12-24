@@ -55,6 +55,20 @@ for (const program of programs.filter((p) => !p.members)) {
     }
 }
 
+// ConnectCarolina's own, shortened names must find a program, and never a wrong one.
+const names = JSON.parse(fs.readFileSync(new URL('../fixtures/tracker/program-names.json', import.meta.url)));
+const claimed = new Map();
+for (const kind of ['major', 'minor']) {
+    for (const label of names[kind]) {
+        const [found] = matchTrackerPrograms([{ kind, label, order: 0 }], programIndex);
+        if (found.matched === names.notInCatalog.includes(label)) failures.push(`"${label}" matched ${found.programTitle || 'nothing'}`);
+        if (!found.matched) continue;
+        if (programIndex.programs[found.programSlug].title.includes('–')) failures.push(`"${label}" matched only one concentration, ${found.programTitle}`);
+        claimed.set(found.programSlug, [...(claimed.get(found.programSlug) || []), label]);
+    }
+}
+for (const [slug, labels] of claimed) if (labels.length > 1) console.log(`note ${labels.join(' and ')} share ${slug}`);
+
 failures.forEach((line) => console.log(`fail ${line}`));
 console.log(`${programs.length} programs, ${groupCount} course groups, ${failures.length} failed`);
 process.exitCode = failures.length ? 1 : 0;

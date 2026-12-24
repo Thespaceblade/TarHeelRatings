@@ -120,12 +120,14 @@
         "African, African American, and Diaspora Studies Major, B.A.",
         "African African American and Diaspora Studies B.A.",
         "African African American and Diaspora Studies Major B.A.",
-        "African"
+        "African",
+        "African and Afro-Amer Studies"
       ],
       "normalizedAliases": [
         "african african american and diaspora studies b a",
         "african african american and diaspora studies major b a",
-        "african"
+        "african",
+        "african and afro amer studies"
       ],
       "groups": [
         {
@@ -495,11 +497,13 @@
       "kind": "minor",
       "aliases": [
         "Anthropology (General) Minor",
-        "Anthropology (General)"
+        "Anthropology (General)",
+        "Anthropology Minor"
       ],
       "normalizedAliases": [
         "anthropology general minor",
-        "anthropology general"
+        "anthropology general",
+        "anthropology minor"
       ],
       "groups": []
     },
@@ -2836,11 +2840,13 @@
       "kind": "minor",
       "aliases": [
         "Baccalaureate Education in Science and Teaching (BEST) Minor",
-        "Baccalaureate Education in Science and Teaching (BEST)"
+        "Baccalaureate Education in Science and Teaching (BEST)",
+        "Baccal Educ in Sci & Teaching"
       ],
       "normalizedAliases": [
         "baccalaureate education in science and teaching best minor",
-        "baccalaureate education in science and teaching best"
+        "baccalaureate education in science and teaching best",
+        "baccal educ in sci teaching"
       ],
       "groups": [
         {
@@ -13111,14 +13117,16 @@
         "Geography and Environment Major B.A.",
         "Geography and Environment, B.A.",
         "Geography",
-        "Geography and Environment Major"
+        "Geography and Environment Major",
+        "Geography and Environment"
       ],
       "normalizedAliases": [
         "geography b a",
         "geography and environment major b a",
         "geography and environment b a",
         "geography",
-        "geography and environment major"
+        "geography and environment major",
+        "geography and environment"
       ],
       "groups": [
         {
@@ -16093,12 +16101,14 @@
         "Human Development, Sustainability, and Rights in Africa and the African Diaspora Minor",
         "Human Development Sustainability and Rights in Africa and the African Diaspora Minor",
         "Human Development, Sustainability, and Rights in Africa and the African Diaspora",
-        "Human Development"
+        "Human Development",
+        "Hum,Devel,Sustain&Rights Minor"
       ],
       "normalizedAliases": [
         "human development sustainability and rights in africa and the african diaspora minor",
         "human development sustainability and rights in africa and the african diaspora",
-        "human development"
+        "human development",
+        "hum devel sustain rights minor"
       ],
       "groups": [
         {
@@ -16759,13 +16769,15 @@
         "Latin American Studies B.A.",
         "Latin American Studies Major B.A.",
         "Latin American Studies",
-        "Latin American Studies Major"
+        "Latin American Studies Major",
+        "Latin Amer & Caribbean Studies"
       ],
       "normalizedAliases": [
         "latin american studies b a",
         "latin american studies major b a",
         "latin american studies",
-        "latin american studies major"
+        "latin american studies major",
+        "latin amer caribbean studies"
       ],
       "groups": [
         {
@@ -18645,11 +18657,13 @@
       "kind": "minor",
       "aliases": [
         "Medieval and Early Modern Studies (MEMS) Minor",
-        "Medieval and Early Modern Studies (MEMS)"
+        "Medieval and Early Modern Studies (MEMS)",
+        "Medieval/Early Mod Studies Min"
       ],
       "normalizedAliases": [
         "medieval and early modern studies mems minor",
-        "medieval and early modern studies mems"
+        "medieval and early modern studies mems",
+        "medieval early mod studies min"
       ],
       "groups": [
         {
@@ -19313,13 +19327,15 @@
         "Music Bachelor of Music (B.Mus.)",
         "Music Major Bachelor of Music (B.Mus.)",
         "Music",
-        "Music Major"
+        "Music Major",
+        "Music (Performing)"
       ],
       "normalizedAliases": [
         "music bachelor of music b mus",
         "music major bachelor of music b mus",
         "music",
-        "music major"
+        "music major",
+        "music performing"
       ],
       "groups": [
         {
@@ -21301,12 +21317,14 @@
         "Philosophy, Politics, and Economics (PPE) Minor",
         "Philosophy Politics and Economics (PPE) Minor",
         "Philosophy, Politics, and Economics (PPE)",
-        "Philosophy"
+        "Philosophy",
+        "Phil, Politics, and Econ Minor"
       ],
       "normalizedAliases": [
         "philosophy politics and economics ppe minor",
         "philosophy politics and economics ppe",
-        "philosophy"
+        "philosophy",
+        "phil politics and econ minor"
       ],
       "groups": [
         {
@@ -24917,11 +24935,13 @@
       "kind": "minor",
       "aliases": [
         "Slavic and East European Studies Minor",
-        "Slavic and East European Studies"
+        "Slavic and East European Studies",
+        "Slav&East Euro Cultures Minor"
       ],
       "normalizedAliases": [
         "slavic and east european studies minor",
-        "slavic and east european studies"
+        "slavic and east european studies",
+        "slav east euro cultures minor"
       ],
       "groups": []
     },
@@ -26838,11 +26858,15 @@
       ],
       "aliases": [
         "Asian Studies, B.A.",
-        "Asian Studies Major, B.A."
+        "Asian Studies Major, B.A.",
+        "Asian Studies",
+        "Asian Studies Major"
       ],
       "normalizedAliases": [
         "asian studies b a",
-        "asian studies major b a"
+        "asian studies major b a",
+        "asian studies",
+        "asian studies major"
       ],
       "groups": [
         {
@@ -27769,11 +27793,15 @@
       ],
       "aliases": [
         "Classics, B.A.",
-        "Classics Major, B.A."
+        "Classics Major, B.A.",
+        "Classics",
+        "Classics Major"
       ],
       "normalizedAliases": [
         "classics b a",
-        "classics major b a"
+        "classics major b a",
+        "classics",
+        "classics major"
       ],
       "groups": [
         {
@@ -28049,11 +28077,15 @@
       ],
       "aliases": [
         "Exercise and Sport Science, B.A.",
-        "Exercise and Sport Science Major, B.A."
+        "Exercise and Sport Science Major, B.A.",
+        "Exercise and Sport Science",
+        "Exercise and Sport Science Major"
       ],
       "normalizedAliases": [
         "exercise and sport science b a",
-        "exercise and sport science major b a"
+        "exercise and sport science major b a",
+        "exercise and sport science",
+        "exercise and sport science major"
       ],
       "groups": [
         {
@@ -28182,11 +28214,15 @@
       ],
       "aliases": [
         "Geological Sciences, B.A.",
-        "Geological Sciences Major, B.A."
+        "Geological Sciences Major, B.A.",
+        "Geological Sciences",
+        "Geological Sciences Major"
       ],
       "normalizedAliases": [
         "geological sciences b a",
-        "geological sciences major b a"
+        "geological sciences major b a",
+        "geological sciences",
+        "geological sciences major"
       ],
       "groups": [
         {
@@ -28330,11 +28366,15 @@
       ],
       "aliases": [
         "Germanic and Slavic Languages and Literatures, B.A.",
-        "Germanic and Slavic Languages and Literatures Major, B.A."
+        "Germanic and Slavic Languages and Literatures Major, B.A.",
+        "Germanic and Slavic Languages and Literatures",
+        "Germanic and Slavic Languages and Literatures Major"
       ],
       "normalizedAliases": [
         "germanic and slavic languages and literatures b a",
-        "germanic and slavic languages and literatures major b a"
+        "germanic and slavic languages and literatures major b a",
+        "germanic and slavic languages and literatures",
+        "germanic and slavic languages and literatures major"
       ],
       "groups": [
         {
@@ -28435,11 +28475,15 @@
       ],
       "aliases": [
         "Romance Languages, B.A.",
-        "Romance Languages Major, B.A."
+        "Romance Languages Major, B.A.",
+        "Romance Languages",
+        "Romance Languages Major"
       ],
       "normalizedAliases": [
         "romance languages b a",
-        "romance languages major b a"
+        "romance languages major b a",
+        "romance languages",
+        "romance languages major"
       ],
       "groups": [
         {
