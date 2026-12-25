@@ -1,7 +1,7 @@
 {
     "manifest_version": 3,
     "name": "TarHeelRatings",
-    "version": "2.0.3",
+    "version": "2.1.0",
     "description": "Chrome extension that embeds RateMyProfessors data directly into UNC Chapel Hill's ConnectCarolina registration portal",
     "homepage_url": "https://github.com/Thespaceblade/TarHeelRatings",
     "permissions": ["storage"],
@@ -10,7 +10,7 @@
             "matches": [
                 "*://*.cc.unc.edu/*"
             ],
-            "js": ["extension/lib/confetti.browser.min.js", "extension/reskin.js", "extension/content.js"],
+            "js": ["extension/reskin.js", "extension/content.js"],
             "css": ["extension/reskin.css", "extension/content.css"],
             "all_frames": true
         }
