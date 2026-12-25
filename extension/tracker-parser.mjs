@@ -338,7 +338,7 @@ function isTrackerPageNoiseLine(line) {
     const normalized = normalizeTrackerPageTitle(line);
     if (!normalized) return true;
     if (normalized.length > 110) return true;
-    if (/\bGPA\b/i.test(normalized)) return true;
+    if (/\bGPA\b|\bgrade (?:point )?average\b/i.test(normalized)) return true;
     if (/\.$/.test(normalized) && !/^(Course Check:|Subfield Check:)/i.test(normalized)) {
         return true;
     }

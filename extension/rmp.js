@@ -4,7 +4,7 @@ import { SECTION_CHECK_KEY, queueOfficialCourses, readOfficialCourses } from './
 
 const CACHE_DURATION = 3 * 24 * 60 * 60 * 1000; // 3 day cache
 const CACHE_SIZE = 100;
-const CACHE_VERSION = 'v5'; // bumped: v4 could hold another professor's rating or a failed lookup
+const CACHE_VERSION = 'v6'; // bumped: older versions could hold another professor's rating
 const PROGRAM_INDEX_DATA_URL = chrome?.runtime?.getURL
     ? chrome.runtime.getURL('extension/data/unc-program-index.json')
     : '';
@@ -148,13 +148,15 @@ function namesMatch(searchName, rmpFirstName, rmpLastName) {
     const lastMatches = searchTokens.slice(1).some((_, i) => searchTokens.slice(i + 1).join(' ') === rmpLast);
     if (!lastMatches) return false;
 
-    // First name: initials compare by letter, otherwise one must start the other
-    // or both must be forms of the same name.
+    // First name: a single initial compares by letter, otherwise one must be a short
+    // form of the other.
     const searchFirst = searchTokens[0].replace(/\./g, '');
     const rmpFirstWord = rmpFirst.split(/\s+/)[0].replace(/\./g, '');
     if (!searchFirst || !rmpFirstWord) return false;
-    if (searchFirst.length <= 2 || rmpFirstWord.length <= 2) return searchFirst[0] === rmpFirstWord[0];
-    return rmpFirstWord.startsWith(searchFirst) || searchFirst.startsWith(rmpFirstWord) ||
+    if (searchFirst.length === 1 || rmpFirstWord.length === 1) return searchFirst[0] === rmpFirstWord[0];
+    // "Dan" is Daniel, but Eric is not Erica and Paul is not Paula.
+    const [short, long] = [searchFirst, rmpFirstWord].sort((a, b) => a.length - b.length);
+    return short === long || (short.length >= 3 && long.length - short.length >= 3 && long.startsWith(short)) ||
         NICKNAMES.some((group) => group.includes(searchFirst) && group.includes(rmpFirstWord));
 }
 
@@ -164,6 +166,7 @@ const NICKNAMES = [
     ['joseph', 'joe'], ['charles', 'charlie', 'chuck'], ['edward', 'ed', 'eddie', 'ted'], ['anthony', 'tony'],
     ['elizabeth', 'liz', 'beth', 'betsy', 'eliza'], ['katherine', 'catherine', 'kathryn', 'kate', 'katie', 'kathy', 'cathy'],
     ['margaret', 'maggie', 'meg', 'peggy'], ['jennifer', 'jen', 'jenny'], ['rebecca', 'becky'], ['patricia', 'pat', 'patty', 'tricia'],
+    ['philip', 'phillip', 'phil'], ['peter', 'pete'], ['david', 'dave'], ['vincent', 'vince'], ['timothy', 'tim'],
     ['deborah', 'debra', 'debbie'], ['susan', 'sue'], ['stephen', 'steven', 'steve'], ['lawrence', 'larry'], ['andrew', 'andy', 'drew'],
 ];
 
@@ -219,11 +222,16 @@ async function queryRMP(name) {
     const professors = (await response.json())?.data?.newSearch?.teachers?.edges;
     if (!Array.isArray(professors)) throw new Error('RateMyProfessors returned an unexpected response');
 
-    // Only accept someone whose name matches, and prefer the most-rated profile.
-    const match = professors
+    // Only accept someone whose name matches. The same first name beats a nickname or an
+    // initial, and when several different people could match, show nothing.
+    const firstWord = (value) => normForMatch(value).split(/\s+/)[0];
+    const matches = professors
         .map((edge) => edge.node)
         .filter((node) => namesMatch(resolvedName, node.firstName, node.lastName))
-        .sort((a, b) => b.numRatings - a.numRatings)[0] || null;
+        .sort((a, b) => b.numRatings - a.numRatings);
+    const sameName = matches.filter((node) => firstWord(node.firstName) === firstWord(resolvedName));
+    const people = new Set(matches.map((node) => firstWord(node.firstName)));
+    const match = sameName[0] || (people.size === 1 ? matches[0] : null);
     if (match) match.lastRating = match.ratings?.edges?.[0]?.node?.date || null;
 
     await maintainCacheSize();
@@ -235,7 +243,6 @@ async function queryRMP(name) {
 async function parseAndStoreTrackerText(text, url, reportUrl) {
     const save = (values) => chrome.storage.local.set({
         thr_tracker_error: '',
-        thr_tracker_source_url: url || '',
         thr_tracker_updated_at: Date.now(),
         ...values,
     });

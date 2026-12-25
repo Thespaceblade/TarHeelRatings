@@ -6,5 +6,6 @@
   "constraint.txt": { "kinds": ["constraint", "constraint", "constraint"] },
   "noise-fc.txt": { "kinds": [] },
   "program-group.txt": { "kinds": ["program_catalog"] },
-  "minor-courses.txt": { "kinds": ["program_catalog"] }
+  "minor-courses.txt": { "kinds": ["program_catalog"] },
+  "grade-average.txt": { "kinds": ["course_code"] }
 }

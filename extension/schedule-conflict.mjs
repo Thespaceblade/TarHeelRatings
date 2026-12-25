@@ -147,6 +147,20 @@ export function sectionFits(sectionMeetings, busyMeetings) {
     return !hasConflict(sectionMeetings, busyMeetings);
 }
 
+const courseKey = (code) => (String(code || '').toUpperCase().match(/([A-Z]{2,5})\s*(\d{2,3}[A-Z]?)/) || []).slice(1).join(' ');
+
+// A class never conflicts with itself, or with another section it would replace.
+// A lecture and its recitation do count against each other.
+function busyForSection(section, busyMeetings, code) {
+    const own = courseKey(code || section.code);
+    return (Array.isArray(busyMeetings) ? busyMeetings : [busyMeetings]).filter((busy) => {
+        if (!busy) return false;
+        if (section.classNbr && String(busy.classNbr || '') === String(section.classNbr)) return false;
+        if (!own || courseKey(busy.code) !== own) return true;
+        return !!busy.section && sectionComponent(busy) !== sectionComponent(section);
+    });
+}
+
 const SECONDARY_COMPONENTS = new Set(['REC', 'LAB']);
 
 // "001-LEC" / "600-REC" → "LEC" / "REC". Defaults to LEC when unknown.
@@ -165,10 +179,6 @@ function isSecondaryComponent(comp) {
     return SECONDARY_COMPONENTS.has(String(comp || '').toUpperCase());
 }
 
-function openSections(list, openOnly) {
-    return openOnly ? list.filter((s) => s.isOpen !== false) : list;
-}
-
 // Per-section fit flags for UI markers. Closed sections get fits:false, closed:true.
 // Sections with no set time neither fit nor conflict; they get noTime:true.
 export function annotateSectionFits(sections, busyMeetings, options = {}) {
@@ -177,7 +187,7 @@ export function annotateSectionFits(sections, busyMeetings, options = {}) {
         const closed = openOnly && section.isOpen === false;
         const meetings = section.meetings || section;
         const noTime = ![].concat(meetings).some(normalizeMeeting);
-        const fits = !closed && !noTime && sectionFits(meetings, busyMeetings);
+        const fits = !closed && !noTime && sectionFits(meetings, busyForSection(section, busyMeetings, options.code));
         return {
             ...section,
             component: sectionComponent(section),
@@ -209,41 +219,30 @@ export function extractLabelFreeMeetings(raw) {
     return meetings;
 }
 
-// Classify a list of sections for one course against a busy set.
-// Returns 'empty' | 'fits' | 'conflict' | 'full' (offered, but nothing open).
+// Classify a list of sections for one course against a busy set (options.code names it).
+// Returns 'empty' | 'full' | 'conflict' | 'notime' | 'fits'.
 //
 // Rules:
-//   - openOnly: closed sections are ignored for the course-level verdict
-//   - Multiple sections of the same component (e.g. several LECs): green if ANY one fits
-//   - When both a primary (LEC/SEM/…) and a secondary (REC/LAB) are present:
-//     green only if at least one primary fits AND at least one of each secondary type fits
+//   - Every required part must work: a lecture-type section, plus one of each REC / LAB
+//   - openOnly: a part with nothing open makes the course 'full'
+//   - Within a part, any ONE section that fits is enough; one with no set time is 'notime'
 export function classifySections(sections, busyMeetings, options = {}) {
     const list = Array.isArray(sections) ? sections : [];
     if (!list.length) return 'empty';
 
-    const considered = openSections(list, !!options.openOnly);
-    if (!considered.length) return 'full';
-
-    const primaries = [];
-    const secondaries = new Map();
-    considered.forEach((section) => {
+    const parts = new Map();
+    list.forEach((section) => {
         const comp = sectionComponent(section);
-        if (isSecondaryComponent(comp)) {
-            if (!secondaries.has(comp)) secondaries.set(comp, []);
-            secondaries.get(comp).push(section);
-        } else {
-            primaries.push(section);
-        }
+        const part = isSecondaryComponent(comp) ? comp : 'primary';
+        if (!parts.has(part)) parts.set(part, []);
+        parts.get(part).push(section);
     });
 
-    const groupFits = (group) => group.some((section) => sectionFits(section.meetings || section, busyMeetings));
-
-    if (primaries.length && !groupFits(primaries)) return 'conflict';
-    for (const group of secondaries.values()) {
-        if (!groupFits(group)) return 'conflict';
-    }
-
-    // No primaries and no secondaries somehow — shouldn't happen after considered.length check.
-    if (!primaries.length && secondaries.size === 0) return 'conflict';
-    return 'fits';
+    const states = [...parts.values()].map((part) => {
+        const open = annotateSectionFits(part, busyMeetings, options).filter((section) => !section.closed);
+        if (!open.length) return 'full';
+        if (open.some((section) => section.fits)) return 'fits';
+        return open.some((section) => section.noTime) ? 'notime' : 'conflict';
+    });
+    return ['full', 'conflict', 'notime'].find((state) => states.includes(state)) || 'fits';
 }

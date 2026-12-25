@@ -38,7 +38,8 @@ const CODE_FOR = { [SUBJECTS[0]]: 'AAAD', [SUBJECTS[1]]: 'BIOS', [SUBJECTS[2]]: 
 // Shapes below were checked against the live site on 2026-12-22: a treegrid table in wide
 // windows, cards below ~1150px, the course code only in the heading, and most values
 // repeated for screen readers. Reset leaves old results up; clicking Search clears them.
-export function searchPage({ latency = 300, results = [], layout = 'table' } = {}) {
+// `slow` gives one course its own delay; answers can then arrive out of step with the clicks.
+export function searchPage({ latency = 300, results = [], layout = 'table', slow = {}, terms = ['2027 Spring'], term = terms[0] } = {}) {
     const ids = { TERM: 'bd30e068-9add', ACAD_CAREER: '27a88226-e48b', SUBJECT: '66d9bc1c-2ef3', CATALOG_NBR: 'CATALOG_NBR' };
     const field = (key, label) => `<div class="cx-MuiFormControl-root"><label for="${ids[key]}">${label}</label><input id="${ids[key]}" autocomplete="off"></div>`;
     return page('Class Search', `
@@ -47,9 +48,9 @@ export function searchPage({ latency = 300, results = [], layout = 'table' } = {
 <label class="cx-MuiFormControlLabel-root"><span><input type="checkbox" id="openOnly" value="true" checked></span><span>Show Open Classes Only</span></label></form>
 <div id="options"></div><div id="results"><p>Select search criteria to view classes.</p></div>`, `
 const COURSES=${JSON.stringify(COURSES)},CODE_FOR=${JSON.stringify(CODE_FOR)},IDS=${JSON.stringify(ids)};
-const OPT={TERM:['2027 Spring'],ACAD_CAREER:['Undergraduate','Graduate'],SUBJECT:${JSON.stringify(SUBJECTS)}};
+const OPT={TERM:${JSON.stringify(terms)},ACAD_CAREER:['Undergraduate','Graduate'],SUBJECT:${JSON.stringify(SUBJECTS)}};
 const $=id=>document.getElementById(IDS[id]||id); window.searches=[]; window.openOnlySeen=[];
-$('TERM').value='2027 Spring'; $('ACAD_CAREER').value='Undergraduate';
+$('TERM').value='${term}'; const SLOW=${JSON.stringify(slow)}; $('ACAD_CAREER').value='Undergraduate';
 const DAY={Mo:'Monday',Tu:'Tuesday',We:'Wednesday',Th:'Thursday',Fr:'Friday'};
 const twice=(v,sr)=>'<span aria-hidden="true">'+v+'</span><span class="sr-only">'+(sr||v)+'</span>';
 const days=d=>twice(d,d.match(/../g).map(x=>DAY[x]).join(' '));
@@ -66,7 +67,7 @@ for(const id in OPT){$(id).addEventListener('input',e=>{const q=e.target.value.t
 $('reset').onclick=()=>{for(const id of ['SUBJECT','CATALOG_NBR'])$(id).value=''};
 $('go').onclick=()=>{const code=(CODE_FOR[$('SUBJECT').value]||'?')+' '+$('CATALOG_NBR').value;window.searches.push(code);window.openOnlySeen.push($('openOnly').checked);
  $('results').innerHTML='<div role="progressbar"></div>';
- setTimeout(()=>window.showCourses(Object.keys(COURSES).filter(c=>c.startsWith(code))),${latency})};
+ setTimeout(()=>window.showCourses(Object.keys(COURSES).filter(c=>c.startsWith(code))),SLOW[code]||${latency})};
 if(${JSON.stringify(results)}.length)window.showCourses(${JSON.stringify(results)});`);
 }
 

@@ -321,18 +321,10 @@
         const isClosed = /closed/i.test(raw);
         const m = raw.match(/(\d+)\s*[\/of]+\s*(\d+)/i);
         if (m) {
-            const enrolled = parseInt(m[1]);
-            const total = parseInt(m[2]);
-            const ratio = enrolled / total;
-            let capClass = 'thr-cap-open';
-            if (isClosed || ratio >= 0.95) capClass = 'thr-cap-full';
-            else if (ratio >= 0.7) capClass = 'thr-cap-filling';
-            const word = isClosed ? 'Closed' : 'Open';
-            return {
-                text: `${word} · ${enrolled}/${total}`,
-                title: `${word} — ${enrolled} of ${total} seats filled`,
-                capClass,
-            };
+            // Show ConnectCarolina's own numbers without guessing what they count.
+            const word = isClosed ? 'Closed' : (/wait\s*list/i.test(raw) ? 'Waitlist' : 'Open');
+            const text = `${word} ${m[1]}/${m[2]}`;
+            return { text, title: text, capClass: word === 'Open' ? 'thr-cap-open' : 'thr-cap-full' };
         }
         if (isClosed)
             return { text: 'Closed', title: 'Class is closed', capClass: 'thr-cap-full' };
@@ -789,11 +781,17 @@
         return result;
     }
 
+    const cartSignature = (grid) => [...grid.querySelectorAll('[role="row"]')].map((row) => row.textContent).join('|');
+
     function buildCards(grid, allRows, dataRows) {
-        if (document.querySelector('.thr-card-grid')) return;
+        const signature = cartSignature(grid);
+        const existing = document.querySelector('.thr-card-grid');
+        if (existing?.thrSignature === signature) return;
+        existing?.remove();
 
         const cardContainer = document.createElement('div');
         cardContainer.className = 'thr-card-grid';
+        cardContainer.thrSignature = signature;
         cardContainer.setAttribute('role', 'listbox');
         cardContainer.setAttribute('aria-label', 'Shopping cart classes');
 
@@ -829,21 +827,21 @@
             card.innerHTML = `
                 <div class="thr-card-header">
                     <div class="thr-card-code-wrap">
-                        <div class="thr-card-code">${classCode}</div>
-                        <div class="thr-card-section">${section}</div>
+                        <div class="thr-card-code">${escapeHtml(classCode)}</div>
+                        <div class="thr-card-section">${escapeHtml(section)}</div>
                     </div>
                     <div class="thr-card-header-center">
-                        <div class="thr-card-capacity ${cap.capClass}" title="${cap.title}">${cap.text}</div>
+                        <div class="thr-card-capacity ${cap.capClass}" title="${escapeHtml(cap.title)}">${escapeHtml(cap.text)}</div>
                     </div>
                     <div class="thr-card-actions-wrap" id="actions-${rowId}"></div>
                 </div>
                 <div class="thr-card-body">
                     <div class="thr-card-title-row">
-                        <div class="thr-card-title">${description}</div>
+                        <div class="thr-card-title">${escapeHtml(description)}</div>
                     </div>
                     <div class="thr-card-schedule">
                         <span class="thr-card-icon">${ICON.calendar}</span>
-                        <span>${scheduleText}</span>
+                        <span>${escapeHtml(scheduleText)}</span>
                     </div>
                 </div>
             `;
@@ -858,7 +856,7 @@
                 messages.forEach(msg => {
                     const el = document.createElement('div');
                     el.className = 'thr-card-message' + (msg.level ? ` thr-card-message--${msg.level}` : '');
-                    el.innerHTML = `<span class="thr-card-message-icon">${msg.icon}</span><span class="thr-card-message-text">${msg.text}</span>`;
+                    el.innerHTML = `<span class="thr-card-message-icon">${msg.icon}</span><span class="thr-card-message-text">${escapeHtml(msg.text)}</span>`;
                     msgRegion.appendChild(el);
                 });
                 card.appendChild(msgRegion);
@@ -938,10 +936,12 @@
                 cb.checked = isInitiallyChecked;
 
                 cb.addEventListener('change', () => {
-                    origCb.checked = cb.checked;
-                    origCb.dispatchEvent(new Event('change', { bubbles: true }));
-                    origCb.click();
-                    updateSelection(cb.checked);
+                    // One click changes the real box; then show whatever it ended up as.
+                    if (origCb.checked !== cb.checked) origCb.click();
+                    window.setTimeout(() => {
+                        cb.checked = origCb.checked;
+                        updateSelection(origCb.checked);
+                    }, 60);
                 });
 
                 updateSelection(isInitiallyChecked);
@@ -1092,7 +1092,6 @@
         acadCareer: 'thr_last_class_search_acad_career',
     };
 
-    const UNAVAILABLE_COURSES_KEY = 'thr_unavailable_courses_by_term';
     const COURSE_SECTIONS_KEY = 'thr_course_sections_by_term';
     const ENROLLED_MEETINGS_KEY = 'thr_enrolled_meetings_by_term';
     const TEMPORARY_MEETINGS_KEY = 'thr_temporary_meetings_by_term';
@@ -1102,6 +1101,8 @@
     let classSearchCourseStates = new Map();
     // Cached parsed sections per course so busy-set changes can recolor without re-search.
     let classSearchCourseSections = new Map();
+    let classSearchCheckedAt = new Map();
+    let courseStatesTerm = '';
     // Busy meetings for the current term.
     let enrolledMeetingsForTerm = [];
     let scheduleReadForTerm = false;
@@ -1113,6 +1114,12 @@
     let speedrunActive = false;
     let trackerTab = 'tracker';
     let hidOpenOnlyFilter = false;
+    // The extension drives one search form, so only one thing may use it at a time.
+    let searchFormInUse = false;
+    // ConnectCarolina has taken 30 seconds to answer. Until it does, a result on the page
+    // could belong to an earlier search.
+    const SEARCH_ANSWER_MS = 40000;
+    const pendingSearch = { serial: 0, at: 0, giveUpMs: 0 };
     let sectionsPanelMode = 'overview'; // 'overview' | 'category'
     let sectionsPanelFocus = null;
     let sectionsPanelCourse = '';
@@ -2020,93 +2027,68 @@
         return normalizeCourseKey(live);
     }
 
-    function setUnavailableCoursesFromMap(map, term) {
-        classSearchTermKey = term || '';
-        const termMap = (map && term && map[term]) ? map[term] : null;
-        const courses = termMap
-            ? Object.keys(termMap).filter((code) => termMap[code])
-            : [];
-        classSearchUnavailableCourses = new Set(courses.map(normalizeCourseKey));
-    }
+    // Seats change by the hour, so a check only counts for a while.
+    const CHECK_MAX_AGE_MS = 6 * 60 * 60 * 1000;
+    const isFreshCheck = (at) => !!at && Date.now() - at < CHECK_MAX_AGE_MS;
 
-    function refreshUnavailableCoursesForTerm(callback) {
-        safeLocalStorageGet([UNAVAILABLE_COURSES_KEY, CLASS_SEARCH_PREF_KEYS.term], (result) => {
+    function refreshCourseChecksForTerm(callback) {
+        safeLocalStorageGet([COURSE_SECTIONS_KEY, CLASS_SEARCH_PREF_KEYS.term], (result) => {
             const term = getCurrentClassSearchTerm() || normalizeCourseKey(result[CLASS_SEARCH_PREF_KEYS.term]);
-            setUnavailableCoursesFromMap(result[UNAVAILABLE_COURSES_KEY] || {}, term);
+            classSearchTermKey = term || '';
+            setCourseSectionsFromMap(result[COURSE_SECTIONS_KEY] || {}, term);
             callback?.();
         });
     }
 
     function setCourseAvailability(subject, catalog, isUnavailable) {
-        const term = getCurrentClassSearchTerm() || classSearchTermKey;
-        if (!term) return;
         const course = normalizeCourseKey(`${subject} ${catalog}`);
-        if (!course) return;
-
-        safeLocalStorageGet([UNAVAILABLE_COURSES_KEY], (result) => {
-            const map = result[UNAVAILABLE_COURSES_KEY] || {};
-            const termMap = map[term] || {};
-
-            if (isUnavailable) {
-                termMap[course] = true;
-                classSearchUnavailableCourses.add(course);
-            } else {
-                delete termMap[course];
-                classSearchUnavailableCourses.delete(course);
-            }
-
-            if (Object.keys(termMap).length) {
-                map[term] = termMap;
-            } else {
-                delete map[term];
-            }
-
-            classSearchTermKey = term;
-            safeLocalStorageSet({ [UNAVAILABLE_COURSES_KEY]: map });
-            applyUnavailableCourseStyles();
-        });
+        if (isUnavailable) classSearchUnavailableCourses.add(course);
+        else classSearchUnavailableCourses.delete(course);
+        applyUnavailableCourseStyles();
     }
 
     // Persist parsed Class Search sections per term so chips can recolor without re-search.
-    // Empty array [] means "scanned this term, no offerings" (not the same as never scanned).
+    // An empty list means "checked this term, no offerings" (not the same as never checked).
     function persistCourseSectionsForTerm(course, sections) {
         const term = getCurrentClassSearchTerm() || classSearchTermKey;
-        if (!term) return;
         const code = normalizeCourseKey(course);
-        if (!code) return;
+        if (!term || !code) return;
+        const at = Date.now();
+        classSearchCourseSections.set(code, sections);
+        classSearchCheckedAt.set(code, at);
 
         safeLocalStorageGet([COURSE_SECTIONS_KEY], (result) => {
             const map = result[COURSE_SECTIONS_KEY] || {};
-            const termMap = { ...(map[term] || {}) };
-            if (Array.isArray(sections)) {
-                termMap[code] = sections;
-                classSearchCourseSections.set(code, sections);
-            } else {
-                delete termMap[code];
-                classSearchCourseSections.delete(code);
-            }
-            if (Object.keys(termMap).length) map[term] = termMap;
-            else delete map[term];
+            map[term] = { ...(map[term] || {}), [code]: { at, sections } };
+            // Drop old checks so storage does not keep growing.
+            Object.keys(map).forEach((key) => {
+                map[key] = Object.fromEntries(Object.entries(map[key] || {}).filter(([, check]) => isFreshCheck(check?.at)));
+                if (!Object.keys(map[key]).length) delete map[key];
+            });
             safeLocalStorageSet({ [COURSE_SECTIONS_KEY]: map });
         });
     }
 
     function setCourseSectionsFromMap(map, term) {
+        // Results from another term must not stay on screen.
+        const termKey = normalizeTermKey(term);
+        if (termKey !== courseStatesTerm) {
+            courseStatesTerm = termKey;
+            classSearchCourseStates.clear();
+            document.querySelectorAll('.thr-course-sections').forEach((el) => el.remove());
+        }
         classSearchCourseSections = new Map();
-        const termMap = (map && term && map[term]) ? map[term] : null;
-        if (!termMap) return;
-        Object.entries(termMap).forEach(([code, sections]) => {
-            if (!Array.isArray(sections)) return;
-            classSearchCourseSections.set(normalizeCourseKey(code), sections);
+        classSearchCheckedAt = new Map();
+        classSearchUnavailableCourses = new Set();
+        Object.entries((map && term && map[term]) || {}).forEach(([key, check]) => {
+            if (!isFreshCheck(check?.at) || !Array.isArray(check.sections)) return;
+            const code = normalizeCourseKey(key);
+            classSearchCourseSections.set(code, check.sections);
+            classSearchCheckedAt.set(code, check.at);
+            if (!check.sections.length) classSearchUnavailableCourses.add(code);
         });
-    }
-
-    function loadCourseSectionsForTerm(callback) {
-        safeLocalStorageGet([COURSE_SECTIONS_KEY, CLASS_SEARCH_PREF_KEYS.term], (result) => {
-            const term = getCurrentClassSearchTerm() || normalizeTermKey(result[CLASS_SEARCH_PREF_KEYS.term]) || classSearchTermKey;
-            if (term) classSearchTermKey = term;
-            setCourseSectionsFromMap(result[COURSE_SECTIONS_KEY] || {}, term);
-            callback?.();
+        classSearchCourseStates.forEach((state, code) => {
+            if (state !== 'unknown' && !classSearchCourseSections.has(code)) classSearchCourseStates.delete(code);
         });
     }
 
@@ -2123,7 +2105,7 @@
             btn.classList.toggle('thr-subcourse-btn--unknown', !unavailable && state === 'unknown');
 
             const status = unavailable ? 'Not offered'
-                : ({ fits: canJudgeFit() ? 'Fits' : 'Open', conflict: 'Conflicts', full: 'Full', unknown: 'Not sure' })[state] || '';
+                : ({ fits: canJudgeFit() ? 'Fits' : 'Open', conflict: 'Conflicts', full: 'Full', notime: 'No set time', unknown: 'Not sure' })[state] || '';
             if ((btn.dataset.status || '') !== status) {
                 if (status) btn.dataset.status = status;
                 else delete btn.dataset.status;
@@ -2138,12 +2120,14 @@
             } else if (state === 'conflict') {
                 btn.title = `Offered, but every section conflicts with your schedule`;
             } else if (state === 'full') {
-                btn.title = `Offered, but every section is full or waitlisted`;
+                btn.title = `Offered, but a section you need is full or waitlisted`;
+            } else if (state === 'notime') {
+                btn.title = `Offered, but an open section has no set time`;
             } else if (state === 'unknown') {
                 btn.title = `Checked, but couldn't read section times — try this course again`;
             } else if ((btn.title || '').startsWith('No sections found') ||
                 (btn.title || '').startsWith('Open, non-conflicting') ||
-                (btn.title || '').startsWith('Offered, but every') ||
+                (btn.title || '').startsWith('Offered, but') ||
                 (btn.title || '').startsWith('Checked, but couldn')) {
                 btn.removeAttribute('title');
             }
@@ -2184,12 +2168,54 @@
         return code;
     }
 
-    async function detectCourseSearchOutcome(subject, catalog, timeoutMs = 6000) {
+    function noteSearchStarted(giveUpMs) {
+        pendingSearch.serial += 1;
+        pendingSearch.at = Date.now();
+        pendingSearch.giveUpMs = giveUpMs;
+    }
+
+    // Wait for the previous search to answer. Returns false if it still has not.
+    async function waitForPreviousSearch() {
+        const deadline = Date.now() + SEARCH_ANSWER_MS;
+        const waiting = () => pendingSearch.at && Date.now() - pendingSearch.at < pendingSearch.giveUpMs &&
+            (Date.now() - pendingSearch.at < 500 || !(classSearchShowsEmptyResults() || getResultHeadings().length));
+        while (waiting()) {
+            if (Date.now() > deadline) return false;
+            await delay(200);
+        }
+        pendingSearch.at = 0;
+        return true;
+    }
+
+    // The student's own searches, so a check never reads their results as its own.
+    function watchStudentSearches() {
+        const isSearchField = (el) => el instanceof HTMLInputElement && !el.closest('#thr-tracker-container') &&
+            el.getAttribute('aria-expanded') !== 'true';
+        document.addEventListener('click', (event) => {
+            if (event.isTrusted && isClassSearchPage() && findClassSearchSearchButton()?.contains(event.target)) noteSearchStarted(15000);
+        }, true);
+        document.addEventListener('keydown', (event) => {
+            if (event.isTrusted && event.key === 'Enter' && isClassSearchPage() && isSearchField(event.target)) noteSearchStarted(15000);
+        }, true);
+    }
+
+    function isSearchFormBusy() {
+        if (!speedrunActive && !searchFormInUse) return false;
+        if (!speedrunActive) setTrackerSearchStatus('Still checking another course. Try again when it finishes.', 'info', true);
+        return true;
+    }
+
+    // 'found' | 'empty' | 'slow' (no answer yet) | 'interrupted' (someone else searched)
+    async function detectCourseSearchOutcome(subject, catalog, timeoutMs = SEARCH_ANSWER_MS) {
+        const serial = pendingSearch.serial;
+        const term = getCurrentClassSearchTerm();
         const code = normalizeCourseKey(`${subject} ${catalog}`);
         await delay(600);
         const deadline = Date.now() + timeoutMs;
         let otherCoursesOnly = 0;
         while (Date.now() < deadline) {
+            if (pendingSearch.serial !== serial || getCurrentClassSearchTerm() !== term) return 'interrupted';
+            if (speedrunCancelRequested) return 'slow';
             if (classSearchShowsEmptyResults()) return 'empty';
             const codes = getResultHeadings().map((heading) => heading.code);
             if (codes.includes(code)) return 'found';
@@ -2198,7 +2224,7 @@
             if (otherCoursesOnly >= 5) return 'empty';
             await delay(200);
         }
-        return 'unknown';
+        return 'slow';
     }
 
     /* ── Schedule conflict + calendar (Phase 1–3) ── */
@@ -2522,7 +2548,7 @@
                 mount.appendChild(bar);
             }
 
-            const annotated = mod.annotateSectionFits([parsed.section], busy, { openOnly: true })[0];
+            const annotated = mod.annotateSectionFits([parsed.section], busy, { openOnly: true, code: parsed.code })[0];
             const payload = meetingPayloadFromParsed(parsed);
             const planned = isMeetingAlreadyPlanned(payload);
             let tone = 'unknown';
@@ -2552,7 +2578,7 @@
                 '<span class="thr-result-fit__label">' + escapeHtml(label) + '</span>' +
                 '</span>' +
                 '<button type="button" class="thr-result-fit__add"' + (planned ? ' disabled' : '') + '>' +
-                '<span>' + (planned ? 'In cart' : 'Add to cart') + '</span></button>' +
+                '<span>' + (planned ? 'In plan' : 'Add to plan') + '</span></button>' +
                 '<span class="thr-result-fit__drag" draggable="true" title="Drag onto the calendar icon">' +
                 'Drag to calendar</span>';
 
@@ -2631,6 +2657,7 @@
     }
 
     let lastScheduleScrapeSignature = '';
+    let emptyScheduleTimer = 0;
 
     // Read the enrolled Schedule treegrid into meetings and persist per term.
     function scrapeAndStoreEnrolledSchedule() {
@@ -2640,15 +2667,21 @@
         if (!term) return;
 
         // Skip redundant scrapes; the observer fires very frequently.
-        const signature = term + '|' + (grid.textContent || '').length;
+        const signature = term + '|' + (grid.textContent || '');
         if (signature === lastScheduleScrapeSignature) return;
         lastScheduleScrapeSignature = signature;
 
         const rows = grid.querySelectorAll('[role="row"]');
         const meetings = [];
+        let classesListed = 0;
+        const sectionOf = (text) => ({
+            section: (text.match(/\d{2}[0-9A-Z][A-Z]?-[A-Z]{2,4}/) || [''])[0],
+            classNbr: (text.match(/\((\d{3,6})\)/) || [])[1] || '',
+        });
         rows.forEach((row) => {
             const cells = row.querySelectorAll('[role="gridcell"], [role="rowheader"]');
             if (cells.length < 6) return;
+            classesListed += 1;
             const ct = (idx) => (cells[idx]?.textContent || '').trim();
             // Columns: CLASS | DESCRIPTION | INSTRUCTOR | DAYS | START | END | DATES | ROOM | WAIT LIST POSITION | ...
             const code = parseClassInfo(ct(0)).code;
@@ -2657,7 +2690,7 @@
             const end = ct(5);
             if (!daysRaw && !start) return;
             const waitlisted = /^\d/.test(ct(8)); // "-" when enrolled
-            meetings.push({ code, daysRaw, start, end, source: 'enrolled', waitlisted });
+            meetings.push({ code, ...sectionOf(ct(0)), daysRaw, start, end, source: 'enrolled', waitlisted });
         });
 
         // Narrow windows show labelled cards instead of rows.
@@ -2666,16 +2699,31 @@
                 .filter((dt) => dt.textContent.replace(/[:\s]+$/, '').trim().toLowerCase() === label)
                 .map((dt) => (dt.parentElement.querySelector('dd')?.textContent || '').trim());
             const code = (card.querySelector('h1, h2, h3, h4, h5, h6')?.textContent || '').trim();
+            classesListed += 1;
+            const section = sectionOf(values('section')[0] || '');
             const starts = values('start');
             const ends = values('end');
             const waitlisted = /^\d/.test(values('wait list position')[0] || '');
             values('days').forEach((daysRaw, i) => {
                 if (!daysRaw && !starts[i]) return;
-                meetings.push({ code, daysRaw, start: starts[i] || '', end: ends[i] || '', source: 'enrolled', waitlisted });
+                meetings.push({ code, ...section, daysRaw, start: starts[i] || '', end: ends[i] || '', source: 'enrolled', waitlisted });
             });
         });
 
-        if (!meetings.length) return;
+        // No classes at all: the page may still be loading, so look again before believing it.
+        window.clearTimeout(emptyScheduleTimer);
+        if (!classesListed) {
+            emptyScheduleTimer = window.setTimeout(() => {
+                const now = document.querySelector('[aria-label="Class Schedule"]');
+                const busy = document.querySelector('[role="progressbar"], [aria-busy="true"]');
+                if (now && !busy && term + '|' + (now.textContent || '') === signature) storeEnrolledSchedule(term, []);
+            }, 8000);
+            return;
+        }
+        storeEnrolledSchedule(term, meetings);
+    }
+
+    function storeEnrolledSchedule(term, meetings) {
         safeLocalStorageGet([ENROLLED_MEETINGS_KEY], (result) => {
             const map = result[ENROLLED_MEETINGS_KEY] || {};
             map[term] = meetings;
@@ -2713,11 +2761,14 @@
     // Until the student has opened their schedule there is nothing to compare with.
     const OPEN_ONLY_HINT = 'Open your Schedule page once to check for conflicts';
     function canJudgeFit() {
-        return scheduleReadForTerm || temporaryMeetingsForTerm.length > 0;
+        return scheduleReadForTerm;
     }
 
     function getBusyMeetings() {
-        return [...enrolledMeetingsForTerm, ...temporaryMeetingsForTerm];
+        // A planned section keeps its times in a list.
+        const planned = temporaryMeetingsForTerm.flatMap((item) => (item.meetings || [item])
+            .map((meeting) => ({ ...meeting, code: item.code, section: item.section, classNbr: item.classNbr })));
+        return [...enrolledMeetingsForTerm, ...planned];
     }
 
     function addTemporaryMeeting(meeting, opts = {}) {
@@ -2729,7 +2780,7 @@
             const id = meeting.id || `${meeting.code || ''}|${meeting.section || ''}|${meeting.classNbr || ''}`;
             if (list.some((m) => (m.id || `${m.code || ''}|${m.section || ''}|${m.classNbr || ''}`) === id)) {
                 if (opts.announce !== false) {
-                    setTrackerSearchStatus(`${meeting.code || 'Section'} is already in your cart.`, 'info', false);
+                    setTrackerSearchStatus(`${meeting.code || 'Section'} is already in your plan.`, 'info', false);
                 }
                 return;
             }
@@ -2744,7 +2795,7 @@
             updateTrackerCartBadge();
             if (opts.announce !== false) {
                 setTrackerSearchStatus(
-                    `Added ${meeting.code || ''} ${meeting.section || ''} to your cart.`.replace(/\s+/g, ' ').trim(),
+                    `Added ${meeting.code || ''} ${meeting.section || ''} to your plan.`.replace(/\s+/g, ' ').trim(),
                     'success',
                     false
                 );
@@ -2774,11 +2825,10 @@
 
     async function classifyCourseFromSections(course, sections) {
         const code = normalizeCourseKey(course);
-        classSearchCourseSections.set(code, sections);
         persistCourseSectionsForTerm(code, sections);
         const mod = await loadScheduleConflict();
         if (!mod) return 'unknown';
-        const state = mod.classifySections(sections, getBusyMeetings(), { openOnly: true });
+        const state = mod.classifySections(sections, getBusyMeetings(), { openOnly: true, code });
         if (state === 'empty') {
             classSearchCourseStates.delete(code);
             return 'empty';
@@ -2801,7 +2851,7 @@
         const busy = getBusyMeetings();
         classSearchCourseSections.forEach((sections, code) => {
             if (classSearchUnavailableCourses.has(code)) return;
-            const state = mod.classifySections(sections, busy, { openOnly: true });
+            const state = mod.classifySections(sections, busy, { openOnly: true, code });
             if (state === 'empty') classSearchCourseStates.delete(code);
             else classSearchCourseStates.set(code, state);
             applySectionChipFitStyles(code, sections, busy, mod);
@@ -2815,7 +2865,7 @@
     // Color each section chip green (fits) / yellow (conflict) for a course.
     function applySectionChipFitStyles(courseCode, sections, busy, mod) {
         if (!mod?.annotateSectionFits) return;
-        const annotated = mod.annotateSectionFits(sections, busy, { openOnly: true });
+        const annotated = mod.annotateSectionFits(sections, busy, { openOnly: true, code: courseCode });
         const byKey = new Map();
         annotated.forEach((section) => {
             const key = section.classNbr || section.section || '';
@@ -2861,8 +2911,12 @@
     function isCourseScanChecked(courseCode) {
         const code = normalizeCourseKey(courseCode);
         if (!code) return false;
-        if (classSearchUnavailableCourses.has(code)) return true;
-        return classSearchCourseSections.has(code);
+        return classSearchCourseSections.has(code) && isFreshCheck(classSearchCheckedAt.get(code));
+    }
+
+    function formatCheckTime(...codes) {
+        const times = codes.map((code) => classSearchCheckedAt.get(normalizeCourseKey(code))).filter(Boolean);
+        return times.length ? new Date(Math.min(...times)).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }) : '';
     }
 
     function getScanStatus(courseCodes) {
@@ -3140,9 +3194,8 @@
             actions.appendChild(again);
             const done = document.createElement('div');
             done.className = 'thr-sections-toolbar__done';
-            done.textContent = scan.scanned.length
-                ? 'All listed courses checked'
-                : 'All listed courses checked — none offered';
+            done.textContent = (scan.scanned.length ? 'All checked' : 'All checked, none offered') +
+                ` since ${formatCheckTime(...scan.codes)}`;
             actions.appendChild(done);
         }
 
@@ -3267,7 +3320,7 @@
             '<button type="button" class="thr-sec-card__search" title="Filter by this section">' +
             ICON.search + '</button>' +
             '<button type="button" class="thr-sec-card__add"' + (planned ? ' disabled' : '') +
-            ' title="' + (planned ? 'In cart' : 'Add to cart') + '">' +
+            ' title="' + (planned ? 'In plan' : 'Add to plan') + '">' +
             ICON.calendar + '</button>';
 
         card.addEventListener('dragstart', (e) => {
@@ -3299,7 +3352,7 @@
         const sections = getCachedSectionsForCourse(courseCode);
         if (!sections.length) return [];
         return mod?.annotateSectionFits
-            ? mod.annotateSectionFits(sections, busy, { openOnly: true })
+            ? mod.annotateSectionFits(sections, busy, { openOnly: true, code: courseCode })
             : sections.map((s) => ({ ...s, fits: false, conflict: false, closed: s.isOpen === false }));
     }
 
@@ -3487,6 +3540,22 @@
             body.appendChild(buildSectionsIdeaBodyEl(focus));
             box.appendChild(body);
             return box;
+        }
+
+        const checkedCode = focused ? normalizeCourseKey(sectionsPanelCourse) : '';
+        if (checkedCode && (focus.courseCodes || []).includes(checkedCode) && isCourseScanChecked(checkedCode)) {
+            const recheck = document.createElement('div');
+            recheck.className = 'thr-sections-recheck';
+            recheck.innerHTML = '<span>' + escapeHtml(`${checkedCode} checked at ${formatCheckTime(checkedCode)}`) + '</span>' +
+                '<button type="button" class="thr-sections-recheck__btn">Check again</button>';
+            const again = recheck.querySelector('button');
+            again.disabled = speedrunActive || searchFormInUse;
+            again.addEventListener('click', (e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                startSectionsCourseCheck([checkedCode], { missingOnly: false });
+            });
+            body.appendChild(recheck);
         }
 
         const note = buildSectionsScanNoteEl(scan, {
@@ -3847,7 +3916,7 @@
         if (!items.length) {
             if (emptyEl) {
                 emptyEl.hidden = false;
-                emptyEl.textContent = 'Add sections from the Sections tab. This is a planning cart for your week calendar — also add them in ConnectCarolina Shopping Cart before Validate.';
+                emptyEl.textContent = 'Add sections from the Sections tab. These are for your week calendar only. To register, also add them in ConnectCarolina Shopping Cart before Validate.';
             }
             if (listEl) {
                 listEl.hidden = true;
@@ -3876,7 +3945,7 @@
                 '</div>' +
                 '<div class="thr-cart-row__time">' + escapeHtml(formatTemporaryMeetingLabel(meeting)) + '</div>' +
                 '</div>' +
-                '<button type="button" class="thr-cart-row__remove" title="Remove from cart" aria-label="Remove from cart">&times;</button>';
+                '<button type="button" class="thr-cart-row__remove" title="Remove from plan" aria-label="Remove from plan">&times;</button>';
             row.querySelector('.thr-cart-row__remove')?.addEventListener('click', (e) => {
                 e.preventDefault();
                 e.stopPropagation();
@@ -3906,7 +3975,7 @@
             e.preventDefault();
             e.stopPropagation();
             try { window.open(SHOPPING_CART_URL, '_blank'); } catch (_) { /* ignore */ }
-            setTrackerSearchStatus('Opened Shopping Cart. Add your cart sections there, then Validate.', 'info', false);
+            setTrackerSearchStatus('Opened Shopping Cart. Add your planned sections there, then Validate.', 'info', false);
         });
 
         sidebar.querySelector('.thr-cart-panel__validate')?.addEventListener('click', (e) => {
@@ -4720,9 +4789,10 @@
     }
 
     /** Find and click the Search button */
-    async function clickSearchButton() {
+    async function clickSearchButton(giveUpMs = 15000) {
         const btn = await waitForSearchButtonReady(3000);
         if (btn) {
+            noteSearchStarted(giveUpMs);
             console.log('[TarHeelRatings] Clicking Search button');
             btn.focus?.();
             if (typeof btn.click === 'function') {
@@ -4782,6 +4852,12 @@
         return true;
     }
 
+    // Put the student's filter back after a check.
+    function restoreOpenOnlyFilter() {
+        if (hidOpenOnlyFilter) setShowOpenClassesOnly(true);
+        hidOpenOnlyFilter = false;
+    }
+
     async function resetClassSearchFilters() {
         const button = findClassSearchResetButton();
         if (!button || !isButtonUsable(button)) {
@@ -4817,23 +4893,59 @@
         return Array.isArray(match) ? match : [match];
     }
 
-    async function ensureClassSearchDefaults() {
+    const PICK_TERM_MESSAGE = 'Pick a Term in Class Search, then try again.';
+
+    function readClassSearchDefaults() {
+        return {
+            term: getFieldCurrentValue('Term', ['input#TERM']),
+            acadCareer: getFieldCurrentValue('Acad Career', ['input#ACAD_CAREER']),
+        };
+    }
+
+    // Keep the Term and Acad Career the student is using. The remembered ones only fill
+    // blanks. Returns false when there is no usable Term, so nothing is searched or saved.
+    async function ensureClassSearchDefaults(kept = readClassSearchDefaults()) {
         const prefs = await loadClassSearchPreferences();
-        const desiredAcadCareer = prefs.acadCareer || 'Undergraduate';
-        const desiredTerm = prefs.term || '';
-
-        if (desiredTerm) {
-            const termSet = await selectAnyAutocompleteOption('Term', [desiredTerm], ['input#TERM']);
-            if (termSet) {
-                saveClassSearchPreference(CLASS_SEARCH_PREF_KEYS.term, desiredTerm);
-            }
+        const same = (a, b) => normalizeSearchText(a) === normalizeSearchText(b);
+        const termNow = () => getFieldCurrentValue('Term', ['input#TERM']);
+        const term = kept.term || prefs.term;
+        if (!term) return false;
+        if (!same(termNow(), term)) {
+            const set = await selectAnyAutocompleteOption('Term', [term], ['input#TERM']);
+            if (!set || !same(termNow(), term)) return false;
         }
+        saveClassSearchPreference(CLASS_SEARCH_PREF_KEYS.term, term);
 
-        const acadSet = await selectAnyAutocompleteOption('Acad Career', [desiredAcadCareer, 'Undergraduate'], ['input#ACAD_CAREER']);
-        if (acadSet) {
-            const currentAcadCareer = getFieldCurrentValue('Acad Career', ['input#ACAD_CAREER']) || desiredAcadCareer;
-            saveClassSearchPreference(CLASS_SEARCH_PREF_KEYS.acadCareer, currentAcadCareer);
+        const careerNow = () => getFieldCurrentValue('Acad Career', ['input#ACAD_CAREER']);
+        const career = kept.acadCareer || prefs.acadCareer || 'Undergraduate';
+        if (!same(careerNow(), career)) {
+            await selectAnyAutocompleteOption('Acad Career', [career, 'Undergraduate'], ['input#ACAD_CAREER']);
         }
+        if (careerNow()) saveClassSearchPreference(CLASS_SEARCH_PREF_KEYS.acadCareer, careerNow());
+        return true;
+    }
+
+    const isCompleteTerm = (term) => /^\d{4}\s+(FALL|SPRING|SUMMER|WINTER)/.test(term);
+
+    function refreshForTerm() {
+        refreshCourseChecksForTerm(() => {
+            loadBusyMeetingsForTerm(() => {
+                recolorAllCourseChips();
+                applyUnavailableCourseStyles();
+                queueEnhanceClassSearchResultCards();
+                if (trackerTab === 'sections') renderSectionsPanel();
+                if (trackerTab === 'cart') renderCartPanel();
+                updateTrackerCartBadge();
+            });
+        });
+    }
+
+    // Picking a Term from the list does not always fire an input event.
+    function refreshIfTermChanged() {
+        const term = normalizeTermKey(getCurrentClassSearchTerm());
+        if (!isCompleteTerm(term) || term === courseStatesTerm || searchFormInUse || speedrunActive) return;
+        saveClassSearchPreference(CLASS_SEARCH_PREF_KEYS.term, getFieldCurrentValue('Term', ['input#TERM']));
+        refreshForTerm();
     }
 
     function wireClassSearchPreferencePersistence() {
@@ -4851,18 +4963,10 @@
             const persist = () => {
                 window.clearTimeout(saveTimer);
                 saveTimer = window.setTimeout(() => {
+                    if (key === CLASS_SEARCH_PREF_KEYS.term && !isCompleteTerm(normalizeTermKey(input.value))) return;
                     saveClassSearchPreference(key, input.value);
                     if (key === CLASS_SEARCH_PREF_KEYS.term) {
-                        refreshUnavailableCoursesForTerm(() => {
-                            loadBusyMeetingsForTerm(() => {
-                                recolorAllCourseChips();
-                                applyUnavailableCourseStyles();
-                                queueEnhanceClassSearchResultCards();
-                                if (trackerTab === 'sections') renderSectionsPanel();
-                                if (trackerTab === 'cart') renderCartPanel();
-                                updateTrackerCartBadge();
-                            });
-                        });
+                        refreshForTerm();
                     }
                 }, 250);
             };
@@ -4871,13 +4975,6 @@
             input.addEventListener('change', persist);
             input.addEventListener('blur', persist);
         });
-    }
-
-    function openCatalogSearch(title, message) {
-        const query = stripRequirementPrefix(title) || String(title || '').trim();
-        const searchUrl = 'https://catalog.unc.edu/search/?search=' + encodeURIComponent(query);
-        setTrackerSearchStatus(message || `Opening the UNC catalog for ${query}.`, 'success', false);
-        window.open(searchUrl, '_blank');
     }
 
     function clearSectionsPanelLoadingForCourse(courseCode) {
@@ -5295,10 +5392,9 @@
 
     async function runGenEdSearchAttempt(searchTitle, matchedValues) {
         setTrackerSearchStatus('Resetting existing filters for a Gen Ed search…', 'info', true);
+        const kept = readClassSearchDefaults();
         const reset = await resetClassSearchFilters();
-        if (reset) {
-            await ensureClassSearchDefaults();
-        }
+        if (reset && !await ensureClassSearchDefaults(kept)) return { ok: false, failureMessage: PICK_TERM_MESSAGE };
 
         setTrackerSearchStatus('Setting Course Attribute to IDEA…', 'info', true);
         const attributeSet = await selectAnyAutocompleteOption(
@@ -5406,10 +5502,9 @@
 
     async function runCourseSearchAttempt(searchTitle, subject, catalog) {
         setTrackerSearchStatus(`Setting up Class Search for ${subject} ${catalog}…`, 'info', true);
+        const kept = readClassSearchDefaults();
         const reset = await resetClassSearchFilters();
-        if (reset) {
-            await ensureClassSearchDefaults();
-        }
+        if (reset && !await ensureClassSearchDefaults(kept)) return { ok: false, failureMessage: PICK_TERM_MESSAGE };
 
         const subjectResult = await fillClassSearchSubjectField(searchTitle, subject);
         if (!subjectResult.ok) return subjectResult;
@@ -5437,7 +5532,7 @@
         }
 
         setTrackerSearchStatus('Running Class Search…', 'info', true);
-        const searched = await clickSearchButton();
+        const searched = await clickSearchButton(100000);
         if (!searched) {
             return {
                 ok: false,
@@ -5456,10 +5551,9 @@
             'info',
             true
         );
+        const kept = readClassSearchDefaults();
         const reset = await resetClassSearchFilters();
-        if (reset) {
-            await ensureClassSearchDefaults();
-        }
+        if (reset && !await ensureClassSearchDefaults(kept)) return { ok: false, failureMessage: PICK_TERM_MESSAGE };
 
         const subjectResult = await fillClassSearchSubjectField(searchTitle, subject);
         if (!subjectResult.ok) return subjectResult;
@@ -5481,7 +5575,9 @@
     async function handleRequirementClick(title, options = {}) {
         if (!isClassSearchPage()) return;
         const rawTitle = String(title || '').trim();
-        if (!rawTitle) return;
+        if (!rawTitle || isSearchFormBusy()) return;
+        searchFormInUse = true;
+        hidOpenOnlyFilter = false;
         const cardKey = String(options?.cardKey || '').trim();
         const searchSpec = options?.searchSpec || null;
         if (featureTutorialStep === CLASS_SEARCH_TUTORIAL_ACTION_STEP) {
@@ -5500,7 +5596,14 @@
                 return;
             }
 
-            await ensureClassSearchDefaults();
+            if (!await waitForPreviousSearch()) {
+                reportClassSearchFailure(searchTitle, 'ConnectCarolina is still working on the last search. Try again in a minute.');
+                return;
+            }
+            if (!await ensureClassSearchDefaults()) {
+                reportClassSearchFailure(searchTitle, PICK_TERM_MESSAGE);
+                return;
+            }
             const matchedValuesFromTitle = findGenEdValue(rawTitle).length
                 ? findGenEdValue(rawTitle)
                 : findGenEdValue(searchTitle);
@@ -5606,6 +5709,8 @@
             if (trackerTab === 'sections') renderSectionsPanel({ clearLoading: true });
             setTrackerSearchStatus(err?.message || 'That search did not complete cleanly.', 'error', true);
         } finally {
+            restoreOpenOnlyFilter();
+            searchFormInUse = false;
             window.setTimeout(() => {
                 clearTrackerCardSearching();
             }, 1200);
@@ -5642,7 +5747,6 @@
                 setCourseAvailability(subject, catalog, true);
                 classSearchCourseStates.delete(normalizeCourseKey(label));
                 // Persist [] so Sections knows this course was checked (not "unscanned").
-                classSearchCourseSections.set(normalizeCourseKey(label), []);
                 persistCourseSectionsForTerm(label, []);
                 applyUnavailableCourseStyles();
                 clearSectionsPanelLoadingForCourse(label);
@@ -5650,13 +5754,20 @@
                 return { state: 'empty', sections: [] };
             }
 
-            if (outcome === 'unknown') {
-                // Timed out with no empty banner and no real result nodes for this course.
+            if (outcome === 'slow' || outcome === 'interrupted') {
                 classSearchCourseStates.set(normalizeCourseKey(label), 'unknown');
                 applyUnavailableCourseStyles();
                 clearSectionsPanelLoadingForCourse(label);
                 if (trackerTab === 'sections') renderSectionsPanel();
-                return { state: 'unknown', sections: [], error: true, failureMessage: `Couldn't confirm Class Search results for ${label}.` };
+                return {
+                    state: 'unknown',
+                    sections: [],
+                    error: true,
+                    stop: outcome,
+                    failureMessage: outcome === 'slow'
+                        ? `ConnectCarolina is answering slowly, so ${label} was not checked. Try again in a minute.`
+                        : `Another search started, so ${label} was not checked.`,
+                };
             }
 
             setCourseAvailability(subject, catalog, false);
@@ -5723,7 +5834,7 @@
         if (btn) { btn.disabled = true; btn.classList.add('thr-card-speedrun--busy'); }
 
         try {
-            await runTrackerCourseSpeedrun(unique, {
+            await runTrackerCourseSpeedrun(unique.slice(0, MAX_COURSES_PER_CHECK), {
                 onFinish: () => {
                     if (btn) { btn.disabled = false; btn.classList.remove('thr-card-speedrun--busy'); }
                     panelEl.dataset.thrSpeedrunning = '0';
@@ -5756,6 +5867,10 @@
             return;
         }
 
+        if (isSearchFormBusy()) {
+            opts.onFinish?.();
+            return;
+        }
         speedrunActive = true;
         speedrunCancelRequested = false;
         hidOpenOnlyFilter = false;
@@ -5767,7 +5882,7 @@
             safeLocalStorageRemove([SECTION_CHECK_KEY]);
             speedrunActive = false;
             speedrunCancelRequested = false;
-            if (hidOpenOnlyFilter) setShowOpenClassesOnly(true); // put the user's filter back
+            restoreOpenOnlyFilter();
             hideSpeedrunProgress();
             setTrackerToggleBusyState(false);
             sectionsPanelLoadingCourse = '';
@@ -5786,8 +5901,18 @@
             return;
         }
 
+        if (!await waitForPreviousSearch()) {
+            finish('ConnectCarolina is still working on the last search. Try again in a minute.', 'error');
+            return;
+        }
+        if (!await ensureClassSearchDefaults()) {
+            finish(PICK_TERM_MESSAGE, 'error');
+            return;
+        }
+
         let done = 0;
         let stopped = false;
+        let stopMessage = '';
         let totalElapsedMs = 0;
         for (const { code, parsed } of unique) {
             if (speedrunCancelRequested) {
@@ -5809,14 +5934,22 @@
                 renderSectionsPanel({ courseCode: code, loading: true });
             }
             const started = Date.now();
+            // Keep background course-list reading paused, however slow this gets.
+            safeLocalStorageSet({ [SECTION_CHECK_KEY]: Date.now() + 120000 });
             try {
-                await runSingleCourseCheck(parsed.subject, parsed.catalog, code, { announce: false });
+                const check = await runSingleCourseCheck(parsed.subject, parsed.catalog, code, { announce: false });
+                if (check?.stop && speedrunCancelRequested) {
+                    stopped = true;
+                    break;
+                }
+                if (check?.stop) stopMessage = check.failureMessage;
             } catch (err) {
                 console.warn('[TarHeelRatings] Speedrun error for', code, err);
             }
             if (normalizeCourseKey(sectionsPanelLoadingCourse) === normalizeCourseKey(code)) {
                 sectionsPanelLoadingCourse = '';
             }
+            if (stopMessage) break;
             totalElapsedMs += Math.max(250, Date.now() - started);
             done++;
             const nextRemaining = unique.length - done;
@@ -5829,7 +5962,9 @@
             await delay(150);
         }
 
-        if (stopped) {
+        if (stopMessage) {
+            finish(`${stopMessage} Checked ${done} of ${unique.length}.`, 'warning');
+        } else if (stopped) {
             finish(`Stopped after ${done} of ${unique.length} course${unique.length === 1 ? '' : 's'}.`, 'warning');
         } else {
             finish(`Checked ${unique.length} course${unique.length === 1 ? '' : 's'}.`, 'success');
@@ -6128,7 +6263,7 @@
     async function runValidateBridge() {
         await loadBusyMeetingsForTerm();
         if (!isShoppingCartPage()) {
-            reportBridgeStatus('Open your Shopping Cart, then click "Validate my cart picks".', 'warning', false);
+            reportBridgeStatus('Open your Shopping Cart, then click "Validate my planned classes".', 'warning', false);
             const cartUrl = SHOPPING_CART_URL;
             try { window.open(cartUrl, '_blank'); } catch (_) { /* ignore */ }
             return;
@@ -6139,11 +6274,9 @@
                 .map((t) => String(t.classNbr || '').trim())
                 .filter(Boolean)
         );
-        const wantedCodes = new Set(
-            temporaryMeetingsForTerm
-                .map((t) => normalizeCourseKey(t.code))
-                .filter(Boolean)
-        );
+        // A cart row without a class number must match on course and section.
+        const sectionKey = (code, section) => `${normalizeCourseKey(code)}|${(String(section || '').match(/\d{2}[0-9A-Z][A-Z]?/) || [''])[0]}`;
+        const wantedSections = new Set(temporaryMeetingsForTerm.map((t) => sectionKey(t.code, t.section)));
 
         const grid = document.querySelector('[aria-label="Enrollment_Classes"]');
         if (!grid) {
@@ -6155,10 +6288,9 @@
         grid.querySelectorAll('[role="row"]').forEach((row) => {
             const text = (row.textContent || '');
             const nbrMatch = text.match(/\((\d{3,6})\)/);
-            const codeMatch = text.match(/([A-Z]{2,5})\s+(\d{3}[A-Z]?)/);
             const rowNbr = nbrMatch ? nbrMatch[1] : '';
-            const rowCode = codeMatch ? normalizeCourseKey(`${codeMatch[1]} ${codeMatch[2]}`) : '';
-            const match = (rowNbr && wanted.has(rowNbr)) || (rowCode && wantedCodes.has(rowCode));
+            const named = text.match(/([A-Z]{2,5}\s+\d{2,3}[A-Z]?)[-\s]*(\d{2}[0-9A-Z][A-Z]?)(?!\d)/);
+            const match = rowNbr ? wanted.has(rowNbr) : !!named && wantedSections.has(sectionKey(named[1], named[2]));
             if (!match) return;
             const checkbox = row.querySelector('input[type="checkbox"]');
             if (checkbox && !checkbox.checked) {
@@ -6170,7 +6302,7 @@
         });
 
         if (!checked) {
-            reportBridgeStatus('None of your planning-cart sections are in the Shopping Cart yet. Add them, then validate.', 'warning', false);
+            reportBridgeStatus('None of your planned sections are in the Shopping Cart yet. Add them, then validate.', 'warning', false);
             return;
         }
 
@@ -6231,7 +6363,7 @@
         launcher.type = 'button';
         launcher.className = 'thr-cart-validate-launcher';
         launcher.style.display = 'none';
-        launcher.innerHTML = '<span>Validate my cart picks</span>' +
+        launcher.innerHTML = '<span>Validate my planned classes</span>' +
             '<span class="thr-cart-validate-launcher__count"></span>';
         launcher.addEventListener('click', (e) => {
             e.stopPropagation();
@@ -6285,7 +6417,7 @@
         const legacy = getTrackerSidebar();
         if (legacy && !legacy.closest(`#${CLASS_SEARCH_TRACKER_CONTAINER_ID}`)) legacy.remove();
 
-        safeLocalStorageGet(['thr_missing_requirements', 'thr_tracker_context', 'thr_tracker_status', 'thr_tracker_error', OFFICIAL_COURSES_KEY, UNAVAILABLE_COURSES_KEY, COURSE_SECTIONS_KEY, CLASS_SEARCH_PREF_KEYS.term], async (result) => {
+        safeLocalStorageGet(['thr_missing_requirements', 'thr_tracker_context', 'thr_tracker_status', 'thr_tracker_error', OFFICIAL_COURSES_KEY, COURSE_SECTIONS_KEY, CLASS_SEARCH_PREF_KEYS.term], async (result) => {
             officialCourses = result[OFFICIAL_COURSES_KEY]?.lists || {};
             officialCoursesChanged = false;
             const reqs = Array.isArray(result.thr_missing_requirements) ? result.thr_missing_requirements : [];
@@ -6294,9 +6426,8 @@
             const error = result.thr_tracker_error || '';
 
             const currentTerm = getCurrentClassSearchTerm() || normalizeCourseKey(result[CLASS_SEARCH_PREF_KEYS.term]);
-            setUnavailableCoursesFromMap(result[UNAVAILABLE_COURSES_KEY] || {}, currentTerm);
+            classSearchTermKey = currentTerm || '';
             setCourseSectionsFromMap(result[COURSE_SECTIONS_KEY] || {}, currentTerm);
-            requirementRecordsByKey = new Map();
             const requirementActionByRequirement = new WeakMap();
             classSearchTrackerContext = trackerContext || {};
             classSearchMissingRequirements = reqs;
@@ -6317,6 +6448,7 @@
                 return;
             }
 
+            requirementRecordsByKey = new Map();
             if (reqs.length) {
                 const actionRecords = await Promise.all(
                     reqs.map(async (requirement) => ({
@@ -6361,7 +6493,7 @@
                 '<nav class="thr-tracker-tabs" role="tablist" aria-label="Tracker sections">' +
                 '<button type="button" class="thr-tracker-tab thr-tracker-tab--active" role="tab" data-tab="tracker" aria-selected="true">My Tracker</button>' +
                 '<button type="button" class="thr-tracker-tab" role="tab" data-tab="sections" aria-selected="false">Sections</button>' +
-                '<button type="button" class="thr-tracker-tab" role="tab" data-tab="cart" aria-selected="false">Cart <span class="thr-tracker-tab__badge" hidden>0</span></button>' +
+                '<button type="button" class="thr-tracker-tab" role="tab" data-tab="cart" aria-selected="false">Plan <span class="thr-tracker-tab__badge" hidden>0</span></button>' +
                 '</nav>' +
                 '</div>' +
                 '<div id="thr-tracker-search-status" class="thr-tracker-search-status" aria-live="polite"></div>' +
@@ -6423,11 +6555,11 @@
                 '</div>' +
                 '<div id="thr-tracker-panel-cart" class="thr-tracker-panel" role="tabpanel" hidden>' +
                 '<div class="thr-cart-panel__header">' +
-                '<div class="thr-cart-panel__title">Planning cart</div>' +
+                '<div class="thr-cart-panel__title">Planned classes</div>' +
                 '<div class="thr-cart-panel__sub"></div>' +
                 '</div>' +
                 '<div class="thr-cart-panel__body">' +
-                '<div class="thr-cart-panel__empty">Add sections from the Sections tab. This is a planning cart for your week calendar — also add them in ConnectCarolina Shopping Cart before Validate.</div>' +
+                '<div class="thr-cart-panel__empty">Add sections from the Sections tab. These are for your week calendar only. To register, also add them in ConnectCarolina Shopping Cart before Validate.</div>' +
                 '<div class="thr-cart-panel__list" hidden></div>' +
                 '</div>' +
                 '<div class="thr-cart-panel__footer">' +
@@ -6496,7 +6628,7 @@
                     completeClassSearchTutorial();
                 }
 
-                // Section chips add to the planning cart — never re-run Class Search.
+                // Section chips add to the plan — never re-run Class Search.
                 const sectionChip = e.target.closest('.thr-section-chip');
                 if (sectionChip) {
                     e.stopPropagation();
@@ -6539,13 +6671,13 @@
                     const cardKey = cardEl?.getAttribute('data-req-key') || '';
                     if (!c) return;
                     const alreadyChecked = isCourseScanChecked(c);
-                    const cached = getCachedSectionsForCourse(c);
+                    if (!alreadyChecked && isSearchFormBusy()) return;
                     openSectionsPanelForCourse(c, {
                         reqKey: cardKey,
                         loading: !alreadyChecked,
                     });
                     // Empty [] is a finished check — do not re-run Class Search.
-                    if (alreadyChecked || cached.length) return;
+                    if (alreadyChecked) return;
                     handleRequirementClick(c, { cardKey, openSectionsPanel: true });
                     return;
                 }
@@ -7196,14 +7328,15 @@
         }
     }
 
+    watchStudentSearches();
     setTimeout(init, 300);
 
     let reskinObserverTimer = 0;
     const observer = new MutationObserver((mutations) => {
         // Ignore our own tutorial/tracker chrome so guide updates cannot re-enter init work.
         if (mutations.length && mutations.every((mutation) => {
-            const t = mutation.target;
-            if (!(t instanceof Element)) return false;
+            const t = mutation.target instanceof Element ? mutation.target : mutation.target.parentElement;
+            if (!t) return false;
             return !!(
                 t.closest?.('#thr-tracker-container, #thr-class-search-tour-panel, #thr-class-search-tour-guide, #thr-calendar-modal')
                 || (typeof t.id === 'string' && /^(thr-tracker|thr-class-search-tour|thr-calendar)/.test(t.id))
@@ -7236,6 +7369,7 @@
                 ensureFeatureTutorialStepLoaded();
                 ensureClassSearchHeaderLauncher();
                 injectTrackerSidebar();
+                refreshIfTermChanged();
                 queueEnhanceClassSearchResultCards();
             } else {
                 trackerTab = 'tracker';
@@ -7248,6 +7382,12 @@
             if (isCart) {
                 injectToggle();
                 ensureCartValidateLauncher();
+                const cards = document.querySelector('.thr-card-grid');
+                const cartGrid = document.querySelector('[aria-label="Enrollment_Classes"]');
+                if (cards && cartGrid && cards.thrSignature !== cartSignature(cartGrid)) {
+                    cards.remove();
+                    cartGrid.style.display = '';
+                }
                 if (currentView === 'card' && !document.querySelector('.thr-card-grid')) {
                     waitForGridRows(buildCards, 20);
                 }
@@ -7255,5 +7395,6 @@
         }, 280);
     });
 
-    observer.observe(document.body, { childList: true, subtree: true });
+    // React changes plain text in place, so watch text as well as elements.
+    observer.observe(document.body, { childList: true, subtree: true, characterData: true });
 })();

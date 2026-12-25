@@ -8,6 +8,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import assert from 'node:assert/strict';
 import { URLS, searchPage, cartPage, schedulePage, trackerPage, reportApi, shellPage, dashboardPage, SHELL_URL, TRACKER, scheduleCardsPage, cartCardsPage } from './mock-pages.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
@@ -105,6 +106,9 @@ async function openSidebar(t) {
         await t.page.locator('#thr-class-search-launcher').click();
     }
 }
+
+const SCHEDULE_320 = schedulePage([['STOR 320 001-LEC (6201)', 'DS', 'Alice Tester', 'TuTh', '3:30 PM', '4:45 PM', '01/06 - 05/06', 'Hanes', '-', '3', 'Open menu']]);
+const CART = (code, name) => [`<input type="checkbox"> ${code}`, 'A CLASS', 'TuTh', '3:30PM', '4:45PM', name, '3.00', 'Open 39/40'];
 
 // A tracker page whose content can be swapped mid-test.
 const live = { map: new Map() };
@@ -267,6 +271,114 @@ const TESTS = [
         await t.page.locator('.thr-toggle-btn[data-view="card"]').click();
         await until(async () => await t.page.locator('.thr-card').count() === 1, 6000, 'card view did not render');
     }],
+    ['cart: page text is never run as markup in card view', { cart: cartPage([['STOR 320-001', '&lt;img src=x id=injected onerror=&quot;window.hacked=1&quot;&gt;', 'TuTh', '3:30PM', '4:45PM', 'Alice Tester', '3.00', 'Open 5/40']]) }, async (t) => {
+        await t.page.goto(URLS.cart);
+        await t.page.locator('.thr-view-toggle [data-view="card"]').click({ timeout: 6000 });
+        await t.page.locator('.thr-card-title').waitFor({ timeout: 5000 }); await sleep(300);
+        assert.deepEqual(await t.page.evaluate(() => [!!document.querySelector('.thr-card #injected'), !!window.hacked]), [false, false]);
+        assert.match(await t.page.locator('.thr-card-title').innerText(), /<img/);
+    }],
+    // Each of these showed a student something wrong in 2.1.0.
+    ['fix: planned sections count as conflicts, but do not stand in for the schedule', { search: searchPage({ results: ['STOR 320', 'STOR 455'] }) }, async (t) => {
+        await t.page.goto(URLS.search);
+        await t.page.locator('.thr-result-fit__add').first().click({ timeout: 6000 });
+        const labels = () => text(t.page, '.thr-result-fit__label');
+        await until(async () => (await labels()).join() === 'Open,Conflicts with your week,Open', 5000, async () => (await labels()).join());
+    }],
+    ['fix: a class you are in does not conflict with itself', { search: searchPage({ results: ['STOR 320', 'STOR 455'] }), schedule: SCHEDULE_320 }, async (t) => {
+        await t.page.goto(URLS.schedule); await until(async () => (await t.storage()).thr_enrolled_meetings_by_term, 5000, 'schedule was not saved');
+        await t.page.goto(URLS.search); const labels = () => text(t.page, '.thr-result-fit__label');
+        await until(async () => (await labels()).join() === 'Fits your week,Conflicts with your week,Fits your week', 5000, async () => (await labels()).join());
+    }],
+    ['fix: dropping every class clears the saved schedule', { schedule: SCHEDULE_320 }, async (t) => {
+        const saved = async () => Object.values((await t.storage()).thr_enrolled_meetings_by_term || {})[0];
+        await t.page.goto(URLS.schedule); await until(async () => (await saved())?.length === 1, 5000, 'schedule was not saved');
+        await t.page.evaluate(() => document.querySelectorAll('[aria-label="Class Schedule"] [role=row]').forEach((r, i) => i && r.remove()));
+        await sleep(3000); assert.equal((await saved()).length, 1, 'cleared before the page could have finished loading');
+        await until(async () => (await saved())?.length === 0, 9000, 'old classes were kept');
+    }],
+    ['fix: a slow answer is never read as another course', { tracker: trackerPage(TRACKER.withFull), search: searchPage({ slow: { 'STOR 320': 9500, 'STOR 520': 4000, 'STOR 415': 4000, 'STOR 455': 4000 } }) }, async (t) => {
+        await syncTracker(t); await openSidebar(t); await checkAllSections(t);
+        const got = Object.values((await t.storage()).thr_course_sections_by_term)[0];
+        assert.deepEqual(Object.fromEntries(Object.entries(got).map(([c, x]) => [c, (x.sections || x).length])), { 'STOR 320': 1, 'STOR 520': 0, 'STOR 415': 1, 'STOR 455': 2 });
+    }, null, 'tracker'],
+    ['fix: no answer stops the check instead of guessing', { tracker: trackerPage(TRACKER.withFull), search: searchPage({ slow: { 'STOR 320': 60000, 'STOR 520': 60000, 'STOR 415': 60000, 'STOR 455': 60000 } }) }, async (t) => {
+        await syncTracker(t); await openSidebar(t);
+        await t.page.locator('.thr-tracker-tab[data-tab="sections"]').click(); await t.page.locator('.thr-sections-toolbar__check').first().click();
+        await until(async () => /answering slowly.*Checked 0 of/.test((await text(t.page, '#thr-tracker-search-status')).join()), 55000, async () => (await text(t.page, '#thr-tracker-search-status')).join());
+        assert.equal((await t.storage()).thr_course_sections_by_term, undefined); assert.equal((await t.page.evaluate(() => window.searches)).length, 1);
+    }, null, 'tracker'],
+    ['fix: a second course click waits its turn', { tracker: trackerPage(), search: searchPage({ latency: 4000 }) }, async (t) => {
+        await syncTracker(t); await openSidebar(t);
+        await t.page.locator('.thr-subcourse-btn[data-course="STOR 320"]').first().click(); await sleep(2500);
+        await t.page.locator('.thr-tracker-tab[data-tab="tracker"]').click();
+        await t.page.locator('.thr-tracker-card', { hasText: 'STOR 455' }).last().click(); await sleep(6000);
+        assert.deepEqual(await t.page.evaluate(() => window.searches), ['STOR 320']);
+        assert.deepEqual(Object.entries(Object.values((await t.storage()).thr_course_sections_by_term)[0]).map(([c, x]) => [c, (x.sections || x).length]), [['STOR 320', 1]]);
+        assert.equal(await t.page.locator('#openOnly').isChecked(), true, 'open-only filter was not put back');
+    }, null, 'tracker'],
+    ['fix: your own search during a check is not saved as its result', { tracker: trackerPage(), search: searchPage({ latency: 3000 }) }, async (t) => {
+        await syncTracker(t); await openSidebar(t);
+        await t.page.locator('.thr-subcourse-btn[data-course="STOR 320"]').first().click();
+        await until(async () => (await t.page.evaluate(() => window.searches.length)) === 1, 15000, 'no search ran');
+        await t.page.locator('#CATALOG_NBR').fill('999'); await t.page.locator('#go').click(); await sleep(5000);
+        assert.equal((await t.storage()).thr_course_sections_by_term, undefined);
+    }, null, 'tracker'],
+    ['fix: the Term you picked is kept', { tracker: trackerPage(), search: searchPage({ terms: ['2027 Spring', '2027 Fall'], term: '2027 Fall' }) }, async (t) => {
+        await t.worker.evaluate(() => chrome.storage.local.set({ thr_last_class_search_term: '2027 Spring' }));
+        await syncTracker(t); await openSidebar(t);
+        await t.page.locator('.thr-subcourse-btn[data-course="STOR 320"]').first().click();
+        await until(async () => (await t.storage()).thr_course_sections_by_term, 15000, 'nothing saved');
+        assert.deepEqual([await t.page.locator('[id="bd30e068-9add"]').inputValue(), ...Object.keys((await t.storage()).thr_course_sections_by_term)], ['2027 Fall', '2027 FALL']);
+    }, null, 'tracker'],
+    ['fix: another Term does not show this Term\'s results', { tracker: trackerPage(), search: searchPage({ terms: ['2027 Spring', '2027 Fall'] }) }, async (t) => {
+        await syncTracker(t); await openSidebar(t); await checkAllSections(t);
+        const status = () => t.page.locator('.thr-subcourse-btn[data-course="STOR 320"]').first().getAttribute('data-status');
+        assert.equal(await status(), 'Open');
+        await t.page.locator('[id="bd30e068-9add"]').fill('2027 Fall'); await t.page.locator('[role=option]').first().click();
+        await until(async () => (await status()) === null, 5000, async () => `still says ${await status()}`);
+    }, null, 'tracker'],
+    ['fix: old checks expire and one course can be checked again', { tracker: trackerPage(), search: searchPage() }, async (t) => {
+        await syncTracker(t); await openSidebar(t); await checkAllSections(t);
+        await t.page.locator('.thr-tracker-tab[data-tab="tracker"]').click(); await t.page.locator('.thr-subcourse-btn[data-course="STOR 320"]').first().click();
+        assert.match(await t.page.locator('.thr-sections-recheck').innerText(), /STOR 320 checked at \d/);
+        const before = await t.page.evaluate(() => window.searches.length);
+        await t.page.locator('.thr-sections-recheck__btn').click(); await until(async () => (await t.page.evaluate(() => window.searches.length)) === before + 1, 9000, 'did not check again');
+        await sleep(2500);
+        await t.worker.evaluate(async () => { const k = 'thr_course_sections_by_term'; const m = (await chrome.storage.local.get(k))[k]; Object.values(m).forEach((x) => Object.values(x).forEach((c) => { c.at -= 7 * 3600e3; })); await chrome.storage.local.set({ [k]: m }); });
+        await openSidebar(t); await sleep(1000);
+        assert.equal(await t.page.locator('.thr-subcourse-btn[data-course="STOR 320"]').first().getAttribute('data-status'), null);
+    }, null, 'tracker'],
+    ['fix: the Sections filter hides other sections', { tracker: trackerPage(), search: searchPage() }, async (t) => {
+        await syncTracker(t); await openSidebar(t); await checkAllSections(t);
+        await t.page.locator('.thr-tracker-tab[data-tab="tracker"]').click(); await t.page.locator('.thr-tracker-card', { hasText: 'STOR 455' }).last().click();
+        await t.page.locator('.thr-sections-category__filter-input').first().fill('6203');
+        assert.equal(await t.page.locator('.thr-sec-card:visible').count(), 1);
+    }, null, 'tracker'],
+    ['fix: cart cards tick the real box and follow the cart', { cart: cartPage([CART('STOR 320-001', 'Alice Tester'), CART('STOR 455-003', 'Bob Sample')]) }, async (t) => {
+        await t.page.goto(URLS.cart); await t.page.locator('.thr-view-toggle [data-view="card"]').click({ timeout: 6000 });
+        await t.page.locator('.thr-card input[type=checkbox]').first().click(); await sleep(300);
+        const boxes = () => t.page.evaluate(() => ['[role=treegrid] input', '.thr-card input'].map((s) => [...document.querySelectorAll(s)].map((b) => b.checked)));
+        assert.deepEqual(await boxes(), [[true, false], [true, false]]);
+        await t.page.evaluate(() => document.querySelectorAll('[role=treegrid] [role=row]')[1].remove());
+        await until(async () => await t.page.locator('.thr-card').count() === 1, 5000, 'old card stayed');
+    }],
+    ['fix: validating never ticks a different section', { cart: cartPage([CART('STOR 455 001-LEC (6202)', 'Bob Sample'), CART('STOR 455 003-LEC (6203)', 'Alice Tester')]) }, async (t) => {
+        await t.worker.evaluate(() => chrome.storage.local.set({ thr_last_class_search_term: '2027 Spring', thr_temporary_meetings_by_term: { '2027 SPRING': [{ id: 'a', code: 'STOR 455', section: '001-LEC', classNbr: '6202', meetings: [{ daysRaw: 'TuTh', start: '3:30 pm', end: '4:45 pm' }] }] } }));
+        await t.page.goto(URLS.cart); await t.page.getByText(/^Validate my /).click({ timeout: 8000 }); await sleep(800);
+        assert.deepEqual(await t.page.evaluate(() => [...document.querySelectorAll('[role=treegrid] input')].map((b) => b.checked)), [true, false]);
+    }],
+    ['fix: a rating follows the name when the page edits text in place', { cart: cartPage([CART('STOR 320-001', 'Kevin Example')]) }, async (t) => {
+        await t.page.goto(URLS.cart); const shown = () => t.page.evaluate(() => [...document.querySelectorAll('.thr-rating')].map((e) => e.dataset.rating).join());
+        await until(async () => await shown() === '4.4 / 5', 6000, shown);
+        await t.page.evaluate(() => { const w = document.createTreeWalker(document.querySelector('[role=treegrid]'), 4); while (w.nextNode()) if (/Kevin Example/.test(w.currentNode.data)) w.currentNode.data = w.currentNode.data.replace('Kevin Example', 'Alice Tester'); });
+        await until(async () => await shown() === '3.2 / 5', 6000, shown);
+    }],
+    ['fix: similar first names are not the same person', { cart: cartPage(['Yu Chen', 'Eric Smith', 'Dan Jones', 'Pat Lee', 'Sam Hill'].map((n, i) => CART(`STOR ${i + 1}01-001`, n))) }, async (t) => {
+        await t.page.goto(URLS.cart); await until(async () => t.calls.length >= 5, 8000, 'names were not looked up'); await sleep(1200);
+        // Dan is Daniel; Sam could be either of two people; an exact name beats a busier near match.
+        assert.deepEqual(await t.page.evaluate(() => [...document.querySelectorAll('.thr-rating')].map((e) => e.dataset.rating)), ['4.1 / 5', '3.9 / 5']);
+    }, () => (name) => ({ json: { data: { newSearch: { teachers: { edges: { 'Yu Chen': [prof('Yi', 'Chen', 1)], 'Eric Smith': [prof('Erica', 'Smith', 1)], 'Dan Jones': [prof('Daniel', 'Jones', 4.1)], 'Pat Lee': [prof('Patrick', 'Lee', 1, { numRatings: 900 }), prof('Pat', 'Lee', 3.9)], 'Sam Hill': [prof('Samuel', 'Hill', 1), prof('Samantha', 'Hill', 2)] }[name] || [] } } } } })],
     ['rmp: never shows a different professor', { cart: cartPage([['STOR 1-001', 'X', 'TuTh', '3:30PM', '4:45PM', 'Jane Newhire', '3.00', 'Open 5/40']]) }, async (t) => {
         await t.page.goto(URLS.cart);
         await until(async () => await t.page.locator('.thr-professor').count() > 0, 5000, 'nothing rendered');
@@ -305,7 +417,7 @@ const TESTS = [
         [`tracker: check all (${layout}, ${latency}ms)`, { tracker: trackerPage(TRACKER.withFull), search: searchPage({ latency, layout }) }, async (t) => {
             await syncTracker(t); await openSidebar(t); await checkAllSections(t);
             const s = await t.storage(); const sections = Object.values(s.thr_course_sections_by_term || {})[0] || {};
-            const brief = (c) => (sections[c] || []).map((x) => `${x.section} ${x.isOpen ? 'open' : 'not open'} ${x.meetings.map((m) => `${m.daysRaw} ${m.start}-${m.end}`).join('+')}`).join('; ');
+            const brief = (c) => (sections[c]?.sections || []).map((x) => `${x.section} ${x.isOpen ? 'open' : 'not open'} ${x.meetings.map((m) => `${m.daysRaw} ${m.start}-${m.end}`).join('+')}`).join('; ');
             const want = {
                 'STOR 320': '001-LEC open TuTh 3:30 pm-4:45 pm',
                 'STOR 455': '001-LEC open TuTh 3:30 pm-4:45 pm; 003-LEC open MoWeFr 12:20 pm-1:10 pm',
@@ -313,7 +425,7 @@ const TESTS = [
                 'STOR 520': '',
             };
             const wrong = Object.keys(want).filter((c) => brief(c) !== want[c]).map((c) => `${c}: want "${want[c]}", got "${brief(c)}"`);
-            const missing = Object.keys(Object.values(s.thr_unavailable_courses_by_term || {})[0] || {});
+            const missing = Object.keys(sections).filter((c) => !sections[c].sections.length);
             if (missing.join() !== 'STOR 520') wrong.push(`marked not offered: ${missing}`);
             expect(!wrong.length, wrong.join(' | '));
             expect(await t.page.evaluate(() => document.querySelector('#openOnly').checked), '"Show Open Classes Only" was not put back');

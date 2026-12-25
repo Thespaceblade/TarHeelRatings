@@ -918,6 +918,33 @@
 }
 
 /* One section per row: name and status above, time below. */
+.thr-sec-card[hidden] {
+    display: none !important;
+}
+
+.thr-sections-recheck {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 6px 0;
+    font-size: 12px;
+}
+
+.thr-sections-recheck__btn {
+    border: 0;
+    background: none;
+    padding: 4px 0;
+    color: var(--thr-link);
+    font: inherit;
+    cursor: pointer;
+}
+
+.thr-sections-recheck__btn:disabled {
+    color: var(--thr-text-2);
+    cursor: default;
+}
+
 .thr-sec-card {
     display: grid;
     grid-template-columns: auto auto minmax(0, 1fr) auto auto;
@@ -1365,7 +1392,6 @@ tr .thr-result-fit {
 }
 
 .thr-cap-open { color: var(--thr-ok); }
-.thr-cap-filling { color: var(--thr-warn); }
 .thr-cap-full { color: var(--thr-bad); }
 
 .thr-card-body {
