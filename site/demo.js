@@ -1,6 +1,6 @@
-const rows = document.querySelectorAll('.class');
-rows.forEach((row) => row.addEventListener('click', () => {
-    rows.forEach((r) => r.setAttribute('aria-pressed', r === row));
-    for (const key of ['score', 'difficulty', 'again', 'count']) document.getElementById(key).textContent = row.dataset[key];
-    document.querySelector('.big').className = `big ${row.dataset.level}`;
+const names = document.querySelectorAll('.prof');
+names.forEach((name) => name.addEventListener('click', () => {
+    names.forEach((n) => n.setAttribute('aria-pressed', n === name));
+    document.getElementById('name').textContent = name.textContent;
+    for (const key of ['score', 'difficulty', 'again', 'count']) document.getElementById(key).textContent = name.dataset[key];
 }));

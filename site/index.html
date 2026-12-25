@@ -13,36 +13,73 @@
     <link rel="stylesheet" href="/style.css">
 </head>
 <body>
-    <header><a class="brand" href="/"><img src="/logo.png" alt="">TarHeelRatings</a></header>
+    <header>
+        <div class="wrap">
+            <a class="brand" href="/"><img src="/logo.png" alt="">TarHeelRatings</a>
+            <span class="unofficial">Unofficial</span>
+            <nav><a href="/privacy">Privacy</a><a href="https://github.com/Thespaceblade/TarHeelRatings">GitHub</a></nav>
+        </div>
+    </header>
 
-    <main class="home">
-        <div>
-            <h1>Professor ratings, right inside ConnectCarolina.</h1>
-            <p>TarHeelRatings adds RateMyProfessors scores next to instructor names, so you can pick classes without switching tabs.</p>
+    <main class="wrap">
+        <h1>Professor ratings, right inside ConnectCarolina</h1>
+        <p class="intro">TarHeelRatings adds RateMyProfessors scores next to instructor names, so you can pick classes without switching tabs.</p>
+        <div class="actions">
             <a class="install" href="https://chromewebstore.google.com/detail/tarheelratings/cgjnhcegedkmibkaonhkomledeobanbe">Add to Chrome</a>
-            <p class="small">Free for UNC students. No account needed.</p>
+            <span class="small">Free for UNC students. No account needed.</span>
         </div>
 
         <figure class="demo">
-            <div class="classes">
-                <h2>COMP 210: Data Structures</h2>
-                <button class="class" type="button" aria-pressed="true" data-score="4.6" data-level="good" data-difficulty="2.8" data-again="92%" data-count="148"><span>001</span><span class="prof">Avery Example</span><span class="score good">4.6</span></button>
-                <button class="class" type="button" aria-pressed="false" data-score="3.4" data-level="okay" data-difficulty="3.5" data-again="61%" data-count="73"><span>002</span><span class="prof">Morgan Sample</span><span class="score okay">3.4</span></button>
-                <button class="class" type="button" aria-pressed="false" data-score="2.1" data-level="poor" data-difficulty="4.4" data-again="24%" data-count="39"><span>003</span><span class="prof">Riley Placeholder</span><span class="score poor">2.1</span></button>
+            <h2>Data Structures <span>| COMP 210</span></h2>
+            <div class="results">
+                <table>
+                    <thead><tr><th>Section</th><th>Days</th><th>Start</th><th>End</th><th>Instructor</th><th>Status</th></tr></thead>
+                    <tbody>
+                        <tr>
+                            <td data-label="Section">001-LEC</td>
+                            <td data-label="Days">TuTh</td>
+                            <td data-label="Start">9:30 am</td>
+                            <td data-label="End">10:45 am</td>
+                            <td data-label="Instructor"><span><button class="prof" type="button" aria-pressed="true" data-score="4.6" data-difficulty="2.8 / 5" data-again="92%" data-count="148">Avery Example</button> <span class="rating">4.6 / 5</span></span></td>
+                            <td data-label="Status"><span><span class="seat" aria-hidden="true">O</span>Open 31/120</span></td>
+                        </tr>
+                        <tr>
+                            <td data-label="Section">002-LEC</td>
+                            <td data-label="Days">TuTh</td>
+                            <td data-label="Start">2:00 pm</td>
+                            <td data-label="End">3:15 pm</td>
+                            <td data-label="Instructor"><span><button class="prof" type="button" aria-pressed="false" data-score="3.4" data-difficulty="3.5 / 5" data-again="61%" data-count="73">Morgan Sample</button> <span class="rating">3.4 / 5</span></span></td>
+                            <td data-label="Status"><span><span class="seat" aria-hidden="true">O</span>Open 12/120</span></td>
+                        </tr>
+                        <tr>
+                            <td data-label="Section">003-LEC</td>
+                            <td data-label="Days">MoWeFr</td>
+                            <td data-label="Start">11:15 am</td>
+                            <td data-label="End">12:05 pm</td>
+                            <td data-label="Instructor"><span><button class="prof" type="button" aria-pressed="false" data-score="2.1" data-difficulty="4.4 / 5" data-again="24%" data-count="39">Riley Placeholder</button> <span class="rating">2.1 / 5</span></span></td>
+                            <td data-label="Status"><span><span class="seat" aria-hidden="true">O</span>Open 58/90</span></td>
+                        </tr>
+                    </tbody>
+                </table>
                 <div class="detail" aria-live="polite">
-                    <div class="big good"><strong id="score">4.6</strong>out of 5</div>
-                    <div><strong id="difficulty">2.8</strong>difficulty</div>
-                    <div><strong id="again">92%</strong>would take again</div>
-                    <div><strong id="count">148</strong>ratings</div>
+                    <h3 id="name">Avery Example</h3>
+                    <p class="score"><span id="score">4.6</span> / 5 <small><span id="count">148</span> ratings</small></p>
+                    <dl>
+                        <dt>Difficulty</dt><dd id="difficulty">2.8 / 5</dd>
+                        <dt>Would take again</dt><dd id="again">92%</dd>
+                    </dl>
+                    <p class="source">From RateMyProfessors</p>
                 </div>
             </div>
-            <figcaption>Pick a professor to see their details. Names and ratings here are made up.</figcaption>
+            <figcaption>Select an instructor to see their details. This is a demo with made-up names and ratings.</figcaption>
         </figure>
     </main>
 
     <footer>
-        <span>Made by a UNC student. Not affiliated with UNC or RateMyProfessors.</span>
-        <nav><a href="/privacy">Privacy</a><a href="https://github.com/Thespaceblade/TarHeelRatings">GitHub</a><a href="mailto:jason.charwin360@gmail.com">Email</a></nav>
+        <div class="wrap">
+            <span>Made by a UNC student. Not affiliated with UNC or RateMyProfessors.</span>
+            <nav><a href="/privacy">Privacy</a><a href="mailto:jason.charwin360@gmail.com">Email</a></nav>
+        </div>
     </footer>
     <script src="/demo.js"></script>
 </body>

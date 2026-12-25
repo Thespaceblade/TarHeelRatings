@@ -5,9 +5,6 @@
     "Referrer-Policy": "strict-origin-when-cross-origin",
     "Content-Security-Policy": "default-src 'self'; frame-ancestors 'none'"
   },
-  "routes": [
-    { "route": "/fonts/*", "headers": { "Cache-Control": "public, max-age=31536000, immutable" } }
-  ],
   "responseOverrides": {
     "404": { "redirect": "/", "statusCode": 302 }
   }
