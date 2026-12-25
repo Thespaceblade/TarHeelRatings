@@ -161,7 +161,8 @@ function busyForSection(section, busyMeetings, code) {
     });
 }
 
-const SECONDARY_COMPONENTS = new Set(['REC', 'LAB']);
+// Taken along with the lecture, not instead of it.
+const SECONDARY_COMPONENTS = new Set(['REC', 'LAB', 'DIS', 'CLN', 'CLI']);
 
 // "001-LEC" / "600-REC" → "LEC" / "REC". Defaults to LEC when unknown.
 export function sectionComponent(section) {
@@ -223,7 +224,7 @@ export function extractLabelFreeMeetings(raw) {
 // Returns 'empty' | 'full' | 'conflict' | 'notime' | 'fits'.
 //
 // Rules:
-//   - Every required part must work: a lecture-type section, plus one of each REC / LAB
+//   - Every required part must work: a lecture-type section, plus one of each REC / LAB / clinical
 //   - openOnly: a part with nothing open makes the course 'full'
 //   - Within a part, any ONE section that fits is enough; one with no set time is 'notime'
 export function classifySections(sections, busyMeetings, options = {}) {

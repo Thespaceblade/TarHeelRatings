@@ -620,7 +620,8 @@ export function resolveRequirementAction(requirement, context = {}) {
         case 'or_choice':
             return buttonActionsAction('or_choice', '', {
                 courses: classification.courses,
-                metadata: { label: 'Choose a Course', source: 'or_choice' },
+                // "BIOL 101 and 101L" needs both; "PHYS 114 or 118" needs one.
+                metadata: { label: /\b(?:or|one|two|three|four|five|any|from|of)\b/i.test(requirement?.title || '') || !/\band\b/i.test(requirement?.title || '') ? 'Choose a Course' : 'Required Courses', source: 'or_choice' },
             });
 
         case 'level_rule': {

@@ -10,6 +10,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import assert from 'node:assert/strict';
 import { URLS, searchPage, cartPage, schedulePage, trackerPage, reportApi, shellPage, dashboardPage, SHELL_URL, TRACKER, scheduleCardsPage, cartCardsPage } from './mock-pages.mjs';
+import { STUDENTS, studentPages } from './students.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const argv = process.argv.slice(2);
@@ -278,6 +279,69 @@ const TESTS = [
         assert.deepEqual(await t.page.evaluate(() => [!!document.querySelector('.thr-card #injected'), !!window.hacked]), [false, false]);
         assert.match(await t.page.locator('.thr-card-title').innerText(), /<img/);
     }],
+    // Whole visits by made-up students in other majors; see students.mjs.
+    ...Object.entries(STUDENTS).flatMap(([who, student]) => (who === 'nursing' ? [{}, { extraMeetings: 'rows' }, { layout: 'cards' }] : [{}, { layout: 'cards' }]).map((options) =>
+        [`student: ${student.about} (${Object.values(options)[0] || 'table'})`, studentPages(who, options), async (t) => {
+            const { page } = t;
+            await page.goto(URLS.schedule);
+            // An empty schedule is only believed after a wait.
+            await until(async () => (await t.storage()).thr_enrolled_meetings_by_term, 14000, 'schedule was not saved');
+            await page.goto(URLS.tracker); await page.locator('#thr-tracker-sync-btn').click({ timeout: 8000 });
+            await until(async () => /parsed|all_satisfied/.test((await t.storage()).thr_tracker_status), 6000, 'tracker did not sync');
+            await openSidebar(t);
+            await until(async () => (await titlesOf(page)).length === student.requirements, 5000, async () => `requirements: ${JSON.stringify(await titlesOf(page))}`);
+            if (student.requirements) {
+                if (student.career === '') {
+                    await page.locator('.thr-tracker-tab[data-tab="sections"]').click(); await page.locator('.thr-sections-toolbar__check').first().click();
+                    await until(async () => /Pick an Acad Career/.test((await text(page, '#thr-tracker-search-status')).join()), 9000, 'did not ask for an Acad Career');
+                    expect(!(await t.storage()).thr_course_sections_by_term, 'saved results without knowing the career');
+                    await page.locator('[id="27a88226-e48b"]').fill('Graduate'); await page.locator('[role=option]', { hasText: /^Graduate$/ }).click();
+                    // Clicking the form closes the sidebar.
+                    if (!await page.evaluate(() => document.querySelector('#thr-tracker-container').classList.contains('thr-open'))) await page.locator('#thr-class-search-launcher').click();
+                }
+                await checkAllSections(t);
+                const got = await page.evaluate((codes) => Object.fromEntries(codes.map((code) => [code, document.querySelector(`.thr-subcourse-btn[data-course="${code}"]`)?.dataset.status])), Object.keys(student.want));
+                assert.deepEqual(got, student.want);
+                const add = page.locator('.thr-sec-card__add:visible');
+                if (!await add.count()) await page.locator('.thr-sections-category__toggle').first().click();
+                await add.first().click({ timeout: 5000 });
+                await until(async () => Object.values((await t.storage()).thr_temporary_meetings_by_term || {}).flat().length === 1, 4000, 'section was not added to the plan');
+            }
+            await page.locator('.thr-class-search-calendar-launcher').first().click({ timeout: 5000 });
+            const week = (await text(page, '#thr-calendar-modal')).join(' ');
+            student.schedule.forEach(([code]) => expect(week.includes(code.split(' ').slice(0, 2).join(' ')), `calendar is missing ${code}`));
+            await page.goto(URLS.cart); await until(async () => await badges(page) === 1, 6000, 'no rating in the cart');
+            assert.deepEqual(t.errors, []);
+        }, null, 'tracker'])),
+    ['fix: a list refresh cannot undo a check that just finished', { tracker: trackerPage(), search: searchPage() }, async (t) => {
+        await syncTracker(t);
+        const cdp = await t.page.context().newCDPSession(t.page);
+        const worlds = [];
+        cdp.on('Runtime.executionContextCreated', ({ context }) => worlds.push(context));
+        await openSidebar(t);
+        await cdp.send('Runtime.enable'); await sleep(200);
+        // Deliver every list refresh 1.5 s late, so it carries results from before the check.
+        let patched = 0;
+        for (const { id, auxData } of worlds.filter((w) => w.auxData?.type === 'isolated')) {
+            const { result } = await cdp.send('Runtime.evaluate', { contextId: id, expression: `(() => {
+                if (!globalThis.chrome?.storage?.local) return false;
+                const real = chrome.storage.local.get.bind(chrome.storage.local);
+                chrome.storage.local.get = (keys, done) => Array.isArray(keys) && keys.length > 1 && done
+                    ? real(keys, (result) => setTimeout(() => done(result), 1500)) : done ? real(keys, done) : real(keys);
+                return true; })()`, returnByValue: true });
+            if (result.value) patched += 1;
+        }
+        expect(patched > 0, 'could not reach the extension on the page');
+        const status = () => t.page.locator('.thr-tracker-card .thr-subcourse-btn[data-course="STOR 455"]').first().getAttribute('data-status');
+        await t.page.locator('.thr-tracker-card .thr-subcourse-btn[data-course="STOR 455"]').first().click();
+        const saved = async () => Object.values((await t.storage()).thr_course_sections_by_term || {}).some((m) => m['STOR 455']);
+        for (let n = 0; n < 150 && !await saved(); n++) {
+            await t.worker.evaluate((stamp) => chrome.storage.local.set({ thr_tracker_error: '', thr_tracker_context: { stamp } }), n);
+            await sleep(80);
+        }
+        expect(await saved(), 'the check never finished');
+        for (let n = 0; n < 15; n++) { await sleep(200); expect(n < 3 || await status(), 'the finished check disappeared'); }
+    }, null, 'tracker'],
     // Each of these showed a student something wrong in 2.1.0.
     ['fix: planned sections count as conflicts, but do not stand in for the schedule', { search: searchPage({ results: ['STOR 320', 'STOR 455'] }) }, async (t) => {
         await t.page.goto(URLS.search);
@@ -507,7 +571,7 @@ const TESTS = [
         await syncTracker(t); await openSidebar(t);
         const chip = t.page.locator('.thr-tracker-card .thr-subcourse-btn[data-course="STOR 455"]').first();
         await chip.click();
-        await until(async () => /thr-subcourse-btn--(fits|conflict)/.test(await chip.getAttribute('class')), 15000, 'STOR 455 was never checked');
+        await until(async () => /thr-subcourse-btn--(fits|conflict)/.test(await chip.getAttribute('class')), 15000, async () => `STOR 455 was never checked: ${JSON.stringify([await text(t.page, '#thr-tracker-search-status'), await t.page.evaluate(() => window.searches), await chip.getAttribute('class'), Object.keys((await t.storage()).thr_course_sections_by_term || {})])}`);
         await t.worker.evaluate(() => chrome.storage.local.set({ thr_feature_tutorial_step: 'class_search_requirement_action' }));
         await until(async () => /Go back to My Tracker/.test((await text(t.page, '#thr-class-search-tour-title')).join()), 4000, async () => `on the Sections tab it says "${await text(t.page, '#thr-class-search-tour-title')}"`);
         await t.page.locator('.thr-tracker-tab[data-tab="tracker"]').click();

@@ -2072,6 +2072,8 @@
     function setCourseSectionsFromMap(map, term) {
         // Results from another term must not stay on screen.
         const termKey = normalizeTermKey(term);
+        const known = termKey === courseStatesTerm ? [...classSearchCourseSections] : [];
+        const knownAt = classSearchCheckedAt;
         if (termKey !== courseStatesTerm) {
             courseStatesTerm = termKey;
             classSearchCourseStates.clear();
@@ -2086,6 +2088,15 @@
             classSearchCourseSections.set(code, check.sections);
             classSearchCheckedAt.set(code, check.at);
             if (!check.sections.length) classSearchUnavailableCourses.add(code);
+        });
+        // This copy may have been read just before a check finished; keep the newer result.
+        known.forEach(([code, sections]) => {
+            const at = knownAt.get(code);
+            if (!isFreshCheck(at) || at <= (classSearchCheckedAt.get(code) || 0)) return;
+            classSearchCourseSections.set(code, sections);
+            classSearchCheckedAt.set(code, at);
+            if (sections.length) classSearchUnavailableCourses.delete(code);
+            else classSearchUnavailableCourses.add(code);
         });
         classSearchCourseStates.forEach((state, code) => {
             if (state !== 'unknown' && !classSearchCourseSections.has(code)) classSearchCourseStates.delete(code);
@@ -2304,22 +2315,31 @@
         const sectionCol = headers.findIndex((h) => h.startsWith('SECTION'));
         if (sectionCol < 0 || cells.length !== headers.length) return null;
 
-        const cellText = (name) => {
+        const cellText = (name, from = cells) => {
             const index = headers.findIndex((h) => h.startsWith(name));
             if (index < 0) return '';
             // Join text nodes with spaces: "TuTh" and its spoken copy have none between them.
             const parts = [];
-            const walker = document.createTreeWalker(cells[index], NodeFilter.SHOW_TEXT);
+            const walker = document.createTreeWalker(from[index], NodeFilter.SHOW_TEXT);
             while (walker.nextNode()) parts.push(walker.currentNode.textContent.trim());
             return parts.filter(Boolean).join(' ');
         };
         const id = cellText('SECTION').match(/(\d{2}[0-9A-Z][A-Z]?)\s*-\s*([A-Z]{2,4})\s*\((\d{3,6})\)/);
         if (!id) return null;
 
-        const days = cellText('DAYS').match(/\b(?:Mo|Tu|We|Th|Fr|Sa|Su)+\b/g) || [];
+        // More meeting times may follow in rows of their own, without a section number.
+        const rowsOfSection = [cells];
+        for (let next = row.nextElementSibling; next && next.children.length === headers.length; next = next.nextElementSibling) {
+            const more = [...next.children];
+            if (cellText('SECTION', more)) break;
+            rowsOfSection.push(more);
+        }
+        const everyRow = (name) => rowsOfSection.map((from) => cellText(name, from)).join(' ');
+
+        const days = everyRow('DAYS').match(/\b(?:Mo|Tu|We|Th|Fr|Sa|Su)+\b/g) || [];
         // Each time is written twice, once for screen readers.
         const times = (name) => {
-            const all = cellText(name).match(/\d{1,2}:\d{2}\s*[AP]M/gi) || [];
+            const all = everyRow(name).match(/\d{1,2}:\d{2}\s*[AP]M/gi) || [];
             return all.length === days.length * 2 ? all.filter((_, i) => i % 2 === 0) : all;
         };
         const starts = times('START');
@@ -3867,7 +3887,7 @@
                 emptyEl.hidden = false;
                 emptyEl.textContent = classSearchMissingRequirements.length
                     ? 'No browseable categories yet.'
-                    : 'Nothing on My Tracker yet.';
+                    : 'No requirements on My Tracker.';
             }
             if (contentEl) {
                 contentEl.hidden = true;
@@ -4900,6 +4920,14 @@
     }
 
     const PICK_TERM_MESSAGE = 'Pick a Term in Class Search, then try again.';
+    const PICK_CAREER_MESSAGE = 'Pick an Acad Career in Class Search, then try again.';
+
+    // Graduate classes never show up in an Undergraduate search, so do not guess that
+    // career for someone whose tracker lists a graduate or professional degree.
+    function hasGraduateProgram() {
+        return (classSearchTrackerContext?.activePrograms || []).some(({ kind, label }) => kind !== 'minor' &&
+            /\((?:M[A-Z]{1,5}|Ph\.?D|D[A-Z]{1,3}|[A-Z][a-z]{1,4}D|JD|LLM|SJD)\)|\b(?:Master|Doctor)/.test(String(label || '').replace(/\./g, '')));
+    }
 
     function readClassSearchDefaults() {
         return {
@@ -4909,26 +4937,28 @@
     }
 
     // Keep the Term and Acad Career the student is using. The remembered ones only fill
-    // blanks. Returns false when there is no usable Term, so nothing is searched or saved.
+    // blanks. Returns what the student must pick first, or '' when the form is ready.
     async function ensureClassSearchDefaults(kept = readClassSearchDefaults()) {
         const prefs = await loadClassSearchPreferences();
         const same = (a, b) => normalizeSearchText(a) === normalizeSearchText(b);
         const termNow = () => getFieldCurrentValue('Term', ['input#TERM']);
         const term = kept.term || prefs.term;
-        if (!term) return false;
+        if (!term) return PICK_TERM_MESSAGE;
         if (!same(termNow(), term)) {
             const set = await selectAnyAutocompleteOption('Term', [term], ['input#TERM']);
-            if (!set || !same(termNow(), term)) return false;
+            if (!set || !same(termNow(), term)) return PICK_TERM_MESSAGE;
         }
         saveClassSearchPreference(CLASS_SEARCH_PREF_KEYS.term, term);
 
         const careerNow = () => getFieldCurrentValue('Acad Career', ['input#ACAD_CAREER']);
-        const career = kept.acadCareer || prefs.acadCareer || 'Undergraduate';
+        const career = kept.acadCareer || prefs.acadCareer || (hasGraduateProgram() ? '' : 'Undergraduate');
+        if (!career) return PICK_CAREER_MESSAGE;
         if (!same(careerNow(), career)) {
-            await selectAnyAutocompleteOption('Acad Career', [career, 'Undergraduate'], ['input#ACAD_CAREER']);
+            await selectAnyAutocompleteOption('Acad Career', [career], ['input#ACAD_CAREER']);
+            if (!same(careerNow(), career)) return PICK_CAREER_MESSAGE;
         }
-        if (careerNow()) saveClassSearchPreference(CLASS_SEARCH_PREF_KEYS.acadCareer, careerNow());
-        return true;
+        saveClassSearchPreference(CLASS_SEARCH_PREF_KEYS.acadCareer, career);
+        return '';
     }
 
     const isCompleteTerm = (term) => /^\d{4}\s+(FALL|SPRING|SUMMER|WINTER)/.test(term);
@@ -5400,7 +5430,8 @@
         setTrackerSearchStatus('Resetting existing filters for a Gen Ed search…', 'info', true);
         const kept = readClassSearchDefaults();
         const reset = await resetClassSearchFilters();
-        if (reset && !await ensureClassSearchDefaults(kept)) return { ok: false, failureMessage: PICK_TERM_MESSAGE };
+        const missing = reset ? await ensureClassSearchDefaults(kept) : '';
+        if (missing) return { ok: false, failureMessage: missing };
 
         setTrackerSearchStatus('Setting Course Attribute to IDEA…', 'info', true);
         const attributeSet = await selectAnyAutocompleteOption(
@@ -5510,7 +5541,8 @@
         setTrackerSearchStatus(`Setting up Class Search for ${subject} ${catalog}…`, 'info', true);
         const kept = readClassSearchDefaults();
         const reset = await resetClassSearchFilters();
-        if (reset && !await ensureClassSearchDefaults(kept)) return { ok: false, failureMessage: PICK_TERM_MESSAGE };
+        const missing = reset ? await ensureClassSearchDefaults(kept) : '';
+        if (missing) return { ok: false, failureMessage: missing };
 
         const subjectResult = await fillClassSearchSubjectField(searchTitle, subject);
         if (!subjectResult.ok) return subjectResult;
@@ -5559,7 +5591,8 @@
         );
         const kept = readClassSearchDefaults();
         const reset = await resetClassSearchFilters();
-        if (reset && !await ensureClassSearchDefaults(kept)) return { ok: false, failureMessage: PICK_TERM_MESSAGE };
+        const missing = reset ? await ensureClassSearchDefaults(kept) : '';
+        if (missing) return { ok: false, failureMessage: missing };
 
         const subjectResult = await fillClassSearchSubjectField(searchTitle, subject);
         if (!subjectResult.ok) return subjectResult;
@@ -5606,8 +5639,9 @@
                 reportClassSearchFailure(searchTitle, 'ConnectCarolina is still working on the last search. Try again in a minute.');
                 return;
             }
-            if (!await ensureClassSearchDefaults()) {
-                reportClassSearchFailure(searchTitle, PICK_TERM_MESSAGE);
+            const missing = await ensureClassSearchDefaults();
+            if (missing) {
+                reportClassSearchFailure(searchTitle, missing);
                 return;
             }
             const matchedValuesFromTitle = findGenEdValue(rawTitle).length
@@ -5911,8 +5945,9 @@
             finish('ConnectCarolina is still working on the last search. Try again in a minute.', 'error');
             return;
         }
-        if (!await ensureClassSearchDefaults()) {
-            finish(PICK_TERM_MESSAGE, 'error');
+        const missing = await ensureClassSearchDefaults();
+        if (missing) {
+            finish(missing, 'error');
             return;
         }
 
