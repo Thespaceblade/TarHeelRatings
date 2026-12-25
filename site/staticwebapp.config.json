@@ -3,7 +3,7 @@
     "Cache-Control": "no-cache",
     "X-Content-Type-Options": "nosniff",
     "Referrer-Policy": "strict-origin-when-cross-origin",
-    "Content-Security-Policy": "default-src 'self'; frame-ancestors 'none'"
+    "Content-Security-Policy": "default-src 'self'; script-src 'self' https://www.jasonindata.com; style-src 'self' 'unsafe-inline'; img-src 'self' https://www.jasonindata.com; font-src 'self' https://www.jasonindata.com; connect-src 'self' https://www.jasonindata.com; frame-ancestors 'self' https://www.jasonindata.com https://jasonindata.com"
   },
   "responseOverrides": {
     "404": { "redirect": "/", "statusCode": 302 }
