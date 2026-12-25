@@ -19,6 +19,9 @@ a { color: var(--link); }
 :focus-visible { outline: 2px solid var(--navy); outline-offset: 2px; }
 .wrap { width: min(1120px, 100% - 48px); margin-inline: auto; }
 
+/* The shared JasonInData bar; its height is held so the page doesn't jump when it loads. */
+.jid { display: block; min-height: 48px; }
+
 header { background: #fff; box-shadow: var(--shadow); }
 header .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px; min-height: 64px; }
 .brand { display: inline-flex; align-items: center; gap: 10px; color: var(--text); font-size: 20px; font-weight: 500; text-decoration: none; }
@@ -84,6 +87,9 @@ footer nav { display: flex; gap: 24px; }
     td:nth-child(2), td:nth-child(3), td:nth-child(4) { display: none; } /* keeps the details in view after a tap */
     td::before { color: var(--text-2); content: attr(data-label) ":"; }
     .policy { padding: 24px 20px; }
+}
+@media (max-width: 600px) {
+    .jid { min-height: 26px; }
 }
 @media (max-width: 480px) {
     .wrap { width: calc(100% - 32px); }
