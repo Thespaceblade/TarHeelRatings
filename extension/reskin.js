@@ -2179,6 +2179,46 @@
         return code;
     }
 
+    // Results come 50 sections at a time; ENGL 105 alone fills three pages.
+    const pagerButton = (label) => [...document.querySelectorAll('button[aria-label="' + label + '"]')].find((btn) => !btn.disabled);
+
+    async function goToResultPage(label) {
+        const button = pagerButton(label);
+        if (!button) return 'none';
+        const pageNow = () => document.querySelector('button[aria-current="true"][aria-label^="page "], button[aria-current="page"]')?.getAttribute('aria-label') || '';
+        const before = pageNow();
+        const term = getCurrentClassSearchTerm();
+        noteSearchStarted(100000);
+        const serial = pendingSearch.serial;
+        button.click();
+        const deadline = Date.now() + SEARCH_ANSWER_MS;
+        while (Date.now() < deadline) {
+            await delay(150);
+            if (pendingSearch.serial !== serial || getCurrentClassSearchTerm() !== term) return 'interrupted';
+            if (speedrunCancelRequested) return 'slow';
+            if (pageNow() !== before && !isPageLoading() && getResultHeadings().length) return 'found';
+        }
+        return 'slow';
+    }
+
+    // Adds the sections on later pages. Returns why it stopped, or '' when it has them all.
+    async function readLaterResultPages(subject, catalog, sections) {
+        const code = normalizeCourseKey(`${subject} ${catalog}`);
+        for (let page = 2; page <= 12; page++) {
+            // Courses are in order, so another course at the end means this one is complete.
+            if (getResultHeadings().pop()?.code !== code) return '';
+            const outcome = await goToResultPage('Go to next page');
+            if (outcome === 'none') return '';
+            if (outcome !== 'found') return outcome;
+            if (getResultHeadings()[0]?.code !== code) return '';
+            const more = await waitForParsedSections(subject, catalog);
+            if (!more.length) return 'slow';
+            const known = new Set(sections.map((s) => s.classNbr || s.section));
+            sections.push(...more.filter((s) => !known.has(s.classNbr || s.section)));
+        }
+        return '';
+    }
+
     function noteSearchStarted(giveUpMs) {
         pendingSearch.serial += 1;
         pendingSearch.at = Date.now();
@@ -5762,6 +5802,21 @@
     async function runSingleCourseCheck(subject, catalog, searchTitle, opts = {}) {
         const label = `${subject} ${catalog}`;
         if (opts.announce) setTrackerSearchStatus(`Searching Class Search for ${label}.`, 'info', true);
+        const notChecked = (outcome) => {
+            classSearchCourseStates.set(normalizeCourseKey(label), 'unknown');
+            applyUnavailableCourseStyles();
+            clearSectionsPanelLoadingForCourse(label);
+            if (trackerTab === 'sections') renderSectionsPanel();
+            return {
+                state: 'unknown',
+                sections: [],
+                error: true,
+                stop: outcome,
+                failureMessage: outcome === 'slow'
+                    ? `ConnectCarolina is answering slowly, so ${label} was not checked. Try again in a minute.`
+                    : `Another search started, so ${label} was not checked.`,
+            };
+        };
         setCourseChipChecking(label, true);
 
         try {
@@ -5794,21 +5849,7 @@
                 return { state: 'empty', sections: [] };
             }
 
-            if (outcome === 'slow' || outcome === 'interrupted') {
-                classSearchCourseStates.set(normalizeCourseKey(label), 'unknown');
-                applyUnavailableCourseStyles();
-                clearSectionsPanelLoadingForCourse(label);
-                if (trackerTab === 'sections') renderSectionsPanel();
-                return {
-                    state: 'unknown',
-                    sections: [],
-                    error: true,
-                    stop: outcome,
-                    failureMessage: outcome === 'slow'
-                        ? `ConnectCarolina is answering slowly, so ${label} was not checked. Try again in a minute.`
-                        : `Another search started, so ${label} was not checked.`,
-                };
-            }
+            if (outcome === 'slow' || outcome === 'interrupted') return notChecked(outcome);
 
             setCourseAvailability(subject, catalog, false);
             const sections = await waitForParsedSections(subject, catalog);
@@ -5827,7 +5868,11 @@
                     failureMessage: `Found ${label}, but couldn't read its sections. Try Check unchecked again.`,
                 };
             }
+            // A partial list could call a course full when a later page has seats.
+            const stopped = await readLaterResultPages(subject, catalog, sections);
+            if (stopped) return notChecked(stopped);
             const state = await classifyCourseFromSections(label, sections);
+            if (opts.announce && pagerButton('Go to first page')) await goToResultPage('Go to first page');
             queueEnhanceClassSearchResultCards();
             return { state, sections };
         } finally {

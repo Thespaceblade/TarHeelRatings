@@ -1,6 +1,6 @@
 // Made-up students, each with their own tracker, term offerings and schedule. No real
 // student data. Requirement wording follows UNC's catalog and What-If reports; the
-// graduate tracker and the pages for several meeting times are best guesses.
+// graduate tracker is a best guess.
 import { cartPage, schedulePage, searchPage, trackerPage, sec } from './mock-pages.mjs';
 
 const SUBJECTS = { BIOL: 'BIOLOGY', CHEM: 'CHEMISTRY', PHYS: 'PHYSICS', NURS: 'NURSING', ECON: 'ECONOMICS', POLI: 'POLITICAL SCIENCE', MATH: 'MATHEMATICS', BIOS: 'BIOSTATISTICS', EPID: 'EPIDEMIOLOGY', ENGL: 'ENGLISH', IDST: 'INTERDISCIPLINARY STUDIES', RELI: 'RELIGIOUS STUDIES' };
@@ -19,11 +19,12 @@ export const STUDENTS = {
     firstYear: {
         about: 'first-year in Biology, nothing finished',
         requirements: 15,
-        want: { 'BIOL 101': 'Fits', 'BIOL 101L': 'Fits', 'CHEM 102': 'Fits', 'CHEM 102L': 'Fits', 'PHYS 114': 'Fits', 'PHYS 118': 'Not offered', 'BIOL 103': 'Not offered', 'ENGL 105': 'Not offered' },
+        want: { 'BIOL 101': 'Fits', 'BIOL 101L': 'Fits', 'CHEM 102': 'Fits', 'CHEM 102L': 'Fits', 'PHYS 114': 'Fits', 'PHYS 118': 'Not offered', 'BIOL 103': 'Not offered', 'ENGL 105': 'Fits' },
         tracker: [...HEAD, ...group('First-Year Foundations', 'RG1001'), ...need('First-Year Thriving', 'RQ1001:LN0010'), ...need('ENGL 105', 'RQ1002:LN0010'),
             ...group('Focus Capacities', 'RG1002'), ...['Aesthetic and Interpretive Analysis', 'Creative Expression, Practice, and Production', 'Engagement with the Human Past', 'Ethical and Civic Values', 'Global Understanding and Engagement', 'Natural Scientific Investigation', 'Power, Difference, and Inequality', 'Quantitative Reasoning', 'Ways of Knowing'].flatMap((t, i) => need(t, `RQ20${i + 10}:LN0010`)),
             ...group('Major: Biology - Biology (BS)', 'RG1700'), 'Major Rules:', ...need('BIOL 101 and 101L', 'RQ3000:LN0010', '0/2'), ...need('CHEM 102 and 102L', 'RQ3000:LN0020', '0/2'), ...need('PHYS 114 or 118', 'RQ3000:LN0030'), ...need('Fundamentals Core Courses', 'RQ3000:LN0040', '0/3')],
-        courses: { 'CHEM 102': CHEM102, 'CHEM 102L': CHEM102L, 'BIOL 101': { title: 'Principles of Biology', sections: [sec('001', 5010, 'MoWeFr', '9:05 am', '9:55 am', 'Kevin Example')] }, 'BIOL 101L': { title: 'Biology Lab', sections: [lab('401', 5011, 'Mo', '11:15 am', '1:05 pm', 'Kevin Example')] }, 'PHYS 114': { title: 'Physics', sections: [sec('001', 5012, 'TuTh', '8:00 am', '9:15 am', 'Bob Sample')] } },
+        // Only the last of the 123 sections has a seat, on the third page.
+        courses: { 'ENGL 105': { title: 'English Composition', sections: Array.from({ length: 123 }, (_, i) => sec(String(i + 1).padStart(3, '0'), 7000 + i, 'TuTh', '5:00 pm', '6:15 pm', 'Alice Tester', i === 122 ? 'Open' : 'Closed', i === 122 ? '1/19' : '0/19')) }, 'CHEM 102': CHEM102, 'CHEM 102L': CHEM102L, 'BIOL 101': { title: 'Principles of Biology', sections: [sec('001', 5010, 'MoWeFr', '9:05 am', '9:55 am', 'Kevin Example')] }, 'BIOL 101L': { title: 'Biology Lab', sections: [lab('401', 5011, 'Mo', '11:15 am', '1:05 pm', 'Kevin Example')] }, 'PHYS 114': { title: 'Physics', sections: [sec('001', 5012, 'TuTh', '8:00 am', '9:15 am', 'Bob Sample')] } },
         schedule: [],
     },
     transfer: {

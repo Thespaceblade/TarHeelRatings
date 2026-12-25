@@ -313,6 +313,17 @@ const TESTS = [
             await page.goto(URLS.cart); await until(async () => await badges(page) === 1, 6000, 'no rating in the cart');
             assert.deepEqual(t.errors, []);
         }, null, 'tracker'])),
+    ['fix: a course with 123 sections is read from all three pages', studentPages('firstYear'), async (t) => {
+        await syncTracker(t); await openSidebar(t);
+        const chip = t.page.locator('.thr-tracker-card .thr-subcourse-btn[data-course="ENGL 105"]').first();
+        await chip.click();
+        await until(async () => (await t.page.evaluate(() => window.pagesSeen)).includes(2), 9000, 'never opened page 2');
+        expect(!Object.values((await t.storage()).thr_course_sections_by_term || {}).some((m) => m['ENGL 105']), 'saved after one page');
+        await until(async () => await chip.getAttribute('data-status') !== null, 9000, 'never finished');
+        const saved = Object.values((await t.storage()).thr_course_sections_by_term)[0]['ENGL 105'].sections;
+        assert.equal(saved.length, 123);
+        await until(async () => (await t.page.evaluate(() => window.pagesSeen)).at(-1) === 1, 4000, 'did not return to page 1');
+    }, null, 'tracker'],
     ['fix: a list refresh cannot undo a check that just finished', { tracker: trackerPage(), search: searchPage() }, async (t) => {
         await syncTracker(t);
         const cdp = await t.page.context().newCDPSession(t.page);
