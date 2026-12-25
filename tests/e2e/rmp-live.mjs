@@ -3,13 +3,13 @@
 // RateMyProfessors still answers. Usage: npm run test:rmp-live -- "First Last"
 import { readFileSync } from 'node:fs';
 
-const source = readFileSync(new URL('../../extension/rmp.js', import.meta.url), 'utf8').replace(/^import .*$/m, '');
+const source = readFileSync(new URL('../../extension/rmp.js', import.meta.url), 'utf8').replace(/^import .*$/gm, '');
 const store = {};
 const chrome = {
     runtime: { getURL: (path) => path, onMessage: { addListener() {} }, onInstalled: { addListener() {} } },
-    storage: { local: { get: async (key) => (key === null ? { ...store } : { [key]: store[key] }), set: async (values) => { Object.assign(store, values); }, remove: async () => {} } },
+    storage: { onChanged: { addListener() {} }, local: { get: async (key) => (key === null ? { ...store } : { [key]: store[key] }), set: async (values) => { Object.assign(store, values); }, remove: async () => {} } },
 };
-const queryRMP = new Function('chrome', `${source}\nreturn queryRMP;`)(chrome);
+const queryRMP = new Function('chrome', 'readOfficialCourses', 'queueOfficialCourses', `${source}\nreturn queryRMP;`)(chrome, () => {}, () => {});
 
 const names = process.argv.slice(2);
 for (const name of names.length ? names : ['Kris Jordan', 'Ketan Mayer-Patel']) {

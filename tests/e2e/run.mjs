@@ -297,6 +297,14 @@ const TESTS = [
         await sleep(3000); assert.equal((await saved()).length, 1, 'cleared before the page could have finished loading');
         await until(async () => (await saved())?.length === 0, 9000, 'old classes were kept');
     }],
+    ['fix: classes are not saved under a Term that is still loading', { schedule: SCHEDULE_320 }, async (t) => {
+        const saved = async () => Object.entries((await t.storage()).thr_enrolled_meetings_by_term || {}).map(([term, list]) => `${term} ${list.map((m) => m.code)}`).sort();
+        await t.page.goto(URLS.schedule); await until(async () => (await saved()).length === 1, 5000, 'schedule was not saved');
+        await t.page.evaluate(() => { document.querySelector('#t1').value = '2026 Fall'; document.body.insertAdjacentHTML('beforeend', '<div id="spin" role="progressbar" style="width:40px;height:40px">Loading</div>'); });
+        await sleep(2500); assert.deepEqual(await saved(), ['2027 SPRING STOR 320']);
+        await t.page.evaluate(() => { const w = document.createTreeWalker(document.querySelector('[aria-label="Class Schedule"]'), 4); while (w.nextNode()) w.currentNode.data = w.currentNode.data.replace('STOR 320', 'STOR 565'); document.querySelector('#spin').remove(); });
+        await until(async () => (await saved()).join() === '2026 FALL STOR 565,2027 SPRING STOR 320', 5000, async () => (await saved()).join());
+    }],
     ['fix: a slow answer is never read as another course', { tracker: trackerPage(TRACKER.withFull), search: searchPage({ slow: { 'STOR 320': 9500, 'STOR 520': 4000, 'STOR 415': 4000, 'STOR 455': 4000 } }) }, async (t) => {
         await syncTracker(t); await openSidebar(t); await checkAllSections(t);
         const got = Object.values((await t.storage()).thr_course_sections_by_term)[0];

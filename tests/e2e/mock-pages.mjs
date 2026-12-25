@@ -81,6 +81,7 @@ ${rows.map(([code, prof]) => `<li><div class="cx-MuiPaper-root"><h3>${code}: A C
 export function schedulePage(rows) {
     const heads = ['Class', 'Description', 'Instructor', 'Days', 'Start', 'End', 'Dates', 'Room', 'Wait List Position', 'Units', 'Actions'];
     return page('Schedule', `<div class="cx-MuiFormControl-root"><label for="t1">Term *</label><input id="t1" value="2027 Spring"></div><div role="treegrid" aria-label="Class Schedule">
+<div style="display:none"><div role="progressbar"></div></div>
 <div role="row">${heads.map((h) => `<div role="columnheader">${h}</div>`).join('')}</div>
 ${rows.map((r) => `<div role="row"><div style="display:flex">${r.map((c) => `<div role="gridcell"><span>${c}</span></div>`).join('')}</div></div>`).join('')}</div>`);
 }

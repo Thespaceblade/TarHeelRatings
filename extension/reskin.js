@@ -2660,9 +2660,16 @@
     let emptyScheduleTimer = 0;
 
     // Read the enrolled Schedule treegrid into meetings and persist per term.
+    // ConnectCarolina keeps hidden loading bars on finished pages, so only visible ones count.
+    function isPageLoading() {
+        return [...document.querySelectorAll('[role="progressbar"]')]
+            .some((el) => el.checkVisibility({ visibilityProperty: true }));
+    }
+
     function scrapeAndStoreEnrolledSchedule() {
         const grid = document.querySelector('[aria-label="Class Schedule"]');
-        if (!grid) return;
+        // After the Term changes, the old term's classes stay up until loading ends.
+        if (!grid || isPageLoading()) return;
         const term = readGridTerm();
         if (!term) return;
 
@@ -2715,8 +2722,7 @@
         if (!classesListed) {
             emptyScheduleTimer = window.setTimeout(() => {
                 const now = document.querySelector('[aria-label="Class Schedule"]');
-                const busy = document.querySelector('[role="progressbar"], [aria-busy="true"]');
-                if (now && !busy && term + '|' + (now.textContent || '') === signature) storeEnrolledSchedule(term, []);
+                if (now && !isPageLoading() && readGridTerm() === term && term + '|' + (now.textContent || '') === signature) storeEnrolledSchedule(term, []);
             }, 8000);
             return;
         }
