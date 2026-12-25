@@ -25,8 +25,9 @@
 }
 
 /* Drawn from an attribute so the cell's text stays just the name. */
-.thr-rating::before {
-    margin-left: 5px;
+.thr-rating::before { content: " "; } /* disappears when the rating wraps */
+
+.thr-rating::after {
     color: var(--thr-text-2);
     content: attr(data-rating);
     font-size: 0.93em;

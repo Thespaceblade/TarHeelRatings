@@ -3263,7 +3263,7 @@
             '<span class="thr-sec-card__course">' + escapeHtml(code) + '</span>' +
             '<span class="thr-sec-card__id">' + escapeHtml(section.section || 'Section') + '</span>' +
             '<span class="thr-sec-card__time">' + escapeHtml(timeText) + '</span>' +
-            '<span class="thr-sec-card__badge">' + escapeHtml(badge) + '</span>' +
+            '<span class="thr-sec-card__badge" data-status="' + escapeHtml(badge) + '">' + escapeHtml(badge) + '</span>' +
             '<button type="button" class="thr-sec-card__search" title="Filter by this section">' +
             ICON.search + '</button>' +
             '<button type="button" class="thr-sec-card__add"' + (planned ? ' disabled' : '') +

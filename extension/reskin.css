@@ -357,8 +357,13 @@
     overflow: hidden;
     border-radius: var(--thr-radius) 0 0 var(--thr-radius);
     background: var(--thr-page);
-    box-shadow: var(--thr-shadow-pop);
     pointer-events: auto;
+}
+
+/* No shadow while closed, or it shows along the edge of the page */
+.thr-tracker-container.thr-peek .thr-tracker-sidebar,
+.thr-tracker-container.thr-open .thr-tracker-sidebar {
+    box-shadow: var(--thr-shadow-pop);
 }
 
 .thr-tracker-header {
@@ -961,6 +966,7 @@
 .thr-sec-card--fits .thr-sec-card__badge { color: var(--thr-ok); }
 .thr-sec-card--conflict .thr-sec-card__badge { color: var(--thr-warn); }
 .thr-sec-card--closed .thr-sec-card__badge { color: var(--thr-bad); }
+.thr-sec-card--closed .thr-sec-card__badge[data-status="Waitlist"] { color: var(--thr-warn); }
 
 .thr-sec-card__search,
 .thr-sec-card__add {
@@ -1237,13 +1243,13 @@ tr .thr-result-fit {
     min-height: 22px;
     box-sizing: border-box;
     overflow: hidden;
-    padding: 3px 6px;
+    padding: 1px 6px;
     border: 1px solid var(--thr-navy);
     border-radius: 2px;
     background: #fff;
     color: var(--thr-navy);
-    font-size: 13px;
-    line-height: 1.25;
+    font-size: 12px;
+    line-height: 13px; /* two lines have to fit a 50-minute class */
 }
 
 .thr-cal-block--enrolled { background: var(--thr-navy); color: #fff; }
@@ -1257,7 +1263,7 @@ tr .thr-result-fit {
 }
 
 .thr-cal-block__code { font-weight: 500; }
-.thr-cal-block__time { font-size: 12px; }
+.thr-cal-block__time { font-size: 11px; }
 .thr-cal-block--temp .thr-cal-block__code { padding-right: 14px; }
 
 .thr-cal-block__remove {
