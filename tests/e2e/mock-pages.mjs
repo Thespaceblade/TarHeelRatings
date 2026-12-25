@@ -126,6 +126,7 @@ export function shellPage() {
 #nav ul{list-style:none;margin:0;padding:0}#nav button,#nav a{display:block;width:100%;height:40px;box-sizing:border-box;padding:10px;text-align:left}#nav a{background:#cdd}
 iframe{position:fixed;left:64px;top:0;border:0;width:calc(100vw - 64px);height:100vh}</style></head><body>
 <nav id="nav"><ul>${section('Class Information', 'HPT_CX_CLASS_INFORMATION_CHILDREN', [['Browse Classes', '#'], ['Class Search', URLS.search]])}
+<li><a role="link" title="Schedule" href="${URLS.schedule}" onclick="go(event, this)"><span>Schedule</span></a></li>
 ${section('Academics', 'HPT_CX_RECORDS_CHILDREN', [['Test Scores', '#'], ['Tar Heel Tracker', URLS.tracker]])}</ul></nav>
 <iframe id="main_iframe" name="TargetContent" src="${URLS.dashboard}"></iframe><script>
 const frame = document.querySelector('iframe'), nav = document.getElementById('nav');

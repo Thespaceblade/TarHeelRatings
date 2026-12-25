@@ -529,16 +529,17 @@ const TESTS = [
         await until(async () => seen.length > 0, 4000, 'button did not navigate');
         expect(seen[0].startsWith(URLS.cart), `went to ${seen[0].split('/').pop()}, but the captured cart page is ${URLS.cart.split('/').pop()}`);
     }, null, 'tracker'],
-    ['tutorial: all 9 steps, inside the page students use', { shell: shellPage(), dashboard: dashboardPage(), tracker: trackerPage(), search: searchPage() }, async (t) => {
+    ['tutorial: all 12 steps, inside the page students use', { shell: shellPage(), dashboard: dashboardPage(), tracker: trackerPage(), schedule: SCHEDULE_320, search: searchPage() }, async (t) => {
         const { page } = t; const frame = page.frameLocator('iframe[name="TargetContent"]');
         const panels = '#thr-dashboard-tour-panel, #thr-tracker-sync-panel, #thr-class-search-tour-panel';
         const shown = async () => [...await page.locator(panels).allInnerTexts(), ...await frame.locator(panels).allInnerTexts()].map((x) => x.replace(/\s+/g, ' '));
         const step = async (n) => {
-            await until(async () => (await shown()).some((x) => new RegExp(`step ${n} of 9`, 'i').test(x)), 8000, async () => `never reached step ${n}: ${JSON.stringify(await shown())}`);
+            await until(async () => (await shown()).some((x) => new RegExp(`step ${n} of 12`, 'i').test(x)), 8000, async () => `never reached step ${n}: ${JSON.stringify(await shown())}`);
             await sleep(900);
             const now = await shown();
             expect(now.length === 1, `step ${n} shows ${now.length} panels: ${JSON.stringify(now)}`);
             expect(/Skip Tutorial/.test(now[0]), `step ${n} cannot be skipped`);
+            if (process.env.SHOTS) await page.screenshot({ path: `${process.env.SHOTS}/step-${String(n).padStart(2, '0')}.png` });
         };
         const covers = async (n, link) => {
             const spot = await page.locator('#thr-dashboard-tour-guide .thr-tracker-guide__spotlight').boundingBox(); const box = await link.boundingBox();
@@ -549,13 +550,21 @@ const TESTS = [
         await step(1); await page.locator('#nav button[title="Academics"]').click();
         await step(2); await covers(2, page.locator('#nav a', { hasText: 'Tar Heel Tracker' })); await page.locator('#nav a', { hasText: 'Tar Heel Tracker' }).click();
         await step(5); await frame.locator('#thr-tracker-sync-btn').click(); // the mock report is already open
-        await step(6); await page.locator('#nav button[title="Class Information"]').click();
-        await step(7); await covers(7, page.locator('#nav a', { hasText: 'Class Search' })); await page.locator('#nav a', { hasText: 'Class Search' }).click();
-        await step(8);
+        await step(6); await covers(6, page.locator('#nav a[title="Schedule"]')); await page.locator('#nav a[title="Schedule"]').click();
+        await until(async () => Object.keys((await t.storage()).thr_enrolled_meetings_by_term || {}).length, 8000, async () => `schedule was not saved: ${Object.keys(await t.storage())}`);
+        await step(7); await page.locator('#nav button[title="Class Information"]').click();
+        await step(8); await covers(8, page.locator('#nav a', { hasText: 'Class Search' })); await page.locator('#nav a', { hasText: 'Class Search' }).click();
+        await step(9);
         expect(await page.locator('#thr-tracker-container').count() === 0, 'the outer page has its own sidebar');
         await frame.locator('#thr-class-search-tour-open').click();
-        await step(9); await frame.locator('.thr-tracker-card', { hasText: 'STOR 455' }).locator('.thr-tracker-search-cta, .thr-subcourse-btn').first().click();
+        await step(10); await frame.locator('.thr-tracker-card', { hasText: 'STOR 455' }).locator('.thr-tracker-search-cta, .thr-subcourse-btn').first().click();
+        await until(async () => (await shown()).some((x) => /Add a section to your plan/.test(x)), 20000, async () => `no section offered: ${JSON.stringify(await shown())}`);
+        await step(11); await frame.locator('.thr-section-chip', { hasText: '003-LEC' }).click({ timeout: 5000 });
+        await step(12); await frame.locator('#thr-class-search-calendar-launcher').click();
+        expect(Object.values((await t.storage()).thr_temporary_meetings_by_term || {}).flat().length === 1, 'the section was not planned');
         await until(async () => (await shown()).some((x) => /That's it/.test(x)), 5000, async () => `never finished: ${JSON.stringify(await shown())}`);
+        expect(await frame.locator('.thr-cal-modal--open').count() === 1, 'the calendar did not open');
+        if (process.env.SHOTS) { await sleep(500); await page.screenshot({ path: `${process.env.SHOTS}/step-13.png` }); }
         await frame.locator('#thr-class-search-tour-done').click();
         await until(async () => (await shown()).length === 0, 3000, 'tutorial still showing after Done');
     }],
@@ -571,14 +580,17 @@ const TESTS = [
         });
         await sleep(2000);
         await t.page.evaluate(() => [...document.querySelectorAll('.thr-tracker-card')].find((c) => /STOR 455/.test(c.textContent)).querySelector('.thr-tracker-search-cta, .thr-subcourse-btn').click());
+        const next = t.page.locator('#thr-class-search-tour-open');
+        await until(async () => /step 11/.test((await text(t.page, '#thr-class-search-tour-eyebrow')).join()), 4000, 'never reached step 11'); await next.click();
+        await until(async () => /step 12/.test((await text(t.page, '#thr-class-search-tour-eyebrow')).join()), 4000, 'never reached step 12'); await next.click();
         await until(async () => /That's it/.test((await text(t.page, '#thr-class-search-tour-title')).join()), 4000, async () => `still says "${await text(t.page, '#thr-class-search-tour-title')}"`);
         const writes = await t.worker.evaluate(() => globalThis.stepWrites);
-        expect(writes <= 3, `tutorial step was rewritten ${writes} times`);
+        expect(writes <= 5, `tutorial step was rewritten ${writes} times`);
         await t.page.locator('#thr-class-search-tour-done').click();
         expect(await t.page.evaluate(() => document.querySelector('#thr-tracker-container').classList.contains('thr-open')), 'Done also closed the sidebar');
         await until(async () => await t.page.locator('#thr-class-search-tour-panel').count() + await other.locator('#thr-class-search-tour-panel').count() === 0, 3000, 'tutorial still showing after Done');
     }, null, 'tracker'],
-    ['tutorial: finishes on a course that was already checked', { tracker: trackerPage(), search: searchPage() }, async (t) => {
+    ['tutorial: moves on from a course that was already checked', { tracker: trackerPage(), search: searchPage() }, async (t) => {
         await syncTracker(t); await openSidebar(t);
         const chip = t.page.locator('.thr-tracker-card .thr-subcourse-btn[data-course="STOR 455"]').first();
         await chip.click();
@@ -587,8 +599,43 @@ const TESTS = [
         await until(async () => /Go back to My Tracker/.test((await text(t.page, '#thr-class-search-tour-title')).join()), 4000, async () => `on the Sections tab it says "${await text(t.page, '#thr-class-search-tour-title')}"`);
         await t.page.locator('.thr-tracker-tab[data-tab="tracker"]').click();
         await chip.click();
-        await until(async () => /That's it/.test((await text(t.page, '#thr-class-search-tour-title')).join()), 4000, async () => `still says "${await text(t.page, '#thr-class-search-tour-title')}"`);
+        await until(async () => /Add a section to your plan/.test((await text(t.page, '#thr-class-search-tour-title')).join()), 4000, async () => `still says "${await text(t.page, '#thr-class-search-tour-title')}"`);
     }, null, 'tracker'],
+    ['introduction: Class Search points to what is new', { dashboard: dashboardPage(), search: searchPage() }, async (t) => {
+        const { page } = t; const note = page.locator('#thr-search-note'); const box = page.locator('#thr-dashboard-welcome');
+        await page.goto(URLS.search); await note.waitFor({ timeout: 8000 });
+        await until(async () => /is ready/.test((await text(page, '#thr-search-note')).join()), 4000, 'a new student is told about new features');
+        if (process.env.SHOTS) await page.screenshot({ path: `${process.env.SHOTS}/note-new.png` });
+        await note.locator('.thr-search-note__close').click(); expect(await note.count() === 0, 'the note did not close');
+        await page.reload(); await page.locator('#thr-class-search-launcher').waitFor({ timeout: 8000 }); await sleep(800);
+        expect(await note.count() === 0, 'the note came back');
+        await page.goto(URLS.dashboard); await box.waitFor({ timeout: 8000 }); // it holds the data notice
+        await t.worker.evaluate(() => chrome.storage.local.remove('thr_search_note_closed'));
+        await page.goto(URLS.search); await note.locator('.thr-search-note__open').click({ timeout: 8000 });
+        await sleep(800);
+        expect(/saved in this browser only/.test((await text(page, '#thr-dashboard-welcome')).join()), 'the window did not stay open');
+        if (process.env.SHOTS) await page.screenshot({ path: `${process.env.SHOTS}/window-search.png` });
+        await box.locator('.thr-dashboard-welcome__button--secondary').click();
+        await sleep(800); expect(await box.count() + await note.count() === 0, 'the introduction came back');
+        await page.reload(); await page.locator('#thr-class-search-launcher').waitFor({ timeout: 8000 }); await sleep(800);
+        expect(await note.count() === 0, 'the note came back after the window was read');
+    }],
+    ['introduction: greets new students, tells existing ones what changed', { dashboard: dashboardPage(), search: searchPage() }, async (t) => {
+        const title = async () => { await t.page.goto(URLS.dashboard); await t.page.locator('.thr-dashboard-welcome__title').waitFor({ timeout: 8000 }); return (await text(t.page, '.thr-dashboard-welcome__title')).join(); };
+        await until(async () => (await t.storage()).thr_first_version, 4000, 'the install was not recorded');
+        const fresh = await title(); expect(/^Welcome to/.test(fresh), `a new student sees "${fresh}"`);
+        if (process.env.SHOTS) await t.page.screenshot({ path: `${process.env.SHOTS}/window-new.png` });
+        await t.worker.evaluate(() => chrome.storage.local.remove('thr_first_version')); // as when updating from 1.0.0
+        const updated = await title(); expect(/^What.s new/.test(updated), `an existing student sees "${updated}"`);
+        await t.page.goto(URLS.search); await t.page.locator('#thr-search-note').waitFor({ timeout: 8000 });
+        expect(/new features/.test((await text(t.page, '#thr-search-note')).join()), 'the note does not mention new features');
+    }],
+    ['introduction: the tutorial can start from a Class Search page without the menu', { shell: shellPage(), dashboard: dashboardPage(), search: searchPage() }, async (t) => {
+        await t.page.goto(URLS.search); await t.page.locator('.thr-search-note__open').click({ timeout: 8000 });
+        await t.page.getByText('Start Tutorial').click({ timeout: 4000 });
+        await t.page.waitForURL(SHELL_URL, { timeout: 10000 });
+        await until(async () => /step 1 of 12/.test((await text(t.page, '#thr-dashboard-tour-panel')).join()), 10000, async () => `ended up on ${t.page.url()}`);
+    }],
     ['tutorial: can be skipped when nothing is searchable', { search: searchPage() }, async (t) => {
         await t.page.goto(URLS.search); await t.page.locator('#thr-class-search-launcher').waitFor({ timeout: 8000 });
         await t.worker.evaluate(() => chrome.storage.local.set({ thr_feature_tutorial_step: 'class_search_tracker_toggle' }));

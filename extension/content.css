@@ -205,6 +205,7 @@
 .thr-dashboard-welcome__button,
 .thr-tracker-sync-panel__button,
 .thr-class-search-tour-panel__open,
+.thr-search-note__open,
 .thr-class-search-tour-panel__done,
 .thr-dashboard-tour-panel__ghost {
     min-height: 40px;
@@ -222,6 +223,7 @@
 .thr-dashboard-welcome__button:hover,
 .thr-tracker-sync-panel__button:hover:not(:disabled),
 .thr-class-search-tour-panel__open:hover,
+.thr-search-note__open:hover,
 .thr-class-search-tour-panel__done:hover {
     background: var(--thr-navy-hover);
 }
@@ -239,6 +241,49 @@
 .thr-class-search-tour-panel__open:not([hidden]) + .thr-class-search-tour-panel__done:hover {
     background: var(--thr-hover);
 }
+
+/* ── Class Search note ── */
+
+#thr-search-note {
+    position: fixed;
+    top: 8px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 2147483000;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    max-width: calc(100vw - 48px);
+    box-sizing: border-box;
+    padding: 8px 8px 8px 16px;
+    border-radius: var(--thr-radius);
+    background: #fff;
+    box-shadow: var(--thr-shadow-pop);
+    color: var(--thr-text);
+    font-size: 14px;
+}
+
+/* Wide pages have an empty header to sit in. Narrow ones do not. */
+@media (max-width: 800px) {
+    #thr-search-note { top: auto; bottom: 16px; }
+}
+
+#thr-search-note > span { white-space: nowrap; }
+
+.thr-search-note__close {
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    border: 0;
+    border-radius: var(--thr-radius);
+    background: none;
+    color: var(--thr-text-2);
+    font-size: 20px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.thr-search-note__close:hover { background: var(--thr-hover); }
 
 /* ── Tutorial and tracker sync ── */
 

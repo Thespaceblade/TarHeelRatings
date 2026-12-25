@@ -421,6 +421,8 @@ function scheduleProfessorScan() {
 // Keep this release note payload current for every user-facing update.
 const ENABLE_DASHBOARD_WELCOME = true;
 const DASHBOARD_WELCOME_STORAGE_KEY = 'thr_dashboard_release_seen';
+const FIRST_VERSION_STORAGE_KEY = 'thr_first_version'; // set by rmp.js on a new install only
+const SEARCH_NOTE_STORAGE_KEY = 'thr_search_note_closed';
 const FEATURE_TUTORIAL_STORAGE_KEY = 'thr_feature_tutorial_step';
 const FEATURE_TUTORIAL_CLOSED_STORAGE_KEY = 'thr_feature_tutorial_closed';
 
@@ -440,11 +442,13 @@ const DASHBOARD_RELEASE = {
     version: '2.1',
     title: 'What\u2019s new in TarHeelRatings',
     intro: 'Class Search can now use the requirements you still need from your Tar Heel Tracker.',
+    welcomeTitle: 'Welcome to TarHeelRatings',
+    welcomeIntro: 'See ratings and plan your classes without leaving ConnectCarolina.',
     features: [
         'Sync your unmet requirements once, then see them beside Class Search.',
         'Check which courses are offered, still open and fit your schedule.',
         'Plan sections on a weekly calendar before you register.',
-        'Ratings now appear in Class Search, your schedule and your cart.',
+        'See ratings in Class Search, your schedule and your cart.',
     ],
     data: 'Your unmet requirements and class times are saved in this browser only. Instructor names are sent to RateMyProfessors to look up ratings.',
 };
@@ -453,6 +457,8 @@ let dashboardWelcomeState = {
     loaded: false,
     loading: false,
     seenVersion: '',
+    firstVersion: '',
+    noteClosed: '',
     waiters: [],
 };
 let dashboardWelcomeForceOpen = false;
@@ -625,10 +631,12 @@ function loadDashboardWelcomeState(callback) {
     if (dashboardWelcomeState.loading) return;
 
     dashboardWelcomeState.loading = true;
-    safeStorageGet([DASHBOARD_WELCOME_STORAGE_KEY], (data) => {
+    safeStorageGet([DASHBOARD_WELCOME_STORAGE_KEY, FIRST_VERSION_STORAGE_KEY, SEARCH_NOTE_STORAGE_KEY], (data) => {
         dashboardWelcomeState.loaded = true;
         dashboardWelcomeState.loading = false;
         dashboardWelcomeState.seenVersion = data?.[DASHBOARD_WELCOME_STORAGE_KEY] || '';
+        dashboardWelcomeState.firstVersion = data?.[FIRST_VERSION_STORAGE_KEY] || '';
+        dashboardWelcomeState.noteClosed = data?.[SEARCH_NOTE_STORAGE_KEY] || '';
         flushDashboardWelcomeWaiters();
     });
 }
@@ -737,6 +745,12 @@ function startFeatureTutorial() {
     clearFeatureTutorialClosed();
     setFeatureTutorialStep('dashboard_academics');
     window.setTimeout(() => {
+        // The first steps point at the left menu, which only the outer page has.
+        if (isTopFrameWindow() && !getDashboardSidebarRoot() && location.pathname.includes('/psc/')) {
+            location.assign(location.pathname.split('WEBLIB_')[0].replace('/psc/', '/psp/')
+                + 'WEBLIB_HCX_GN.H_DASHBOARD.FieldFormula.IScript_Main');
+            return;
+        }
         processDashboardTutorial();
     }, 120);
 }
@@ -757,12 +771,13 @@ function dismissDashboardWelcomeModal() {
 }
 
 function shouldShowDashboardWelcome() {
+    if (dashboardWelcomeForceOpen) return true;
     return isDashboardPage()
-        && (dashboardWelcomeForceOpen || dashboardWelcomeState.seenVersion !== DASHBOARD_RELEASE.version);
+        && (dashboardWelcomeState.seenVersion !== DASHBOARD_RELEASE.version);
 }
 
 function openDashboardWelcomeModal() {
-    if (!isDashboardPage()) return;
+    if (!isDashboardPage() && !isClassSearchContent()) return;
     dashboardWelcomeForceOpen = true;
     clearFeatureTutorialStep();
     removeDashboardTutorial();
@@ -843,15 +858,11 @@ function syncDashboardWelcomeModalState(modal) {
     }
 
     if (closeBtn) {
-        closeBtn.textContent = 'Continue to Dashboard';
+        closeBtn.textContent = isDashboardPage() ? 'Continue to Dashboard' : 'Close';
     }
 }
 
 function ensureDashboardWelcomeModal() {
-    if (!isDashboardPage()) {
-        removeDashboardWelcomeModal();
-        return null;
-    }
     if (!shouldShowDashboardWelcome()) {
         removeDashboardWelcomeModal();
         return null;
@@ -863,6 +874,7 @@ function ensureDashboardWelcomeModal() {
         return modal;
     }
 
+    const isNew = isNewStudent();
     modal = document.createElement('div');
     modal.id = 'thr-dashboard-welcome';
     modal.className = 'thr-dashboard-welcome';
@@ -870,9 +882,9 @@ function ensureDashboardWelcomeModal() {
         <div class="thr-dashboard-welcome__backdrop" data-thr-close="1"></div>
         <div class="thr-dashboard-welcome__dialog" role="dialog" aria-modal="true" aria-labelledby="thr-dashboard-welcome-title">
             <button class="thr-dashboard-welcome__close" type="button" aria-label="Close update" data-thr-close="1">×</button>
-            <h2 id="thr-dashboard-welcome-title" class="thr-dashboard-welcome__title">${DASHBOARD_RELEASE.title}</h2>
+            <h2 id="thr-dashboard-welcome-title" class="thr-dashboard-welcome__title">${isNew ? DASHBOARD_RELEASE.welcomeTitle : DASHBOARD_RELEASE.title}</h2>
             <div class="thr-dashboard-welcome__version">Version ${DASHBOARD_RELEASE.version}. Unofficial, not run by UNC.</div>
-            <p class="thr-dashboard-welcome__intro">${DASHBOARD_RELEASE.intro}</p>
+            <p class="thr-dashboard-welcome__intro">${isNew ? DASHBOARD_RELEASE.welcomeIntro : DASHBOARD_RELEASE.intro}</p>
             <ul class="thr-dashboard-welcome__list">
                 ${DASHBOARD_RELEASE.features.map((item) => `<li>${item}</li>`).join('')}
             </ul>
@@ -924,6 +936,51 @@ function ensureDashboardWelcomeModal() {
     return modal;
 }
 
+function isNewStudent() {
+    return dashboardWelcomeState.firstVersion === DASHBOARD_RELEASE.version;
+}
+
+/* A small note for students who go straight to Class Search and never see the Dashboard. */
+function isClassSearchContent() {
+    return /H_CLASS_SEARCH\./.test(location.href) && !location.pathname.includes('/psp/');
+}
+
+function closeSearchNote() {
+    // The Dashboard window still appears later: it holds the data notice.
+    dashboardWelcomeState.noteClosed = DASHBOARD_RELEASE.version;
+    safeStorageSet({ [SEARCH_NOTE_STORAGE_KEY]: DASHBOARD_RELEASE.version });
+    document.getElementById('thr-search-note')?.remove();
+}
+
+function ensureSearchNote() {
+    const existing = document.getElementById('thr-search-note');
+    const wanted = isClassSearchContent()
+        && featureTutorialState.loaded && !featureTutorialState.step
+        && !getDashboardWelcomeModal()
+        && dashboardWelcomeState.seenVersion !== DASHBOARD_RELEASE.version
+        && dashboardWelcomeState.noteClosed !== DASHBOARD_RELEASE.version;
+    if (!wanted) {
+        existing?.remove();
+        return;
+    }
+    if (existing) return;
+
+    const note = document.createElement('div');
+    note.id = 'thr-search-note';
+    note.setAttribute('role', 'status');
+    note.innerHTML = `
+        <span>${isNewStudent() ? 'TarHeelRatings is ready' : 'TarHeelRatings has new features'}</span>
+        <button class="thr-search-note__open" type="button">${isNewStudent() ? 'Get started' : 'See what\u2019s new'}</button>
+        <button class="thr-search-note__close" type="button" aria-label="Close">×</button>
+    `;
+    note.querySelector('.thr-search-note__open').addEventListener('click', () => {
+        openDashboardWelcomeModal();
+        note.remove();
+    });
+    note.querySelector('.thr-search-note__close').addEventListener('click', closeSearchNote);
+    document.body.appendChild(note);
+}
+
 function processDashboardWelcome() {
     if (!ENABLE_DASHBOARD_WELCOME) {
         removeDashboardWelcomeModal();
@@ -933,6 +990,7 @@ function processDashboardWelcome() {
     loadDashboardWelcomeState(() => {
         ensureDashboardLauncher();
         ensureDashboardWelcomeModal();
+        loadFeatureTutorialState(ensureSearchNote);
     });
 }
 
@@ -1327,6 +1385,10 @@ function findAcademicsButton() {
         || findSidebarSectionButton(/^Academics$/i, 'HPT_CX_RECORDS_CHILDREN');
 }
 
+function findScheduleLink() {
+    return getDashboardSidebarRoot()?.querySelector('a[href*="H_SCHEDULE."]') || null;
+}
+
 function findClassInformationButton() {
     const sidebarRoot = getDashboardSidebarRoot();
     if (!sidebarRoot) return null;
@@ -1612,7 +1674,7 @@ function processDashboardTutorial() {
             }
 
             setDashboardTourPanelState({
-                eyebrow: 'Tutorial, step 1 of 9',
+                eyebrow: 'Tutorial, step 1 of 12',
                 title: academics ? 'Click Academics' : 'Find Academics',
                 detail: academics
                     ? 'Open the Academics section in the left sidebar.'
@@ -1627,7 +1689,7 @@ function processDashboardTutorial() {
             clearDashboardGuideProgress();
             bindDashboardTutorialTarget(tracker, 'dashboard_tracker', 'tracker_walkthrough', 0);
             setDashboardTourPanelState({
-                eyebrow: 'Tutorial, step 2 of 9',
+                eyebrow: 'Tutorial, step 2 of 12',
                 title: tracker ? 'Click Tar Heel Tracker' : 'Wait for Tar Heel Tracker',
                 detail: tracker
                     ? 'Select Tar Heel Tracker from the expanded Academics menu.'
@@ -1639,6 +1701,23 @@ function processDashboardTutorial() {
             return;
         }
 
+        if (tutorialStep === 'tracker_class_schedule') {
+            const schedule = findScheduleLink();
+            if (!schedule) {
+                setFeatureTutorialStep('tracker_class_information');
+                processDashboardTutorial();
+                return;
+            }
+            bindFeatureTutorialNavigationTarget(schedule, 'tracker_class_schedule', 'tracker_class_information');
+            setDashboardTourPanelState({
+                eyebrow: 'Tutorial, step 6 of 12',
+                title: 'Click Schedule',
+                detail: 'Opening it once per term lets TarHeelRatings check what fits your classes.',
+            });
+            positionDashboardTourTarget(schedule);
+            return;
+        }
+
         if (tutorialStep === 'tracker_class_information') {
             bindFeatureTutorialNavigationTarget(
                 trackerNavTargets.classInformation,
@@ -1646,9 +1725,9 @@ function processDashboardTutorial() {
                 'tracker_class_search'
             );
             setDashboardTourPanelState({
-                eyebrow: 'Tutorial, step 6 of 9',
+                eyebrow: 'Tutorial, step 7 of 12',
                 title: 'Click Class Information',
-                detail: 'Use the left tracker navigation to expand Class Information. That reveals Class Search underneath it.',
+                detail: 'Once your schedule has loaded, open Class Information in the left menu.',
             });
             if (trackerNavTargets.classInformation) {
                 positionDashboardTourTarget(trackerNavTargets.classInformation);
@@ -1665,7 +1744,7 @@ function processDashboardTutorial() {
                 'class_search_tracker_toggle'
             );
             setDashboardTourPanelState({
-                eyebrow: 'Tutorial, step 7 of 9',
+                eyebrow: 'Tutorial, step 8 of 12',
                 title: 'Click Class Search',
                 detail: 'Now click the Class Search link that appears underneath Class Information.',
             });
@@ -1719,7 +1798,7 @@ function getMutationElement(node) {
 function isExtensionOwnedNode(node) {
     const el = getMutationElement(node);
     if (!el) return false;
-    return !!el.closest('#thr-dashboard-welcome, #thr-dashboard-tour-guide, #thr-dashboard-tour-panel, #thr-tracker-guide, #thr-tracker-sync-panel, #thr-toast-global, .thr-multi-wrapper, .thr-professor');
+    return !!el.closest('#thr-dashboard-welcome, #thr-search-note, #thr-dashboard-tour-guide, #thr-dashboard-tour-panel, #thr-tracker-guide, #thr-tracker-sync-panel, #thr-toast-global, .thr-multi-wrapper, .thr-professor');
 }
 
 function isExtensionMutationTarget(node) {
@@ -2114,7 +2193,7 @@ function getTrackerGuideState(signals, status, reqs, error) {
         return {
             target: navTargets.classInformation,
             highlightTarget: true,
-            eyebrow: 'Tutorial, step 6 of 9',
+            eyebrow: 'Tutorial, step 7 of 12',
             title: 'Click Class Information',
             detail: 'Use the left tracker navigation to expand Class Information. That reveals Class Search underneath it.',
             showButton: false,
@@ -2125,7 +2204,7 @@ function getTrackerGuideState(signals, status, reqs, error) {
         return {
             target: navTargets.classSearch,
             highlightTarget: !!navTargets.classSearch,
-            eyebrow: 'Tutorial, step 7 of 9',
+            eyebrow: 'Tutorial, step 8 of 12',
             title: 'Click Class Search',
             detail: 'Now click the Class Search link that appears underneath Class Information.',
             showButton: false,
@@ -2137,7 +2216,7 @@ function getTrackerGuideState(signals, status, reqs, error) {
         return {
             target: button,
             highlightTarget: true,
-            eyebrow: tutorialActive ? 'Tutorial, step 5 of 9' : 'Syncing',
+            eyebrow: tutorialActive ? 'Tutorial, step 5 of 12' : 'Syncing',
             title: tutorialActive ? 'Syncing your requirements' : 'Reading the tracker page',
             detail: tutorialActive
                 ? 'Reading this page and saving your missing requirements now.'
@@ -2181,7 +2260,7 @@ function getTrackerGuideState(signals, status, reqs, error) {
         return {
             target: null,
             highlightTarget: false,
-            eyebrow: tutorialActive ? 'Tutorial, step 3 of 9' : 'Step 1 of 3',
+            eyebrow: tutorialActive ? 'Tutorial, step 3 of 12' : 'Step 1 of 3',
             title: tutorialActive ? 'Opening Tracker' : 'Opening the full tracker',
             detail: tutorialActive
                 ? 'Tar Heel Tracker is opening the full report now.'
@@ -2195,7 +2274,7 @@ function getTrackerGuideState(signals, status, reqs, error) {
         return {
             target: null,
             highlightTarget: false,
-            eyebrow: tutorialActive ? 'Tutorial, step 4 of 9' : 'Step 2 of 3',
+            eyebrow: tutorialActive ? 'Tutorial, step 4 of 12' : 'Step 2 of 3',
             title: tutorialActive ? 'Opening Requirements' : 'Opening every requirement line',
             detail: tutorialActive
                 ? 'Tar Heel Tracker is expanding every requirement line now.'
@@ -2209,7 +2288,7 @@ function getTrackerGuideState(signals, status, reqs, error) {
         return {
             target: signals.expandButton,
             highlightTarget: true,
-            eyebrow: tutorialActive ? 'Tutorial, step 4 of 9' : 'Step 2 of 3',
+            eyebrow: tutorialActive ? 'Tutorial, step 4 of 12' : 'Step 2 of 3',
             title: tutorialActive ? 'Click Expand' : 'Now crack open the details',
             detail: tutorialActive
                 ? 'Click the highlighted Expand control so every requirement line opens.'
@@ -2223,7 +2302,7 @@ function getTrackerGuideState(signals, status, reqs, error) {
         return {
             target: signals.viewAllButton,
             highlightTarget: true,
-            eyebrow: tutorialActive ? 'Tutorial, step 3 of 9' : 'Step 1 of 3',
+            eyebrow: tutorialActive ? 'Tutorial, step 3 of 12' : 'Step 1 of 3',
             title: tutorialActive ? 'Click View All' : 'First stop: View All',
             detail: tutorialActive
                 ? 'Click the highlighted View All button to open the full tracker report.'
@@ -2292,7 +2371,7 @@ function getTrackerGuideState(signals, status, reqs, error) {
         // Dim the page and spotlight the sync control in the instruction panel.
         target: button || panel,
         highlightTarget: true,
-        eyebrow: tutorialActive ? 'Tutorial, step 5 of 9' : 'Step 3 of 3',
+        eyebrow: tutorialActive ? 'Tutorial, step 5 of 12' : 'Step 3 of 3',
         title: tutorialActive ? 'Sync your requirements' : 'Final click: sync it',
         detail: tutorialActive
             ? 'Click Sync Requirements below to capture missing requirements from this page.'
@@ -2396,7 +2475,7 @@ function sendTrackerTextForParse(text, force) {
 
             if (response && response.success) {
                 if (featureTutorialState.step === 'tracker_walkthrough') {
-                    setFeatureTutorialStep('tracker_class_information');
+                    setFeatureTutorialStep('tracker_class_schedule');
                 }
                 lastTrackerSyncSignature = signature;
                 queueTrackerSyncPanelRefresh(false);
@@ -2552,10 +2631,18 @@ window.addEventListener('scroll', () => {
 /* ── Global UI Feedback: Toast Notification ── */
 addSafeStorageChangeListener((changes, namespace) => {
     if (namespace !== 'local') return;
+    if (changes[DASHBOARD_WELCOME_STORAGE_KEY] || changes[SEARCH_NOTE_STORAGE_KEY] || changes[FIRST_VERSION_STORAGE_KEY]) {
+        dashboardWelcomeState.seenVersion = changes[DASHBOARD_WELCOME_STORAGE_KEY]?.newValue ?? dashboardWelcomeState.seenVersion;
+        dashboardWelcomeState.noteClosed = changes[SEARCH_NOTE_STORAGE_KEY]?.newValue ?? dashboardWelcomeState.noteClosed;
+        dashboardWelcomeState.firstVersion = changes[FIRST_VERSION_STORAGE_KEY]?.newValue ?? dashboardWelcomeState.firstVersion;
+        if (changes[FIRST_VERSION_STORAGE_KEY]) document.getElementById('thr-search-note')?.remove(); // redrawn with the right words
+        processDashboardWelcome();
+    }
     if (changes[FEATURE_TUTORIAL_STORAGE_KEY]) {
         featureTutorialState.loaded = true;
         featureTutorialState.step = changes[FEATURE_TUTORIAL_STORAGE_KEY].newValue || '';
         processDashboardTutorial();
+        ensureSearchNote();
         queueTrackerSyncPanelRefresh(false);
     }
     if (changes[FEATURE_TUTORIAL_CLOSED_STORAGE_KEY]) {

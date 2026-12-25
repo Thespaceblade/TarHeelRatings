@@ -286,6 +286,12 @@ async function parseAndStoreTrackerText(text, url, reportUrl) {
 /* ── Message listener ── */
 
 if (typeof chrome !== 'undefined' && chrome.runtime?.onMessage) {
+    // Lets the welcome window greet new students and tell existing ones what changed.
+    chrome.runtime.onInstalled.addListener(({ reason }) => {
+        if (reason !== 'install') return;
+        chrome.storage.local.set({ thr_first_version: chrome.runtime.getManifest().version.split('.').slice(0, 2).join('.') });
+    });
+
     // Pick up where a stopped worker or a section check left off.
     readOfficialCourses();
     chrome.storage.onChanged.addListener((changes) => {
