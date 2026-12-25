@@ -19,7 +19,7 @@ const page = (title, body, script = '') => `<!doctype html><html><head><title>${
 ${body}<script>${script}</script></body></html>`;
 
 // Each course maps to its sections: [section, classNbr, days, start, end, instructor, status, seats].
-const sec = (n, nbr, days, start, end, prof, status = 'Open', seats = '16/45') => ({ n, nbr, days, start, end, prof, status, seats });
+export const sec = (n, nbr, days, start, end, prof, status = 'Open', seats = '16/45') => ({ n, nbr, days, start, end, prof, status, seats });
 export const COURSES = {
     'AAAD 101': { title: 'Introduction to Africa', sections: [sec('001', 6204, 'MoWeFr', '9:05 am', '9:55 am', 'Kevin Example')] },
     'STOR 320': { title: 'Introduction to Data Science', sections: [sec('001', 6201, 'TuTh', '3:30 pm', '4:45 pm', 'Alice Tester')] },
@@ -38,7 +38,10 @@ const CODE_FOR = { [SUBJECTS[0]]: 'AAAD', [SUBJECTS[1]]: 'BIOS', [SUBJECTS[2]]: 
 // Shapes below were checked against the live site on 2026-12-22: a treegrid table in wide
 // windows, cards below ~1150px, the course code only in the heading, and most values
 // repeated for screen readers. Reset leaves old results up; clicking Search clears them.
-export function searchPage({ latency = 300, results = [], layout = 'table' } = {}) {
+// `slow` gives one course its own delay; answers can then arrive out of step with the clicks.
+export function searchPage({ latency = 300, results = [], layout = 'table', slow = {}, terms = ['2027 Spring'], term = terms[0], courses = COURSES, subjects = {}, career = 'Undergraduate', extraMeetings = 'stacked' } = {}) {
+    const labels = [...SUBJECTS, ...Object.values(subjects)];
+    const codeFor = { ...CODE_FOR, ...Object.fromEntries(Object.entries(subjects).map(([code, label]) => [label, code])) };
     const ids = { TERM: 'bd30e068-9add', ACAD_CAREER: '27a88226-e48b', SUBJECT: '66d9bc1c-2ef3', CATALOG_NBR: 'CATALOG_NBR' };
     const field = (key, label) => `<div class="cx-MuiFormControl-root"><label for="${ids[key]}">${label}</label><input id="${ids[key]}" autocomplete="off"></div>`;
     return page('Class Search', `
@@ -46,27 +49,37 @@ export function searchPage({ latency = 300, results = [], layout = 'table' } = {
 <button type="submit" id="go">Search</button><button type="button" id="reset">Reset Filters</button>
 <label class="cx-MuiFormControlLabel-root"><span><input type="checkbox" id="openOnly" value="true" checked></span><span>Show Open Classes Only</span></label></form>
 <div id="options"></div><div id="results"><p>Select search criteria to view classes.</p></div>`, `
-const COURSES=${JSON.stringify(COURSES)},CODE_FOR=${JSON.stringify(CODE_FOR)},IDS=${JSON.stringify(ids)};
-const OPT={TERM:['2027 Spring'],ACAD_CAREER:['Undergraduate','Graduate'],SUBJECT:${JSON.stringify(SUBJECTS)}};
+const COURSES=${JSON.stringify(courses)},CODE_FOR=${JSON.stringify(codeFor)},IDS=${JSON.stringify(ids)};
+const OPT={TERM:${JSON.stringify(terms)},ACAD_CAREER:['Undergraduate','Graduate'],SUBJECT:${JSON.stringify(labels)}};
 const $=id=>document.getElementById(IDS[id]||id); window.searches=[]; window.openOnlySeen=[];
-$('TERM').value='2027 Spring'; $('ACAD_CAREER').value='Undergraduate';
-const DAY={Mo:'Monday',Tu:'Tuesday',We:'Wednesday',Th:'Thursday',Fr:'Friday'};
+$('TERM').value='${term}'; const SLOW=${JSON.stringify(slow)}; $('ACAD_CAREER').value='${career}';
+const DAY={Mo:'Monday',Tu:'Tuesday',We:'Wednesday',Th:'Thursday',Fr:'Friday',Sa:'Saturday'};
 const twice=(v,sr)=>'<span aria-hidden="true">'+v+'</span><span class="sr-only">'+(sr||v)+'</span>';
 const days=d=>twice(d,d.match(/../g).map(x=>DAY[x]).join(' '));
 const stat=s=>'<div><span>'+s.status+'</span> <span>'+(s.status==='Waitlisted'?'985/999':s.seats)+'</span>'+(s.status==='Waitlisted'?' <span>Open</span> <span>'+s.seats+'</span>':'')+' <span class="sr-only">'+s.status+', '+s.seats.replace('/',' of ')+' seats available</span></div>';
-const row=s=>'<tbody class="cx-MuiTableBody-root"><tr class="cx-MuiTableRow-root"><td><button aria-expanded="false" aria-label="Expand"></button></td><td>'+s.n+' - LEC ('+s.nbr+') <span class="sr-only">Lecture Section '+s.n+', Class Number '+s.nbr+'</span></td><td>'+twice('A','Session A')+'</td><td>'+days(s.days)+'</td><td>'+twice(s.start)+'</td><td>'+twice(s.end)+'</td><td>'+twice('Hanes Hall-Rm 0120')+'</td><td><div class="instr"><span>'+s.prof+'</span></div></td><td>01/06 - 05/06</td><td>'+stat(s)+'</td><td><span class="sr-only">Lecture Section '+s.n+', Class Number '+s.nbr+' Additional Actions</span><button>...</button></td></tr></tbody>';
+// Several meeting times: the live site stacks them in one row ('stacked'); 'rows' is a spare.
+const meets=s=>[[s.days,s.start,s.end],...(s.more||[])]; const EXTRA='${extraMeetings}';
+const col=(s,i)=>(EXTRA==='stacked'?meets(s):meets(s).slice(0,1)).map(m=>'<div>'+(m[i]?(i?twice(m[i]):days(m[i])):twice('-'))+'</div>').join('');
+const more=s=>EXTRA==='stacked'?'':meets(s).slice(1).map(m=>'<tr class="cx-MuiTableRow-root"><td></td><td></td><td></td><td>'+days(m[0])+'</td><td>'+twice(m[1])+'</td><td>'+twice(m[2])+'</td><td></td><td></td><td></td><td></td><td></td></tr>').join('');
+const row=s=>'<tbody class="cx-MuiTableBody-root"><tr class="cx-MuiTableRow-root"><td><button aria-expanded="false" aria-label="Expand"></button></td><td>'+s.n+' - '+(s.comp||'LEC')+' ('+s.nbr+') <span class="sr-only">Lecture Section '+s.n+', Class Number '+s.nbr+'</span></td><td>'+twice('A','Session A')+'</td><td>'+col(s,0)+'</td><td>'+col(s,1)+'</td><td>'+col(s,2)+'</td><td>'+twice('Hanes Hall-Rm 0120')+'</td><td><div class="instr"><span>'+s.prof+'</span></div></td><td>01/06 - 05/06</td><td>'+stat(s)+'</td><td><span class="sr-only">Lecture Section '+s.n+', Class Number '+s.nbr+' Additional Actions</span><button>...</button></td></tr>'+more(s)+'</tbody>';
 const HEADS=['SECTION','SESSION','DAYS','START','END','ROOM','INSTRUCTOR','DATES','STATUS'];
 const table=(c)=>'<table role="treegrid" class="cx-MuiTable-root"><thead><tr><th><span class="sr-only">Expand/Collapse</span></th>'+HEADS.map(h=>'<th role="columnheader"><div>'+h+'</div></th>').join('')+'<th><span class="sr-only">Actions</span></th></tr></thead><tbody><tr><td></td></tr></tbody>'+c.sections.map(row).join('')+'</table>';
-const cards=(c)=>c.sections.map(s=>'<div class="cx-MuiPaper-root cx-MuiCard-root"><div class="cx-MuiCardHeader-root"><span aria-hidden="true">'+s.n+'-LEC ('+s.nbr+')</span> <span class="sr-only">Lecture Section '+s.n+', Class Number '+s.nbr+'</span></div><div class="cx-MuiCardContent-root"><div>Section: '+s.n+'</div><div>Session: Session A</div><div>Status: '+stat(s)+'</div><div>Days: '+days(s.days)+'</div><div>Start: '+twice(s.start)+'</div><div>End: '+twice(s.end)+'</div><div>Room: '+twice('Hanes Hall-Rm 0120')+'</div><div class="f"><span>Instructor:</span><span class="nm">'+s.prof+'</span></div><div>Dates: 01/06 - 05/06</div></div></div>').join('');
-window.showCourses=codes=>{const open=$('openOnly').checked;const list=codes.map(c=>[c,COURSES[c]]).filter(([,c])=>c).map(([code,c])=>[code,{...c,sections:c.sections.filter(s=>!open||s.status==='Open')}]).filter(([,c])=>c.sections.length);
- $('results').innerHTML=list.length?list.map(([code,c])=>'<div class="cx-MuiGrid-root cx-MuiGrid-item"><h2 class="cx-MuiTypography-root cx-MuiTypography-h2">'+c.title+' <span class="cx-MuiTypography-root">| '+code+'</span></h2>'+('${layout}'==='cards'?cards(c):table(c))+'</div>').join(''):"<p>We're sorry, no classes were found that match your search criteria. Try adjusting your search criteria.</p>"};
+const cards=(c)=>c.sections.map(s=>'<div class="cx-MuiPaper-root cx-MuiCard-root"><div class="cx-MuiCardHeader-root"><span aria-hidden="true">'+s.n+'-'+(s.comp||'LEC')+' ('+s.nbr+')</span> <span class="sr-only">Lecture Section '+s.n+', Class Number '+s.nbr+'</span></div><div class="cx-MuiCardContent-root"><div>Section: '+s.n+'</div><div>Session: Session A</div><div>Status: '+stat(s)+'</div>'+meets(s).map(m=>'<div>Days: '+(m[0]?days(m[0]):'TBA')+'</div><div>Start: '+twice(m[1]||'-')+'</div><div>End: '+twice(m[2]||'-')+'</div>').join('')+'<div>Room: '+twice('Hanes Hall-Rm 0120')+'</div><div class="f"><span>Instructor:</span><span class="nm">'+s.prof+'</span></div><div>Dates: 01/06 - 05/06</div></div></div>').join('');
+// 50 sections to a page, with a pager above and below, as on the live site.
+const PAGE=50; window.pagesSeen=[]; let lastCodes=[];
+const pager=(n,of)=>of<2?'':'<nav>'+[['Go to first page',1,n===1],['Go to previous page',n-1,n===1],...Array.from({length:of},(_,i)=>[(i+1===n?'':'Go to ')+'page '+(i+1),i+1,false,i+1===n]),['Go to next page',n+1,n===of],['Go to last page',of,n===of]].map(([l,to,off,cur])=>'<button type="button" aria-label="'+l+'" '+(cur?'aria-current="true" ':'')+(off?'disabled ':'')+'onclick="turnTo('+to+')">'+to+'</button>').join('')+'</nav>';
+window.turnTo=n=>{window.pagesSeen.push(n);$('results').innerHTML='<nav><button aria-current="true" aria-label="page '+n+'">'+n+'</button></nav><div role="progressbar">...</div>';setTimeout(()=>window.showCourses(lastCodes,n),${latency})};
+const cut=(list,n)=>{let at=0;const from=(n-1)*PAGE;return list.map(([code,c])=>{const own=c.sections.filter((s,i)=>at+i>=from&&at+i<from+PAGE);at+=c.sections.length;return [code,{...c,sections:own}]}).filter(([,c])=>c.sections.length)};
+window.showCourses=(codes,pageNo=1)=>{lastCodes=codes;const open=$('openOnly').checked;const list=codes.map(c=>[c,COURSES[c]]).filter(([,c])=>c&&(!c.career||c.career===$('ACAD_CAREER').value)).map(([code,c])=>[code,{...c,sections:c.sections.filter(s=>!open||s.status==='Open')}]).filter(([,c])=>c.sections.length);
+ const bar=pager(pageNo,Math.ceil(list.reduce((n,[,c])=>n+c.sections.length,0)/PAGE));
+ $('results').innerHTML=list.length?bar+cut(list,pageNo).map(([code,c])=>'<div class="cx-MuiGrid-root cx-MuiGrid-item"><h2 class="cx-MuiTypography-root cx-MuiTypography-h2">'+c.title+' <span class="cx-MuiTypography-root">| '+code+'</span></h2>'+('${layout}'==='cards'?cards(c):table(c))+'</div>').join('')+bar:"<p>We're sorry, no classes were found that match your search criteria. Try adjusting your search criteria.</p>"};
 for(const id in OPT){$(id).addEventListener('input',e=>{const q=e.target.value.toLowerCase();$('options').innerHTML='';
  if(!q)return; OPT[id].filter(o=>o.toLowerCase().includes(q)).forEach(o=>{const d=document.createElement('div');d.setAttribute('role','option');d.textContent=o;
  d.onclick=()=>{$(id).value=o;$('options').innerHTML=''};$('options').append(d)})})}
 $('reset').onclick=()=>{for(const id of ['SUBJECT','CATALOG_NBR'])$(id).value=''};
 $('go').onclick=()=>{const code=(CODE_FOR[$('SUBJECT').value]||'?')+' '+$('CATALOG_NBR').value;window.searches.push(code);window.openOnlySeen.push($('openOnly').checked);
  $('results').innerHTML='<div role="progressbar"></div>';
- setTimeout(()=>window.showCourses(Object.keys(COURSES).filter(c=>c.startsWith(code))),${latency})};
+ setTimeout(()=>window.showCourses(Object.keys(COURSES).filter(c=>c.startsWith(code))),SLOW[code]||${latency})};
 if(${JSON.stringify(results)}.length)window.showCourses(${JSON.stringify(results)});`);
 }
 
@@ -80,6 +93,7 @@ ${rows.map(([code, prof]) => `<li><div class="cx-MuiPaper-root"><h3>${code}: A C
 export function schedulePage(rows) {
     const heads = ['Class', 'Description', 'Instructor', 'Days', 'Start', 'End', 'Dates', 'Room', 'Wait List Position', 'Units', 'Actions'];
     return page('Schedule', `<div class="cx-MuiFormControl-root"><label for="t1">Term *</label><input id="t1" value="2027 Spring"></div><div role="treegrid" aria-label="Class Schedule">
+<div style="display:none"><div role="progressbar"></div></div>
 <div role="row">${heads.map((h) => `<div role="columnheader">${h}</div>`).join('')}</div>
 ${rows.map((r) => `<div role="row"><div style="display:flex">${r.map((c) => `<div role="gridcell"><span>${c}</span></div>`).join('')}</div></div>`).join('')}</div>`);
 }

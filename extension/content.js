@@ -446,6 +446,7 @@ const DASHBOARD_RELEASE = {
         'Plan sections on a weekly calendar before you register.',
         'Ratings now appear in Class Search, your schedule and your cart.',
     ],
+    data: 'Your unmet requirements and class times are saved in this browser only. Instructor names are sent to RateMyProfessors to look up ratings.',
 };
 
 let dashboardWelcomeState = {
@@ -875,6 +876,7 @@ function ensureDashboardWelcomeModal() {
             <ul class="thr-dashboard-welcome__list">
                 ${DASHBOARD_RELEASE.features.map((item) => `<li>${item}</li>`).join('')}
             </ul>
+            <p class="thr-dashboard-welcome__data">${DASHBOARD_RELEASE.data}</p>
             <div class="thr-dashboard-welcome__actions">
                 <button class="thr-dashboard-welcome__button thr-dashboard-welcome__button--tutorial" type="button" data-thr-tutorial="1">Start Tutorial</button>
                 <button class="thr-dashboard-welcome__button thr-dashboard-welcome__button--secondary" type="button" data-thr-close="1">Continue to Dashboard</button>
@@ -2525,7 +2527,8 @@ const observer = new MutationObserver((mutations) => {
 
 observer.observe(document.body, {
     childList: true,
-    subtree: true
+    subtree: true,
+    characterData: true, // React changes plain text in place
 });
 
 // The left menu slides open and shut; move the highlight once it settles.

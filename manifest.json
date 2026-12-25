@@ -1,14 +1,14 @@
 {
     "manifest_version": 3,
     "name": "TarHeelRatings",
-    "version": "2.1.0",
-    "description": "Chrome extension that embeds RateMyProfessors data directly into UNC Chapel Hill's ConnectCarolina registration portal",
-    "homepage_url": "https://github.com/Thespaceblade/TarHeelRatings",
+    "version": "2.1.1",
+    "description": "Unofficial. Professor ratings, unmet requirements and schedule planning in UNC's ConnectCarolina.",
+    "homepage_url": "https://tarheelratings.jasonindata.com",
     "permissions": ["storage"],
     "content_scripts": [
         {
             "matches": [
-                "*://*.cc.unc.edu/*"
+                "https://*.cc.unc.edu/*"
             ],
             "js": ["extension/reskin.js", "extension/content.js"],
             "css": ["extension/reskin.css", "extension/content.css"],
@@ -21,7 +21,7 @@
     },
     "host_permissions": [
         "https://www.ratemyprofessors.com/*",
-        "*://*.cc.unc.edu/*"
+        "https://*.cc.unc.edu/*"
     ],
     "web_accessible_resources": [
         {
@@ -34,7 +34,7 @@
                 "extension/schedule-conflict.mjs"
             ],
             "matches": [
-                "*://*.cc.unc.edu/*"
+                "https://*.cc.unc.edu/*"
             ]
         }
     ],

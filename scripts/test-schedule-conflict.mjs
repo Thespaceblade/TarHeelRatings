@@ -176,5 +176,15 @@ eq(
 const tba = annotateSectionFits([{ meetings: [{ days: 'TBA', start: '-', end: '-' }], isOpen: true }, { meetings: [], isOpen: true }], [{ days: 'MoWe', start: '11:00 am', end: '12:00 pm' }]);
 eq(tba.map((s) => [s.noTime, s.fits, s.conflict]), [[true, false, false], [true, false, false]], 'no set time is neither fit nor conflict');
 
+const at = (section, start, end, extra = {}) => ({ section, isOpen: true, meetings: [{ days: 'TuTh', start, end }], ...extra });
+const open = { openOnly: true, code: 'STOR 455' };
+eq(classifySections([at('001-LEC', '9:00 am', '9:50 am', { isOpen: false }), at('600-REC', '1:00 pm', '1:50 pm')], [], open), 'full', 'full lecture with an open recitation is full');
+eq(classifySections([at('001-LEC', '9:00 am', '9:50 am'), at('600-REC', '1:00 pm', '1:50 pm', { isOpen: false })], [], open), 'full', 'open lecture with full recitations is full');
+eq(classifySections([at('001-LEC', '', '')], [], open), 'notime', 'only an untimed section is not a fit');
+const mine = [{ code: 'STOR 455', section: '001-LEC', classNbr: '1', days: 'TuTh', start: '9:00 am', end: '9:50 am' }];
+eq(classifySections([at('002-LEC', '9:00 am', '9:50 am')], mine, open), 'fits', 'swapping to another lecture is not a conflict');
+eq(classifySections([at('600-REC', '9:00 am', '9:50 am')], mine, open), 'conflict', 'a recitation still conflicts with its own lecture');
+eq(classifySections([at('001-LEC', '9:00 am', '9:50 am')], mine, { openOnly: true, code: 'STOR 455H' }), 'conflict', '455H is a different course from 455');
+
 console.log(`\n${passed} passed, ${failed} failed`);
 process.exit(failed ? 1 : 0);
