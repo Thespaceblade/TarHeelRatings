@@ -7,6 +7,7 @@ export const URLS = {
     schedule: `${BASE}WEBLIB_HCX_EN.H_SCHEDULE.FieldFormula.IScript_Main`,
     tracker: `${BASE}WEBLIB_HCX_RE.H_DEGREE_PROGRESS.FieldFormula.IScript_Main`,
     report: `${BASE}WEBLIB_HCX_RE.H_DEGREE_PROGRESS.FieldFormula.IScript_DegreeProgress`, // and ...Crs
+    dashboard: `${BASE}WEBLIB_HCX_GN.H_DASHBOARD.FieldFormula.IScript_Main`,
     whatIf: `${BASE}WEBLIB_HCX_RE.H_WHAT_IF.FieldFormula.IScript_Main/report/1/group/__all__`,
 };
 
@@ -95,6 +96,29 @@ export function trackerPage(custom) {
         'Major: Statistics and Analytics (BS)', 'NOT SATISFIED', 'Major Rules:', 'Core Courses',
         'STOR 320 or STOR 520', 'NOT SATISFIED', 'Courses', '0/1', 'STOR 455', 'NOT SATISFIED', 'Courses', '0/1'];
     return page('Tar Heel Tracker', lines.map((l) => (/^(View PDF|Collapse All)$/.test(l) ? `<div><button>${l}</button></div>` : `<div>${l}</div>`)).join('\n'));
+}
+
+/*
+ * The page students actually use: a left menu around a TargetContent frame. The outer
+ * page copies the frame's title, and the menu slides open when it is used.
+ */
+export const SHELL_URL = URLS.search.split('WEBLIB')[0].replace('/psc/', '/psp/') + 'WEBLIB_HCX_GN.H_DASHBOARD.FieldFormula.IScript_Main';
+export const dashboardPage = () => page('Dashboard', '<p>Class Search, Shopping Cart, Academics</p>');
+export function shellPage() {
+    const section = (title, id, links) => `<li><div><button role="link" title="${title}" onclick="toggle('${id}')"><span>${title}</span></button></div>
+<ul id="${id}" hidden>${links.map(([label, url]) => `<li><a role="link" href="${url}" onclick="go(event, this)">${label}</a></li>`).join('')}</ul></li>`;
+    return `<!doctype html><html><head><title>Dashboard</title><style>body{margin:0;font:14px sans-serif}
+#nav{position:fixed;z-index:2;left:0;top:0;bottom:0;width:64px;overflow:hidden;background:#13294b;transition:width .6s}#nav.wide{width:320px}
+#nav ul{list-style:none;margin:0;padding:0}#nav button,#nav a{display:block;width:100%;height:40px;box-sizing:border-box;padding:10px;text-align:left}#nav a{background:#cdd}
+iframe{position:fixed;left:64px;top:0;border:0;width:calc(100vw - 64px);height:100vh}</style></head><body>
+<nav id="nav"><ul>${section('Class Information', 'HPT_CX_CLASS_INFORMATION_CHILDREN', [['Browse Classes', '#'], ['Class Search', URLS.search]])}
+${section('Academics', 'HPT_CX_RECORDS_CHILDREN', [['Test Scores', '#'], ['Tar Heel Tracker', URLS.tracker]])}</ul></nav>
+<iframe id="main_iframe" name="TargetContent" src="${URLS.dashboard}"></iframe><script>
+const frame = document.querySelector('iframe'), nav = document.getElementById('nav');
+frame.onload = () => { document.title = frame.contentDocument.title; };
+function toggle(id) { nav.classList.add('wide'); const list = document.getElementById(id); list.hidden = !list.hidden; }
+function go(event, link) { event.preventDefault(); nav.classList.remove('wide'); document.querySelectorAll('#nav ul ul').forEach((ul) => { ul.hidden = true; }); frame.src = link.href; }
+</script></body></html>`;
 }
 
 /*

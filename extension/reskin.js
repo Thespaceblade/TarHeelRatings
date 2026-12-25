@@ -278,8 +278,18 @@
 
     /* ── Helpers ── */
 
+    /*
+     * Students normally see ConnectCarolina as an outer page (left menu) around a
+     * TargetContent frame. The outer page repeats the frame's title but has none of its
+     * content, so everything below belongs to the frame alone.
+     */
+    function isPortalShell() {
+        if (window !== window.top) return false;
+        return /\/psp\//.test(location.pathname) || !!document.querySelector('iframe[name="TargetContent"]');
+    }
+
     function isShoppingCartPage() {
-        return !!(
+        return !isPortalShell() && !!(
             document.querySelector('[aria-label="Enrollment_Classes"]') ||
             document.title.includes('Shopping Cart')
         );
@@ -310,6 +320,7 @@
     }
 
     function isClassSearchPage() {
+        if (isPortalShell()) return false;
         if (hasClassSearchFormMarkers()) return true;
         if (isDashboardShellFrame()) return false;
 
@@ -2700,6 +2711,7 @@
     /* ── Enrolled + temporary meeting storage ── */
 
     function isSchedulePage() {
+        if (isPortalShell()) return false;
         if (document.querySelector('[aria-label="Class Schedule"]')) return true;
         if (/H_SCHEDULE\.FieldFormula/i.test(location.href)) return true;
         return document.title.trim() === 'Schedule';
@@ -6598,6 +6610,14 @@
 
             // Handle Card Clicks for Auto-Search
             sidebar.addEventListener('click', async (e) => {
+                // Any control that does something finishes the tutorial, including a course
+                // that was checked earlier and only opens its saved sections.
+                if (featureTutorialStep === CLASS_SEARCH_TUTORIAL_ACTION_STEP
+                    && e.target.closest('.thr-subcourse-btn, .thr-card-view-sections, .thr-card-speedrun, .thr-requirement-option-btn, .thr-tracker-search-cta, .thr-tracker-card[data-thr-sections-drillable="1"], .thr-tracker-card[data-thr-action-mode="direct-search"]')
+                    && !e.target.closest('.thr-subcourses-more')) {
+                    completeClassSearchTutorial();
+                }
+
                 // Section chips add to the planning cart — never re-run Class Search.
                 const sectionChip = e.target.closest('.thr-section-chip');
                 if (sectionChip) {
@@ -7207,10 +7227,14 @@
             const sidebar = getTrackerSidebar();
             setClassSearchTutorialPanelState({
                 eyebrow: 'Tutorial • Step 9 of 9',
-                title: target ? 'Choose any active tracker requirement' : 'Wait for a searchable requirement',
+                title: target
+                    ? 'Choose any active tracker requirement'
+                    : (trackerTab === 'tracker' ? 'Wait for a searchable requirement' : 'Go back to My Tracker'),
                 detail: target
                     ? 'Clicking any non-grey item here can run a real Class Search action right away.'
-                    : 'Only requirements with a real Class Search action stay active.',
+                    : (trackerTab === 'tracker'
+                        ? 'Only requirements with a real Class Search action stay active.'
+                        : 'Open the My Tracker tab, then click any course listed there.'),
             });
             positionClassSearchTutorialPanel(sidebar || target, { preferredMode: 'top-left' });
             targets.forEach((actionTarget) => {
