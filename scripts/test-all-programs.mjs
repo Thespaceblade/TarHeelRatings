@@ -49,10 +49,40 @@ for (const program of programs.filter((p) => !p.members)) {
         const requirement = requirements.find((r) => r.title === wanted);
         if (!requirement) { failures.push(`${program.title}: "${title}" was dropped`); continue; }
         const action = resolveRequirementAction(requirement, { activePrograms: matched, programIndex, lookupEntries });
-        if (action.kind === 'gen_ed' || action.kind === 'constraint') continue;
+        // A title that names its courses is searched for those, whatever table follows it.
+        if (['gen_ed', 'constraint', 'or_choice'].includes(action.kind)) continue;
         const missing = courses.filter((course) => !action.courses?.includes(course));
         if (missing.length) failures.push(`${program.title}: "${title}" is missing ${missing.slice(0, 3).join(', ')}`);
     }
+}
+
+// ConnectCarolina's own, shortened names must find a program, and never a wrong one.
+const names = JSON.parse(fs.readFileSync(new URL('../fixtures/tracker/program-names.json', import.meta.url)));
+const claimed = new Map();
+for (const kind of ['major', 'minor']) {
+    for (const label of names[kind]) {
+        const [found] = matchTrackerPrograms([{ kind, label, order: 0 }], programIndex);
+        if (found.matched === names.notInCatalog.includes(label)) failures.push(`"${label}" matched ${found.programTitle || 'nothing'}`);
+        if (!found.matched) continue;
+        if (programIndex.programs[found.programSlug].title.includes('–')) failures.push(`"${label}" matched only one concentration, ${found.programTitle}`);
+        claimed.set(found.programSlug, [...(claimed.get(found.programSlug) || []), label]);
+    }
+}
+for (const [slug, labels] of claimed) if (labels.length > 1) console.log(`note ${labels.join(' and ')} share ${slug}`);
+
+const wording = JSON.parse(fs.readFileSync(new URL('../fixtures/tracker/real-wording.json', import.meta.url)));
+for (const [label, title] of Object.entries(wording.programs)) {
+    const [found] = matchTrackerPrograms([{ kind: 'major', label, order: 0 }], programIndex);
+    if (found.programTitle !== title) failures.push(`"${label}" matched ${found.programTitle || 'nothing'}, expected ${title}`);
+}
+for (const [label, title, courses] of wording.requirements) {
+    const parsed = parseTrackerPageData(['Collapse All', `Major: ${label}`, title, 'NOT SATISFIED', '(RQ1000:LN0010)', 'Standard Major Rules:', 'NOT SATISFIED', '(RQ1001)'].join('\n'));
+    const matched = matchTrackerPrograms(parsed.context.activePrograms, programIndex);
+    const [requirement, ...junk] = enrichRequirements(parsed.requirements, matched);
+    const action = resolveRequirementAction(requirement, { activePrograms: matched, programIndex, lookupEntries });
+    const claimed = action.metadata?.source === 'program_catalog_fallback' ? [] : action.courses || [];
+    if (junk.length) failures.push(`${label}: listed "${junk[0].title}" as a requirement`);
+    if (claimed.join() !== courses.join()) failures.push(`${label}: "${title}" offered ${claimed.slice(0, 4).join(', ') || 'nothing'}`);
 }
 
 failures.forEach((line) => console.log(`fail ${line}`));

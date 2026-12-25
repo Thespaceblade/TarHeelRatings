@@ -6,6 +6,8 @@ export const URLS = {
     cart: `${BASE}WEBLIB_HCX_EN.H_SHOPPING_CART.FieldFormula.IScript_Main`,
     schedule: `${BASE}WEBLIB_HCX_EN.H_SCHEDULE.FieldFormula.IScript_Main`,
     tracker: `${BASE}WEBLIB_HCX_RE.H_DEGREE_PROGRESS.FieldFormula.IScript_Main`,
+    report: `${BASE}WEBLIB_HCX_RE.H_DEGREE_PROGRESS.FieldFormula.IScript_DegreeProgress`, // and ...Crs
+    whatIf: `${BASE}WEBLIB_HCX_RE.H_WHAT_IF.FieldFormula.IScript_Main/report/1/group/__all__`,
 };
 
 const page = (title, body, script = '') => `<!doctype html><html><head><title>${title}</title>
@@ -95,6 +97,32 @@ export function trackerPage(custom) {
     return page('Tar Heel Tracker', lines.map((l) => (/^(View PDF|Collapse All)$/.test(l) ? `<div><button>${l}</button></div>` : `<div>${l}</div>`)).join('\n'));
 }
 
+/*
+ * The data behind the tracker's "View Courses" buttons. `lists` maps "requirement:line"
+ * to [title, courses, delay]. Records how many requests overlap and when each began.
+ */
+export function reportApi(lists, log = {}) {
+    Object.assign(log, { active: 0, most: 0, started: [] });
+    return async (url) => {
+        const query = new URL(url).searchParams;
+        if (!/IScript_DegreeProgressCrs/.test(url)) {
+            return JSON.stringify({ analysis_db_seq: '7', tscrpt_type: 'ADDAR', saa_career_rpt: 'UGRD', groups: [{ rqrmnt_group: '001730', requirements: Object.entries(lists).map(([ref, [title]]) => {
+                const [requirement, line] = ref.split(':');
+                return { requirement: requirement.padStart(9, '0'), rq_line_nbr: line.padStart(4, '0'), rl_descr: title, rl_satisfied: false, hasCourses: true };
+            }) }] });
+        }
+        const ref = `${Number(query.get('requirement'))}:${Number(query.get('rq_line_nbr'))}`;
+        log.started.push({ ref, at: Date.now() });
+        log.most = Math.max(log.most, ++log.active);
+        await new Promise((resolve) => setTimeout(resolve, lists[ref][2] || 100));
+        log.active -= 1;
+        return JSON.stringify({ courses: lists[ref][1].map((code) => {
+            const [subject, catalog_nbr, taken] = code.split(' ');
+            return { subject, catalog_nbr, is_taken: !!taken, is_in_progress: false };
+        }) });
+    };
+}
+
 const HEAD = ['View PDF', 'Collapse All', 'Requirement Group', '5 of 9 Requirements Satisfied', 'Major: Statistics and Analytics (BS)', 'NOT SATISFIED', 'Major Rules:', 'Core Courses'];
 export const TRACKER = {
     withFull: [...HEAD, 'STOR 320 or STOR 520', 'NOT SATISFIED', 'Courses', '0/1', 'STOR 415', 'NOT SATISFIED', 'Courses', '0/1', 'STOR 455', 'NOT SATISFIED', 'Courses', '0/1'],
@@ -107,6 +135,9 @@ export const TRACKER = {
         'Minor: Religious Studies', 'NOT SATISFIED', '(RQ2002) Requirements for the minor.', 'Minor Rules:', 'Core Courses', 'RELI 101', 'NOT SATISFIED', '(RQ2002:LN0010)', 'Courses', '0/1'],
     // 65 electives, more than fit without "Show all".
     longList: ['View PDF', 'Collapse All', 'Requirement Group', '5 of 9 Requirements Satisfied', 'Major: Data Science (BS)', 'NOT SATISFIED', 'Major Rules:', 'Core Courses', 'Six Upper Division Electives', 'NOT SATISFIED', 'Courses', '0/6', 'Optimization and Multivariate Thinking', 'NOT SATISFIED', 'Courses', '0/1'],
+    // Lines with the numbers that their official course lists are filed under.
+    withRefs: ['View PDF', 'Collapse All', 'Requirement Group', '5 of 9 Requirements Satisfied', 'Major: Studio Art (BFA)', 'NOT SATISFIED', '(RG1738) Major.',
+        'Four Tier II Courses', 'NOT SATISFIED', '(RQ3234:LN0040)', 'Courses', '0/4', 'Five Tier III Courses', 'NOT SATISFIED', '(RQ3234:LN0050)', 'Courses', '0/5', 'STOR 455', 'NOT SATISFIED', '(RQ3234:LN0060)', 'Courses', '0/1'],
     // Seen on the live site: a limit that is not a requirement, and a pick-from-lists line.
     limitsAndLists: ['View PDF', 'Collapse All', 'Requirement Group', '5 of 9 Requirements Satisfied', 'Global Limits', 'NOT SATISFIED', '(RG1026) Limits.', 'Transfer Credits', 'NOT SATISFIED', '(RQ1347) A limit.', 'Major: Statistics and Analytics (BS)', 'NOT SATISFIED', '(RG1730) Major.', 'Major Rules:', 'Additional Courses', 'NOT SATISFIED', '(RQ2489)', 'Three Additional Courses', 'NOT SATISFIED', '(RQ2489:LN0060) From list A or B.', 'Courses', '0/3'],
 };

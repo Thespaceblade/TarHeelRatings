@@ -8,7 +8,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { URLS, searchPage, cartPage, schedulePage, trackerPage, TRACKER, scheduleCardsPage, cartCardsPage } from './mock-pages.mjs';
+import { URLS, searchPage, cartPage, schedulePage, trackerPage, reportApi, TRACKER, scheduleCardsPage, cartCardsPage } from './mock-pages.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const argv = process.argv.slice(2);
@@ -66,7 +66,7 @@ async function open(ext, pages, rmp) {
             return route.fulfill(custom || { json: { data: { newSearch: { teachers: { edges: RMP[name] || [] } } } } });
         }
         for (const [key, html] of Object.entries(pages)) {
-            if (url.startsWith(URLS[key].split('?')[0])) return route.fulfill({ contentType: 'text/html', body: typeof html === 'function' ? html() : html });
+            if (url.startsWith(URLS[key].split('?')[0])) return route.fulfill({ contentType: 'text/html', body: typeof html === 'function' ? await html(url) : html });
         }
         return route.abort();
     });
@@ -125,6 +125,8 @@ async function checkAllSections(t) {
     await sleep(1000);
 }
 
+const apiLog = { lists: {}, pause: {} };
+
 const TESTS = [
     ['update: finished course drops off after re-sync', { tracker: swap('u1'), search: searchPage() }, async (t) => {
         await syncTracker(t); live.map.set('u1', TRACKER.after455); await resync(t); await openSidebar(t);
@@ -158,6 +160,37 @@ const TESTS = [
         expect(await visible() === 24, `${await visible()} chips visible before Show all`);
         await t.page.evaluate(() => document.querySelector('.thr-subcourses-more').click());
         expect(await visible() === 65, `${await visible()} chips visible after Show all`);
+    }, null, 'tracker'],
+    ['official: UNC\u2019s own lists replace the catalog guess', { report: reportApi({ '3234:40': ['Four Tier II Courses', ['ARTS 205', 'ARTS 206', 'ARTS 209 taken']], '3234:50': ['Five Tier III Courses', ['ARTS 305']], '3234:60': ['STOR 455', ['STOR 455']] }, apiLog.lists), tracker: trackerPage(TRACKER.withRefs), search: searchPage() }, async (t) => {
+        await syncTracker(t); await openSidebar(t);
+        const chips = (title) => t.page.locator('.thr-tracker-card', { hasText: title }).locator('.thr-subcourse-btn').allTextContents();
+        await until(async () => (await chips('Four Tier II')).join() === 'ARTS 205,ARTS 206', 8000, async () => `Tier II offers ${(await chips('Four Tier II')).slice(0, 5)}`);
+        expect((await chips('Five Tier III')).join() === 'ARTS 305', `Tier III offers ${(await chips('Five Tier III')).slice(0, 5)}`);
+        expect(apiLog.lists.most === 1, `${apiLog.lists.most} requests at once`);
+        expect(!apiLog.lists.started.some((x) => x.ref === '3234:60'), 'asked for the list of a line that names its course');
+        expect(await t.page.locator('#thr-tracker-container').count() === 1, 'sidebar was duplicated');
+    }, null, 'tracker'],
+    ['official: signed out keeps the catalog suggestions', { report: () => '<html>Sign in</html>', tracker: trackerPage(TRACKER.withRefs), search: searchPage() }, async (t) => {
+        await syncTracker(t);
+        await until(async () => (await t.storage()).thr_official_courses?.status === 'done', 8000, 'never gave up');
+        await openSidebar(t);
+        expect(await t.page.locator('.thr-tracker-card', { hasText: 'Four Tier II' }).locator('.thr-subcourse-btn').count() > 5, 'no catalog courses');
+    }, null, 'tracker'],
+    ['official: reading waits while sections are checked', { report: reportApi({ '3234:40': ['Four Tier II Courses', ['STOR 320', 'STOR 455', 'STOR 415'], 1500], '3234:50': ['Five Tier III Courses', ['STOR 520'], 1500] }, apiLog.pause), tracker: trackerPage(TRACKER.withRefs), search: searchPage() }, async (t) => {
+        await syncTracker(t); await openSidebar(t);
+        const card = t.page.locator('.thr-tracker-card', { hasText: 'STOR 455' });
+        await card.waitFor({ timeout: 5000 });
+        await t.worker.evaluate(() => chrome.storage.local.set({ thr_section_check_until: Date.now() + 60000 }));
+        await sleep(3000);
+        const during = apiLog.pause.started.length;
+        expect(during <= 1, `${during} lists were read during a check`);
+        await t.worker.evaluate(() => chrome.storage.local.remove('thr_section_check_until'));
+        await until(async () => (await t.storage()).thr_official_courses?.status === 'done', 8000, 'reading never resumed');
+        expect(apiLog.pause.started.length === 2, `${apiLog.pause.started.length} lists read in all`);
+    }, null, 'tracker'],
+    ['official: a What-If report cannot replace the real list', { whatIf: trackerPage(TRACKER.withRefs) }, async (t) => {
+        await t.page.goto(URLS.whatIf); await sleep(2500);
+        expect(await t.page.locator('#thr-tracker-sync-panel').count() === 0, 'the Sync panel is offered on a What-If report');
     }, null, 'tracker'],
     ['update: limits are left out and list A/B courses are suggested', { tracker: trackerPage(TRACKER.limitsAndLists), search: searchPage() }, async (t) => {
         await syncTracker(t); await openSidebar(t);

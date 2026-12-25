@@ -95,6 +95,7 @@ const NOISE_TITLE_PATTERNS = [
 /* Non-searchable constraints: kept as informational (disabled) cards, never fake courses. */
 const CONSTRAINT_TITLE_PATTERNS = [
     /^Course Check:/i,
+    /\bCourse Checks$/i,
     /\bhours?\b[^.]*\bunc(?:-?ch)?\b/i,
     /\bunc(?:-?ch)?\b[^.]*\bhours?\b/i,
     /^(?:nine|eight|seven|six|five|four|three|twelve|fifteen|eighteen|twenty|\d+)\s+hours\b/i,
@@ -185,6 +186,21 @@ export function extractOrChoiceCourses(title) {
     }
     return [...normalized.matchAll(/([A-Za-z]{2,5})\s+(\d{1,4}[A-Za-z]?)/g)]
         .map((match) => `${match[1].toUpperCase()} ${match[2].toUpperCase()}`);
+}
+
+/*
+ * Every course a title spells out: "PHYS 114 or 118", "CHEM 102 and 102L",
+ * "One of COMP 110, 116, or BIOL 222", "Critical Approaches (MUSC 270, 271 and 351)".
+ */
+export function extractListedCourses(title) {
+    const courses = [];
+    let subject = '';
+    for (const [, code, number] of normalizeText(title).matchAll(/(?:\b([A-Z]{3,4})\s+|(?:,|\/|&|\bor\b|\band\b)\s*)(\d{2,3}[A-Z]?)\b/g)) {
+        subject = code || subject;
+        if (subject) courses.push(`${subject} ${number}`);
+    }
+    // "Any GEOG 300, 400, or 500 course" is about levels.
+    return courses.every((course) => /00$/.test(course)) ? [] : [...new Set(courses)];
 }
 
 /* Explicit department codes in a title (uppercase tokens minus common words). */
@@ -312,6 +328,11 @@ export function classifyRequirement(requirement) {
             rule: levelRule,
             subjects: extractExplicitSubjectCodes(rawTitle),
         };
+    }
+
+    const listed = extractListedCourses(searchTitle);
+    if (listed.length) {
+        return { kind: 'or_choice', rawTitle, searchTitle, courses: listed };
     }
 
     if (requirement?.programLabel) {

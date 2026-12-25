@@ -36,7 +36,7 @@ const TRACKER_PAGE_IGNORE_PATTERNS = [
     /^Degree Requirements$/i,
     /^In-Progress Courses(?:\/Temporary Grades)?$/i,
     /^General Education Notices$/i,
-    /^(?:Major|Minor|Additional) Rules:?$/i,
+    /^(?:Standard )?(?:Major|Minor|Additional) Rules:?$/i,
     /^First-Year Foundations$/i,
     /^Courses Taken\b.*\bLater$/i,
     /^Focus Capacities$/i,
@@ -430,7 +430,13 @@ function findTrackerRequirementTitle(lines, statusIndex, lineContexts) {
     };
 }
 
-function pushRequirement(requirements, title, details = '', context = {}, explicit = false) {
+/* "(RQ0991:LN0070)" next to the status identifies the line: "991:70". */
+function findRequirementRef(lines, statusIndex) {
+    const match = String(lines[statusIndex + 1] || '').match(/\bRQ(\d+)(?::LN(\d+))?/i);
+    return match ? `${Number(match[1])}${match[2] ? `:${Number(match[2])}` : ''}` : '';
+}
+
+function pushRequirement(requirements, title, details = '', context = {}, explicit = false, ref = '') {
     let normalizedTitle = normalizeTrackerPageTitle(title);
     if (!normalizedTitle || (!explicit && isTrackerPageNoiseLine(normalizedTitle))) {
         return;
@@ -457,6 +463,8 @@ function pushRequirement(requirements, title, details = '', context = {}, explic
         if (!existing.details && details) {
             existing.details = details;
         }
+        // A section and its only line can share a title; the line is the exact one.
+        if (ref.includes(':') && !existing.ref?.includes(':')) existing.ref = ref;
         return;
     }
     requirements.push({
@@ -464,6 +472,7 @@ function pushRequirement(requirements, title, details = '', context = {}, explic
         status: 'Not Satisfied',
         details,
         ...normalizedContext,
+        ...(ref ? { ref } : {}),
     });
 }
 
@@ -510,7 +519,7 @@ export function parseTrackerPageData(fullText) {
 
         const { title, details, context, explicit } = findTrackerRequirementTitle(lines, i, lineContexts);
         if (title) {
-            pushRequirement(requirements, title, details, context, explicit);
+            pushRequirement(requirements, title, details, context, explicit, findRequirementRef(lines, i));
         }
     }
 

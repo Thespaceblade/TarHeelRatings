@@ -1203,6 +1203,8 @@
     let scheduleReadForTerm = false;
     let temporaryMeetingsForTerm = [];
     let scheduleConflictModulePromise = null;
+    const OFFICIAL_COURSES_KEY = 'thr_official_courses';
+    const SECTION_CHECK_KEY = 'thr_section_check_until';
     let speedrunCancelRequested = false;
     let speedrunActive = false;
     let trackerTab = 'tracker';
@@ -3687,6 +3689,10 @@
     function setTrackerTab(tab, opts = {}) {
         const next = TRACKER_TABS.includes(tab) ? tab : 'tracker';
         trackerTab = next;
+        if (next === 'tracker' && officialCoursesChanged) {
+            rebuildTrackerSidebar();
+            return;
+        }
         setClassSearchTrackerOpen(true);
         syncTrackerTabChrome();
         if (next === 'sections') {
@@ -5235,6 +5241,9 @@
         return sharedTrackerResolverPromise;
     }
 
+    let officialCourses = {};
+    let officialCoursesChanged = false;
+
     async function resolveRequirementActionDescriptor(requirement, trackerContext) {
         try {
             const resolver = await loadSharedTrackerResolver();
@@ -5247,6 +5256,7 @@
                     activePrograms: Array.isArray(trackerContext?.activePrograms) ? trackerContext.activePrograms : [],
                     programIndex,
                     lookupEntries,
+                    officialCourses,
                 });
                 if (descriptor?.mode) return descriptor;
             }
@@ -5822,6 +5832,18 @@
         }
     }
 
+    /* ConnectCarolina handles one request at a time, so let a course list finish first. */
+    async function pauseCourseListReading(courseCount) {
+        safeLocalStorageSet({ [SECTION_CHECK_KEY]: Date.now() + 30000 + courseCount * 15000 });
+        for (;;) {
+            const busyUntil = await new Promise((resolve) => {
+                safeLocalStorageGet([OFFICIAL_COURSES_KEY], (data) => resolve(data?.[OFFICIAL_COURSES_KEY]?.busyUntil || 0));
+            });
+            if (busyUntil <= Date.now()) return;
+            await new Promise((resolve) => window.setTimeout(resolve, 300));
+        }
+    }
+
     async function runTrackerCourseSpeedrun(courseItems, opts = {}) {
         const unique = Array.isArray(courseItems) ? courseItems : [];
         if (!unique.length || speedrunActive) {
@@ -5839,6 +5861,7 @@
         setClassSearchTrackerOpen(true);
 
         const finish = (message, tone) => {
+            safeLocalStorageRemove([SECTION_CHECK_KEY]);
             speedrunActive = false;
             speedrunCancelRequested = false;
             if (hidOpenOnlyFilter) setShowOpenClassesOnly(true); // put the user's filter back
@@ -5852,6 +5875,7 @@
             updateTrackerCartBadge();
         };
 
+        await pauseCourseListReading(unique.length);
         await loadBusyMeetingsForTerm();
         const formReady = await waitForClassSearchFormReady(8000);
         if (!formReady) {
@@ -6359,7 +6383,9 @@
         const legacy = getTrackerSidebar();
         if (legacy && !legacy.closest(`#${CLASS_SEARCH_TRACKER_CONTAINER_ID}`)) legacy.remove();
 
-        safeLocalStorageGet(['thr_missing_requirements', 'thr_tracker_context', 'thr_tracker_status', 'thr_tracker_error', UNAVAILABLE_COURSES_KEY, COURSE_SECTIONS_KEY, CLASS_SEARCH_PREF_KEYS.term], async (result) => {
+        safeLocalStorageGet(['thr_missing_requirements', 'thr_tracker_context', 'thr_tracker_status', 'thr_tracker_error', OFFICIAL_COURSES_KEY, UNAVAILABLE_COURSES_KEY, COURSE_SECTIONS_KEY, CLASS_SEARCH_PREF_KEYS.term], async (result) => {
+            officialCourses = result[OFFICIAL_COURSES_KEY]?.lists || {};
+            officialCoursesChanged = false;
             const reqs = Array.isArray(result.thr_missing_requirements) ? result.thr_missing_requirements : [];
             const trackerContext = result.thr_tracker_context || {};
             const status = result.thr_tracker_status || '';
@@ -7221,9 +7247,18 @@
             queueClassSearchTutorialRefresh();
         }
 
-        if (!changes.thr_missing_requirements && !changes.thr_tracker_context && !changes.thr_tracker_status && !changes.thr_tracker_error) return;
+        // Show new course lists once they are all in, without interrupting another tab.
+        const lists = changes[OFFICIAL_COURSES_KEY];
+        if (lists?.newValue?.status === 'done' && JSON.stringify(lists.newValue.lists) !== JSON.stringify(officialCourses)) {
+            officialCoursesChanged = true;
+        }
+        const synced = changes.thr_missing_requirements || changes.thr_tracker_context || changes.thr_tracker_status || changes.thr_tracker_error;
+        if (!synced && !(officialCoursesChanged && trackerTab === 'tracker' && !speedrunActive)) return;
         if (!isClassSearchPage()) return;
+        rebuildTrackerSidebar();
+    });
 
+    function rebuildTrackerSidebar() {
         const existing = getTrackerContainer();
         if (existing) {
             trackerTab = 'tracker';
@@ -7231,7 +7266,7 @@
             existing.remove();
         }
         injectTrackerSidebar();
-    });
+    }
 
     /* ── Bootstrap ── */
 
