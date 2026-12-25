@@ -167,7 +167,7 @@ const TESTS = [
         await syncTracker(t); await openSidebar(t);
         const chips = (title) => t.page.locator('.thr-tracker-card', { hasText: title }).locator('.thr-subcourse-btn').allTextContents();
         await until(async () => (await chips('Four Tier II')).join() === 'ARTS 205,ARTS 206', 8000, async () => `Tier II offers ${(await chips('Four Tier II')).slice(0, 5)}`);
-        expect((await chips('Five Tier III')).join() === 'ARTS 305', `Tier III offers ${(await chips('Five Tier III')).slice(0, 5)}`);
+        await until(async () => (await chips('Five Tier III')).join() === 'ARTS 305', 8000, async () => `Tier III offers ${(await chips('Five Tier III')).slice(0, 5)}`);
         expect(apiLog.lists.most === 1, `${apiLog.lists.most} requests at once`);
         expect(!apiLog.lists.started.some((x) => x.ref === '3234:60'), 'asked for the list of a line that names its course');
         expect(await t.page.locator('#thr-tracker-container').count() === 1, 'sidebar was duplicated');
@@ -383,6 +383,17 @@ const TESTS = [
         expect(await t.page.evaluate(() => document.querySelector('#thr-tracker-container').classList.contains('thr-open')), 'Done also closed the sidebar');
         await until(async () => await t.page.locator('#thr-class-search-tour-panel').count() + await other.locator('#thr-class-search-tour-panel').count() === 0, 3000, 'tutorial still showing after Done');
     }, null, 'tracker'],
+    ['tutorial: finishes on a course that was already checked', { tracker: trackerPage(), search: searchPage() }, async (t) => {
+        await syncTracker(t); await openSidebar(t);
+        const chip = t.page.locator('.thr-tracker-card .thr-subcourse-btn[data-course="STOR 455"]').first();
+        await chip.click();
+        await until(async () => /thr-subcourse-btn--(fits|conflict)/.test(await chip.getAttribute('class')), 15000, 'STOR 455 was never checked');
+        await t.worker.evaluate(() => chrome.storage.local.set({ thr_feature_tutorial_step: 'class_search_requirement_action' }));
+        await until(async () => /Go back to My Tracker/.test((await text(t.page, '#thr-class-search-tour-title')).join()), 4000, async () => `on the Sections tab it says "${await text(t.page, '#thr-class-search-tour-title')}"`);
+        await t.page.locator('.thr-tracker-tab[data-tab="tracker"]').click();
+        await chip.click();
+        await until(async () => /That's it/.test((await text(t.page, '#thr-class-search-tour-title')).join()), 4000, async () => `still says "${await text(t.page, '#thr-class-search-tour-title')}"`);
+    }, null, 'tracker'],
     ['tutorial: can be skipped when nothing is searchable', { search: searchPage() }, async (t) => {
         await t.page.goto(URLS.search); await t.page.locator('#thr-class-search-launcher').waitFor({ timeout: 8000 });
         await t.worker.evaluate(() => chrome.storage.local.set({ thr_feature_tutorial_step: 'class_search_tracker_toggle' }));
@@ -428,7 +439,7 @@ for (const ref of refs) {
                 await fn(t);
                 results.push({ ref, name, state: 'pass' });
             } catch (e) {
-                results.push({ ref, name, state: 'FAIL', msg: String(e.message).split('\n')[0] });
+                results.push({ ref, name, state: 'FAIL', msg: String(e.message).split('\n').slice(0, 14).join('\n        ') });
                 if (t.page) { fs.mkdirSync(path.join(root, 'dist/e2e'), { recursive: true }); await t.page.screenshot({ path: path.join(root, 'dist/e2e', `${ref}-${name}`.replace(/[^\w.-]+/g, '_') + '.png') }).catch(() => {}); }
             } finally { await t.context?.close(); }
         });
