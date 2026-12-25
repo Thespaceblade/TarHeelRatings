@@ -1,9 +1,14 @@
-# TarHeelRatings
+<a href="https://chromewebstore.google.com/detail/tarheelratings/cgjnhcegedkmibkaonhkomledeobanbe">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset=".github/images/cover.jpg">
+    <source type="image/avif" srcset=".github/images/cover.avif">
+    <img src=".github/images/cover.webp" width="100%" alt="TarHeelRatings: professor ratings, right inside ConnectCarolina">
+  </picture>
+</a>
+
+<h3 align="center"><a href="https://chromewebstore.google.com/detail/tarheelratings/cgjnhcegedkmibkaonhkomledeobanbe">Add it to Chrome</a></h3>
 
 TarHeelRatings puts RateMyProfessors info right inside ConnectCarolina so you do not have to keep opening a million tabs while making your schedule.
-
-Chrome Web Store:
-[https://chromewebstore.google.com/detail/tarheelratings/cgjnhcegedkmibkaonhkomledeobanbe?authuser=0&hl=en](https://chromewebstore.google.com/detail/tarheelratings/cgjnhcegedkmibkaonhkomledeobanbe?authuser=0&hl=en)
 
 It is mainly for UNC class search / shopping cart and shows:
 - professor rating info next to names
