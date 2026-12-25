@@ -117,19 +117,11 @@ function escapeText(value) {
     return String(value ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 }
 
-function getRatingColor(rating) {
-    if (rating >= 4.0) return '#2ca25f';
-    if (rating >= 3.0) return '#e9a400';
-    return '#de2d26';
-}
-
 /**
  * Inject a professor rating badge + hover tooltip into the given wrapper element.
  */
 function injectOverview(wrapper, data, originalName) {
     const noRatings = data.numRatings === 0;
-    const color = noRatings ? '#6c757d' : getRatingColor(data.avgRating);
-    const badgeText = noRatings ? 'N/A' : data.avgRating;
     const wouldTakeAgain = data.wouldTakeAgainPercent === -1
         ? 'N/A'
         : `${Math.round(data.wouldTakeAgainPercent)}%`;
@@ -139,35 +131,24 @@ function injectOverview(wrapper, data, originalName) {
             .toLocaleDateString('en-US', { month: 'short', year: 'numeric' })
         : null;
 
-    const iconSvg = noRatings
-        ? `<svg width="8" height="8" viewBox="0 0 24 24" fill="${color}"><circle cx="12" cy="12" r="10"/></svg>`
-        : `<svg width="12" height="12" viewBox="0 0 24 24" fill="${color}"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>`;
-
     const el = document.createElement('span');
     el.className = 'thr-professor';
     el.innerHTML = `
-        <span class="thr-rating-icon">
-            ${iconSvg}
-        </span>
         <a class="thr-link" href="https://www.ratemyprofessors.com/professor/${encodeURIComponent(data.legacyId)}" target="_blank" rel="noopener">${escapeText(originalName)}</a>
+        ${noRatings ? '' : `<span class="thr-rating" data-rating="${escapeText(data.avgRating)} / 5" role="img" aria-label="Rated ${escapeText(data.avgRating)} out of 5"></span>`}
         <div class="thr-tooltip">
             <div class="thr-tooltip-header">${escapeText(data.firstName)} ${escapeText(data.lastName)}</div>
             ${noRatings ? `
-                <div class="thr-tooltip-na">No ratings yet — be the first to review!</div>
+                <div class="thr-tooltip-na">No ratings on RateMyProfessors yet</div>
             ` : `
-                <div class="thr-tooltip-row">
-                    <div class="thr-rating-box" style="background:${color}">
-                        <span class="thr-rating-num">${escapeText(data.avgRating)}</span>
-                        <span class="thr-rating-denom">/ 5</span>
-                    </div>
-                    <div class="thr-details">
-                        <span>Difficulty: <strong>${escapeText(data.avgDifficulty)}</strong></span>
-                        <span><strong>${wouldTakeAgain}</strong> would take again</span>
-                        <span><strong>${escapeText(data.numRatings)}</strong> ratings</span>
-                    </div>
-                </div>
-                ${lowRatings ? '<div class="thr-warning">⚠️ Low rating count</div>' : ''}
-                ${lastReview ? `<div class="thr-meta">Last reviewed: ${lastReview}</div>` : ''}
+                <div class="thr-tooltip-score">${escapeText(data.avgRating)} / 5 <small>${escapeText(data.numRatings)} rating${data.numRatings === 1 ? '' : 's'}</small></div>
+                <dl class="thr-details">
+                    <dt>Difficulty</dt><dd>${escapeText(data.avgDifficulty)} / 5</dd>
+                    <dt>Would take again</dt><dd>${wouldTakeAgain}</dd>
+                    ${lastReview ? `<dt>Last review</dt><dd>${lastReview}</dd>` : ''}
+                </dl>
+                ${lowRatings ? '<div class="thr-warning">Based on only a few ratings</div>' : ''}
+                <div class="thr-meta">From RateMyProfessors</div>
             `}
         </div>
     `;
@@ -200,9 +181,6 @@ function injectNotFound(wrapper, name, message = 'No RateMyProfessors data found
     const el = document.createElement('span');
     el.className = 'thr-professor';
     el.innerHTML = `
-        <span class="thr-rating-icon">
-            <svg width="8" height="8" viewBox="0 0 24 24" fill="#888"><circle cx="12" cy="12" r="10"/></svg>
-        </span>
         <span class="thr-name-plain">${escapeText(name)}</span>
         <div class="thr-tooltip">
             <div class="thr-tooltip-na">${escapeText(message)}</div>
@@ -459,18 +437,14 @@ function resetDevExperienceMemory(done) {
 }
 
 const DASHBOARD_RELEASE = {
-    version: '2.0',
-    title: 'New Update!',
-    intro: 'Tar Heel Tracker can now make it much easier to search for the requirements you still need.',
+    version: '2.1',
+    title: 'What\u2019s new in TarHeelRatings',
+    intro: 'Class Search can now use the requirements you still need from your Tar Heel Tracker.',
     features: [
-        'Pull your unmet Tar Heel Tracker requirements into Class Search automatically.',
-        'Click a remaining requirement and jump straight into the most relevant search flow.',
-        'See likely courses for major and minor requirements instead of guessing where to start.',
-    ],
-    fixes: [
-        'Requirement parsing is stricter, so GPA rows and extra audit text get ignored.',
-        'Class Search autofill is more stable and shows clearer progress while fields are being set.',
-        'Tracker suggestions are now grouped by your active programs instead of one merged list.',
+        'Sync your unmet requirements once, then see them beside Class Search.',
+        'Check which courses are offered, still open and fit your schedule.',
+        'Plan sections on a weekly calendar before you register.',
+        'Ratings now appear in Class Search, your schedule and your cart.',
     ],
 };
 
@@ -481,7 +455,6 @@ let dashboardWelcomeState = {
     waiters: [],
 };
 let dashboardWelcomeForceOpen = false;
-let dashboardConfettiLauncher = null;
 let featureTutorialState = {
     loaded: false,
     loading: false,
@@ -795,60 +768,6 @@ function openDashboardWelcomeModal() {
     ensureDashboardWelcomeModal();
 }
 
-function launchDashboardWelcomeConfetti(modal) {
-    if (!modal || modal.dataset.thrConfettiFired === '1') return;
-    modal.dataset.thrConfettiFired = '1';
-
-    const confettiGlobal = globalThis.confetti;
-    if (typeof confettiGlobal !== 'function' || typeof confettiGlobal.create !== 'function') return;
-
-    if (!dashboardConfettiLauncher) {
-        dashboardConfettiLauncher = confettiGlobal.create(null, {
-            resize: true,
-            useWorker: false,
-        });
-    }
-
-    const title = modal.querySelector('#thr-dashboard-welcome-title');
-    const anchor = title || modal.querySelector('.thr-dashboard-welcome__dialog');
-    if (!anchor) return;
-
-    const rect = anchor.getBoundingClientRect();
-    const originY = clamp((rect.top + 28) / window.innerHeight, 0.08, 0.34);
-    const leftX = clamp((rect.left + rect.width * 0.16) / window.innerWidth, 0.12, 0.42);
-    const rightX = clamp((rect.right - rect.width * 0.16) / window.innerWidth, 0.58, 0.88);
-    const colors = ['#4B9CD3', '#13294B', '#E9B949', '#ffffff'];
-    const base = {
-        colors,
-        disableForReducedMotion: true,
-        gravity: 1.08,
-        scalar: 1.06,
-        startVelocity: 46,
-        ticks: 240,
-        zIndex: 2147483645,
-    };
-
-    const burst = (originX, angle, spread, particleCount, drift) => {
-        dashboardConfettiLauncher({
-            ...base,
-            angle,
-            spread,
-            particleCount,
-            drift,
-            origin: { x: originX, y: originY },
-        });
-    };
-
-    window.requestAnimationFrame(() => {
-        burst(leftX, 118, 74, 62, -0.16);
-        burst(rightX, 62, 74, 62, 0.16);
-        window.setTimeout(() => {
-            burst(leftX, 102, 92, 32, -0.1);
-            burst(rightX, 78, 92, 32, 0.1);
-        }, 180);
-    });
-}
-
 function cleanupDashboardHeaderMounts(activeMount) {
     document.querySelectorAll('.thr-dashboard-header-bar').forEach((el) => {
         if (el !== activeMount) {
@@ -950,37 +869,15 @@ function ensureDashboardWelcomeModal() {
         <div class="thr-dashboard-welcome__backdrop" data-thr-close="1"></div>
         <div class="thr-dashboard-welcome__dialog" role="dialog" aria-modal="true" aria-labelledby="thr-dashboard-welcome-title">
             <button class="thr-dashboard-welcome__close" type="button" aria-label="Close update" data-thr-close="1">×</button>
-            <div class="thr-dashboard-welcome__hero">
-                <div class="thr-dashboard-welcome__brand">
-                    <img class="thr-dashboard-welcome__logo" src="${safeRuntimeGetUrl('icons/logo128px.png')}" alt="TarHeelRatings logo">
-                    <div class="thr-dashboard-welcome__copy">
-                        <div class="thr-dashboard-welcome__title-row">
-                            <h2 id="thr-dashboard-welcome-title" class="thr-dashboard-welcome__title">${DASHBOARD_RELEASE.title}</h2>
-                        </div>
-                        <p class="thr-dashboard-welcome__intro">${DASHBOARD_RELEASE.intro}</p>
-                    </div>
-                </div>
-                <div class="thr-dashboard-welcome__version">Version ${DASHBOARD_RELEASE.version}</div>
-            </div>
-            <div class="thr-dashboard-welcome__body">
-                <article class="thr-dashboard-welcome__panel">
-                    <div class="thr-dashboard-welcome__panel-title">What You Can Do Now</div>
-                    <ul class="thr-dashboard-welcome__list">
-                        ${DASHBOARD_RELEASE.features.map((item) => `<li>${item}</li>`).join('')}
-                    </ul>
-                </article>
-                <article class="thr-dashboard-welcome__panel">
-                    <div class="thr-dashboard-welcome__panel-title">What Feels Better</div>
-                    <ul class="thr-dashboard-welcome__list">
-                        ${DASHBOARD_RELEASE.fixes.map((item) => `<li>${item}</li>`).join('')}
-                    </ul>
-                </article>
-            </div>
-            <div class="thr-dashboard-welcome__footer">
-                <div class="thr-dashboard-welcome__actions">
-                    <button class="thr-dashboard-welcome__button thr-dashboard-welcome__button--tutorial" type="button" data-thr-tutorial="1">Give me a tutorial!</button>
-                    <button class="thr-dashboard-welcome__button thr-dashboard-welcome__button--secondary" type="button" data-thr-close="1">Continue to Dashboard</button>
-                </div>
+            <h2 id="thr-dashboard-welcome-title" class="thr-dashboard-welcome__title">${DASHBOARD_RELEASE.title}</h2>
+            <div class="thr-dashboard-welcome__version">Version ${DASHBOARD_RELEASE.version}. Unofficial, not run by UNC.</div>
+            <p class="thr-dashboard-welcome__intro">${DASHBOARD_RELEASE.intro}</p>
+            <ul class="thr-dashboard-welcome__list">
+                ${DASHBOARD_RELEASE.features.map((item) => `<li>${item}</li>`).join('')}
+            </ul>
+            <div class="thr-dashboard-welcome__actions">
+                <button class="thr-dashboard-welcome__button thr-dashboard-welcome__button--tutorial" type="button" data-thr-tutorial="1">Start Tutorial</button>
+                <button class="thr-dashboard-welcome__button thr-dashboard-welcome__button--secondary" type="button" data-thr-close="1">Continue to Dashboard</button>
             </div>
         </div>
     `;
@@ -1021,7 +918,6 @@ function ensureDashboardWelcomeModal() {
     document.documentElement.classList.add('thr-dashboard-welcome-open');
     document.body.classList.add('thr-dashboard-welcome-open');
     syncDashboardWelcomeModalState(modal);
-    launchDashboardWelcomeConfetti(modal);
 
     return modal;
 }
@@ -1076,8 +972,6 @@ function ensureDashboardTourGuide() {
     guide.id = 'thr-dashboard-tour-guide';
     guide.innerHTML = `
         <div class="thr-tracker-guide__spotlight"></div>
-        <div class="thr-tracker-guide__pulse"></div>
-        <div class="thr-tracker-guide__arrow"></div>
     `;
     document.body.appendChild(guide);
     return guide;
@@ -1087,7 +981,7 @@ function hideDashboardTourTarget() {
     const guide = getDashboardTourGuide();
     if (!guide) return;
 
-    guide.querySelectorAll('.thr-tracker-guide__spotlight, .thr-tracker-guide__pulse, .thr-tracker-guide__arrow').forEach((el) => {
+    guide.querySelectorAll('.thr-tracker-guide__spotlight').forEach((el) => {
         el.style.display = 'none';
     });
 }
@@ -1131,14 +1025,11 @@ function positionDashboardTourTarget(target) {
     ensureTutorialTargetInView(target);
     const rect = target.getBoundingClientRect();
     const spotlight = guide.querySelector('.thr-tracker-guide__spotlight');
-    const pulse = guide.querySelector('.thr-tracker-guide__pulse');
-    const arrow = guide.querySelector('.thr-tracker-guide__arrow');
     const pad = 10;
     const top = Math.max(8, rect.top - pad);
     const left = Math.max(8, rect.left - pad);
     const width = Math.min(window.innerWidth - left - 8, rect.width + pad * 2);
     const height = Math.min(window.innerHeight - top - 8, rect.height + pad * 2);
-    const arrowAbove = rect.top > 150;
 
     spotlight.style.display = 'block';
     spotlight.style.top = `${top}px`;
@@ -1146,16 +1037,7 @@ function positionDashboardTourTarget(target) {
     spotlight.style.width = `${width}px`;
     spotlight.style.height = `${height}px`;
 
-    pulse.style.display = 'block';
-    pulse.style.top = `${Math.max(4, top - 6)}px`;
-    pulse.style.left = `${Math.max(4, left - 6)}px`;
-    pulse.style.width = `${Math.min(window.innerWidth - left, width + 12)}px`;
-    pulse.style.height = `${Math.min(window.innerHeight - top, height + 12)}px`;
 
-    arrow.style.display = 'block';
-    arrow.textContent = arrowAbove ? '↓' : '↑';
-    arrow.style.left = `${clamp(rect.left + (rect.width / 2) - 14, 10, window.innerWidth - 48)}px`;
-    arrow.style.top = arrowAbove ? `${Math.max(10, rect.top - 54)}px` : `${Math.min(window.innerHeight - 54, rect.bottom + 10)}px`;
 }
 
 function ensureDashboardTourPanel() {
@@ -1728,7 +1610,7 @@ function processDashboardTutorial() {
             }
 
             setDashboardTourPanelState({
-                eyebrow: 'Tutorial • Step 1 of 9',
+                eyebrow: 'Tutorial, step 1 of 9',
                 title: academics ? 'Click Academics' : 'Find Academics',
                 detail: academics
                     ? 'Open the Academics section in the left sidebar.'
@@ -1743,7 +1625,7 @@ function processDashboardTutorial() {
             clearDashboardGuideProgress();
             bindDashboardTutorialTarget(tracker, 'dashboard_tracker', 'tracker_walkthrough', 0);
             setDashboardTourPanelState({
-                eyebrow: 'Tutorial • Step 2 of 9',
+                eyebrow: 'Tutorial, step 2 of 9',
                 title: tracker ? 'Click Tar Heel Tracker' : 'Wait for Tar Heel Tracker',
                 detail: tracker
                     ? 'Select Tar Heel Tracker from the expanded Academics menu.'
@@ -1762,7 +1644,7 @@ function processDashboardTutorial() {
                 'tracker_class_search'
             );
             setDashboardTourPanelState({
-                eyebrow: 'Tutorial • Step 6 of 9',
+                eyebrow: 'Tutorial, step 6 of 9',
                 title: 'Click Class Information',
                 detail: 'Use the left tracker navigation to expand Class Information. That reveals Class Search underneath it.',
             });
@@ -1781,7 +1663,7 @@ function processDashboardTutorial() {
                 'class_search_tracker_toggle'
             );
             setDashboardTourPanelState({
-                eyebrow: 'Tutorial • Step 7 of 9',
+                eyebrow: 'Tutorial, step 7 of 9',
                 title: 'Click Class Search',
                 detail: 'Now click the Class Search link that appears underneath Class Information.',
             });
@@ -2053,8 +1935,6 @@ function ensureTrackerGuide() {
     guide.id = 'thr-tracker-guide';
     guide.innerHTML = `
         <div class="thr-tracker-guide__spotlight"></div>
-        <div class="thr-tracker-guide__pulse"></div>
-        <div class="thr-tracker-guide__arrow"></div>
     `;
     document.body.appendChild(guide);
     return guide;
@@ -2064,7 +1944,7 @@ function hideTrackerGuideTarget() {
     const guide = getTrackerGuide();
     if (!guide) return;
 
-    guide.querySelectorAll('.thr-tracker-guide__spotlight, .thr-tracker-guide__pulse, .thr-tracker-guide__arrow').forEach((el) => {
+    guide.querySelectorAll('.thr-tracker-guide__spotlight').forEach((el) => {
         el.style.display = 'none';
     });
 }
@@ -2084,14 +1964,11 @@ function positionTrackerGuideTarget(target) {
 
     const rect = target.getBoundingClientRect();
     const spotlight = guide.querySelector('.thr-tracker-guide__spotlight');
-    const pulse = guide.querySelector('.thr-tracker-guide__pulse');
-    const arrow = guide.querySelector('.thr-tracker-guide__arrow');
     const pad = 10;
     const top = Math.max(8, rect.top - pad);
     const left = Math.max(8, rect.left - pad);
     const width = Math.min(window.innerWidth - left - 8, rect.width + pad * 2);
     const height = Math.min(window.innerHeight - top - 8, rect.height + pad * 2);
-    const arrowAbove = rect.top > 150;
 
     spotlight.style.display = 'block';
     spotlight.style.top = `${top}px`;
@@ -2099,16 +1976,7 @@ function positionTrackerGuideTarget(target) {
     spotlight.style.width = `${width}px`;
     spotlight.style.height = `${height}px`;
 
-    pulse.style.display = 'block';
-    pulse.style.top = `${Math.max(4, top - 6)}px`;
-    pulse.style.left = `${Math.max(4, left - 6)}px`;
-    pulse.style.width = `${Math.min(window.innerWidth - left, width + 12)}px`;
-    pulse.style.height = `${Math.min(window.innerHeight - top, height + 12)}px`;
 
-    arrow.style.display = 'block';
-    arrow.textContent = arrowAbove ? '↓' : '↑';
-    arrow.style.left = `${clamp(rect.left + (rect.width / 2) - 14, 10, window.innerWidth - 48)}px`;
-    arrow.style.top = arrowAbove ? `${Math.max(10, rect.top - 54)}px` : `${Math.min(window.innerHeight - 54, rect.bottom + 10)}px`;
 }
 
 function updateTrackerUiState(data) {
@@ -2244,7 +2112,7 @@ function getTrackerGuideState(signals, status, reqs, error) {
         return {
             target: navTargets.classInformation,
             highlightTarget: true,
-            eyebrow: 'Tutorial • Step 6 of 9',
+            eyebrow: 'Tutorial, step 6 of 9',
             title: 'Click Class Information',
             detail: 'Use the left tracker navigation to expand Class Information. That reveals Class Search underneath it.',
             showButton: false,
@@ -2255,7 +2123,7 @@ function getTrackerGuideState(signals, status, reqs, error) {
         return {
             target: navTargets.classSearch,
             highlightTarget: !!navTargets.classSearch,
-            eyebrow: 'Tutorial • Step 7 of 9',
+            eyebrow: 'Tutorial, step 7 of 9',
             title: 'Click Class Search',
             detail: 'Now click the Class Search link that appears underneath Class Information.',
             showButton: false,
@@ -2267,7 +2135,7 @@ function getTrackerGuideState(signals, status, reqs, error) {
         return {
             target: button,
             highlightTarget: true,
-            eyebrow: tutorialActive ? 'Tutorial • Step 5 of 9' : 'Syncing',
+            eyebrow: tutorialActive ? 'Tutorial, step 5 of 9' : 'Syncing',
             title: tutorialActive ? 'Syncing your requirements' : 'Reading the tracker page',
             detail: tutorialActive
                 ? 'Reading this page and saving your missing requirements now.'
@@ -2311,7 +2179,7 @@ function getTrackerGuideState(signals, status, reqs, error) {
         return {
             target: null,
             highlightTarget: false,
-            eyebrow: tutorialActive ? 'Tutorial • Step 3 of 9' : 'Step 1 of 3',
+            eyebrow: tutorialActive ? 'Tutorial, step 3 of 9' : 'Step 1 of 3',
             title: tutorialActive ? 'Opening Tracker' : 'Opening the full tracker',
             detail: tutorialActive
                 ? 'Tar Heel Tracker is opening the full report now.'
@@ -2325,7 +2193,7 @@ function getTrackerGuideState(signals, status, reqs, error) {
         return {
             target: null,
             highlightTarget: false,
-            eyebrow: tutorialActive ? 'Tutorial • Step 4 of 9' : 'Step 2 of 3',
+            eyebrow: tutorialActive ? 'Tutorial, step 4 of 9' : 'Step 2 of 3',
             title: tutorialActive ? 'Opening Requirements' : 'Opening every requirement line',
             detail: tutorialActive
                 ? 'Tar Heel Tracker is expanding every requirement line now.'
@@ -2339,7 +2207,7 @@ function getTrackerGuideState(signals, status, reqs, error) {
         return {
             target: signals.expandButton,
             highlightTarget: true,
-            eyebrow: tutorialActive ? 'Tutorial • Step 4 of 9' : 'Step 2 of 3',
+            eyebrow: tutorialActive ? 'Tutorial, step 4 of 9' : 'Step 2 of 3',
             title: tutorialActive ? 'Click Expand' : 'Now crack open the details',
             detail: tutorialActive
                 ? 'Click the highlighted Expand control so every requirement line opens.'
@@ -2353,7 +2221,7 @@ function getTrackerGuideState(signals, status, reqs, error) {
         return {
             target: signals.viewAllButton,
             highlightTarget: true,
-            eyebrow: tutorialActive ? 'Tutorial • Step 3 of 9' : 'Step 1 of 3',
+            eyebrow: tutorialActive ? 'Tutorial, step 3 of 9' : 'Step 1 of 3',
             title: tutorialActive ? 'Click View All' : 'First stop: View All',
             detail: tutorialActive
                 ? 'Click the highlighted View All button to open the full tracker report.'
@@ -2422,7 +2290,7 @@ function getTrackerGuideState(signals, status, reqs, error) {
         // Dim the page and spotlight the sync control in the instruction panel.
         target: button || panel,
         highlightTarget: true,
-        eyebrow: tutorialActive ? 'Tutorial • Step 5 of 9' : 'Step 3 of 3',
+        eyebrow: tutorialActive ? 'Tutorial, step 5 of 9' : 'Step 3 of 3',
         title: tutorialActive ? 'Sync your requirements' : 'Final click: sync it',
         detail: tutorialActive
             ? 'Click Sync Requirements below to capture missing requirements from this page.'
@@ -2721,42 +2589,30 @@ addSafeStorageChangeListener((changes, namespace) => {
         if (!toast) {
             toast = document.createElement('div');
             toast.id = 'thr-toast-global';
-            toast.style.cssText = [
-                'position:fixed', 'top:80px', 'right:40px',
-                'padding:16px 24px', 'border-radius:14px',
-                'z-index:2147483647', 'font-family:system-ui,sans-serif',
-                'font-weight:700', 'font-size:15px',
-                'box-shadow:0 12px 30px rgba(0,0,0,0.25)',
-                'color:white', 'pointer-events:none',
-                'opacity:0', 'transform:translateY(-20px)',
-                'transition:all 0.4s cubic-bezier(0.2,0.8,0.2,1)'
-            ].join(';');
             document.body.appendChild(toast);
         }
 
         if (status === 'parsing') {
-            toast.style.background = '#1d4ed8';
-            toast.textContent = 'TarHeel Tracker: Syncing...';
+            toast.dataset.tone = 'busy';
+            toast.textContent = 'Syncing your Tar Heel Tracker…';
         } else if (status === 'error') {
-            toast.style.background = '#b91c1c';
-            toast.textContent = 'TarHeel Tracker: Sync failed' + (error ? ' - ' + error : '');
+            toast.dataset.tone = 'error';
+            toast.textContent = 'Tar Heel Tracker sync failed' + (error ? '. ' + error : '');
         } else if (reqs.length > 0) {
-            toast.style.background = '#15803d';
-            toast.textContent = '\u2713 TarHeel Tracker: ' + reqs.length + ' Missing Requirement' + (reqs.length === 1 ? '' : 's');
+            toast.dataset.tone = 'success';
+            toast.textContent = 'Tar Heel Tracker synced: ' + reqs.length + ' unmet requirement' + (reqs.length === 1 ? '' : 's');
         } else if (status === 'all_satisfied') {
-            toast.style.background = '#f59e0b';
-            toast.textContent = 'TarHeel Tracker: All Requirements Satisfied!';
+            toast.dataset.tone = 'success';
+            toast.textContent = 'All tracked requirements are satisfied';
         } else {
             return; // Don't show toast for unknown states
         }
 
         void toast.offsetWidth;
         toast.style.opacity = '1';
-        toast.style.transform = 'translateY(0)';
 
         setTimeout(() => {
             toast.style.opacity = '0';
-            toast.style.transform = 'translateY(-20px)';
         }, 6000);
     });
 });

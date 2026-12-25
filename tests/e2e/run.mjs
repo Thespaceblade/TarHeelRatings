@@ -350,7 +350,7 @@ const TESTS = [
             expect(spot.x <= Math.max(8, box.x) && spot.x + spot.width >= box.x + box.width && spot.y <= box.y, `step ${n} highlights ${Math.round(spot.width)}px of a ${Math.round(box.width)}px link`);
         };
         await page.goto(SHELL_URL);
-        await frame.getByText('Give me a tutorial!').click({ timeout: 8000 });
+        await frame.getByText('Start Tutorial').click({ timeout: 8000 });
         await step(1); await page.locator('#nav button[title="Academics"]').click();
         await step(2); await covers(2, page.locator('#nav a', { hasText: 'Tar Heel Tracker' })); await page.locator('#nav a', { hasText: 'Tar Heel Tracker' }).click();
         await step(5); await frame.locator('#thr-tracker-sync-btn').click(); // the mock report is already open

@@ -60,55 +60,6 @@
         stop: `<svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>`,
     };
 
-    /* ── Subject-category SVG icons ── */
-    const SUBJECT_SVG = {
-        code: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" ${S}><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>`,
-        flask: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" ${S}><path d="M9 3h6"/><path d="M10 3v7L4 18c-.7 1.1.2 3 1.7 3h12.6c1.5 0 2.4-1.9 1.7-3L14 10V3"/></svg>`,
-        hash: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" ${S}><line x1="4" y1="9" x2="20" y2="9"/><line x1="4" y1="15" x2="20" y2="15"/><line x1="10" y1="3" x2="8" y2="21"/><line x1="16" y1="3" x2="14" y2="21"/></svg>`,
-        book: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" ${S}><path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/></svg>`,
-        trending: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" ${S}><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>`,
-        users: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" ${S}><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>`,
-        globe: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" ${S}><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg>`,
-        music: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" ${S}><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>`,
-        heart: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" ${S}><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>`,
-        feather: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" ${S}><path d="M20.24 12.24a6 6 0 00-8.49-8.49L5 10.5V19h8.5z"/><line x1="16" y1="8" x2="2" y2="22"/><line x1="17.5" y1="15" x2="9" y2="15"/></svg>`,
-        layers: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" ${S}><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>`,
-        leaf: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" ${S}><path d="M11 20A7 7 0 019.8 6.9C15.5 4.9 17 3.5 17 3.5s4.5 2.4 4.5 8.5A7 7 0 0111 20z"/><path d="M2 21c0-3 1.9-5.1 4-6.5"/></svg>`,
-        cap: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" ${S}><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/><line x1="22" y1="10" x2="22" y2="16"/></svg>`,
-        file: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" ${S}><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>`,
-    };
-
-    /* ── Subject → icon category mapping ── */
-    const SUBJECT_MAP = {
-        COMP: 'code', INLS: 'code',
-        MATH: 'hash', STOR: 'hash', STAT: 'hash', MATR: 'hash',
-        BIOL: 'flask', BIOS: 'flask', BIOC: 'flask', CHEM: 'flask',
-        PHYS: 'flask', ASTR: 'flask', GNET: 'flask', MCRO: 'flask',
-        PHCO: 'flask', PHCY: 'flask', PHYA: 'flask', PATH: 'flask',
-        ENGL: 'book', CMPL: 'book', CLAS: 'book', RELI: 'book',
-        HIST: 'book', PHIL: 'book', FOLK: 'book', AMST: 'book',
-        ASIA: 'book', AFRI: 'book', AFAM: 'book',
-        ECON: 'trending', BUSI: 'trending', ACCT: 'trending',
-        PSYC: 'users', SOCI: 'users', ANTH: 'users', WMST: 'users',
-        COMM: 'users', NSCI: 'users', SWRK: 'users',
-        POLI: 'layers', PWAD: 'layers', PLCY: 'layers', PLAN: 'layers',
-        LAW: 'layers',
-        SPAN: 'globe', FREN: 'globe', GERM: 'globe', CHIN: 'globe',
-        JAPN: 'globe', ARAB: 'globe', ITAL: 'globe', PORT: 'globe',
-        RUSS: 'globe', KREN: 'globe', VIET: 'globe', HEBR: 'globe',
-        LATI: 'globe', GREK: 'globe', LING: 'globe', SLAV: 'globe',
-        CZCH: 'globe', PLSH: 'globe', ROML: 'globe', DTCH: 'globe',
-        MUSC: 'music',
-        ART: 'feather', ARTS: 'feather', ARTH: 'feather', DRAM: 'feather',
-        MEJO: 'feather',
-        NURS: 'heart', SPHG: 'heart', EPID: 'heart', HLTH: 'heart',
-        HBEH: 'heart', EXSS: 'heart', PUBH: 'heart', NUTR: 'heart',
-        ENVR: 'leaf', ENEC: 'leaf', GEOG: 'leaf', GEOL: 'leaf',
-        MASC: 'leaf', ECOL: 'leaf',
-        EDUC: 'cap', INTS: 'cap',
-        BMME: 'code',
-    };
-
     const SUBJECT_AUTOCOMPLETE_LABEL_ALIASES = {
         AAAD: ["African, African-American, Diaspora Studies", "African, African American, and Diaspora Studies", "African African American and Diaspora Studies"],
         AERO: ["Aerospace Studies"],
@@ -269,12 +220,6 @@
         YORU: ["Yoruba Language"],
     };
 
-
-    function getSubjectIcon(classCode) {
-        const prefix = (classCode || '').split(/\s/)[0].toUpperCase();
-        const cat = SUBJECT_MAP[prefix] || 'file';
-        return SUBJECT_SVG[cat];
-    }
 
     /* ── Helpers ── */
 
@@ -868,7 +813,6 @@
 
             const days = formatDays(daysRaw);
             const cap = getCapacityInfo(statusRaw);
-            const subjectIcon = getSubjectIcon(classCode);
 
             const hasTime = startTime && endTime;
             const timeStr = hasTime ? `${startTime} – ${endTime}` : 'Time TBA';
@@ -895,7 +839,6 @@
                 </div>
                 <div class="thr-card-body">
                     <div class="thr-card-title-row">
-                        <span class="thr-card-subject-icon">${subjectIcon}</span>
                         <div class="thr-card-title">${description}</div>
                     </div>
                     <div class="thr-card-schedule">
@@ -1033,56 +976,6 @@
     }
 
     /* ── List View Column Spacing ── */
-
-    function styleListColumns() {
-        const grid = document.querySelector('[aria-label="Enrollment_Classes"]');
-        if (!grid) return;
-
-        const rows = grid.querySelectorAll('[role="row"]');
-        if (!rows.length) return;
-
-        const headerCells = rows[0].querySelectorAll('[role="columnheader"]');
-        let descIdx = -1, instrIdx = -1, unitsIdx = -1;
-
-        headerCells.forEach((h, i) => {
-            const t = h.textContent.trim().toUpperCase();
-            if (t.includes('DESC')) descIdx = i;
-            else if (t.includes('INSTR')) instrIdx = i;
-            else if (t.includes('UNIT')) unitsIdx = i;
-        });
-
-        if (descIdx >= 0 && headerCells[descIdx]) headerCells[descIdx].classList.add('thr-list-col-desc');
-        if (instrIdx >= 0 && headerCells[instrIdx]) headerCells[instrIdx].classList.add('thr-list-col-instr');
-        if (unitsIdx >= 0 && headerCells[unitsIdx]) headerCells[unitsIdx].classList.add('thr-list-col-units');
-
-        for (let r = 1; r < rows.length; r++) {
-            const cells = rows[r].querySelectorAll('[role="gridcell"], [role="rowheader"]');
-            if (descIdx >= 0 && cells[descIdx]) cells[descIdx].classList.add('thr-list-col-desc');
-            if (instrIdx >= 0 && cells[instrIdx]) cells[instrIdx].classList.add('thr-list-col-instr');
-            if (unitsIdx >= 0 && cells[unitsIdx]) cells[unitsIdx].classList.add('thr-list-col-units');
-        }
-    }
-
-    /* ── Button Busy Feedback ── */
-
-    function wireBusyButtons() {
-        const selectors = [
-            'button[class*="MuiButton"]',
-            '[class*="cx-MuiButton"]',
-        ];
-        const actionLabels = /save|validate|enroll|submit|update|drop/i;
-
-        document.querySelectorAll(selectors.join(',')).forEach(btn => {
-            if (btn.dataset.thrBusy) return;
-            const label = (btn.textContent || '').trim();
-            if (!actionLabels.test(label)) return;
-            btn.dataset.thrBusy = '1';
-            btn.addEventListener('click', () => {
-                btn.classList.add('thr-btn-busy');
-                setTimeout(() => btn.classList.remove('thr-btn-busy'), 600);
-            });
-        });
-    }
 
     /* ── Sidebar Icons Fix ── */
 
@@ -2022,17 +1915,17 @@
         const reqKeyAttr = cardMeta.reqKey ? ' data-req-key="' + escapeHtml(cardMeta.reqKey) + '"' : '';
         const scopeName = stripRequirementPrefix(cardMeta.title || '') || (cardMeta.title || '').trim();
         const checkAllTitle = scopeName
-            ? `Check every course listed for "${scopeName}" (this requirement only) and color them by availability + schedule fit`
-            : 'Check every course listed for this requirement only and color them by availability + schedule fit';
+            ? `Check every course listed for "${scopeName}" (this requirement only) for open seats and schedule conflicts`
+            : 'Check every course listed for this requirement only for open seats and schedule conflicts';
 
         let html = '<div class="thr-tracker-card-actions thr-subcourses"' + reqKeyAttr + '>' +
             '<div class="thr-subcourses-toolbar">' +
-            '<div class="thr-tracker-card-actions-label">' + escapeHtml(metadata?.label || 'Possible Courses') + ':</div>' +
+            '<div class="thr-tracker-card-actions-label">' + escapeHtml(metadata?.label || 'Possible Courses') + '</div>' +
             '<div class="thr-subcourses-toolbar__actions">' +
             '<button type="button" class="thr-card-view-sections" title="Open sections for this My Tracker category">' +
             '<span>View sections</span></button>' +
             '<button type="button" class="thr-card-speedrun" title="' + escapeHtml(checkAllTitle) + '">' +
-            ICON.search + '<span>Check sections</span></button>' +
+            '<span>Check sections</span></button>' +
             '</div>' +
             '</div>' +
             '<div class="thr-tracker-card-actions-grid">';
@@ -2043,7 +1936,7 @@
             const unavailableTitle = unavailable
                 ? ' title="' + escapeHtml('No sections found for ' + (classSearchTermKey || 'this term')) + '"'
                 : '';
-            html += '<button class="thr-subcourse-btn' + unavailableClass + '"' + (index >= VISIBLE_COURSE_CHIPS ? ' hidden' : '') + ' data-thr-action-control="1" data-course="' + escapeHtml(course) + '"' + unavailableTitle + '>' + escapeHtml(course) + '</button>';
+            html += '<button class="thr-subcourse-btn' + unavailableClass + '"' + (index >= VISIBLE_COURSE_CHIPS ? ' hidden' : '') + ' data-thr-action-control="1" data-course="' + escapeHtml(course) + '"' + (unavailable ? ' data-status="Not offered"' : '') + unavailableTitle + '>' + escapeHtml(course) + '</button>';
         });
 
         if (parseableCourses.length > VISIBLE_COURSE_CHIPS) {
@@ -2228,6 +2121,13 @@
             btn.classList.toggle('thr-subcourse-btn--fits', !unavailable && state === 'fits');
             btn.classList.toggle('thr-subcourse-btn--conflict', !unavailable && (state === 'conflict' || state === 'full'));
             btn.classList.toggle('thr-subcourse-btn--unknown', !unavailable && state === 'unknown');
+
+            const status = unavailable ? 'Not offered'
+                : ({ fits: canJudgeFit() ? 'Fits' : 'Open', conflict: 'Conflicts', full: 'Full', unknown: 'Not sure' })[state] || '';
+            if ((btn.dataset.status || '') !== status) {
+                if (status) btn.dataset.status = status;
+                else delete btn.dataset.status;
+            }
 
             if (unavailable) {
                 btn.title = `No sections found for ${classSearchTermKey || 'this term'}`;
@@ -2649,13 +2549,12 @@
             bar.dataset.planned = planned ? '1' : '0';
             bar.innerHTML =
                 '<span class="thr-result-fit__badge" title="' + escapeHtml(label === 'Open' ? OPEN_ONLY_HINT : label) + '">' +
-                '<span class="thr-result-fit__dot"></span>' +
                 '<span class="thr-result-fit__label">' + escapeHtml(label) + '</span>' +
                 '</span>' +
                 '<button type="button" class="thr-result-fit__add"' + (planned ? ' disabled' : '') + '>' +
-                ICON.calendar + '<span>' + (planned ? 'In cart' : 'Add to cart') + '</span></button>' +
+                '<span>' + (planned ? 'In cart' : 'Add to cart') + '</span></button>' +
                 '<span class="thr-result-fit__drag" draggable="true" title="Drag onto the calendar icon">' +
-                '⋮⋮ Drag to calendar</span>';
+                'Drag to calendar</span>';
 
             const addBtn = bar.querySelector('.thr-result-fit__add');
             addBtn?.addEventListener('click', (e) => {
@@ -2928,7 +2827,11 @@
             const info = byKey.get(key);
             chip.classList.toggle('thr-section-chip--fits', !!(info && info.fits));
             chip.classList.toggle('thr-section-chip--conflict', !!(info && info.conflict));
-            chip.classList.toggle('thr-section-chip--closed', !!(info && info.closed) || chip.classList.contains('thr-section-chip--closed'));
+            const closed = !!(info && info.closed) || chip.classList.contains('thr-section-chip--closed');
+            chip.classList.toggle('thr-section-chip--closed', closed);
+            const status = closed ? 'Closed' : (info?.fits ? (canJudgeFit() ? 'Fits' : 'Open') : (info?.conflict ? 'Conflict' : ''));
+            if (status) chip.dataset.status = status;
+            else delete chip.dataset.status;
             if (info?.fits) chip.title = canJudgeFit() ? 'Fits your schedule' : OPEN_ONLY_HINT;
             else if (info?.conflict) chip.title = 'Conflicts with your schedule';
             else if (info?.closed) chip.title = 'Section is closed';
@@ -3365,8 +3268,7 @@
             ICON.search + '</button>' +
             '<button type="button" class="thr-sec-card__add"' + (planned ? ' disabled' : '') +
             ' title="' + (planned ? 'In cart' : 'Add to cart') + '">' +
-            ICON.calendar + '</button>' +
-            '<span class="thr-sec-card__drag" title="Drag onto the calendar icon">⋮⋮</span>';
+            ICON.calendar + '</button>';
 
         card.addEventListener('dragstart', (e) => {
             const json = card.dataset.meeting || '';
@@ -3846,10 +3748,6 @@
             if (subEl) {
                 const bits = [focus.programTitle, termLabel].filter(Boolean);
                 if (focus.kind === 'idea_search') bits.push('IDEA search');
-                else {
-                    const summary = formatSectionsScanSummary(getScanStatus(focus.courseCodes || []));
-                    if (summary) bits.push(summary);
-                }
                 subEl.textContent = bits.join(' · ');
             }
             if (focus.kind === 'idea_search') {
@@ -3880,13 +3778,11 @@
             (n, p) => n + p.categories.filter((c) => c.kind === 'idea_search').length,
             0
         );
-        const overviewScan = getScanStatus(allCodes);
 
         if (titleEl) titleEl.textContent = 'Sections';
         if (subEl) {
-            const summary = formatSectionsScanSummary(overviewScan);
             const ideaBit = ideaCount ? `${ideaCount} IDEA (search only)` : '';
-            subEl.textContent = [termLabel, summary, ideaBit].filter(Boolean).join(' · ');
+            subEl.textContent = [termLabel, ideaBit].filter(Boolean).join(' · ');
         }
         fillToolbar(allCodes, ideaCount);
 
@@ -3945,7 +3841,7 @@
 
         if (subEl) {
             subEl.textContent = (classSearchTermKey || 'This term') +
-                ' · planning only · yellow on week calendar · add in CC Shopping Cart to Validate';
+                '. For planning only: add these to the ConnectCarolina Shopping Cart before you validate.';
         }
 
         if (!items.length) {
@@ -5362,19 +5258,17 @@
 
         let eyebrow = '';
         if (ideaSearch) {
-            eyebrow = '<div class="thr-tracker-card-eyebrow">' + ICON.search + '<span>IDEA search — Class Search only</span></div>';
+            eyebrow = '<div class="thr-tracker-card-eyebrow"><span>IDEA search, Class Search only</span></div>';
         } else if (isSubjectOnly) {
-            eyebrow = '<div class="thr-tracker-card-eyebrow">' + ICON.search + '<span>Department search</span></div>';
+            eyebrow = '<div class="thr-tracker-card-eyebrow"><span>Department search</span></div>';
         } else if (hasChoice) {
-            eyebrow = '<div class="thr-tracker-card-eyebrow">' + ICON.search + '<span>Pick an option to search</span></div>';
-        } else if (isDirectSearch) {
-            eyebrow = '<div class="thr-tracker-card-eyebrow">' + ICON.search + '<span>Searchable requirement</span></div>';
+            eyebrow = '<div class="thr-tracker-card-eyebrow"><span>Pick an option to search</span></div>';
         } else if (isConstraintKind) {
             eyebrow = '<div class="thr-tracker-card-eyebrow"><span>Tracked on your record</span></div>';
         }
 
         const searchCta = isDirectSearch
-            ? '<button type="button" class="thr-tracker-search-cta">' + ICON.search + '<span>Search Class Search</span></button>'
+            ? '<button type="button" class="thr-tracker-search-cta">Search classes</button>'
             : '';
         const titleText = ideaSearch
             ? 'Open in Sections for IDEA Class Search'
@@ -5389,11 +5283,8 @@
                             : 'Direct Class Search is not available for this requirement'))));
 
         return '<div class="thr-tracker-card' + (drillable ? ' thr-tracker-card--sections' : '') + '" data-req-key="' + escapeHtml(reqKey) + '" data-req-title="' + escapeHtml(requirement.title) + '" data-thr-action-mode="' + escapeHtml(actionMode) + '"' + (drillable ? ' data-thr-sections-drillable="1"' : '') + (actionDescriptor.kind ? ' data-thr-action-kind="' + escapeHtml(actionDescriptor.kind) + '"' : '') + ' title="' + escapeHtml(titleText) + '">' +
+            '<div class="thr-tracker-card-title">' + escapeHtml(requirement.title) + '</div>' +
             eyebrow +
-            '<div class="thr-tracker-card-top">' +
-            '<span class="thr-tracker-card-title">' + escapeHtml(requirement.title) + '</span>' +
-            '<span class="thr-tracker-card-status">' + ICON.warning + '</span>' +
-            '</div>' +
             sectionMeta +
             '<div class="thr-tracker-card-details">' + escapeHtml(requirement.details || '') + '</div>' +
             actionNote +
@@ -5976,7 +5867,7 @@
 
         const wrap = document.createElement('div');
         wrap.className = 'thr-course-sections';
-        wrap.innerHTML = '<div class="thr-course-sections__label">' + escapeHtml(courseCode) + ' sections — green fits · yellow conflicts</div>';
+        wrap.innerHTML = '<div class="thr-course-sections__label">' + escapeHtml(courseCode) + ' sections</div>';
 
         const grid = document.createElement('div');
         grid.className = 'thr-course-sections__grid';
@@ -6340,8 +6231,7 @@
         launcher.type = 'button';
         launcher.className = 'thr-cart-validate-launcher';
         launcher.style.display = 'none';
-        launcher.innerHTML = ICON.search +
-            '<span>Validate my cart picks</span>' +
+        launcher.innerHTML = '<span>Validate my cart picks</span>' +
             '<span class="thr-cart-validate-launcher__count"></span>';
         launcher.addEventListener('click', (e) => {
             e.stopPropagation();
@@ -6463,50 +6353,38 @@
             sidebar.className = 'thr-tracker-sidebar';
 
             let html = '<div class="thr-tracker-header">' +
+                '<div class="thr-tracker-heading">' +
+                '<span class="thr-tracker-heading__title">TarHeelRatings</span>' +
+                '<span class="thr-tracker-heading__note">Unofficial</span>' +
+                '<button class="thr-tracker-close" type="button" title="Close" aria-label="Close tracker">&times;</button>' +
+                '</div>' +
                 '<nav class="thr-tracker-tabs" role="tablist" aria-label="Tracker sections">' +
                 '<button type="button" class="thr-tracker-tab thr-tracker-tab--active" role="tab" data-tab="tracker" aria-selected="true">My Tracker</button>' +
                 '<button type="button" class="thr-tracker-tab" role="tab" data-tab="sections" aria-selected="false">Sections</button>' +
                 '<button type="button" class="thr-tracker-tab" role="tab" data-tab="cart" aria-selected="false">Cart <span class="thr-tracker-tab__badge" hidden>0</span></button>' +
                 '</nav>' +
-                '<button class="thr-tracker-close" type="button" title="Close" aria-label="Close tracker">&times;</button>' +
                 '</div>' +
                 '<div id="thr-tracker-search-status" class="thr-tracker-search-status" aria-live="polite"></div>' +
                 '<div class="thr-tracker-panels">' +
                 '<div id="thr-tracker-panel-tracker" class="thr-tracker-panel thr-tracker-panel--active" role="tabpanel">' +
                 '<div class="thr-tracker-content">';
 
+            const stateHtml = (title, detail, tone = '') => '<div class="thr-tracker-state' + (tone ? ' thr-tracker-state--' + tone : '') + '" role="status">' +
+                '<div class="thr-tracker-state__title">' + escapeHtml(title) + '</div>' +
+                '<div class="thr-tracker-state__detail">' + escapeHtml(detail) + '</div></div>';
             const showList = reqs.length > 0 && status !== 'all_satisfied';
             if (showList && status === 'error') {
-                html += '<div class="thr-tracker-card" role="status" style="padding:12px 16px;">' +
-                    '<div style="color:#b91c1c;font-weight:700;font-size:13px;">Last sync failed. Showing your previous list.</div>' +
-                    '<div style="color:var(--thr-text-secondary);font-size:12px;margin-top:4px;">' + escapeHtml(error) + '</div>' +
-                    '</div>';
+                html += stateHtml('Last sync failed. Showing your previous list.', error, 'error');
             }
 
             if (status === 'parsing' && !showList) {
-                html += '<div class="thr-tracker-card" style="text-align:center;padding:24px 16px;">' +
-                    '<div style="font-size:24px;margin-bottom:8px;">⏳</div>' +
-                    '<div style="color:#2563eb;font-weight:700;font-size:14px;">Syncing your Tar Heel Tracker...</div>' +
-                    '<div style="color:var(--thr-text-secondary);font-size:12px;margin-top:6px;">Keep the tracker page open until syncing finishes.</div>' +
-                    '</div>';
+                html += stateHtml('Syncing your Tar Heel Tracker…', 'Keep the tracker page open until syncing finishes.');
             } else if (status === 'error' && !showList) {
-                html += '<div class="thr-tracker-card" style="text-align:center;padding:24px 16px;">' +
-                    '<div style="font-size:24px;margin-bottom:8px;">⚠️</div>' +
-                    '<div style="color:#b91c1c;font-weight:700;font-size:14px;">Tracker sync failed</div>' +
-                    '<div style="color:var(--thr-text-secondary);font-size:12px;margin-top:6px;">' + escapeHtml(error || 'Open the tracker page again and click Sync Requirements.') + '</div>' +
-                    '</div>';
+                html += stateHtml('Tracker sync failed', error || 'Open the tracker page again and click Sync Requirements.', 'error');
             } else if (!status) {
-                html += '<div class="thr-tracker-card" style="text-align:center;padding:24px 16px;">' +
-                    '<div style="font-size:24px;margin-bottom:8px;">📄</div>' +
-                    '<div style="color:var(--thr-carolina-blue-dark);font-weight:700;font-size:14px;">No Tracker data synced yet</div>' +
-                    '<div style="color:var(--thr-text-secondary);font-size:12px;margin-top:6px;">Open the Tar Heel Tracker page and click Sync Requirements.</div>' +
-                    '</div>';
+                html += stateHtml('No requirements yet', 'Open the Tar Heel Tracker page and click Sync Requirements.');
             } else if (status === 'all_satisfied') {
-                html += '<div class="thr-tracker-card" style="text-align:center;padding:24px 16px;">' +
-                    '<div style="font-size:24px;margin-bottom:8px;">🎉</div>' +
-                    '<div style="color:#15803d;font-weight:700;font-size:14px;">All Tracked Requirements Satisfied!</div>' +
-                    '<div style="color:var(--thr-text-secondary);font-size:12px;margin-top:6px;">Visit the Tar Heel Tracker page to sync your data.</div>' +
-                    '</div>';
+                html += stateHtml('All tracked requirements are satisfied', 'Sync again from the Tar Heel Tracker page if something changes.', 'done');
             } else {
                 const sections = buildTrackerRequirementSections(reqs, trackerContext);
                 let requirementIndex = 0;
@@ -6839,8 +6717,6 @@
         guide.id = 'thr-class-search-tour-guide';
         guide.innerHTML = `
             <div class="thr-tracker-guide__spotlight"></div>
-            <div class="thr-tracker-guide__pulse"></div>
-            <div class="thr-tracker-guide__arrow"></div>
         `;
         document.body.appendChild(guide);
         return guide;
@@ -6918,7 +6794,7 @@
         const guide = getClassSearchTutorialGuide();
         if (guide) guide.dataset.thrTargetSig = '';
         if (!guide) return;
-        guide.querySelectorAll('.thr-tracker-guide__spotlight, .thr-tracker-guide__pulse, .thr-tracker-guide__arrow')
+        guide.querySelectorAll('.thr-tracker-guide__spotlight')
             .forEach((el) => {
                 el.style.display = 'none';
             });
@@ -7057,17 +6933,13 @@
         guide.dataset.thrTargetSig = sig;
 
         const spotlight = guide.querySelector('.thr-tracker-guide__spotlight');
-        const pulse = guide.querySelector('.thr-tracker-guide__pulse');
-        const arrow = guide.querySelector('.thr-tracker-guide__arrow');
-        if (!spotlight || !pulse || !arrow) return;
+        if (!spotlight) return;
 
         const pad = 10;
         const top = Math.max(8, rect.top - pad);
         const left = Math.max(8, rect.left - pad);
         const width = Math.min(window.innerWidth - left - 8, rect.width + (pad * 2));
         const height = Math.min(window.innerHeight - top - 8, rect.height + (pad * 2));
-        const arrowAbove = rect.top > 150;
-        const arrowLeft = Math.max(10, Math.min(window.innerWidth - 48, rect.left + (rect.width / 2) - 14));
 
         spotlight.style.display = 'block';
         spotlight.style.top = `${top}px`;
@@ -7075,16 +6947,7 @@
         spotlight.style.width = `${width}px`;
         spotlight.style.height = `${height}px`;
 
-        pulse.style.display = 'block';
-        pulse.style.top = `${Math.max(4, top - 6)}px`;
-        pulse.style.left = `${Math.max(4, left - 6)}px`;
-        pulse.style.width = `${Math.min(window.innerWidth - left, width + 12)}px`;
-        pulse.style.height = `${Math.min(window.innerHeight - top, height + 12)}px`;
 
-        arrow.style.display = 'block';
-        arrow.textContent = arrowAbove ? '↓' : '↑';
-        arrow.style.left = `${arrowLeft}px`;
-        arrow.style.top = arrowAbove ? `${Math.max(10, rect.top - 54)}px` : `${Math.min(window.innerHeight - 54, rect.bottom + 10)}px`;
     }
 
     function bindClassSearchTutorialTarget(target, step, nextStep) {
@@ -7190,7 +7053,7 @@
             }
 
             setClassSearchTutorialPanelState({
-                eyebrow: 'Tutorial • Step 8 of 9',
+                eyebrow: 'Tutorial, step 8 of 9',
                 title: 'Open TarHeel Tracker',
                 detail: launcher
                     ? 'Click Open TarHeel Tracker below, or the logo button beside Preferences.'
@@ -7226,7 +7089,7 @@
             const target = targets[0] || null;
             const sidebar = getTrackerSidebar();
             setClassSearchTutorialPanelState({
-                eyebrow: 'Tutorial • Step 9 of 9',
+                eyebrow: 'Tutorial, step 9 of 9',
                 title: target
                     ? 'Choose any active tracker requirement'
                     : (trackerTab === 'tracker' ? 'Wait for a searchable requirement' : 'Go back to My Tracker'),
@@ -7307,9 +7170,7 @@
             return;
         }
 
-        document.body.classList.add('thr-reskin');
         fixSidebarIcons();
-        wireBusyButtons();
 
         if (isSearch) {
             ensureClassSearchTrackerBindings();
@@ -7330,7 +7191,6 @@
 
         if (isCart) {
             injectToggle();
-            styleListColumns();
             ensureCartValidateLauncher();
             if (currentView === 'card') waitForGridRows(buildCards);
         }
@@ -7367,11 +7227,7 @@
                 return;
             }
 
-            if (!document.body.classList.contains('thr-reskin'))
-                document.body.classList.add('thr-reskin');
-
             fixSidebarIcons();
-            wireBusyButtons();
 
             if (isSearch) {
                 ensureClassSearchTrackerBindings();
@@ -7391,7 +7247,6 @@
 
             if (isCart) {
                 injectToggle();
-                styleListColumns();
                 ensureCartValidateLauncher();
                 if (currentView === 'card' && !document.querySelector('.thr-card-grid')) {
                     waitForGridRows(buildCards, 20);
