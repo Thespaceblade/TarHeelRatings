@@ -495,6 +495,7 @@ let dashboardGuideProgress = {
 };
 
 const DASHBOARD_GUIDE_PENDING_MS = 4000;
+let tutorialSettleTimer = 0;
 
 function isTopFrameWindow() {
     try {
@@ -2147,6 +2148,8 @@ function setTrackerPanelState(options) {
     const detailEl = panel.querySelector('#thr-tracker-sync-detail');
     const hintEl = panel.querySelector('#thr-tracker-sync-hint');
     const buttonEl = panel.querySelector('#thr-tracker-sync-btn');
+    const skipEl = panel.querySelector('#thr-tracker-tour-skip');
+    if (skipEl) skipEl.hidden = !/^tracker_/.test(featureTutorialState.step || '');
 
     panel.classList.remove('thr-tracker-sync-panel--success', 'thr-tracker-sync-panel--error');
     if (tone === 'success') panel.classList.add('thr-tracker-sync-panel--success');
@@ -2193,7 +2196,12 @@ function ensureTrackerSyncPanel() {
         <button id="thr-tracker-sync-btn" class="thr-tracker-sync-panel__button thr-tracker-sync-panel__button--hidden" type="button">
             Sync Requirements
         </button>
+        <button id="thr-tracker-tour-skip" class="thr-dashboard-tour-panel__ghost" type="button" hidden>Skip Tutorial</button>
     `;
+    panel.querySelector('#thr-tracker-tour-skip').addEventListener('click', () => {
+        closeFeatureTutorialSession();
+        queueTrackerSyncPanelRefresh(false);
+    });
 
     panel.querySelector('#thr-tracker-sync-btn').addEventListener('click', () => {
         runTrackerSyncSequence().catch((error) => {
@@ -2651,6 +2659,14 @@ observer.observe(document.body, {
     childList: true,
     subtree: true
 });
+
+// The left menu slides open and shut; move the highlight once it settles.
+document.addEventListener('transitionend', (event) => {
+    if (!/^(dashboard_|tracker_class_)/.test(featureTutorialState.step || '')) return;
+    if (isExtensionMutationTarget(event.target)) return;
+    clearTimeout(tutorialSettleTimer);
+    tutorialSettleTimer = setTimeout(processDashboardTutorial, 60);
+}, true);
 
 window.addEventListener('resize', () => {
     processDashboardTutorial();

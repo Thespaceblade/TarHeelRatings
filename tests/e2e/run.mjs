@@ -8,7 +8,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { URLS, searchPage, cartPage, schedulePage, trackerPage, reportApi, TRACKER, scheduleCardsPage, cartCardsPage } from './mock-pages.mjs';
+import { URLS, searchPage, cartPage, schedulePage, trackerPage, reportApi, shellPage, dashboardPage, SHELL_URL, TRACKER, scheduleCardsPage, cartCardsPage } from './mock-pages.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const argv = process.argv.slice(2);
@@ -65,7 +65,9 @@ async function open(ext, pages, rmp) {
             const custom = rmp?.(name, calls.length, query);
             return route.fulfill(custom || { json: { data: { newSearch: { teachers: { edges: RMP[name] || [] } } } } });
         }
+        if (url === SHELL_URL && pages.shell) return route.fulfill({ contentType: 'text/html', body: pages.shell });
         for (const [key, html] of Object.entries(pages)) {
+            if (key === 'shell') continue;
             if (url.startsWith(URLS[key].split('?')[0])) return route.fulfill({ contentType: 'text/html', body: typeof html === 'function' ? await html(url) : html });
         }
         return route.abort();
@@ -176,14 +178,15 @@ const TESTS = [
         await openSidebar(t);
         expect(await t.page.locator('.thr-tracker-card', { hasText: 'Four Tier II' }).locator('.thr-subcourse-btn').count() > 5, 'no catalog courses');
     }, null, 'tracker'],
-    ['official: reading waits while sections are checked', { report: reportApi({ '3234:40': ['Four Tier II Courses', ['STOR 320', 'STOR 455', 'STOR 415'], 1500], '3234:50': ['Five Tier III Courses', ['STOR 520'], 1500] }, apiLog.pause), tracker: trackerPage(TRACKER.withRefs), search: searchPage() }, async (t) => {
+    ['official: reading waits while sections are checked', { report: reportApi({ '3234:40': ['Four Tier II Courses', ['STOR 320', 'STOR 455', 'STOR 415'], 4000], '3234:50': ['Five Tier III Courses', ['STOR 520'], 500] }, apiLog.pause), tracker: trackerPage(TRACKER.withRefs), search: searchPage() }, async (t) => {
         await syncTracker(t); await openSidebar(t);
         const card = t.page.locator('.thr-tracker-card', { hasText: 'STOR 455' });
         await card.waitFor({ timeout: 5000 });
         await t.worker.evaluate(() => chrome.storage.local.set({ thr_section_check_until: Date.now() + 60000 }));
+        const pausedAt = Date.now() + 200;
         await sleep(3000);
-        const during = apiLog.pause.started.length;
-        expect(during <= 1, `${during} lists were read during a check`);
+        const during = apiLog.pause.started.filter((x) => x.at > pausedAt).length;
+        expect(during === 0, `${during} lists were started during a check`);
         await t.worker.evaluate(() => chrome.storage.local.remove('thr_section_check_until'));
         await until(async () => (await t.storage()).thr_official_courses?.status === 'done', 8000, 'reading never resumed');
         expect(apiLog.pause.started.length === 2, `${apiLog.pause.started.length} lists read in all`);
@@ -331,6 +334,36 @@ const TESTS = [
         await until(async () => seen.length > 0, 4000, 'button did not navigate');
         expect(seen[0].startsWith(URLS.cart), `went to ${seen[0].split('/').pop()}, but the captured cart page is ${URLS.cart.split('/').pop()}`);
     }, null, 'tracker'],
+    ['tutorial: all 9 steps, inside the page students use', { shell: shellPage(), dashboard: dashboardPage(), tracker: trackerPage(), search: searchPage() }, async (t) => {
+        const { page } = t; const frame = page.frameLocator('iframe[name="TargetContent"]');
+        const panels = '#thr-dashboard-tour-panel, #thr-tracker-sync-panel, #thr-class-search-tour-panel';
+        const shown = async () => [...await page.locator(panels).allInnerTexts(), ...await frame.locator(panels).allInnerTexts()].map((x) => x.replace(/\s+/g, ' '));
+        const step = async (n) => {
+            await until(async () => (await shown()).some((x) => new RegExp(`step ${n} of 9`, 'i').test(x)), 8000, async () => `never reached step ${n}: ${JSON.stringify(await shown())}`);
+            await sleep(900);
+            const now = await shown();
+            expect(now.length === 1, `step ${n} shows ${now.length} panels: ${JSON.stringify(now)}`);
+            expect(/Skip Tutorial/.test(now[0]), `step ${n} cannot be skipped`);
+        };
+        const covers = async (n, link) => {
+            const spot = await page.locator('#thr-dashboard-tour-guide .thr-tracker-guide__spotlight').boundingBox(); const box = await link.boundingBox();
+            expect(spot.x <= Math.max(8, box.x) && spot.x + spot.width >= box.x + box.width && spot.y <= box.y, `step ${n} highlights ${Math.round(spot.width)}px of a ${Math.round(box.width)}px link`);
+        };
+        await page.goto(SHELL_URL);
+        await frame.getByText('Give me a tutorial!').click({ timeout: 8000 });
+        await step(1); await page.locator('#nav button[title="Academics"]').click();
+        await step(2); await covers(2, page.locator('#nav a', { hasText: 'Tar Heel Tracker' })); await page.locator('#nav a', { hasText: 'Tar Heel Tracker' }).click();
+        await step(5); await frame.locator('#thr-tracker-sync-btn').click(); // the mock report is already open
+        await step(6); await page.locator('#nav button[title="Class Information"]').click();
+        await step(7); await covers(7, page.locator('#nav a', { hasText: 'Class Search' })); await page.locator('#nav a', { hasText: 'Class Search' }).click();
+        await step(8);
+        expect(await page.locator('#thr-tracker-container').count() === 0, 'the outer page has its own sidebar');
+        await frame.locator('#thr-class-search-tour-open').click();
+        await step(9); await frame.locator('.thr-tracker-card', { hasText: 'STOR 455' }).locator('.thr-tracker-search-cta, .thr-subcourse-btn').first().click();
+        await until(async () => (await shown()).some((x) => /That's it/.test(x)), 5000, async () => `never finished: ${JSON.stringify(await shown())}`);
+        await frame.locator('#thr-class-search-tour-done').click();
+        await until(async () => (await shown()).length === 0, 3000, 'tutorial still showing after Done');
+    }],
     ['tutorial: finishes with a second Class Search tab open', { tracker: trackerPage(), search: searchPage() }, async (t) => {
         await syncTracker(t);
         const other = await t.context.newPage();

@@ -278,8 +278,18 @@
 
     /* ── Helpers ── */
 
+    /*
+     * Students normally see ConnectCarolina as an outer page (left menu) around a
+     * TargetContent frame. The outer page repeats the frame's title but has none of its
+     * content, so everything below belongs to the frame alone.
+     */
+    function isPortalShell() {
+        if (window !== window.top) return false;
+        return /\/psp\//.test(location.pathname) || !!document.querySelector('iframe[name="TargetContent"]');
+    }
+
     function isShoppingCartPage() {
-        return !!(
+        return !isPortalShell() && !!(
             document.querySelector('[aria-label="Enrollment_Classes"]') ||
             document.title.includes('Shopping Cart')
         );
@@ -310,6 +320,7 @@
     }
 
     function isClassSearchPage() {
+        if (isPortalShell()) return false;
         if (hasClassSearchFormMarkers()) return true;
         if (isDashboardShellFrame()) return false;
 
@@ -2700,6 +2711,7 @@
     /* ── Enrolled + temporary meeting storage ── */
 
     function isSchedulePage() {
+        if (isPortalShell()) return false;
         if (document.querySelector('[aria-label="Class Schedule"]')) return true;
         if (/H_SCHEDULE\.FieldFormula/i.test(location.href)) return true;
         return document.title.trim() === 'Schedule';
