@@ -1164,6 +1164,12 @@ tr .thr-result-fit {
     white-space: normal;
 }
 
+tr .thr-result-fit[data-tone] .thr-result-fit__badge {
+    padding: 1px 5px;
+    font-size: 13px;
+    text-align: left;
+}
+
 /* ── Weekly calendar ── */
 
 .thr-cal-modal {

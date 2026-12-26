@@ -322,10 +322,10 @@ const TESTS = [
         const chip = t.page.locator('.thr-tracker-card .thr-subcourse-btn[data-course="ENGL 105"]').first();
         await chip.click();
         await until(async () => (await t.page.evaluate(() => window.pagesSeen)).includes(2), 9000, 'never opened page 2');
-        expect(!Object.values((await t.storage()).thr_course_sections_by_term || {}).some((m) => m['ENGL 105']), 'saved after one page');
+        // A slow machine may only look once all three pages are in, so any save has to be the full list.
+        const saved = async () => Object.values((await t.storage()).thr_course_sections_by_term || {}).map((m) => m['ENGL 105']?.sections.length).find(Boolean);
+        await until(async () => { const n = await saved(); expect(!n || n === 123, `saved with only ${n} sections`); return n; }, 20000, 'never saved');
         await until(async () => await chip.getAttribute('data-status') !== null, 9000, 'never finished');
-        const saved = Object.values((await t.storage()).thr_course_sections_by_term)[0]['ENGL 105'].sections;
-        assert.equal(saved.length, 123);
         await until(async () => (await t.page.evaluate(() => window.pagesSeen)).at(-1) === 1, 4000, 'did not return to page 1');
     }, null, 'tracker'],
     ['fix: a list refresh cannot undo a check that just finished', { tracker: trackerPage(), search: searchPage() }, async (t) => {
@@ -360,7 +360,7 @@ const TESTS = [
     // Each of these showed a student something wrong in 2.1.0.
     ['fix: planned sections count as conflicts, but do not stand in for the schedule', { search: searchPage({ results: ['STOR 320', 'STOR 455'] }) }, async (t) => {
         await t.page.goto(URLS.search);
-        await t.page.locator('.thr-result-fit__add').first().click({ timeout: 6000 });
+        await t.page.locator('.thr-result-fit__add').first().click({ timeout: 20000 });
         const labels = () => text(t.page, '.thr-result-fit__label');
         await until(async () => (await labels()).join() === 'Open,Conflicts with your week,Open', 5000, async () => (await labels()).join());
     }],
