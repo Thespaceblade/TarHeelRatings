@@ -9,6 +9,8 @@
     const FEATURE_TUTORIAL_CLOSED_STORAGE_KEY = 'thr_feature_tutorial_closed';
     const CLASS_SEARCH_TUTORIAL_TOGGLE_STEP = 'class_search_tracker_toggle';
     const CLASS_SEARCH_TUTORIAL_ACTION_STEP = 'class_search_requirement_action';
+    const CLASS_SEARCH_TUTORIAL_PLAN_STEP = 'class_search_plan_section';
+    const CLASS_SEARCH_TUTORIAL_CALENDAR_STEP = 'class_search_open_calendar';
     const CLASS_SEARCH_TUTORIAL_COMPLETE_STEP = 'class_search_tutorial_complete';
     const CLASS_SEARCH_TRACKER_CONTAINER_ID = 'thr-tracker-container';
     const CLASS_SEARCH_TRACKER_SIDEBAR_ID = 'thr-tracker-sidebar';
@@ -973,43 +975,6 @@
 
         grid.parentNode.insertBefore(cardContainer, grid.nextSibling);
         grid.style.display = 'none';
-    }
-
-    /* ── List View Column Spacing ── */
-
-    /* ── Sidebar Icons Fix ── */
-
-    function fixSidebarIcons() {
-        // ConnectCarolina's CSP often blocks Google Fonts, leaving raw text instead of actual icons
-        // e.g., "shopping_cart", "insert_invitation", etc. We replace them with inline SVGs.
-        const SVGS = {
-            'shopping_cart': '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>',
-            'insert_invitation': '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>',
-            'event': '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>',
-            'account_circle': '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>',
-            'attach_money': '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>',
-            'favorite': '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>',
-            'school': '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/><line x1="22" y1="10" x2="22" y2="16"/></svg>',
-            'home': '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V9z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>'
-        };
-
-        const icons = document.querySelectorAll('.material-icons, .material-icons-outlined, [class*="MuiIcon-root"]');
-        icons.forEach(icon => {
-            if (icon.dataset.thrFixed) return;
-            const text = (icon.textContent || '').trim().toLowerCase();
-            if (SVGS[text]) {
-                icon.innerHTML = SVGS[text];
-                icon.style.fontSize = '0px'; // hide the raw text gracefully just in case
-                icon.style.display = 'inline-flex';
-                icon.style.alignItems = 'center';
-                icon.style.justifyContent = 'center';
-                icon.dataset.thrFixed = '1';
-
-                // Adjust parent if needed
-                const wrapper = icon.parentElement;
-                if (wrapper) wrapper.style.overflow = 'visible';
-            }
-        });
     }
 
     /* ── Tracker Auto-Search: MUI Autocomplete Interaction ── */
@@ -2840,6 +2805,7 @@
     function addTemporaryMeeting(meeting, opts = {}) {
         const term = getCurrentClassSearchTerm() || classSearchTermKey;
         if (!term || !meeting) return;
+        advanceClassSearchTutorial(CLASS_SEARCH_TUTORIAL_PLAN_STEP, CLASS_SEARCH_TUTORIAL_CALENDAR_STEP);
         safeLocalStorageGet([TEMPORARY_MEETINGS_KEY], (result) => {
             const map = result[TEMPORARY_MEETINGS_KEY] || {};
             const list = map[term] || [];
@@ -5659,9 +5625,7 @@
         hidOpenOnlyFilter = false;
         const cardKey = String(options?.cardKey || '').trim();
         const searchSpec = options?.searchSpec || null;
-        if (featureTutorialStep === CLASS_SEARCH_TUTORIAL_ACTION_STEP) {
-            completeClassSearchTutorial();
-        }
+        advanceClassSearchTutorial(CLASS_SEARCH_TUTORIAL_ACTION_STEP, CLASS_SEARCH_TUTORIAL_PLAN_STEP);
 
         const searchTitle = stripRequirementPrefix(rawTitle) || rawTitle;
         console.log('[TarHeelRatings] Auto-searching for:', searchTitle);
@@ -6324,6 +6288,7 @@
         calendarModalOpen = true;
         modal.classList.add('thr-cal-modal--open');
         getCalendarLauncher()?.classList.add('is-open');
+        if (featureTutorialStep === CLASS_SEARCH_TUTORIAL_CALENDAR_STEP) completeClassSearchTutorial();
         loadBusyMeetingsForTerm(() => { renderScheduleCalendar(); });
     }
 
@@ -6706,12 +6671,12 @@
 
             // Handle Card Clicks for Auto-Search
             sidebar.addEventListener('click', async (e) => {
-                // Any control that does something finishes the tutorial, including a course
+                // Any control that does something moves the tutorial on, including a course
                 // that was checked earlier and only opens its saved sections.
                 if (featureTutorialStep === CLASS_SEARCH_TUTORIAL_ACTION_STEP
                     && e.target.closest('.thr-subcourse-btn, .thr-card-view-sections, .thr-card-speedrun, .thr-requirement-option-btn, .thr-tracker-search-cta, .thr-tracker-card[data-thr-sections-drillable="1"], .thr-tracker-card[data-thr-action-mode="direct-search"]')
                     && !e.target.closest('.thr-subcourses-more')) {
-                    completeClassSearchTutorial();
+                    advanceClassSearchTutorial(CLASS_SEARCH_TUTORIAL_ACTION_STEP, CLASS_SEARCH_TUTORIAL_PLAN_STEP);
                 }
 
                 // Section chips add to the plan — never re-run Class Search.
@@ -6901,6 +6866,12 @@
         return featureTutorialStep === CLASS_SEARCH_TUTORIAL_COMPLETE_STEP;
     }
 
+    function advanceClassSearchTutorial(from, to) {
+        if (featureTutorialStep !== from) return;
+        setFeatureTutorialStep(to);
+        queueClassSearchTutorialRefresh();
+    }
+
     function completeClassSearchTutorial() {
         setFeatureTutorialStep(CLASS_SEARCH_TUTORIAL_COMPLETE_STEP);
         markClassSearchTutorialCompleted();
@@ -6946,26 +6917,7 @@
 
     function ensureClassSearchTutorialPanel() {
         let panel = getClassSearchTutorialPanel();
-        if (panel) {
-            if (!panel.querySelector('#thr-class-search-tour-open')) {
-                const actions = panel.querySelector('#thr-class-search-tour-actions');
-                if (actions) {
-                    const openBtn = document.createElement('button');
-                    openBtn.id = 'thr-class-search-tour-open';
-                    openBtn.className = 'thr-class-search-tour-panel__open';
-                    openBtn.type = 'button';
-                    openBtn.hidden = true;
-                    openBtn.textContent = 'Open TarHeel Tracker';
-                    openBtn.addEventListener('click', (e) => {
-                        e.preventDefault();
-                        e.stopPropagation();
-                        openTrackerFromTutorial();
-                    });
-                    actions.insertBefore(openBtn, actions.firstChild);
-                }
-            }
-            return panel;
-        }
+        if (panel) return panel;
 
         panel = document.createElement('div');
         panel.id = 'thr-class-search-tour-panel';
@@ -6981,7 +6933,10 @@
         panel.querySelector('#thr-class-search-tour-open')?.addEventListener('click', (e) => {
             e.preventDefault();
             e.stopPropagation();
-            openTrackerFromTutorial();
+            if (featureTutorialStep === CLASS_SEARCH_TUTORIAL_CALENDAR_STEP) openCalendarModal();
+            else if (featureTutorialStep === CLASS_SEARCH_TUTORIAL_PLAN_STEP) {
+                advanceClassSearchTutorial(CLASS_SEARCH_TUTORIAL_PLAN_STEP, CLASS_SEARCH_TUTORIAL_CALENDAR_STEP);
+            } else openTrackerFromTutorial();
         });
         panel.querySelector('#thr-class-search-tour-done')?.addEventListener('click', finalizeClassSearchTutorial);
         document.body.appendChild(panel);
@@ -7019,7 +6974,7 @@
         removeTourClickProxy();
     }
 
-    function setClassSearchTutorialPanelState({ eyebrow, title, detail = '', showDone = false, showOpenTracker = false }) {
+    function setClassSearchTutorialPanelState({ eyebrow, title, detail = '', showDone = false, action = '' }) {
         const panel = ensureClassSearchTutorialPanel();
         const eyebrowEl = panel.querySelector('#thr-class-search-tour-eyebrow');
         const titleEl = panel.querySelector('#thr-class-search-tour-title');
@@ -7029,13 +6984,20 @@
         const doneBtn = panel.querySelector('#thr-class-search-tour-done');
         const isCompletionState = featureTutorialStep === CLASS_SEARCH_TUTORIAL_COMPLETE_STEP;
         if (eyebrowEl) eyebrowEl.textContent = eyebrow || '';
+        showTutorialProgress(panel, eyebrow); // in content.js
         if (titleEl) titleEl.textContent = title || '';
         if (detailEl) {
             detailEl.textContent = detail;
             detailEl.style.display = detail ? '' : 'none';
         }
-        if (openBtn) openBtn.hidden = !showOpenTracker;
-        if (doneBtn) doneBtn.textContent = showDone && isCompletionState ? 'Done' : 'Skip Tutorial';
+        if (openBtn) {
+            openBtn.hidden = !action;
+            openBtn.textContent = action;
+        }
+        if (doneBtn) {
+            doneBtn.textContent = showDone && isCompletionState ? 'Done' : 'Skip Tutorial';
+            doneBtn.classList.toggle('thr-dashboard-tour-panel__ghost', !isCompletionState);
+        }
         if (actionsEl) actionsEl.hidden = false;
     }
 
@@ -7245,16 +7207,54 @@
             setClassSearchTutorialPanelState({
                 eyebrow: 'Tutorial Complete',
                 title: "That's it!",
-                detail: 'Your Tar Heel Tracker requirements are ready. Any active item in this sidebar can kick off another Class Search.',
+                detail: 'Your plan is saved in this browser only. Register in ConnectCarolina as usual.',
                 showDone: true,
             });
-            positionClassSearchTutorialPanel(sidebar, { preferredMode: 'top-left' });
+            // Low in the corner, clear of the calendar's title and key.
+            positionClassSearchTutorialPanel(calendarModalOpen ? null : sidebar, { preferredMode: calendarModalOpen ? 'bottom-left' : 'top-left' });
             hideClassSearchTutorialTarget();
             return;
         }
 
-        if (!featureTutorialStep || ![CLASS_SEARCH_TUTORIAL_TOGGLE_STEP, CLASS_SEARCH_TUTORIAL_ACTION_STEP].includes(featureTutorialStep)) {
+        if (!featureTutorialStep || ![CLASS_SEARCH_TUTORIAL_TOGGLE_STEP, CLASS_SEARCH_TUTORIAL_ACTION_STEP, CLASS_SEARCH_TUTORIAL_PLAN_STEP, CLASS_SEARCH_TUTORIAL_CALENDAR_STEP].includes(featureTutorialStep)) {
             removeClassSearchTutorial();
+            return;
+        }
+
+        window.clearTimeout(classSearchTutorialPollTimer);
+        if (featureTutorialStep === CLASS_SEARCH_TUTORIAL_PLAN_STEP) {
+            // Sections are drawn by this script, whose own changes the page observer skips.
+            classSearchTutorialPollTimer = window.setTimeout(queueClassSearchTutorialRefresh, 600);
+            const sidebar = getTrackerSidebar();
+            const inSidebar = [...(sidebar?.querySelectorAll('.thr-sec-card__add:not([disabled])') || [])].some(hasVisibleBox);
+            const inCard = !inSidebar && [...(sidebar?.querySelectorAll('.thr-section-chip') || [])].some(hasVisibleBox);
+            const inResults = !inSidebar && !inCard && [...document.querySelectorAll('.thr-result-fit__add:not([disabled])')].some(hasVisibleBox);
+            setClassSearchTutorialPanelState({
+                eyebrow: 'Tutorial, step 11 of 12',
+                title: inSidebar || inCard || inResults ? 'Add a section to your plan' : 'Sections appear here',
+                detail: inSidebar
+                    ? 'Click the calendar button beside a section.'
+                    : inCard ? 'Click a section to add it.'
+                    : (inResults ? 'Click Add to plan beside a result.' : 'Each one shows whether it is open and fits your week. If there are none, click Next.'),
+                action: 'Next',
+            });
+            positionClassSearchTutorialPanel(sidebar, { preferredMode: 'top-left' });
+            if (sidebar && !inResults) positionClassSearchTutorialTarget(sidebar);
+            else hideClassSearchTutorialTarget();
+            return;
+        }
+
+        if (featureTutorialStep === CLASS_SEARCH_TUTORIAL_CALENDAR_STEP) {
+            const launcher = getCalendarLauncher();
+            setClassSearchTutorialPanelState({
+                eyebrow: 'Tutorial, step 12 of 12',
+                title: 'Open your week',
+                detail: 'The calendar shows planned classes beside the ones you already have.',
+                action: 'Open Calendar',
+            });
+            positionClassSearchTutorialPanel(launcher, { preferredMode: 'bottom-left' });
+            if (launcher) positionClassSearchTutorialTarget(launcher);
+            else hideClassSearchTutorialTarget();
             return;
         }
 
@@ -7271,12 +7271,12 @@
             }
 
             setClassSearchTutorialPanelState({
-                eyebrow: 'Tutorial, step 8 of 9',
+                eyebrow: 'Tutorial, step 9 of 12',
                 title: 'Open TarHeel Tracker',
                 detail: launcher
                     ? 'Click Open TarHeel Tracker below, or the logo button beside Preferences.'
                     : 'Click Open TarHeel Tracker below once Class Search finishes loading.',
-                showOpenTracker: true,
+                action: 'Open TarHeel Tracker',
             });
             // Keep the coach panel away from the header controls so it cannot cover them.
             positionClassSearchTutorialPanel(null, { preferredMode: 'bottom-left' });
@@ -7307,19 +7307,19 @@
             const target = targets[0] || null;
             const sidebar = getTrackerSidebar();
             setClassSearchTutorialPanelState({
-                eyebrow: 'Tutorial, step 9 of 9',
+                eyebrow: 'Tutorial, step 10 of 12',
                 title: target
-                    ? 'Choose any active tracker requirement'
+                    ? 'Click a course'
                     : (trackerTab === 'tracker' ? 'Wait for a searchable requirement' : 'Go back to My Tracker'),
                 detail: target
-                    ? 'Clicking any non-grey item here can run a real Class Search action right away.'
+                    ? 'TarHeelRatings looks up its sections for this term.'
                     : (trackerTab === 'tracker'
                         ? 'Only requirements with a real Class Search action stay active.'
                         : 'Open the My Tracker tab, then click any course listed there.'),
             });
             positionClassSearchTutorialPanel(sidebar || target, { preferredMode: 'top-left' });
             targets.forEach((actionTarget) => {
-                bindClassSearchTutorialTarget(actionTarget, CLASS_SEARCH_TUTORIAL_ACTION_STEP, '');
+                bindClassSearchTutorialTarget(actionTarget, CLASS_SEARCH_TUTORIAL_ACTION_STEP, CLASS_SEARCH_TUTORIAL_PLAN_STEP);
             });
             if (sidebar) positionClassSearchTutorialTarget(sidebar);
             else if (target) positionClassSearchTutorialTarget(target);
@@ -7329,6 +7329,7 @@
     }
 
     let classSearchTutorialRefreshTimer = 0;
+    let classSearchTutorialPollTimer = 0;
 
     function queueClassSearchTutorialRefresh() {
         // Debounce hard: ConnectCarolina mutates the DOM constantly, and rewriting
@@ -7388,8 +7389,6 @@
             return;
         }
 
-        fixSidebarIcons();
-
         if (isSearch) {
             ensureClassSearchTrackerBindings();
             wireClassSearchPreferencePersistence();
@@ -7445,8 +7444,6 @@
                 removeClassSearchTutorial();
                 return;
             }
-
-            fixSidebarIcons();
 
             if (isSearch) {
                 ensureClassSearchTrackerBindings();

@@ -3,7 +3,7 @@
  *
  * Styles only what the extension adds; ConnectCarolina's own controls are left alone.
  * The values below are measured from ConnectCarolina, so additions match the page.
- * Colour marks status only, and always next to a word such as "Open".
+ * Carolina Blue bands mark what the extension adds. Other colour is status, always with a word such as "Open".
  */
 
 :root {
@@ -20,6 +20,10 @@
     --thr-ok: #2e7d32;
     --thr-warn: #9a5b00;
     --thr-bad: #b3261e;
+    --thr-blue-tint: #e4f1fa;
+    --thr-ok-tint: #e2f3e4;
+    --thr-warn-tint: #fdeed3;
+    --thr-bad-tint: #fbe5e3;
     --thr-radius: 4px;
     --thr-shadow: 0 1px 4px rgba(27, 37, 64, 0.12);
     --thr-shadow-pop: 0 8px 16px rgba(27, 37, 64, 0.24);
@@ -376,15 +380,18 @@
     display: flex;
     align-items: baseline;
     gap: 8px;
-    padding: 12px 12px 4px 16px;
+    padding: 10px 12px 10px 16px;
+    background: var(--thr-blue);
+    color: var(--thr-navy);
 }
 
 .thr-tracker-heading__title {
     font-size: 18px;
+    font-weight: 500;
 }
 
 .thr-tracker-heading__note {
-    color: var(--thr-text-2);
+    color: inherit;
     font-size: 12px;
 }
 
@@ -410,6 +417,9 @@
     color: var(--thr-text);
 }
 
+.thr-tracker-heading .thr-tracker-close { color: inherit; }
+.thr-tracker-heading .thr-tracker-close:hover { background: rgba(255, 255, 255, 0.35); }
+
 .thr-tracker-tabs {
     display: flex;
     gap: 4px;
@@ -434,8 +444,8 @@
 }
 
 .thr-tracker-tab--active {
-    border-bottom-color: var(--thr-navy);
-    color: var(--thr-text);
+    border-bottom-color: var(--thr-blue);
+    color: var(--thr-navy);
 }
 
 .thr-tracker-tab__badge:not([hidden])::before {
@@ -715,6 +725,35 @@
 
 .thr-tracker-state--error .thr-tracker-state__title { color: var(--thr-bad); }
 .thr-tracker-state--done .thr-tracker-state__title { color: var(--thr-ok); }
+
+/* Status words sit on a light tint of their own colour */
+.thr-subcourse-btn--fits[data-status]::after,
+.thr-subcourse-btn--conflict[data-status]::after,
+.thr-section-chip--fits[data-status]::after,
+.thr-section-chip--conflict[data-status]::after,
+.thr-section-chip--closed[data-status]::after,
+.thr-sec-card--fits .thr-sec-card__badge,
+.thr-sec-card--conflict .thr-sec-card__badge,
+.thr-sec-card--closed .thr-sec-card__badge,
+.thr-result-fit[data-tone] .thr-result-fit__badge {
+    padding: 1px 7px;
+    border-radius: var(--thr-radius);
+}
+
+.thr-subcourse-btn--fits[data-status]::after,
+.thr-section-chip--fits[data-status]::after,
+.thr-sec-card--fits .thr-sec-card__badge,
+.thr-result-fit[data-tone="fits"] .thr-result-fit__badge { background: var(--thr-ok-tint); }
+
+.thr-subcourse-btn--conflict[data-status]::after,
+.thr-section-chip--conflict[data-status]::after,
+.thr-sec-card--conflict .thr-sec-card__badge,
+.thr-sec-card--closed .thr-sec-card__badge[data-status="Waitlist"],
+.thr-result-fit[data-tone="conflict"] .thr-result-fit__badge { background: var(--thr-warn-tint); }
+
+.thr-section-chip--closed[data-status]::after,
+.thr-sec-card--closed .thr-sec-card__badge:not([data-status="Waitlist"]),
+.thr-result-fit[data-tone="closed"] .thr-result-fit__badge { background: var(--thr-bad-tint); }
 
 /* ── Sections and Cart tabs ── */
 
@@ -1125,6 +1164,12 @@ tr .thr-result-fit {
     white-space: normal;
 }
 
+tr .thr-result-fit[data-tone] .thr-result-fit__badge {
+    padding: 1px 5px;
+    font-size: 13px;
+    text-align: left;
+}
+
 /* ── Weekly calendar ── */
 
 .thr-cal-modal {
@@ -1198,7 +1243,8 @@ tr .thr-result-fit {
 }
 
 .thr-cal-legend--enrolled::before { background: var(--thr-navy); }
-.thr-cal-legend--temp::before { border-style: dashed; background: var(--thr-hover); }
+.thr-cal-legend--waitlisted::before { border-color: var(--thr-warn); background: var(--thr-warn-tint); }
+.thr-cal-legend--temp::before { border-color: var(--thr-link); border-style: dashed; background: var(--thr-blue-tint); }
 
 .thr-cal-modal__hint {
     margin-left: auto;
@@ -1280,7 +1326,8 @@ tr .thr-result-fit {
 }
 
 .thr-cal-block--enrolled { background: var(--thr-navy); color: #fff; }
-.thr-cal-block--temp { border-style: dashed; background: var(--thr-hover); }
+.thr-cal-block--waitlisted { border-color: var(--thr-warn); background: var(--thr-warn-tint); }
+.thr-cal-block--temp { border-color: var(--thr-link); border-style: dashed; background: var(--thr-blue-tint); }
 
 .thr-cal-block__code,
 .thr-cal-block__time {

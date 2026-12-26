@@ -1,5 +1,15 @@
 /* TarHeelRatings: ratings, dashboard notice and tutorial. Shared values are in reskin.css. */
 
+/* ConnectCarolina's outer page sets no font, so these can't inherit one. */
+#thr-dashboard-welcome,
+#thr-search-note,
+#thr-tracker-sync-panel,
+#thr-dashboard-tour-panel,
+#thr-class-search-tour-panel,
+#thr-toast-global {
+    font-family: "IBM Plex Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+
 /* ── Ratings beside instructor names ── */
 
 .thr-multi-wrapper {
@@ -28,11 +38,15 @@
 .thr-rating::before { content: " "; } /* disappears when the rating wraps */
 
 .thr-rating::after {
-    color: var(--thr-text-2);
+    color: var(--thr-warn);
     content: attr(data-rating);
     font-size: 0.93em;
+    font-weight: 500;
     white-space: nowrap;
 }
+
+.thr-rating[data-tone="good"]::after { color: var(--thr-ok); }
+.thr-rating[data-tone="low"]::after { color: var(--thr-bad); }
 
 .thr-tooltip {
     position: fixed;
@@ -176,23 +190,31 @@
     cursor: pointer;
 }
 
-.thr-dashboard-welcome__close:hover { background: var(--thr-hover); }
+.thr-dashboard-welcome__dialog .thr-dashboard-welcome__close { color: var(--thr-navy); }
+.thr-dashboard-welcome__close:hover { background: rgba(255, 255, 255, 0.35); }
 
 .thr-dashboard-welcome__title {
-    margin: 0 40px 0 0;
+    margin: -24px -24px 0;
+    padding: 18px 64px 0 24px;
+    background: var(--thr-blue);
+    color: var(--thr-navy);
     font-size: 22px;
-    font-weight: 450;
+    font-weight: 500;
     line-height: 1.3;
 }
 
 .thr-dashboard-welcome__version {
-    color: var(--thr-text-2);
+    margin: 0 -24px;
+    padding: 2px 24px 16px;
+    background: var(--thr-blue);
+    color: var(--thr-navy);
     font-size: 13px;
 }
 
 .thr-dashboard-welcome__intro { margin: 16px 0 0; }
 .thr-dashboard-welcome__list { margin: 8px 0 0; padding-left: 20px; }
 .thr-dashboard-welcome__list li { margin: 0 0 4px; }
+.thr-dashboard-welcome__list li::marker { color: var(--thr-blue); }
 .thr-dashboard-welcome__data { margin: 16px 0 0; }
 
 .thr-dashboard-welcome__actions {
@@ -205,6 +227,7 @@
 .thr-dashboard-welcome__button,
 .thr-tracker-sync-panel__button,
 .thr-class-search-tour-panel__open,
+.thr-search-note__open,
 .thr-class-search-tour-panel__done,
 .thr-dashboard-tour-panel__ghost {
     min-height: 40px;
@@ -222,6 +245,7 @@
 .thr-dashboard-welcome__button:hover,
 .thr-tracker-sync-panel__button:hover:not(:disabled),
 .thr-class-search-tour-panel__open:hover,
+.thr-search-note__open:hover,
 .thr-class-search-tour-panel__done:hover {
     background: var(--thr-navy-hover);
 }
@@ -240,6 +264,50 @@
     background: var(--thr-hover);
 }
 
+/* ── Class Search note ── */
+
+#thr-search-note {
+    position: fixed;
+    top: 8px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 2147483000;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    max-width: calc(100vw - 48px);
+    box-sizing: border-box;
+    padding: 8px 8px 8px 16px;
+    border-left: 6px solid var(--thr-blue);
+    border-radius: var(--thr-radius);
+    background: #fff;
+    box-shadow: var(--thr-shadow-pop);
+    color: var(--thr-text);
+    font-size: 14px;
+}
+
+/* Wide pages have an empty header to sit in. Narrow ones do not. */
+@media (max-width: 800px) {
+    #thr-search-note { top: auto; bottom: 16px; }
+}
+
+#thr-search-note > span { white-space: nowrap; }
+
+.thr-search-note__close {
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    border: 0;
+    border-radius: var(--thr-radius);
+    background: none;
+    color: var(--thr-text-2);
+    font-size: 20px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.thr-search-note__close:hover { background: var(--thr-hover); }
+
 /* ── Tutorial and tracker sync ── */
 
 #thr-tracker-guide,
@@ -254,7 +322,7 @@
 .thr-tracker-guide__spotlight {
     position: fixed;
     display: none;
-    border: 2px solid var(--thr-blue);
+    border: 3px solid var(--thr-blue);
     border-radius: var(--thr-radius);
     box-shadow: 0 0 0 100vmax rgba(9, 13, 25, 0.4);
     pointer-events: none !important;
@@ -291,22 +359,44 @@
 
 #thr-tracker-sync-panel.thr-tracker-sync-panel--hidden { display: none; }
 
+/* The step and title share one band; the first of them carries the progress bar */
 .thr-tracker-sync-panel__eyebrow,
-.thr-tracker-sync-panel__hint {
-    color: var(--thr-text-2);
+.thr-tracker-sync-panel__title {
+    margin: 0 -16px;
+    padding: 0 16px;
+    background: var(--thr-band, var(--thr-blue));
+    color: var(--thr-band-text, var(--thr-navy));
+}
+
+.thr-tracker-sync-panel__eyebrow {
+    margin-top: -16px;
+    padding-top: 12px;
+    border-radius: var(--thr-radius) var(--thr-radius) 0 0;
     font-size: 13px;
 }
 
+.thr-has-progress .thr-tracker-sync-panel__eyebrow::before {
+    display: block;
+    height: 6px;
+    margin-bottom: 8px;
+    border-radius: 3px;
+    background: linear-gradient(to right, var(--thr-navy) var(--thr-progress), rgba(255, 255, 255, 0.6) var(--thr-progress));
+    content: "";
+}
+
 .thr-tracker-sync-panel__title {
-    margin-top: 2px;
+    padding-top: 2px;
+    padding-bottom: 12px;
     font-size: 18px;
+    font-weight: 500;
     line-height: 1.35;
 }
 
-.thr-tracker-sync-panel--success .thr-tracker-sync-panel__title { color: var(--thr-ok); }
-.thr-tracker-sync-panel--error .thr-tracker-sync-panel__title { color: var(--thr-bad); }
+.thr-tracker-sync-panel--success { --thr-band: var(--thr-ok-tint); --thr-band-text: var(--thr-ok); }
+.thr-tracker-sync-panel--error { --thr-band: var(--thr-bad-tint); --thr-band-text: var(--thr-bad); }
 
-.thr-tracker-sync-panel__detail { margin-top: 6px; }
+.thr-tracker-sync-panel__hint { color: var(--thr-text-2); font-size: 13px; }
+.thr-tracker-sync-panel__detail { margin-top: 12px; }
 .thr-tracker-sync-panel__hint { margin-top: 6px; }
 
 .thr-dashboard-tour-panel__actions,
@@ -350,5 +440,5 @@
     transition: opacity 0.2s ease;
 }
 
-#thr-toast-global[data-tone="success"] { color: var(--thr-ok); }
-#thr-toast-global[data-tone="error"] { color: var(--thr-bad); }
+#thr-toast-global[data-tone="success"] { background: var(--thr-ok-tint); color: var(--thr-ok); }
+#thr-toast-global[data-tone="error"] { background: var(--thr-bad-tint); color: var(--thr-bad); }
