@@ -285,6 +285,25 @@ async function parseAndStoreTrackerText(text, url, reportUrl) {
 
 /* ── Message listener ── */
 
+// ConnectCarolina asks its portal for the icon font without the student's sign-in, gets a login page
+// back, and shows icon names ("home", "school") instead. Fetched from here, the sign-in is included.
+const ICON_FONT_URL = 'https://pa.cc.unc.edu/paprd/images/H_FONT_MATERIAL_ICONS.wof';
+const ICON_FONT_KEY = 'thr_icon_font';
+const FONT_SIGNATURES = ['wOF2', 'wOFF', 'OTTO', '\x00\x01\x00\x00'];
+
+async function getIconFont() {
+    const saved = (await chrome.storage.local.get(ICON_FONT_KEY))[ICON_FONT_KEY];
+    if (saved) return saved;
+    const response = await fetch(ICON_FONT_URL, { credentials: 'include', signal: AbortSignal.timeout(15000) });
+    const bytes = new Uint8Array(await response.arrayBuffer());
+    if (!response.ok || !FONT_SIGNATURES.includes(String.fromCharCode(...bytes.subarray(0, 4)))) return null;
+    let binary = '';
+    for (let i = 0; i < bytes.length; i += 8192) binary += String.fromCharCode(...bytes.subarray(i, i + 8192));
+    const font = btoa(binary);
+    await chrome.storage.local.set({ [ICON_FONT_KEY]: font });
+    return font;
+}
+
 if (typeof chrome !== 'undefined' && chrome.runtime?.onMessage) {
     // Lets the welcome window greet new students and tell existing ones what changed.
     chrome.runtime.onInstalled.addListener(({ reason }) => {
@@ -308,6 +327,11 @@ if (typeof chrome !== 'undefined' && chrome.runtime?.onMessage) {
                     console.error('[TarHeelRatings] Tracker text parse error:', err);
                     sendResponse({ success: false, error: err.message });
                 });
+            return true;
+        }
+
+        if (request.type === 'GET_ICON_FONT') {
+            getIconFont().then((font) => sendResponse({ font }), () => sendResponse({ font: null }));
             return true;
         }
 

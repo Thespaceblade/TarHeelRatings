@@ -135,7 +135,7 @@ function injectOverview(wrapper, data, originalName) {
     el.className = 'thr-professor';
     el.innerHTML = `
         <a class="thr-link" href="https://www.ratemyprofessors.com/professor/${encodeURIComponent(data.legacyId)}" target="_blank" rel="noopener">${escapeText(originalName)}</a>
-        ${noRatings ? '' : `<span class="thr-rating" data-rating="${escapeText(data.avgRating)} / 5" role="img" aria-label="Rated ${escapeText(data.avgRating)} out of 5"></span>`}
+        ${noRatings ? '' : `<span class="thr-rating" data-tone="${data.avgRating >= 4 ? 'good' : data.avgRating >= 3 ? 'fair' : 'low'}" data-rating="${escapeText(data.avgRating)} / 5" role="img" aria-label="Rated ${escapeText(data.avgRating)} out of 5"></span>`}
         <div class="thr-tooltip">
             <div class="thr-tooltip-header">${escapeText(data.firstName)} ${escapeText(data.lastName)}</div>
             ${noRatings ? `
@@ -739,14 +739,17 @@ function clearDashboardGuideProgress() {
 }
 
 function startFeatureTutorial() {
+    // The first steps point at the left menu, which only the outer page has. Page numbers and the
+    // extension's own tabs are <nav> elements too, so look for the menu's Academics entry.
+    const hasMenu = [...document.querySelectorAll('nav, [role="navigation"]')].some((nav) => /\bAcademics\b/.test(nav.textContent) && !nav.closest('[id^="thr-"]'));
+    const needsOuterPage = isTopFrameWindow() && !hasMenu && location.pathname.includes('/psc/');
     dashboardWelcomeForceOpen = false;
     markDashboardWelcomeSeen();
     removeDashboardWelcomeModal();
     clearFeatureTutorialClosed();
     setFeatureTutorialStep('dashboard_academics');
     window.setTimeout(() => {
-        // The first steps point at the left menu, which only the outer page has.
-        if (isTopFrameWindow() && !getDashboardSidebarRoot() && location.pathname.includes('/psc/')) {
+        if (needsOuterPage) {
             location.assign(location.pathname.split('WEBLIB_')[0].replace('/psc/', '/psp/')
                 + 'WEBLIB_HCX_GN.H_DASHBOARD.FieldFormula.IScript_Main');
             return;
@@ -1583,6 +1586,13 @@ function bindDashboardTutorialProgressTarget(target, action) {
     });
 }
 
+// Fills the bar across the top of a tutorial panel from its "step 3 of 12" label. reskin.js uses it too.
+function showTutorialProgress(panel, eyebrow) {
+    const [, step, total] = /step (\d+) of (\d+)/i.exec(eyebrow || '') || (/complete/i.test(eyebrow || '') ? [0, 1, 1] : []);
+    panel.classList.toggle('thr-has-progress', !!total);
+    if (total) panel.style.setProperty('--thr-progress', `${Math.round((step / total) * 100)}%`);
+}
+
 function setDashboardTourPanelState(options) {
     const panel = ensureDashboardTourPanel();
     if (!panel) return;
@@ -1596,6 +1606,7 @@ function setDashboardTourPanelState(options) {
     const hint = options.hint || '';
 
     if (eyebrowEl) eyebrowEl.textContent = options.eyebrow || 'Tutorial';
+    showTutorialProgress(panel, options.eyebrow);
     if (titleEl) titleEl.textContent = options.title || '';
     if (detailEl) {
         detailEl.textContent = detail;
@@ -2105,6 +2116,7 @@ function setTrackerPanelState(options) {
     if (tone === 'error') panel.classList.add('thr-tracker-sync-panel--error');
 
     if (eyebrowEl) eyebrowEl.textContent = eyebrow;
+    showTutorialProgress(panel, eyebrow);
     if (titleEl) titleEl.textContent = title;
     if (detailEl) {
         detailEl.textContent = detail;
@@ -2706,3 +2718,22 @@ addSafeStorageChangeListener((changes, namespace) => {
         }, 6000);
     });
 });
+
+/* ── ConnectCarolina's own icons ── */
+
+// Gives the page its icon font when its own request for it failed. See getIconFont in rmp.js.
+let iconFontRequested = false;
+
+function repairIconFont() {
+    const failed = [...document.fonts].some((face) => /^["']?Material Icons["']?$/.test(face.family) && face.status === 'error');
+    if (!failed || iconFontRequested) return;
+    iconFontRequested = true;
+    chrome.runtime.sendMessage({ type: 'GET_ICON_FONT' }, async (response) => {
+        if (chrome.runtime.lastError || !response?.font) return;
+        const bytes = Uint8Array.from(atob(response.font), (c) => c.charCodeAt(0));
+        document.fonts.add(await new FontFace('Material Icons', bytes.buffer).load());
+    });
+}
+
+document.fonts.addEventListener('loadingerror', repairIconFont);
+repairIconFont();

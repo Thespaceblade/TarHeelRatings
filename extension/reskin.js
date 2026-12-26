@@ -977,43 +977,6 @@
         grid.style.display = 'none';
     }
 
-    /* ── List View Column Spacing ── */
-
-    /* ── Sidebar Icons Fix ── */
-
-    function fixSidebarIcons() {
-        // ConnectCarolina's CSP often blocks Google Fonts, leaving raw text instead of actual icons
-        // e.g., "shopping_cart", "insert_invitation", etc. We replace them with inline SVGs.
-        const SVGS = {
-            'shopping_cart': '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>',
-            'insert_invitation': '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>',
-            'event': '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>',
-            'account_circle': '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>',
-            'attach_money': '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>',
-            'favorite': '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>',
-            'school': '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/><line x1="22" y1="10" x2="22" y2="16"/></svg>',
-            'home': '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V9z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>'
-        };
-
-        const icons = document.querySelectorAll('.material-icons, .material-icons-outlined, [class*="MuiIcon-root"]');
-        icons.forEach(icon => {
-            if (icon.dataset.thrFixed) return;
-            const text = (icon.textContent || '').trim().toLowerCase();
-            if (SVGS[text]) {
-                icon.innerHTML = SVGS[text];
-                icon.style.fontSize = '0px'; // hide the raw text gracefully just in case
-                icon.style.display = 'inline-flex';
-                icon.style.alignItems = 'center';
-                icon.style.justifyContent = 'center';
-                icon.dataset.thrFixed = '1';
-
-                // Adjust parent if needed
-                const wrapper = icon.parentElement;
-                if (wrapper) wrapper.style.overflow = 'visible';
-            }
-        });
-    }
-
     /* ── Tracker Auto-Search: MUI Autocomplete Interaction ── */
 
     // Maps tracker requirement titles → ConnectCarolina IDEA dropdown option text
@@ -7021,6 +6984,7 @@
         const doneBtn = panel.querySelector('#thr-class-search-tour-done');
         const isCompletionState = featureTutorialStep === CLASS_SEARCH_TUTORIAL_COMPLETE_STEP;
         if (eyebrowEl) eyebrowEl.textContent = eyebrow || '';
+        showTutorialProgress(panel, eyebrow); // in content.js
         if (titleEl) titleEl.textContent = title || '';
         if (detailEl) {
             detailEl.textContent = detail;
@@ -7425,8 +7389,6 @@
             return;
         }
 
-        fixSidebarIcons();
-
         if (isSearch) {
             ensureClassSearchTrackerBindings();
             wireClassSearchPreferencePersistence();
@@ -7482,8 +7444,6 @@
                 removeClassSearchTutorial();
                 return;
             }
-
-            fixSidebarIcons();
 
             if (isSearch) {
                 ensureClassSearchTrackerBindings();

@@ -82,6 +82,10 @@ async function open(ext, pages, rmp) {
     return { context, worker, page, calls, errors, storage: () => worker.evaluate(() => chrome.storage.local.get(null)) };
 }
 
+const ICON_FONT = 'https://pa.cc.unc.edu/paprd/images/H_FONT_MATERIAL_ICONS.wof';
+const fontDir = path.join(root, 'node_modules/playwright-core/lib/vite/traceViewer');
+const TEST_FONT = fs.readFileSync(path.join(fontDir, fs.readdirSync(fontDir).find((f) => f.endsWith('.ttf')))); // any real font will do
+
 const expect = (ok, msg) => { if (!ok) throw new Error(msg); };
 async function until(fn, ms, msg) {
     const end = Date.now() + ms; let last;
@@ -529,6 +533,24 @@ const TESTS = [
         await until(async () => seen.length > 0, 4000, 'button did not navigate');
         expect(seen[0].startsWith(URLS.cart), `went to ${seen[0].split('/').pop()}, but the captured cart page is ${URLS.cart.split('/').pop()}`);
     }, null, 'tracker'],
+    ['icons: a failed icon font is replaced, so icons are not words', { shell: shellPage().replace('<style>', `<style>@font-face{font-family:"Material Icons";src:url(${ICON_FONT}) format("woff2")}`).replace('<nav', '<span class="material-icons" style="position:fixed;right:0;z-index:9;font:24px Material Icons">home</span><nav'), dashboard: dashboardPage() }, async (t) => {
+        let signedIn = false; const asked = { page: 0, extension: 0 };
+        await t.context.route(ICON_FONT, (route) => {
+            if (!route.request().serviceWorker()) { asked.page++; return route.abort(); }
+            asked.extension++;
+            return signedIn ? route.fulfill({ body: TEST_FONT }) : route.fulfill({ contentType: 'text/html', body: '<html>Sign in</html>' });
+        });
+        const faces = () => t.page.evaluate(() => [...document.fonts].filter((f) => /Material Icons/.test(f.family)).map((f) => f.status).sort().join());
+        await t.page.goto(SHELL_URL);
+        await until(() => asked.extension === 1, 8000, async () => `the font was never fetched: ${JSON.stringify(asked)}, ${await faces()}`);
+        await sleep(500);
+        expect(await faces() === 'error' && !(await t.storage()).thr_icon_font, 'a login page was used as a font');
+        signedIn = true; await t.page.reload();
+        await until(async () => await faces() === 'error,loaded', 8000, async () => `the font was not replaced: ${await faces()}`);
+        await t.page.reload();
+        await until(async () => await faces() === 'error,loaded', 8000, 'the saved font was not used');
+        expect(asked.extension === 2, `the saved font was fetched again: ${asked.extension}`);
+    }],
     ['tutorial: all 12 steps, inside the page students use', { shell: shellPage(), dashboard: dashboardPage(), tracker: trackerPage(), schedule: SCHEDULE_320, search: searchPage() }, async (t) => {
         const { page } = t; const frame = page.frameLocator('iframe[name="TargetContent"]');
         const panels = '#thr-dashboard-tour-panel, #thr-tracker-sync-panel, #thr-class-search-tour-panel';
@@ -547,7 +569,10 @@ const TESTS = [
         };
         await page.goto(SHELL_URL);
         await frame.getByText('Start Tutorial').click({ timeout: 8000 });
-        await step(1); await page.locator('#nav button[title="Academics"]').click();
+        await step(1);
+        const font = await page.locator('#thr-dashboard-tour-panel').evaluate((e) => getComputedStyle(e).fontFamily);
+        expect(/Helvetica/.test(font), `the panel took its font from the outer page: ${font}`);
+        await page.locator('#nav button[title="Academics"]').click();
         await step(2); await covers(2, page.locator('#nav a', { hasText: 'Tar Heel Tracker' })); await page.locator('#nav a', { hasText: 'Tar Heel Tracker' }).click();
         await step(5); await frame.locator('#thr-tracker-sync-btn').click(); // the mock report is already open
         await step(6); await covers(6, page.locator('#nav a[title="Schedule"]')); await page.locator('#nav a[title="Schedule"]').click();
@@ -631,7 +656,9 @@ const TESTS = [
         expect(/new features/.test((await text(t.page, '#thr-search-note')).join()), 'the note does not mention new features');
     }],
     ['introduction: the tutorial can start from a Class Search page without the menu', { shell: shellPage(), dashboard: dashboardPage(), search: searchPage() }, async (t) => {
-        await t.page.goto(URLS.search); await t.page.locator('.thr-search-note__open').click({ timeout: 8000 });
+        await t.page.goto(URLS.search); await t.page.locator('#thr-tracker-container nav').waitFor({ state: 'attached', timeout: 8000 });
+        await t.page.evaluate(() => document.body.insertAdjacentHTML('beforeend', '<nav aria-label="pagination">1 2 3</nav>'));
+        await t.page.locator('.thr-search-note__open').click({ timeout: 8000 });
         await t.page.getByText('Start Tutorial').click({ timeout: 4000 });
         await t.page.waitForURL(SHELL_URL, { timeout: 10000 });
         await until(async () => /step 1 of 12/.test((await text(t.page, '#thr-dashboard-tour-panel')).join()), 10000, async () => `ended up on ${t.page.url()}`);
