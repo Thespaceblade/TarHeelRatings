@@ -2091,7 +2091,7 @@
                 btn.title = `No sections found for ${classSearchTermKey || 'this term'}`;
             } else if (state === 'fits') {
                 btn.title = canJudgeFit()
-                    ? `Open, non-conflicting section available for ${classSearchTermKey || 'this term'}`
+                    ? `Open, non-conflicting section available for ${classSearchTermKey || 'this term'}. ${PREREQ_NOTE}`
                     : `Open section available. ${OPEN_ONLY_HINT}`;
             } else if (state === 'conflict') {
                 btn.title = `Offered, but every section conflicts with your schedule`;
@@ -2599,7 +2599,7 @@
             bar.dataset.tone = tone;
             bar.dataset.planned = planned ? '1' : '0';
             bar.innerHTML =
-                '<span class="thr-result-fit__badge" title="' + escapeHtml(label === 'Open' ? OPEN_ONLY_HINT : label) + '">' +
+                '<span class="thr-result-fit__badge" title="' + escapeHtml(label === 'Open' ? OPEN_ONLY_HINT : tone === 'fits' ? `${label}. ${PREREQ_NOTE}` : label) + '">' +
                 '<span class="thr-result-fit__label">' + escapeHtml(label) + '</span>' +
                 '</span>' +
                 '<button type="button" class="thr-result-fit__add"' + (planned ? ' disabled' : '') + '>' +
@@ -2790,6 +2790,7 @@
     }
 
     // Until the student has opened their schedule there is nothing to compare with.
+    const PREREQ_NOTE = 'Prerequisites aren\'t checked.';
     const OPEN_ONLY_HINT = 'Open your Schedule page once to check for conflicts';
     function canJudgeFit() {
         return scheduleReadForTerm;
@@ -2914,7 +2915,7 @@
             const status = closed ? 'Closed' : (info?.fits ? (canJudgeFit() ? 'Fits' : 'Open') : (info?.conflict ? 'Conflict' : ''));
             if (status) chip.dataset.status = status;
             else delete chip.dataset.status;
-            if (info?.fits) chip.title = canJudgeFit() ? 'Fits your schedule' : OPEN_ONLY_HINT;
+            if (info?.fits) chip.title = canJudgeFit() ? `Fits your schedule. ${PREREQ_NOTE}` : OPEN_ONLY_HINT;
             else if (info?.conflict) chip.title = 'Conflicts with your schedule';
             else if (info?.closed) chip.title = 'Section is closed';
         });
@@ -6619,7 +6620,7 @@
                 '</div>' +
                 '</div>' +
                 '</div>';
-            sidebar.innerHTML = html;
+            sidebar.innerHTML = html + '<div class="thr-fit-note">' + PREREQ_NOTE + '</div>';
 
             container.appendChild(edgeHandle);
             container.appendChild(sidebar);
