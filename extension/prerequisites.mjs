@@ -74,7 +74,7 @@ function phrase(text) {
 }
 
 function list(text) {
-    const few = text.match(/^(.*?)(?:\band |,\s*)?\b(?:any |at least )?(one|two|three)(?: additional)?(?: course)? (?:of|from)(?: the following)?(?: courses)?:?\s*(\{.+)$/i);
+    const few = text.match(/^(.*?)(?:\band |,\s*)?\b(?:any |at least )?(one|two|three)(?: additional)?(?: courses?)?(?: chosen)? (?:of|from)(?: the following)?(?: courses)?:?\s*(\{.+)$/i);
     if (few) {
         const options = few[3].split(/\s*,\s*(?:or |and )?|\s+or\s+/i).filter(Boolean).map(phrase);
         const need = NUMBER_WORDS[few[2].toLowerCase()];
@@ -107,6 +107,14 @@ function list(text) {
     return readings(all(nodes), any(nodes));
 }
 
+/* "A- in STOR 215 may substitute for MATH 381" */
+function allowInstead(node, code, other) {
+    if (node.course) return node.course === code ? any([node, { course: other }]) : node;
+    const copy = { ...node };
+    for (const key of ['all', 'any', 'of', 'readings']) if (copy[key]) copy[key] = copy[key].map((kid) => allowInstead(kid, code, other));
+    return copy;
+}
+
 const LABEL = /^(or\s+)?(pre-?\s*(?:or|and|\/)\s*co-?requisites?|co-?requisites?|prerequisites?|required preparation)\b\s*[,:]?\s*/i;
 const GRADE = /(?:\b(?:an?|minimum|minimal|final|letter)\s+)*(?:\bgrades? of (?:at least )?(?:an? )?)?(?<![A-Za-z{])([A-D][+-]?)(?= or (?:better|higher|above))\s+or (?:better|higher|above)(?:\s+(?:is |are )?required)?/;
 
@@ -126,7 +134,7 @@ export function parsePrerequisite(text) {
             clause = clause.slice(label[0].length);
         }
         let or = !!label?.[1];
-        clause = clause.replace(/^(and|or)\s+/i, (_, word) => { or = or || /or/i.test(word); return ''; });
+        clause = clause.replace(/^as well as\b/i, 'and').replace(/^(and|or)\s+/i, (_, word) => { or = or || /or/i.test(word); return ''; });
 
         if (/not required|^recommended\b|^highly recommended/i.test(clause)) continue;
 
@@ -148,6 +156,12 @@ export function parsePrerequisite(text) {
         if (grade) {
             const named = [...clause.matchAll(new RegExp(TOKEN, 'g'))].flatMap((match) => match[1].split('|'));
             if (!label && result.before && /^(?:an?\s|minimum\s|grades?\b|requires?\b|with\s|[A-D][+-]? or)/i.test(clause)) {
+                const swap = clause.match(new RegExp(`in ${TOKEN.source} may substitute for ${TOKEN.source}$`, 'i'));
+                if (swap) {
+                    floors[swap[1]] = grade[1];
+                    result[mode] = allowInstead(result[mode], swap[2], swap[1]);
+                    continue;
+                }
                 if (/substitute/i.test(clause)) { add(unknown(clause)); continue; }
                 if (named.length) named.forEach((code) => { floors[code] = grade[1]; });
                 else floor = grade[1];
@@ -184,7 +198,8 @@ export function termOrder(term) {
 export function createChecker(catalog, history, term) {
     const parsed = new Map();
     const read = (code) => {
-        const text = catalog.requisites[code] || catalog.requisites[baseCode(code)] || '';
+        const names = [code, baseCode(code), ...(catalog.same[code] || [])]; // a cross-listed course may only be described once
+        const text = names.map((name) => catalog.requisites[name]).find(Boolean) || '';
         if (!parsed.has(text)) parsed.set(text, text ? parsePrerequisite(text) : null);
         return { text, rule: parsed.get(text) };
     };
@@ -217,7 +232,11 @@ export function createChecker(catalog, history, term) {
         } else if (node.all) node.all.forEach((kid) => imply(kid, sure));
         else (node.any || node.readings || node.of || []).forEach((kid) => imply(kid, false));
     };
-    while (queue.length) imply(read(queue.shift()).rule?.before, true);
+    while (queue.length) {
+        const { rule } = read(queue.shift());
+        // An instructor may have let them in without it.
+        if (rule) imply(rule.before, !rule.permission);
+    }
 
     const hasCourse = (wanted, floor, together) => {
         const code = baseCode(wanted);
@@ -228,7 +247,7 @@ export function createChecker(catalog, history, term) {
         }
         if (now.get(code) === 'pending') return PENDING;
         if (now.get(code) === 'same' && together) return YES;
-        if (implied.has(code)) return implied.get(code) ? YES : UNSURE;
+        if (implied.has(code)) return implied.get(code) && !floor ? YES : UNSURE;
         return PLACEMENT.test(code) ? UNSURE : NO;
     };
 

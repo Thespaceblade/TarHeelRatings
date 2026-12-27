@@ -52,6 +52,11 @@ const cases = [
     ['Prerequisites, BIOL 201 and 202; or BIOL 103 and 104', B('BIOL 103', 'BIOL 104'), {}, 'met'],
     ['Prerequisites, COMP 116 or BMME 201 and MATH 233', B('COMP 116'), {}, 'unsure'],
     ['Prerequisite, SPAN 203', {}, {}, 'unsure'], // placement skips it
+    ['Prerequisite, MATH 381; A grade of A- or better in STOR 215 may substitute for MATH 381', B('MATH 381'), {}, 'met'],
+    ['Prerequisite, MATH 381; A grade of A- or better in STOR 215 may substitute for MATH 381', { 'STOR 215': 'A' }, {}, 'met'],
+    ['Prerequisite, MATH 381; A grade of A- or better in STOR 215 may substitute for MATH 381', B('STOR 215'), {}, 'missing'],
+    ['Prerequisites, COMP 211 and 301; or COMP 401 and 410; as well as MATH 231', B('COMP 211', 'COMP 301'), {}, 'missing', 'MATH 231'],
+    ['Prerequisites, COMP 301 and 311; as well as at least two chosen from COMP 421, 423, 426', B('COMP 301', 'COMP 311', 'COMP 421', 'COMP 426'), {}, 'met'],
     ['Prerequisite, graduate standing', {}, {}, 'unsure'],
     ['Prerequisite, PLAN 363 is recommended but not required', {}, {}, 'met'],
 ];
@@ -63,6 +68,8 @@ for (const [text, done, now, want, missing, same] of cases) {
 // Having taken MATH 233 shows a student was past MATH 231, even if placement skipped it.
 const chain = createChecker({ requisites: { 'MATH 232': 'Prerequisite, MATH 231', 'MATH 233': 'Prerequisite, MATH 232', 'PHYS 118': 'Prerequisite, MATH 231' }, limits: {}, same: {} }, { done: B('MATH 233'), now: {} }, TERM);
 assert.equal(chain('PHYS 118').state, 'met');
+const waived = createChecker({ requisites: { 'DATA 521': 'Prerequisite, MATH 233; permission of the instructor for students lacking the prerequisite', 'COMP 576': 'Prerequisite, MATH 233' }, limits: {}, same: {} }, { done: B('DATA 521'), now: {} }, TERM);
+assert.equal(waived('COMP 576').state, 'unsure');
 assert.equal(state('Prerequisite, COMP 210; permission of the instructor for students lacking the prerequisite').permission, true);
 
 const listPage = (data) => `<script>window.highpoint = JSON.parse(decodeURIComponent(escape(atob(\`${Buffer.from(JSON.stringify(data)).toString('base64')}\`))));</script>`;
