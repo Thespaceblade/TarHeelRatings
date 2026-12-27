@@ -438,6 +438,7 @@ function resetDevExperienceMemory(done) {
     done?.();
 }
 
+// Raise `version` only for a release worth interrupting existing students about.
 const DASHBOARD_RELEASE = {
     version: '2.1',
     title: 'What\u2019s new in TarHeelRatings',
@@ -447,6 +448,7 @@ const DASHBOARD_RELEASE = {
     features: [
         'Sync your unmet requirements once, then see them beside Class Search.',
         'Check which courses are offered, still open and fit your schedule.',
+        'See the prerequisites UNC lists for each course.',
         'Plan sections on a weekly calendar before you register.',
         'See ratings in Class Search, your schedule and your cart.',
     ],
@@ -886,7 +888,7 @@ function ensureDashboardWelcomeModal() {
         <div class="thr-dashboard-welcome__dialog" role="dialog" aria-modal="true" aria-labelledby="thr-dashboard-welcome-title">
             <button class="thr-dashboard-welcome__close" type="button" aria-label="Close update" data-thr-close="1">×</button>
             <h2 id="thr-dashboard-welcome-title" class="thr-dashboard-welcome__title">${isNew ? DASHBOARD_RELEASE.welcomeTitle : DASHBOARD_RELEASE.title}</h2>
-            <div class="thr-dashboard-welcome__version">Version ${DASHBOARD_RELEASE.version}. Unofficial, not run by UNC.</div>
+            <div class="thr-dashboard-welcome__version">Version ${chrome.runtime.getManifest().version}. Unofficial, not run by UNC.</div>
             <p class="thr-dashboard-welcome__intro">${isNew ? DASHBOARD_RELEASE.welcomeIntro : DASHBOARD_RELEASE.intro}</p>
             <ul class="thr-dashboard-welcome__list">
                 ${DASHBOARD_RELEASE.features.map((item) => `<li>${item}</li>`).join('')}
@@ -940,7 +942,10 @@ function ensureDashboardWelcomeModal() {
 }
 
 function isNewStudent() {
-    return dashboardWelcomeState.firstVersion === DASHBOARD_RELEASE.version;
+    // Anyone who started at this release or later never knew the older version.
+    const [major, minor] = dashboardWelcomeState.firstVersion.split('.').map(Number);
+    const [releaseMajor, releaseMinor] = DASHBOARD_RELEASE.version.split('.').map(Number);
+    return major > releaseMajor || (major === releaseMajor && minor >= releaseMinor);
 }
 
 /* A small note for students who go straight to Class Search and never see the Dashboard. */

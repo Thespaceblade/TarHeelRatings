@@ -441,6 +441,19 @@ const fits = (kind) => t.page.locator(`.thr-tracker-panel--active ${kind}`);
         expect(box.y + box.height <= side.y + side.height + 1, 'the note is cut off');
         assert.match(await t.page.locator('.thr-tracker-panel--active .thr-subcourse-btn--fits').first().getAttribute('title'), /Prerequisites aren't checked/);
     }, null, 'tracker'],
+    ['prerequisites show in the catalog\'s words, and only where it lists them', { tracker: trackerPage(), search: searchPage() }, async (t) => {
+        await syncTracker(t); await openSidebar(t);
+        const row = t.page.locator('.thr-subcourse-btn[data-course="STOR 455"]').first();
+        await until(async () => await row.getAttribute('data-prereq'), 9000, 'STOR 455 has no prerequisite');
+        assert.equal(await row.getAttribute('data-prereq'), 'Prerequisite, STOR 120, or 155');
+        assert.equal((await row.textContent()).trim(), 'STOR 455', 'the course code itself changed');
+        expect(await row.evaluate((el) => el.scrollWidth <= el.clientWidth + 1), 'the wording runs past the row');
+        if (process.env.SHOTS) await t.page.screenshot({ path: `${process.env.SHOTS}/prereq-tracker.png` });
+        await row.click();
+        await until(async () => await t.page.locator('.thr-sections-prereq').count() > 0, 15000, 'not shown in Sections');
+        assert.equal(await t.page.locator('.thr-sections-prereq').first().innerText(), 'STOR 455 Prerequisite, STOR 120, or 155');
+        if (process.env.SHOTS) { await sleep(4000); await t.page.screenshot({ path: `${process.env.SHOTS}/prereq-sections.png` }); }
+    }, null, 'tracker'],
     ['fix: old checks expire and one course can be checked again', { tracker: trackerPage(), search: searchPage() }, async (t) => {
         await syncTracker(t); await openSidebar(t); await checkAllSections(t);
         await t.page.locator('.thr-tracker-tab[data-tab="tracker"]').click(); await t.page.locator('.thr-subcourse-btn[data-course="STOR 320"]').first().click();

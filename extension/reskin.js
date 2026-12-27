@@ -1050,6 +1050,9 @@
     const PROGRAM_INDEX_DATA_URL = chrome?.runtime?.getURL
         ? chrome.runtime.getURL('extension/data/unc-program-index.json')
         : '';
+    const PREREQUISITES_DATA_URL = chrome?.runtime?.getURL
+        ? chrome.runtime.getURL('extension/data/unc-prerequisites.json')
+        : '';
     const TRACKER_GENERAL_SECTION_KEY = '__thr_general_requirements__';
 
     const CLASS_SEARCH_PREF_KEYS = {
@@ -2068,7 +2071,43 @@
         });
     }
 
+    // Course code -> UNC's catalog wording. A course that isn't here has none listed,
+    // which is not the same as having none.
+    let prerequisites = null;
+    let prerequisitesPromise = null;
+
+    function loadPrerequisites() {
+        if (!PREREQUISITES_DATA_URL || prerequisitesPromise) return;
+        prerequisitesPromise = fetch(PREREQUISITES_DATA_URL)
+            .then((res) => (res.ok ? res.json() : Promise.reject(new Error(`HTTP ${res.status}`))))
+            .then((data) => {
+                prerequisites = data;
+                applyPrerequisites();
+                if (trackerTab === 'sections') renderSectionsPanel();
+            })
+            .catch((error) => {
+                prerequisitesPromise = null;
+                console.warn('[TarHeelRatings] Could not load prerequisites:', error);
+            });
+    }
+
+    function getPrerequisite(courseCode) {
+        const code = normalizeCourseKey(courseCode);
+        // Honors sections share the regular course's entry when they have none of their own.
+        return prerequisites?.[code] || prerequisites?.[code.replace(/H$/, '')] || '';
+    }
+
+    function applyPrerequisites() {
+        if (!prerequisites) return;
+        document.querySelectorAll('.thr-subcourse-btn[data-course]:not([data-prereq])').forEach((btn) => {
+            const text = getPrerequisite(btn.getAttribute('data-course'));
+            if (text) btn.dataset.prereq = text;
+        });
+    }
+
     function applyUnavailableCourseStyles() {
+        loadPrerequisites();
+        applyPrerequisites();
         document.querySelectorAll('.thr-subcourse-btn[data-course]').forEach((btn) => {
             const code = normalizeCourseKey(btn.getAttribute('data-course'));
             const unavailable = classSearchUnavailableCourses.has(code);
@@ -3589,6 +3628,14 @@
                 startSectionsCourseCheck([checkedCode], { missingOnly: false });
             });
             body.appendChild(recheck);
+        }
+
+        const prerequisite = focused ? getPrerequisite(sectionsPanelCourse) : '';
+        if (prerequisite) {
+            const line = document.createElement('div');
+            line.className = 'thr-sections-prereq';
+            line.innerHTML = '<strong>' + escapeHtml(normalizeCourseKey(sectionsPanelCourse)) + '</strong> ' + escapeHtml(prerequisite);
+            body.appendChild(line);
         }
 
         const note = buildSectionsScanNoteEl(scan, {
