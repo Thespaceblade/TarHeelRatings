@@ -700,6 +700,14 @@
     font-weight: 500;
 }
 
+.thr-subcourse-btn[data-prereq-state="missing"]::before,
+.thr-sections-prereq__result[data-state="missing"] { color: var(--thr-bad); font-weight: 500; }
+.thr-subcourse-btn[data-prereq-state="met"]::before,
+.thr-sections-prereq__result[data-state="met"] { color: var(--thr-ok); }
+.thr-subcourse-btn[data-prereq-state="pending"]::before,
+.thr-sections-prereq__result[data-state="pending"] { color: var(--thr-warn); }
+
+.thr-subcourse-btn--prereq[data-status]::after { color: var(--thr-bad); }
 .thr-subcourse-btn--fits[data-status]::after { color: var(--thr-ok); }
 .thr-subcourse-btn--conflict[data-status]::after { color: var(--thr-warn); }
 .thr-subcourse-btn--unavailable { color: var(--thr-text-2); }

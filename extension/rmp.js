@@ -1,6 +1,7 @@
 import { parseTrackerPageData } from './tracker-parser.mjs';
 import { matchTrackerPrograms } from './tracker-resolve.mjs';
-import { SECTION_CHECK_KEY, queueOfficialCourses, readOfficialCourses } from './official-courses.mjs';
+import { SECTION_CHECK_KEY, courseHistoryUrl, queueOfficialCourses, readOfficialCourses } from './official-courses.mjs';
+import { readCourseHistory } from './prerequisites.mjs';
 
 const CACHE_DURATION = 3 * 24 * 60 * 60 * 1000; // 3 day cache
 const CACHE_SIZE = 100;
@@ -240,6 +241,26 @@ async function queryRMP(name) {
 }
 
 // The last good list stays in storage until a new sync succeeds.
+const COURSE_HISTORY_KEY = 'thr_course_history';
+
+/*
+ * Saves the courses a student has taken, to check prerequisites against. Without them the
+ * extension only shows the catalog's wording, so a failure here never stops a sync.
+ */
+async function saveCourseHistory(reportUrl) {
+    let history = null;
+    try {
+        const url = courseHistoryUrl(reportUrl);
+        const response = url && await fetch(url, { credentials: 'include', signal: AbortSignal.timeout(25000) });
+        if (response?.ok) history = readCourseHistory(await response.text());
+    } catch (error) {
+        console.warn('[TarHeelRatings] Could not read the course list:', error?.message || error);
+    }
+    // An old list could belong to someone else who used this browser.
+    if (history) await chrome.storage.local.set({ [COURSE_HISTORY_KEY]: { ...history, at: Date.now() } });
+    else await chrome.storage.local.remove(COURSE_HISTORY_KEY);
+}
+
 async function parseAndStoreTrackerText(text, url, reportUrl) {
     const save = (values) => chrome.storage.local.set({
         thr_tracker_error: '',
@@ -275,7 +296,7 @@ async function parseAndStoreTrackerText(text, url, reportUrl) {
             thr_tracker_status: requirements.length ? 'parsed' : 'all_satisfied',
             thr_tracker_synced_at: syncedAt,
         });
-        readOfficialCourses();
+        saveCourseHistory(reportUrl).finally(readOfficialCourses);
         return requirements;
     } catch (error) {
         await save({ thr_tracker_status: 'error', thr_tracker_error: error?.message || String(error) });

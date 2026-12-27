@@ -9,7 +9,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import assert from 'node:assert/strict';
-import { URLS, searchPage, cartPage, schedulePage, trackerPage, reportApi, shellPage, dashboardPage, SHELL_URL, TRACKER, scheduleCardsPage, cartCardsPage } from './mock-pages.mjs';
+import { historyPage, URLS, searchPage, cartPage, schedulePage, trackerPage, reportApi, shellPage, dashboardPage, SHELL_URL, TRACKER, scheduleCardsPage, cartCardsPage } from './mock-pages.mjs';
 import { STUDENTS, studentPages } from './students.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
@@ -436,7 +436,7 @@ const fits = (kind) => t.page.locator(`.thr-tracker-panel--active ${kind}`);
         assert.equal(await note.isVisible(), true, 'missing in Sections');
         await t.page.locator('.thr-tracker-tab[data-tab="tracker"]').click();
         await until(async () => await fits('.thr-subcourse-btn--fits').count() > 0, 9000, 'nothing fits in My Tracker');
-        assert.equal(await note.isVisible(), true); assert.equal(await note.innerText(), "Prerequisites aren't checked.");
+        assert.equal(await note.isVisible(), true); assert.equal(await note.innerText(), "Prerequisites aren't checked. Sync your tracker to check them.");
         const box = await note.boundingBox(), side = await t.page.locator('.thr-tracker-sidebar').boundingBox();
         expect(box.y + box.height <= side.y + side.height + 1, 'the note is cut off');
         assert.match(await t.page.locator('.thr-tracker-panel--active .thr-subcourse-btn--fits').first().getAttribute('title'), /Prerequisites aren't checked/);
@@ -453,6 +453,30 @@ const fits = (kind) => t.page.locator(`.thr-tracker-panel--active ${kind}`);
         await until(async () => await t.page.locator('.thr-sections-prereq').count() > 0, 15000, 'not shown in Sections');
         assert.equal(await t.page.locator('.thr-sections-prereq').first().innerText(), 'STOR 455 Prerequisite, STOR 120, or 155');
         if (process.env.SHOTS) { await sleep(4000); await t.page.screenshot({ path: `${process.env.SHOTS}/prereq-sections.png` }); }
+    }, null, 'tracker'],
+    ['prerequisites are checked against the courses a student has taken', { report: reportApi({}), history: historyPage({ taken: ['STOR 120 W', 'MATH 231 B'], progress: ['MATH 233 2026 Fall'], waitlisted: ['STOR 155 2027 Spring'] }), tracker: trackerPage(), search: searchPage({ results: ['STOR 320', 'STOR 455'] }), schedule: SCHEDULE_320 }, async (t) => {
+        await t.page.goto(URLS.schedule); await until(async () => (await t.storage()).thr_enrolled_meetings_by_term, 5000, 'schedule was not saved');
+        await syncTracker(t);
+        await until(async () => (await t.storage()).thr_course_history, 9000, 'completed courses were not saved');
+        const saved = await t.storage();
+        assert.deepEqual([saved.thr_course_history.done, saved.thr_course_history.now], [{ 'STOR 120': 'W', 'MATH 231': 'B' }, { 'MATH 233': '2026 Fall' }]);
+        expect(!/SECRET/.test(JSON.stringify(saved)), 'saved the student\'s name or ID');
+        await openSidebar(t);
+        const row = t.page.locator('.thr-subcourse-btn[data-course="STOR 455"]').first();
+        await until(async () => await row.getAttribute('data-prereq-state') === 'missing', 9000, async () => `STOR 455 says ${await row.getAttribute('data-prereq')}`);
+        assert.equal(await row.getAttribute('data-prereq'), 'Needs STOR 120 or STOR 155');
+        await checkAllSections(t);
+        await until(async () => await row.getAttribute('data-status') === 'Needs prereq', 9000, async () => `status is ${await row.getAttribute('data-status')}`);
+        assert.equal(await t.page.locator('.thr-tracker-panel .thr-subcourse-btn--fits[data-course="STOR 455"]').count(), 0, 'still marked as fitting');
+        await until(async () => (await text(t.page, '.thr-result-fit__label')).includes('Needs prerequisite'), 9000, async () => (await text(t.page, '.thr-result-fit__label')).join());
+        await t.page.locator('.thr-tracker-tab[data-tab="tracker"]').click();
+        if (process.env.SHOTS) await t.page.screenshot({ path: `${process.env.SHOTS}/check-tracker.png` });
+        await row.click();
+        await until(async () => /Needs STOR 120 or STOR 155\s+Prerequisite, STOR 120, or 155/.test((await text(t.page, '.thr-sections-prereq')).join()), 9000, 'Sections does not say what is missing');
+        if (process.env.SHOTS) await t.page.screenshot({ path: `${process.env.SHOTS}/check-sections.png` });
+        // A later sync that cannot read the list must not leave someone else's courses behind.
+        await t.context.route('**/*H_COURSE_LIST*', (route) => route.fulfill({ contentType: 'text/html', body: 'Sign in' }));
+        await syncTracker(t); await until(async () => !(await t.storage()).thr_course_history, 9000, 'the old list stayed');
     }, null, 'tracker'],
     ['fix: old checks expire and one course can be checked again', { tracker: trackerPage(), search: searchPage() }, async (t) => {
         await syncTracker(t); await openSidebar(t); await checkAllSections(t);

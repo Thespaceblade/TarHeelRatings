@@ -448,7 +448,7 @@ const DASHBOARD_RELEASE = {
     features: [
         'Sync your unmet requirements once, then see them beside Class Search.',
         'Check which courses are offered, still open and fit your schedule.',
-        'See the prerequisites UNC lists for each course.',
+        'See which prerequisites you still need for each course.',
         'Plan sections on a weekly calendar before you register.',
         'See ratings in Class Search, your schedule and your cart.',
     ],

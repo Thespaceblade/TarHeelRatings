@@ -12,6 +12,9 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const BASE = 'https://catalog.unc.edu/courses/';
 const CONCURRENCY = 5;
 
+// Who may enroll, from the description: "Majors only.", "Permission of the instructor required."
+const LIMIT = /\b(?:majors?|minors?|students|program) only\b|\bopen only to\b|\bonly open to\b|\brestricted to\b|\b(?:permission|admission|approval|standing)\b.*\brequired\b/i;
+
 export function plainText(html) {
     return html
         .replace(/<[^>]+>/g, '')
@@ -37,7 +40,10 @@ export function parseCourses(html) {
         const about = plainText(block.match(/courseblockextra[^>]*>(.*?)<\/p>/s)?.[1] || '');
         const preparation = about.match(/Required preparation.*?(?=\.\s+[A-Z]|\.?$)/)?.[0] || '';
         const text = [requisites, preparation].filter((t) => t && !/^\w+, N\/A$/.test(t)).join('. ');
-        courses.push({ code, text });
+        const limit = about.split(/(?<=\.)\s+(?=[A-Z])/).map((sentence) => sentence.trim())
+            .filter((sentence) => sentence.length < 170 && !/^Required preparation/.test(sentence) && LIMIT.test(sentence)).join(' ');
+        const same = (plainText(block.match(/detail-same_as[^>]*>(.*?)<\/div>/s)?.[1] || '').match(/[A-Z]{3,4} \d{1,3}[A-Z]{0,2}/g) || []);
+        courses.push({ code, text, limit, same });
     }
     return courses;
 }
@@ -63,6 +69,8 @@ async function main() {
     if (departments.length < 100) throw new Error(`Only ${departments.length} departments found; the catalog layout may have changed.`);
 
     const found = {};
+    const limits = {};
+    const same = {};
     const seen = new Set();
     const problems = [];
     const queue = departments.filter((d) => d !== 'course-numbering');
@@ -71,18 +79,21 @@ async function main() {
             const department = queue.shift();
             const courses = parseCourses(await get(`${BASE}${department}/`));
             if (!courses.length) problems.push(`${department}: no courses`);
-            for (const { code, text, bad } of courses) {
+            for (const { code, text, limit, same: twins, bad } of courses) {
                 if (bad) { problems.push(`${department}: unreadable code "${code}"`); continue; }
                 seen.add(code);
+                if (limit) limits[code] = limit;
+                if (twins?.length) same[code] = twins;
                 if (!text) continue;
                 if (found[code] && found[code] !== text) problems.push(`${code}: two different texts`);
                 found[code] = text;
             }
         }
     }));
-    const sorted = Object.fromEntries(Object.keys(found).sort().map((code) => [code, found[code]]));
-    await fs.writeFile(out, JSON.stringify(sorted, null, 0).replace(/","/g, '",\n"') + '\n');
-    console.log(`${departments.length} departments, ${seen.size} courses, ${Object.keys(sorted).length} with prerequisites`);
+    const sort = (map) => Object.fromEntries(Object.keys(map).sort().map((code) => [code, map[code]]));
+    const data = { requisites: sort(found), limits: sort(limits), same: sort(same) };
+    await fs.writeFile(out, JSON.stringify(data).replace(/([\]"]),"(?=[A-Z]{3,4} \d+[A-Z]*":)/g, '$1,\n"') + '\n');
+    console.log(`${departments.length} departments, ${seen.size} courses: ${Object.keys(found).length} with prerequisites, ${Object.keys(limits).length} with enrollment limits, ${Object.keys(same).length} cross-listed`);
     problems.forEach((p) => console.log('note', p));
 }
 

@@ -31,7 +31,8 @@
                 "extension/data/*.json",
                 "extension/tracker-classify.mjs",
                 "extension/tracker-resolve.mjs",
-                "extension/schedule-conflict.mjs"
+                "extension/schedule-conflict.mjs",
+                "extension/prerequisites.mjs"
             ],
             "matches": [
                 "https://*.cc.unc.edu/*"

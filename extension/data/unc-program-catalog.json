@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-08-09T23:28:29.594Z",
+  "generatedAt": "2026-12-27T00:48:59.111Z",
   "source": "https://catalog.unc.edu/programs/",
   "catalogYear": "2026-2027",
-  "count": 199,
+  "count": 202,
   "errors": [],
   "programs": [
     {
@@ -852,10 +852,6 @@
                 "ANTH 451",
                 "ANTH 550",
                 "ARTH 160",
-                "CHER 101",
-                "CHER 102",
-                "CHER 203",
-                "CHER 204",
                 "HIST 142",
                 "HIST 145",
                 "HIST 240",
@@ -865,10 +861,8 @@
                 "LING 558",
                 "LING 560",
                 "LING 561",
-                "MAYA 401",
                 "RELI 448",
                 "SPAN 344",
-                "SPAN 374",
                 "SPAN 625",
                 "SPAN 683"
               ],
@@ -893,7 +887,7 @@
                   "codes": [
                     "AMST 233"
                   ],
-                  "title": "Native American History: The West",
+                  "title": "American Indian and Indigenous History: The West",
                   "hours": "3",
                   "isAlternative": false
                 },
@@ -1083,38 +1077,6 @@
                 },
                 {
                   "codes": [
-                    "CHER 101"
-                  ],
-                  "title": "Elementary Cherokee Language I",
-                  "hours": "3",
-                  "isAlternative": false
-                },
-                {
-                  "codes": [
-                    "CHER 102"
-                  ],
-                  "title": "Elementary Cherokee Language II",
-                  "hours": "3",
-                  "isAlternative": false
-                },
-                {
-                  "codes": [
-                    "CHER 203"
-                  ],
-                  "title": "Intermediate Cherokee Language I",
-                  "hours": "3",
-                  "isAlternative": false
-                },
-                {
-                  "codes": [
-                    "CHER 204"
-                  ],
-                  "title": "Intermediate Cherokee Language II",
-                  "hours": "3",
-                  "isAlternative": false
-                },
-                {
-                  "codes": [
                     "HIST 142"
                   ],
                   "title": "Latin America under Colonial Rule",
@@ -1187,14 +1149,6 @@
                 },
                 {
                   "codes": [
-                    "MAYA 401"
-                  ],
-                  "title": "Introduction to Yucatec Maya",
-                  "hours": "3",
-                  "isAlternative": false
-                },
-                {
-                  "codes": [
                     "RELI 448"
                   ],
                   "title": "Native and Christian: Indigenous Engagements with Christianity",
@@ -1205,15 +1159,7 @@
                   "codes": [
                     "SPAN 344"
                   ],
-                  "title": "Latin@ American Cultural Topics",
-                  "hours": "3",
-                  "isAlternative": false
-                },
-                {
-                  "codes": [
-                    "SPAN 374"
-                  ],
-                  "title": "Mesoamerica through Its Native Literatures",
+                  "title": "Latin American Cultural Topics",
                   "hours": "3",
                   "isAlternative": false
                 },
@@ -1658,10 +1604,6 @@
                 "ANTH 451",
                 "ANTH 550",
                 "ARTH 160",
-                "CHER 101",
-                "CHER 102",
-                "CHER 203",
-                "CHER 204",
                 "HIST 142",
                 "HIST 145",
                 "HIST 240",
@@ -1882,38 +1824,6 @@
                     "ARTH 160"
                   ],
                   "title": "Introduction to the Art and Architecture of Pre-Hispanic Mesoamerica",
-                  "hours": "3",
-                  "isAlternative": false
-                },
-                {
-                  "codes": [
-                    "CHER 101"
-                  ],
-                  "title": "Elementary Cherokee Language I",
-                  "hours": "3",
-                  "isAlternative": false
-                },
-                {
-                  "codes": [
-                    "CHER 102"
-                  ],
-                  "title": "Elementary Cherokee Language II",
-                  "hours": "3",
-                  "isAlternative": false
-                },
-                {
-                  "codes": [
-                    "CHER 203"
-                  ],
-                  "title": "Intermediate Cherokee Language I",
-                  "hours": "3",
-                  "isAlternative": false
-                },
-                {
-                  "codes": [
-                    "CHER 204"
-                  ],
-                  "title": "Intermediate Cherokee Language II",
                   "hours": "3",
                   "isAlternative": false
                 },
@@ -2376,7 +2286,7 @@
                   "codes": [
                     "ANTH 101"
                   ],
-                  "title": "General Anthropology",
+                  "title": "Humans: An Introduction to Anthropology",
                   "hours": "",
                   "isAlternative": false
                 },
@@ -2971,11 +2881,7 @@
               "hours": "",
               "selectionCount": null,
               "courses": [
-                "APPL 350",
-                "APPL 405",
-                "APPL 412",
                 "APPL 430",
-                "APPL 435",
                 "APPL 462",
                 "APPL 463",
                 "APPL 465"
@@ -2983,41 +2889,9 @@
               "courseRows": [
                 {
                   "codes": [
-                    "APPL 350"
-                  ],
-                  "title": "Data Science for Applied Science and Engineering",
-                  "hours": "3",
-                  "isAlternative": false
-                },
-                {
-                  "codes": [
-                    "APPL 405"
-                  ],
-                  "title": "Convergent Engineering: Team-Science Approaches to Discovery and Innovation",
-                  "hours": "3",
-                  "isAlternative": false
-                },
-                {
-                  "codes": [
-                    "APPL 412"
-                  ],
-                  "title": "Turning Your Entrepreneurial Ideas Into Reality",
-                  "hours": "3",
-                  "isAlternative": false
-                },
-                {
-                  "codes": [
                     "APPL 430"
                   ],
                   "title": "Optoelectronics from Materials to Devices",
-                  "hours": "3",
-                  "isAlternative": false
-                },
-                {
-                  "codes": [
-                    "APPL 435"
-                  ],
-                  "title": "Nanophotonics",
                   "hours": "3",
                   "isAlternative": false
                 },
@@ -4327,7 +4201,6 @@
                 "ARAB 432",
                 "ASIA 435",
                 "ASIA 442",
-                "ASIA 447",
                 "GEOG 448",
                 "ARAB 453",
                 "ASIA 462",
@@ -4582,14 +4455,6 @@
                     "ASIA 442"
                   ],
                   "title": "Postcolonial Literature of the Middle East",
-                  "hours": "",
-                  "isAlternative": false
-                },
-                {
-                  "codes": [
-                    "ASIA 447"
-                  ],
-                  "title": "Gender, Space, and Place in the Middle East",
                   "hours": "",
                   "isAlternative": false
                 },
@@ -5271,7 +5136,7 @@
                   "codes": [
                     "CLAR 120"
                   ],
-                  "title": "Ancient Mediterranean, Egyptian, and Near Eastern Archaeology",
+                  "title": "Ancient Cities of the Mediterranean",
                   "hours": "",
                   "isAlternative": false
                 },
@@ -5303,7 +5168,7 @@
                   "codes": [
                     "CLAR 242"
                   ],
-                  "title": "Egyptian Art and Archaeology",
+                  "title": "Empires of the Nile: The Archaeology of Egypt and Nubia",
                   "hours": "",
                   "isAlternative": false
                 },
@@ -5351,7 +5216,7 @@
                   "codes": [
                     "CLAR 268"
                   ],
-                  "title": "Hellenistic Art and Archaeology (350-31 BCE)",
+                  "title": "From Alexander to Cleopatra: Hellenistic Art and Archaeology",
                   "hours": "",
                   "isAlternative": false
                 },
@@ -6335,7 +6200,7 @@
                   "codes": [
                     "CLAR 120"
                   ],
-                  "title": "Ancient Mediterranean, Egyptian, and Near Eastern Archaeology",
+                  "title": "Ancient Cities of the Mediterranean",
                   "hours": "",
                   "isAlternative": false
                 },
@@ -6375,7 +6240,7 @@
                   "codes": [
                     "CLAR 242"
                   ],
-                  "title": "Egyptian Art and Archaeology",
+                  "title": "Empires of the Nile: The Archaeology of Egypt and Nubia",
                   "hours": "",
                   "isAlternative": false
                 },
@@ -6415,7 +6280,7 @@
                   "codes": [
                     "CLAR 268"
                   ],
-                  "title": "Hellenistic Art and Archaeology (350-31 BCE)",
+                  "title": "From Alexander to Cleopatra: Hellenistic Art and Archaeology",
                   "hours": "",
                   "isAlternative": false
                 },
@@ -6776,7 +6641,6 @@
               "courses": [
                 "ARTH 61",
                 "ARTH 66",
-                "ARTH 267",
                 "ARTH 281",
                 "ARTH 285",
                 "ARTH 287",
@@ -6785,8 +6649,6 @@
                 "ARTH 385",
                 "ARTH 387",
                 "ARTH 401",
-                "ARTH 445",
-                "ARTH 452",
                 "ARTH 485",
                 "ARTH 551",
                 "ARTH 557"
@@ -6805,14 +6667,6 @@
                     "ARTH 66"
                   ],
                   "title": "First-Year Seminar: Art, Money, and the Market",
-                  "hours": "",
-                  "isAlternative": false
-                },
-                {
-                  "codes": [
-                    "ARTH 267"
-                  ],
-                  "title": "Latin American Modernisms",
                   "hours": "",
                   "isAlternative": false
                 },
@@ -6877,22 +6731,6 @@
                     "ARTH 401"
                   ],
                   "title": "Seen, Unseen, and Suggested: Representation and Hollywood Film Censorship",
-                  "hours": "",
-                  "isAlternative": false
-                },
-                {
-                  "codes": [
-                    "ARTH 445"
-                  ],
-                  "title": "The Mexican Mural Renaissance, 1921-1945",
-                  "hours": "",
-                  "isAlternative": false
-                },
-                {
-                  "codes": [
-                    "ARTH 452"
-                  ],
-                  "title": "Brazilian Modernism",
                   "hours": "",
                   "isAlternative": false
                 },
@@ -8632,7 +8470,7 @@
                   "codes": [
                     "ASIA 382"
                   ],
-                  "title": "The Story of Rama in Indian Culture–High Impact",
+                  "title": "The Story of Rama in Indian Culture--Experiential",
                   "hours": "3",
                   "isAlternative": false
                 },
@@ -9408,7 +9246,6 @@
                 "RELI 279",
                 "SOCI 419",
                 "ASIA 435",
-                "ASIA 447",
                 "GEOG 448",
                 "RELI 480",
                 "RELI 485",
@@ -9509,14 +9346,6 @@
                     "ASIA 435"
                   ],
                   "title": "The Cinemas of the Middle East and North Africa",
-                  "hours": "",
-                  "isAlternative": false
-                },
-                {
-                  "codes": [
-                    "ASIA 447"
-                  ],
-                  "title": "Gender, Space, and Place in the Middle East",
                   "hours": "",
                   "isAlternative": false
                 },
@@ -11598,7 +11427,7 @@
                   "codes": [
                     "ASIA 382"
                   ],
-                  "title": "The Story of Rama in Indian Culture–High Impact",
+                  "title": "The Story of Rama in Indian Culture--Experiential",
                   "hours": "3",
                   "isAlternative": false
                 },
@@ -13382,7 +13211,7 @@
                   "codes": [
                     "ASIA 382"
                   ],
-                  "title": "The Story of Rama in Indian Culture–High Impact",
+                  "title": "The Story of Rama in Indian Culture--Experiential",
                   "hours": "3",
                   "isAlternative": false
                 },
@@ -14885,7 +14714,7 @@
                   "codes": [
                     "ASIA 382"
                   ],
-                  "title": "The Story of Rama in Indian Culture–High Impact",
+                  "title": "The Story of Rama in Indian Culture--Experiential",
                   "hours": "3",
                   "isAlternative": false
                 },
@@ -15383,7 +15212,6 @@
                 "BIOL 271L",
                 "BIOL 272",
                 "BIOL 272L",
-                "BIOL 273",
                 "BIOL 274",
                 "BIOL 274L",
                 "BIOL 277",
@@ -15410,8 +15238,7 @@
                 "BIOL 476",
                 "BIOL 476L",
                 "BIOL 479",
-                "BIOL 479L",
-                "BIOL 579"
+                "BIOL 479L"
               ],
               "courseRows": [
                 {
@@ -15429,14 +15256,6 @@
                     "BIOL 272L"
                   ],
                   "title": "Local Flora\nand Local Flora Lab",
-                  "hours": "4",
-                  "isAlternative": false
-                },
-                {
-                  "codes": [
-                    "BIOL 273"
-                  ],
-                  "title": "Horticulture",
                   "hours": "4",
                   "isAlternative": false
                 },
@@ -15562,14 +15381,6 @@
                     "BIOL 479L"
                   ],
                   "title": "Topics in Organismal Biology at an Advanced Level\nand Laboratory in Organismal Biology: Advanced Topics",
-                  "hours": "4",
-                  "isAlternative": false
-                },
-                {
-                  "codes": [
-                    "BIOL 579"
-                  ],
-                  "title": "Organismal Structure and Diversity in the Southern Appalachian Mountains",
                   "hours": "4",
                   "isAlternative": false
                 }
@@ -15940,7 +15751,6 @@
                 "BIOL 271L",
                 "BIOL 272",
                 "BIOL 272L",
-                "BIOL 273",
                 "BIOL 274",
                 "BIOL 274L",
                 "BIOL 277",
@@ -15967,8 +15777,7 @@
                 "BIOL 476",
                 "BIOL 476L",
                 "BIOL 479",
-                "BIOL 479L",
-                "BIOL 579"
+                "BIOL 479L"
               ],
               "courseRows": [
                 {
@@ -15986,14 +15795,6 @@
                     "BIOL 272L"
                   ],
                   "title": "Local Flora\nand Local Flora Lab",
-                  "hours": "4",
-                  "isAlternative": false
-                },
-                {
-                  "codes": [
-                    "BIOL 273"
-                  ],
-                  "title": "Horticulture",
                   "hours": "4",
                   "isAlternative": false
                 },
@@ -16119,14 +15920,6 @@
                     "BIOL 479L"
                   ],
                   "title": "Topics in Organismal Biology at an Advanced Level\nand Laboratory in Organismal Biology: Advanced Topics",
-                  "hours": "4",
-                  "isAlternative": false
-                },
-                {
-                  "codes": [
-                    "BIOL 579"
-                  ],
-                  "title": "Organismal Structure and Diversity in the Southern Appalachian Mountains",
                   "hours": "4",
                   "isAlternative": false
                 }
@@ -17052,7 +16845,6 @@
                 "BIOL 271L",
                 "BIOL 272",
                 "BIOL 272L",
-                "BIOL 273",
                 "BIOL 274",
                 "BIOL 274L",
                 "BIOL 277",
@@ -17078,8 +16870,7 @@
                 "BIOL 476",
                 "BIOL 476L",
                 "BIOL 479",
-                "BIOL 479L",
-                "BIOL 579"
+                "BIOL 479L"
               ],
               "courseRows": [
                 {
@@ -17097,14 +16888,6 @@
                     "BIOL 272L"
                   ],
                   "title": "Local Flora\nand Local Flora Lab",
-                  "hours": "4",
-                  "isAlternative": false
-                },
-                {
-                  "codes": [
-                    "BIOL 273"
-                  ],
-                  "title": "Horticulture",
                   "hours": "4",
                   "isAlternative": false
                 },
@@ -17222,14 +17005,6 @@
                     "BIOL 479L"
                   ],
                   "title": "Topics in Organismal Biology at an Advanced Level\nand Laboratory in Organismal Biology: Advanced Topics",
-                  "hours": "4",
-                  "isAlternative": false
-                },
-                {
-                  "codes": [
-                    "BIOL 579"
-                  ],
-                  "title": "Organismal Structure and Diversity in the Southern Appalachian Mountains",
                   "hours": "4",
                   "isAlternative": false
                 }
@@ -18443,7 +18218,6 @@
                 "BIOL 271L",
                 "BIOL 272",
                 "BIOL 272L",
-                "BIOL 273",
                 "BIOL 274",
                 "BIOL 274L",
                 "BIOL 277",
@@ -18470,8 +18244,7 @@
                 "BIOL 476",
                 "BIOL 476L",
                 "BIOL 479",
-                "BIOL 479L",
-                "BIOL 579"
+                "BIOL 479L"
               ],
               "courseRows": [
                 {
@@ -18489,14 +18262,6 @@
                     "BIOL 272L"
                   ],
                   "title": "Local Flora\nand Local Flora Lab",
-                  "hours": "4",
-                  "isAlternative": false
-                },
-                {
-                  "codes": [
-                    "BIOL 273"
-                  ],
-                  "title": "Horticulture",
                   "hours": "4",
                   "isAlternative": false
                 },
@@ -18622,14 +18387,6 @@
                     "BIOL 479L"
                   ],
                   "title": "Topics in Organismal Biology at an Advanced Level\nand Laboratory in Organismal Biology: Advanced Topics",
-                  "hours": "4",
-                  "isAlternative": false
-                },
-                {
-                  "codes": [
-                    "BIOL 579"
-                  ],
-                  "title": "Organismal Structure and Diversity in the Southern Appalachian Mountains",
                   "hours": "4",
                   "isAlternative": false
                 }
@@ -28951,7 +28708,7 @@
                   "codes": [
                     "CLAR 120"
                   ],
-                  "title": "Ancient Mediterranean, Egyptian, and Near Eastern Archaeology",
+                  "title": "Ancient Cities of the Mediterranean",
                   "hours": "3",
                   "isAlternative": false
                 },
@@ -28983,7 +28740,7 @@
                   "codes": [
                     "CLAR 268"
                   ],
-                  "title": "Hellenistic Art and Archaeology (350-31 BCE)",
+                  "title": "From Alexander to Cleopatra: Hellenistic Art and Archaeology",
                   "hours": "3",
                   "isAlternative": false
                 },
@@ -29231,7 +28988,7 @@
                   "codes": [
                     "CLAS 364"
                   ],
-                  "title": "The Classical Background of English Poetry",
+                  "title": "Classical Backgrounds of Literature in English",
                   "hours": "3",
                   "isAlternative": false
                 },
@@ -29567,7 +29324,7 @@
                   "codes": [
                     "CLAS 364"
                   ],
-                  "title": "The Classical Background of English Poetry",
+                  "title": "Classical Backgrounds of Literature in English",
                   "hours": "3",
                   "isAlternative": false
                 },
@@ -29676,7 +29433,7 @@
                 "GEOG 110",
                 "GEOG 111",
                 "ENEC 201",
-                "ENEC 202"
+                "ENEC 202I"
               ],
               "courseRows": [
                 {
@@ -29705,7 +29462,7 @@
                 },
                 {
                   "codes": [
-                    "ENEC 202"
+                    "ENEC 202I"
                   ],
                   "title": "Introduction to the Environmental Sciences",
                   "hours": "",
@@ -29731,8 +29488,7 @@
                 "GEOG 412",
                 "GEOG 414",
                 "GEOG 416",
-                "GEOG 477",
-                "PHYS 108"
+                "GEOG 477"
               ],
               "courseRows": [
                 {
@@ -29747,7 +29503,7 @@
                   "codes": [
                     "EMES 432"
                   ],
-                  "title": "Paleoclimatology",
+                  "title": "Ancient Climates: Greenhouse and Icehouse Worlds",
                   "hours": "",
                   "isAlternative": false
                 },
@@ -29812,14 +29568,6 @@
                     "GEOG 477"
                   ],
                   "title": "Introduction to Remote Sensing of the Environment",
-                  "hours": "",
-                  "isAlternative": false
-                },
-                {
-                  "codes": [
-                    "PHYS 108"
-                  ],
-                  "title": "Climate and Energy Transitions: Understanding the Forecasts",
                   "hours": "",
                   "isAlternative": false
                 }
@@ -30377,6 +30125,17 @@
           ]
         }
       ]
+    },
+    {
+      "slug": "coaching-education-minor",
+      "title": "Coaching Education Minor",
+      "url": "https://catalog.unc.edu/undergraduate/programs-study/coaching-education-minor/",
+      "href": "/undergraduate/programs-study/coaching-education-minor/",
+      "keywords": [],
+      "kind": "minor",
+      "pageTitle": "Coaching Education Minor",
+      "requirementNotes": [],
+      "tables": []
     },
     {
       "slug": "communication-studies-major-ba",
@@ -35364,7 +35123,7 @@
                   "codes": [
                     "SOCI 101"
                   ],
-                  "title": "Sociological Perspectives",
+                  "title": "Introduction to Sociology",
                   "hours": "",
                   "isAlternative": false
                 },
@@ -35411,7 +35170,6 @@
                 "COMM 223",
                 "GEOG 130",
                 "GEOG 141",
-                "GLBL 210",
                 "GLBL 483",
                 "NUTR 245",
                 "NUTR 250",
@@ -35501,14 +35259,6 @@
                     "GEOG 141"
                   ],
                   "title": "Geography for Future Leaders",
-                  "hours": "3",
-                  "isAlternative": false
-                },
-                {
-                  "codes": [
-                    "GLBL 210"
-                  ],
-                  "title": "Global Issues and Globalization",
                   "hours": "3",
                   "isAlternative": false
                 },
@@ -39395,7 +39145,6 @@
                 "ARTH 284",
                 "ARTH 303",
                 "ARTH 330",
-                "ANTH 377",
                 "ASIA 490",
                 "BCS 411",
                 "BCS 490",
@@ -39512,14 +39261,6 @@
                     "ARTH 330"
                   ],
                   "title": "Art, History, and the Modern Museum",
-                  "hours": "3",
-                  "isAlternative": false
-                },
-                {
-                  "codes": [
-                    "ANTH 377"
-                  ],
-                  "title": "European Societies",
                   "hours": "3",
                   "isAlternative": false
                 },
@@ -39655,7 +39396,7 @@
                   "codes": [
                     "FREN 262"
                   ],
-                  "title": "Cultural and Linguistic Diversity in the French-Speaking World",
+                  "title": "Cultural and Linguistic Variety in the French-Speaking World",
                   "hours": "3",
                   "isAlternative": false
                 },
@@ -40183,7 +39924,7 @@
                   "codes": [
                     "SPAN 340"
                   ],
-                  "title": "Iberian Cultural Topics",
+                  "title": "Topics in the Cultural History of Iberia",
                   "hours": "3",
                   "isAlternative": false
                 },
@@ -45783,7 +45524,7 @@
                   "codes": [
                     "COMP 426"
                   ],
-                  "title": "Modern Web Programming",
+                  "title": "Web Programming",
                   "hours": "3",
                   "isAlternative": false
                 },
@@ -46593,24 +46334,15 @@
               "hours": "",
               "selectionCount": 1,
               "courses": [
-                "SOCI 100",
                 "SOCI 101",
                 "SOCI 111"
               ],
               "courseRows": [
                 {
                   "codes": [
-                    "SOCI 100"
-                  ],
-                  "title": "Sociological Perspective Through Documentary Film",
-                  "hours": "",
-                  "isAlternative": false
-                },
-                {
-                  "codes": [
                     "SOCI 101"
                   ],
-                  "title": "Sociological Perspectives",
+                  "title": "Introduction to Sociology",
                   "hours": "",
                   "isAlternative": false
                 },
@@ -46836,7 +46568,7 @@
                   "codes": [
                     "ASIA 382"
                   ],
-                  "title": "The Story of Rama in Indian Culture–Experiential",
+                  "title": "The Story of Rama in Indian Culture--Experiential",
                   "hours": "",
                   "isAlternative": false
                 },
@@ -46844,7 +46576,7 @@
                   "codes": [
                     "ASIA 383"
                   ],
-                  "title": "The Mahabharata: Remembered and Reimagined–Experiential",
+                  "title": "The Mahabharata: Remembered and Reimagined–High Impact",
                   "hours": "",
                   "isAlternative": false
                 },
@@ -47415,7 +47147,7 @@
                   "codes": [
                     "ASIA 382"
                   ],
-                  "title": "The Story of Rama in Indian Culture–Experiential",
+                  "title": "The Story of Rama in Indian Culture--Experiential",
                   "hours": "",
                   "isAlternative": false
                 },
@@ -47423,7 +47155,7 @@
                   "codes": [
                     "ASIA 383"
                   ],
-                  "title": "The Mahabharata: Remembered and Reimagined–Experiential",
+                  "title": "The Mahabharata: Remembered and Reimagined–High Impact",
                   "hours": "",
                   "isAlternative": false
                 },
@@ -49681,7 +49413,7 @@
                   "codes": [
                     "COMP 110"
                   ],
-                  "title": "Introduction to Programming and Data Science",
+                  "title": "Introduction to Programming",
                   "hours": "3",
                   "isAlternative": false
                 }
@@ -49736,7 +49468,6 @@
                 "ENVR 430",
                 "ENVR 470",
                 "ENVR 601",
-                "ENVR 610",
                 "ENVR 630"
               ],
               "courseRows": [
@@ -49761,14 +49492,6 @@
                     "ENVR 601"
                   ],
                   "title": "Epidemiology for Environmental Scientists",
-                  "hours": "",
-                  "isAlternative": false
-                },
-                {
-                  "codes": [
-                    "ENVR 610"
-                  ],
-                  "title": "Global Environmental Health Inequities",
                   "hours": "",
                   "isAlternative": false
                 },
@@ -49839,7 +49562,6 @@
                 "ENVR 525",
                 "ENVR 685",
                 "ENVR 755",
-                "ENVR 756",
                 "ENVR 890"
               ],
               "courseRows": [
@@ -49888,14 +49610,6 @@
                     "ENVR 755"
                   ],
                   "title": "Analysis of Water Resource Systems",
-                  "hours": "",
-                  "isAlternative": false
-                },
-                {
-                  "codes": [
-                    "ENVR 756"
-                  ],
-                  "title": "Physical/Chemical Treatment Processes",
                   "hours": "",
                   "isAlternative": false
                 },
@@ -57197,7 +56911,7 @@
                   "codes": [
                     "SOCI 411"
                   ],
-                  "title": "Social Movements",
+                  "title": "People, Power, and Politics",
                   "hours": "3",
                   "isAlternative": false
                 }
@@ -63762,10 +63476,8 @@
                 "BMME 335",
                 "BMME 385",
                 "BMME 435",
-                "BMME 505",
                 "BMME 521",
                 "BMME 543",
-                "BMME 545",
                 "BMME 555",
                 "BMME 572",
                 "BMME 585"
@@ -63829,14 +63541,6 @@
                 },
                 {
                   "codes": [
-                    "BMME 505"
-                  ],
-                  "title": "Skeletal Biomechanics",
-                  "hours": "3",
-                  "isAlternative": false
-                },
-                {
-                  "codes": [
                     "BMME 521"
                   ],
                   "title": "Introduction to Synthetic Biology",
@@ -63848,14 +63552,6 @@
                     "BMME 543"
                   ],
                   "title": "Biomechanics of Movement",
-                  "hours": "3",
-                  "isAlternative": false
-                },
-                {
-                  "codes": [
-                    "BMME 545"
-                  ],
-                  "title": "Systems Neuroscience",
                   "hours": "3",
                   "isAlternative": false
                 },
@@ -63983,7 +63679,6 @@
               "selectionCount": null,
               "courses": [
                 "ENEC 108",
-                "ENEC 202",
                 "ENEC 220",
                 "ENEC 222",
                 "ENEC 256",
@@ -64012,14 +63707,6 @@
                     "ENEC 108"
                   ],
                   "title": "Our Energy and Climate Crises: Challenges and Opportunities",
-                  "hours": "4",
-                  "isAlternative": false
-                },
-                {
-                  "codes": [
-                    "ENEC 202"
-                  ],
-                  "title": "Introduction to the Environmental Sciences",
                   "hours": "4",
                   "isAlternative": false
                 },
@@ -64546,7 +64233,7 @@
                   "codes": [
                     "GEOG 442"
                   ],
-                  "title": "Limnology and Freshwater Ecology",
+                  "title": "River Processes",
                   "hours": "3",
                   "isAlternative": false
                 }
@@ -66275,7 +65962,7 @@
                   "codes": [
                     "GEOG 370"
                   ],
-                  "title": "Introduction to Geographic Information",
+                  "title": "Geographic Information Science",
                   "hours": "3",
                   "isAlternative": false
                 }
@@ -66331,7 +66018,7 @@
                   "codes": [
                     "GEOG 491"
                   ],
-                  "title": "Introduction to GIS",
+                  "title": "Principles of Geographic Information Systems",
                   "hours": "",
                   "isAlternative": false
                 },
@@ -66495,7 +66182,7 @@
                   "codes": [
                     "GEOG 370"
                   ],
-                  "title": "Introduction to Geographic Information",
+                  "title": "Geographic Information Science",
                   "hours": "",
                   "isAlternative": false
                 },
@@ -66620,7 +66307,7 @@
                   "codes": [
                     "GEOG 370"
                   ],
-                  "title": "Introduction to Geographic Information",
+                  "title": "Geographic Information Science",
                   "hours": "3",
                   "isAlternative": false
                 },
@@ -71139,7 +70826,6 @@
                 "ARAB 453",
                 "ARTS 106",
                 "ARTS 206",
-                "ARTS 309",
                 "ASIA 124",
                 "ASIA 231",
                 "ASIA 235",
@@ -71276,14 +70962,6 @@
                     "ARTS 206"
                   ],
                   "title": "Video II",
-                  "hours": "3",
-                  "isAlternative": false
-                },
-                {
-                  "codes": [
-                    "ARTS 309"
-                  ],
-                  "title": "3D Animation",
                   "hours": "3",
                   "isAlternative": false
                 },
@@ -76206,7 +75884,7 @@
                   "codes": [
                     "SOCI 101"
                   ],
-                  "title": "Sociological Perspectives",
+                  "title": "Introduction to Sociology",
                   "hours": "3",
                   "isAlternative": false
                 }
@@ -76396,7 +76074,7 @@
                   "codes": [
                     "SOCI 411"
                   ],
-                  "title": "Social Movements",
+                  "title": "People, Power, and Politics",
                   "hours": "",
                   "isAlternative": false
                 },
@@ -76452,7 +76130,7 @@
                   "codes": [
                     "SOCI 429"
                   ],
-                  "title": "Religion and Society",
+                  "title": "Social Research in Religious Settings",
                   "hours": "",
                   "isAlternative": false
                 },
@@ -76801,7 +76479,7 @@
                   "codes": [
                     "HPM 541"
                   ],
-                  "title": "Information Systems, Technology, and Tools in Health Care",
+                  "title": "Analytics in Health Systems",
                   "hours": "3",
                   "isAlternative": false
                 },
@@ -77001,11 +76679,9 @@
                 "ANTH 145",
                 "ANTH 151",
                 "ANTH 202",
-                "ANTH 210",
                 "ANTH 231",
                 "ANTH 232",
                 "ANTH 233",
-                "ANTH 240",
                 "ANTH 248",
                 "ANTH 250",
                 "ANTH 252",
@@ -77128,14 +76804,6 @@
                 },
                 {
                   "codes": [
-                    "ANTH 210"
-                  ],
-                  "title": "Global Issues and Globalization",
-                  "hours": "",
-                  "isAlternative": false
-                },
-                {
-                  "codes": [
                     "ANTH 231"
                   ],
                   "title": "The Inca and Their Ancestors: The Archaeology of Andean South America",
@@ -77155,14 +76823,6 @@
                     "ANTH 233"
                   ],
                   "title": "Archaeology of Ancient Turkey",
-                  "hours": "",
-                  "isAlternative": false
-                },
-                {
-                  "codes": [
-                    "ANTH 240"
-                  ],
-                  "title": "Action Research",
                   "hours": "",
                   "isAlternative": false
                 },
@@ -77766,7 +77426,7 @@
                   "codes": [
                     "ASIA 382"
                   ],
-                  "title": "The Story of Rama in Indian Culture–High Impact",
+                  "title": "The Story of Rama in Indian Culture--Experiential",
                   "hours": "",
                   "isAlternative": false
                 },
@@ -77921,7 +77581,7 @@
             },
             {
               "id": "hispanic-studies-minor-t1-g2-four-courses-numbered-above-span-330-excluding-span-401-span-402-span-404-span-405-and-span-601",
-              "title": "Four courses numbered above SPAN 330, excluding SPAN 401 , SPAN 402 , SPAN 404 , SPAN 405 , and SPAN 601",
+              "title": "Four courses numbered above SPAN 330 , excluding SPAN 401 , SPAN 402 , SPAN 404 , SPAN 405 , and SPAN 601",
               "normalizedTitle": "four courses numbered above span 330 excluding span 401 span 402 span 404 span 405 and span 601",
               "kind": "section",
               "header": "Core Requirements",
@@ -78500,7 +78160,7 @@
                   "codes": [
                     "HIST 285"
                   ],
-                  "title": "20th-Century China",
+                  "title": "Modern Chinese History",
                   "hours": "3",
                   "isAlternative": false
                 },
@@ -78524,7 +78184,7 @@
                   "codes": [
                     "HIST 331"
                   ],
-                  "title": "Sex, Religion, and Violence: Revolutionary Thought in Modern South Asia",
+                  "title": "Why History Matters to Public Policy",
                   "hours": "3",
                   "isAlternative": false
                 },
@@ -79647,7 +79307,6 @@
                 "HIST 179H",
                 "HIST 205",
                 "HIST 206",
-                "HIST 230",
                 "HIST 231",
                 "HIST 233",
                 "HIST 234",
@@ -79843,14 +79502,6 @@
                 },
                 {
                   "codes": [
-                    "HIST 230"
-                  ],
-                  "title": "Why History Matters to Public Policy",
-                  "hours": "3",
-                  "isAlternative": false
-                },
-                {
-                  "codes": [
                     "HIST 231"
                   ],
                   "title": "Native American History: The East",
@@ -79861,7 +79512,7 @@
                   "codes": [
                     "HIST 233"
                   ],
-                  "title": "Native American History: The West",
+                  "title": "American Indian and Indigenous History: The West",
                   "hours": "3",
                   "isAlternative": false
                 },
@@ -79949,7 +79600,7 @@
                   "codes": [
                     "HIST 246"
                   ],
-                  "title": "The Long Cold War: U.S. Foreign Relations in the 20th and 21st Centuries",
+                  "title": "Great Power Conflicts - the US, Germany/EU, Russia, China: from Hitler & the Cold War to the Present",
                   "hours": "3",
                   "isAlternative": false
                 },
@@ -80093,7 +79744,7 @@
                   "codes": [
                     "HIST 367"
                   ],
-                  "title": "North Carolina History since 1865",
+                  "title": "North Carolina's Unfinished Democracy",
                   "hours": "3",
                   "isAlternative": false
                 },
@@ -80101,7 +79752,7 @@
                   "codes": [
                     "HIST 368"
                   ],
-                  "title": "War and American Society to 1903",
+                  "title": "U.S. War and Society to 1920",
                   "hours": "3",
                   "isAlternative": false
                 },
@@ -80109,7 +79760,7 @@
                   "codes": [
                     "HIST 369"
                   ],
-                  "title": "War and American Society",
+                  "title": "U.S. War and Society Since 1920",
                   "hours": "3",
                   "isAlternative": false
                 },
@@ -80637,7 +80288,6 @@
                 "HIST 205",
                 "HIST 206",
                 "HIST 207",
-                "HIST 210",
                 "HIST 212",
                 "HIST 213",
                 "HIST 220",
@@ -80788,14 +80438,6 @@
                 },
                 {
                   "codes": [
-                    "HIST 210"
-                  ],
-                  "title": "Global Issues and Globalization",
-                  "hours": "3",
-                  "isAlternative": false
-                },
-                {
-                  "codes": [
                     "HIST 212"
                   ],
                   "title": "History of Sea Power",
@@ -80838,7 +80480,7 @@
                   "codes": [
                     "HIST 246"
                   ],
-                  "title": "The Long Cold War: U.S. Foreign Relations in the 20th and 21st Centuries",
+                  "title": "Great Power Conflicts - the US, Germany/EU, Russia, China: from Hitler & the Cold War to the Present",
                   "hours": "3",
                   "isAlternative": false
                 },
@@ -82027,7 +81669,7 @@
                   "codes": [
                     "HIST 331"
                   ],
-                  "title": "Sex, Religion, and Violence: Revolutionary Thought in Modern South Asia",
+                  "title": "Why History Matters to Public Policy",
                   "hours": "3",
                   "isAlternative": false
                 },
@@ -82320,7 +81962,7 @@
                   "codes": [
                     "HIST 246"
                   ],
-                  "title": "The Long Cold War: U.S. Foreign Relations in the 20th and 21st Centuries",
+                  "title": "Great Power Conflicts - the US, Germany/EU, Russia, China: from Hitler & the Cold War to the Present",
                   "hours": "3",
                   "isAlternative": false
                 },
@@ -82400,7 +82042,7 @@
                   "codes": [
                     "HIST 368"
                   ],
-                  "title": "War and American Society to 1903",
+                  "title": "U.S. War and Society to 1920",
                   "hours": "3",
                   "isAlternative": false
                 },
@@ -82408,7 +82050,7 @@
                   "codes": [
                     "HIST 369"
                   ],
-                  "title": "War and American Society",
+                  "title": "U.S. War and Society Since 1920",
                   "hours": "3",
                   "isAlternative": false
                 },
@@ -83436,7 +83078,7 @@
                   "codes": [
                     "LING 101"
                   ],
-                  "title": "Introduction to Language",
+                  "title": "Introduction to Linguistics",
                   "hours": "",
                   "isAlternative": false
                 },
@@ -83978,7 +83620,7 @@
                   "codes": [
                     "LING 101"
                   ],
-                  "title": "Introduction to Language",
+                  "title": "Introduction to Linguistics",
                   "hours": "",
                   "isAlternative": false
                 },
@@ -84968,7 +84610,7 @@
                   "codes": [
                     "SOCI 101"
                   ],
-                  "title": "Sociological Perspectives",
+                  "title": "Introduction to Sociology",
                   "hours": "3",
                   "isAlternative": false
                 },
@@ -85342,7 +84984,7 @@
                   "codes": [
                     "INLS 560"
                   ],
-                  "title": "Programming for Information Science",
+                  "title": "Introduction to Programming",
                   "hours": "3",
                   "isAlternative": false
                 },
@@ -85598,7 +85240,7 @@
                   "codes": [
                     "COMP 426"
                   ],
-                  "title": "Modern Web Programming",
+                  "title": "Web Programming",
                   "hours": "3",
                   "isAlternative": false
                 },
@@ -85654,7 +85296,7 @@
                   "codes": [
                     "GEOG 370"
                   ],
-                  "title": "Introduction to Geographic Information",
+                  "title": "Geographic Information Science",
                   "hours": "3",
                   "isAlternative": false
                 },
@@ -85670,7 +85312,7 @@
                   "codes": [
                     "GEOG 491"
                   ],
-                  "title": "Introduction to GIS",
+                  "title": "Principles of Geographic Information Systems",
                   "hours": "3",
                   "isAlternative": false
                 },
@@ -85902,7 +85544,7 @@
                   "codes": [
                     "STOR 320"
                   ],
-                  "title": "Introduction to Data Science",
+                  "title": "Methods and Models of Data Science",
                   "hours": "4",
                   "isAlternative": false
                 },
@@ -86211,7 +85853,7 @@
                   "codes": [
                     "RELI 180"
                   ],
-                  "title": "Introduction to Islamic Civilization",
+                  "title": "Islam and Muslim Life before 1500",
                   "hours": "3",
                   "isAlternative": false
                 }
@@ -86251,7 +85893,7 @@
                   "codes": [
                     "RELI 181"
                   ],
-                  "title": "Modern Muslim Societies",
+                  "title": "Islam and Muslim Life since 1500",
                   "hours": "",
                   "isAlternative": false
                 }
@@ -86405,7 +86047,7 @@
                   "codes": [
                     "ASIA 180"
                   ],
-                  "title": "Introduction to Islamic Civilization",
+                  "title": "Islam and Muslim Life before 1500",
                   "hours": "3",
                   "isAlternative": false
                 },
@@ -86413,7 +86055,7 @@
                   "codes": [
                     "ASIA 181"
                   ],
-                  "title": "Modern Muslim Societies",
+                  "title": "Islam and Muslim Life since 1500",
                   "hours": "3",
                   "isAlternative": false
                 },
@@ -86533,7 +86175,7 @@
                   "codes": [
                     "RELI 580"
                   ],
-                  "title": "African American Islam",
+                  "title": "Islam & the Black Global South",
                   "hours": "3",
                   "isAlternative": false
                 },
@@ -86582,7 +86224,6 @@
                 "ARAB 151",
                 "ARAB 211",
                 "ARAB 214",
-                "ARAB 350",
                 "ARAB 354",
                 "ARAB 432",
                 "ARAB 434",
@@ -86596,7 +86237,6 @@
                 "ASIA 258",
                 "ASIA 359",
                 "ASIA 442",
-                "ASIA 447",
                 "ASIA 276",
                 "ASIA 277",
                 "ASIA 536",
@@ -86648,14 +86288,6 @@
                     "ARAB 214"
                   ],
                   "title": "Medicine in the Arab World",
-                  "hours": "3",
-                  "isAlternative": false
-                },
-                {
-                  "codes": [
-                    "ARAB 350"
-                  ],
-                  "title": "Women and Leadership in the Arab World",
                   "hours": "3",
                   "isAlternative": false
                 },
@@ -86760,14 +86392,6 @@
                     "ASIA 442"
                   ],
                   "title": "Postcolonial Literature of the Middle East",
-                  "hours": "3",
-                  "isAlternative": false
-                },
-                {
-                  "codes": [
-                    "ASIA 447"
-                  ],
-                  "title": "Gender, Space, and Place in the Middle East",
                   "hours": "3",
                   "isAlternative": false
                 },
@@ -87219,19 +86843,8 @@
               "header": "Core Requirements",
               "hours": "",
               "selectionCount": null,
-              "courses": [
-                "JWST 100"
-              ],
-              "courseRows": [
-                {
-                  "codes": [
-                    "JWST 100"
-                  ],
-                  "title": "Introduction to Jewish Studies (core course)",
-                  "hours": "3",
-                  "isAlternative": false
-                }
-              ]
+              "courses": [],
+              "courseRows": []
             },
             {
               "id": "jewish-studies-minor-t1-g2-four-4-additional-jewish-studies-jwst-elective-courses-with-at-least-one-course-numbered-400-or-higher",
@@ -87784,7 +87397,6 @@
                 "ANTH 231",
                 "ANTH 232",
                 "ANTH 360",
-                "ARTH 267",
                 "ARTH 277",
                 "ENGL 240",
                 "ENGL 359",
@@ -87913,14 +87525,6 @@
                     "ANTH 360"
                   ],
                   "title": "Latin American Economy and Society",
-                  "hours": "3",
-                  "isAlternative": false
-                },
-                {
-                  "codes": [
-                    "ARTH 267"
-                  ],
-                  "title": "Latin American Modernisms",
                   "hours": "3",
                   "isAlternative": false
                 },
@@ -88272,8 +87876,6 @@
                 "AAAD 460",
                 "AAAD 461",
                 "ANTH 453",
-                "ARTH 445",
-                "ARTH 452",
                 "ARTH 469",
                 "DRAM 486",
                 "DRAM 488",
@@ -88313,7 +87915,7 @@
                   "codes": [
                     "AAAD 461"
                   ],
-                  "title": "Race, Gender, and Activism in Cuba",
+                  "title": "Strategies for Social Change in Cuba: Past & Present",
                   "hours": "3",
                   "isAlternative": false
                 },
@@ -88323,22 +87925,6 @@
                   ],
                   "title": "Field School in South American Archaeology",
                   "hours": "6",
-                  "isAlternative": false
-                },
-                {
-                  "codes": [
-                    "ARTH 445"
-                  ],
-                  "title": "The Mexican Mural Renaissance, 1921-1945",
-                  "hours": "3",
-                  "isAlternative": false
-                },
-                {
-                  "codes": [
-                    "ARTH 452"
-                  ],
-                  "title": "Brazilian Modernism",
-                  "hours": "3",
                   "isAlternative": false
                 },
                 {
@@ -88699,7 +88285,6 @@
                 "HIST 237",
                 "MUSC 147",
                 "RELI 245",
-                "SPAN 389",
                 "SPAN 398",
                 "WGST 211",
                 "WGST 233",
@@ -88839,14 +88424,6 @@
                     "RELI 245"
                   ],
                   "title": "Latina/o Religions in the United States-Mexico Borderlands",
-                  "hours": "3",
-                  "isAlternative": false
-                },
-                {
-                  "codes": [
-                    "SPAN 389"
-                  ],
-                  "title": "Outside Cuba: Diasporic Literature and Culture",
                   "hours": "3",
                   "isAlternative": false
                 },
@@ -89322,7 +88899,7 @@
                   "codes": [
                     "LING 101"
                   ],
-                  "title": "Introduction to Language (with a grade of C or better)",
+                  "title": "Introduction to Linguistics (with a grade of C or better)",
                   "hours": "3",
                   "isAlternative": false
                 }
@@ -89420,7 +88997,6 @@
               "selectionCount": null,
               "courses": [
                 "AAAD 421",
-                "AMST 374",
                 "CHIN 253",
                 "COMP 455",
                 "ENGL 115",
@@ -89449,14 +89025,6 @@
                     "AAAD 421"
                   ],
                   "title": "Introduction to the Languages of Africa",
-                  "hours": "",
-                  "isAlternative": false
-                },
-                {
-                  "codes": [
-                    "AMST 374"
-                  ],
-                  "title": "America's Threatened Languages",
                   "hours": "",
                   "isAlternative": false
                 },
@@ -96094,7 +95662,6 @@
                 "ANTH 204",
                 "ANTH 248",
                 "ANTH 318",
-                "ANTH 326",
                 "ANTH 341",
                 "ANTH 389",
                 "ANTH 393",
@@ -96132,14 +95699,6 @@
                     "ANTH 318"
                   ],
                   "title": "Human Growth and Development",
-                  "hours": "3",
-                  "isAlternative": false
-                },
-                {
-                  "codes": [
-                    "ANTH 326"
-                  ],
-                  "title": "Practicing Medical Anthropology",
                   "hours": "3",
                   "isAlternative": false
                 },
@@ -96573,7 +96132,7 @@
                   "codes": [
                     "ANTH 442"
                   ],
-                  "title": "Health and Gender after Socialism",
+                  "title": "Health in Socialist, Liberal, and Illiberal Upheavals",
                   "hours": "3",
                   "isAlternative": false
                 },
@@ -97420,8 +96979,6 @@
                 "MEJO 560",
                 "PHIL 165",
                 "PLCY 361",
-                "PLCY 565",
-                "PLCY 570",
                 "RELI 220",
                 "RELI 665",
                 "SOCI 180",
@@ -97483,7 +97040,7 @@
                   "codes": [
                     "ANTH 442"
                   ],
-                  "title": "Health and Gender after Socialism",
+                  "title": "Health in Socialist, Liberal, and Illiberal Upheavals",
                   "hours": "3",
                   "isAlternative": false
                 },
@@ -97668,22 +97225,6 @@
                     "PLCY 361"
                   ],
                   "title": "Health Policy in the United States",
-                  "hours": "3",
-                  "isAlternative": false
-                },
-                {
-                  "codes": [
-                    "PLCY 565"
-                  ],
-                  "title": "Global Health Law & Policy",
-                  "hours": "3",
-                  "isAlternative": false
-                },
-                {
-                  "codes": [
-                    "PLCY 570"
-                  ],
-                  "title": "Global Health and Human Rights",
                   "hours": "3",
                   "isAlternative": false
                 },
@@ -98467,7 +98008,7 @@
                   "codes": [
                     "ASIA 382"
                   ],
-                  "title": "The Story of Rama in Indian Culture–High Impact",
+                  "title": "The Story of Rama in Indian Culture--Experiential",
                   "hours": "3",
                   "isAlternative": false
                 },
@@ -105747,7 +105288,6 @@
                 "BIOL 450",
                 "BIOL 453",
                 "BIOL 455",
-                "BIOL 458",
                 "BIOL 523",
                 "BIOL 542",
                 "BIOL 544L",
@@ -105849,14 +105389,6 @@
                     "BIOL 455"
                   ],
                   "title": "Behavioral Neuroscience",
-                  "hours": "3",
-                  "isAlternative": false
-                },
-                {
-                  "codes": [
-                    "BIOL 458"
-                  ],
-                  "title": "Herpetology: Biology of Amphibians and Reptiles",
                   "hours": "3",
                   "isAlternative": false
                 },
@@ -110014,7 +109546,7 @@
                   "codes": [
                     "HIST 370"
                   ],
-                  "title": "The Iraq War: Causes, Course, and Consequences",
+                  "title": "The Iraq War",
                   "hours": "3",
                   "isAlternative": false
                 },
@@ -110477,7 +110009,7 @@
                   "codes": [
                     "HIST 370"
                   ],
-                  "title": "The Iraq War: Causes, Course, and Consequences",
+                  "title": "The Iraq War",
                   "hours": "3",
                   "isAlternative": false
                 },
@@ -111196,7 +110728,6 @@
                 "ASIA 431",
                 "ASIA 435",
                 "ASIA 442",
-                "ASIA 447",
                 "ASIA 471",
                 "RELI 480",
                 "ASIA 536",
@@ -111372,14 +110903,6 @@
                     "ASIA 442"
                   ],
                   "title": "Postcolonial Literature of the Middle East",
-                  "hours": "",
-                  "isAlternative": false
-                },
-                {
-                  "codes": [
-                    "ASIA 447"
-                  ],
-                  "title": "Gender, Space, and Place in the Middle East",
                   "hours": "",
                   "isAlternative": false
                 },
@@ -111692,7 +111215,7 @@
                   "codes": [
                     "PHRS 538"
                   ],
-                  "title": "Nanomedicine",
+                  "title": "Drug Delivery and Nanomedicine I",
                   "hours": "",
                   "isAlternative": false
                 },
@@ -111700,7 +111223,7 @@
                   "codes": [
                     "PHRS 564"
                   ],
-                  "title": "Advances in Drug Delivery",
+                  "title": "Drug Delivery and Nanomedicine II",
                   "hours": "",
                   "isAlternative": false
                 },
@@ -117099,14 +116622,7 @@
                 "BMME 315",
                 "BMME 335",
                 "BMME 385",
-                "BMME 405",
-                "BMME 420",
-                "BMME 435",
-                "BMME 445",
-                "BMME 455",
-                "BMME 470",
-                "BMME 485",
-                "BMME 505"
+                "BMME 435"
               ],
               "courseRows": [
                 {
@@ -117159,65 +116675,9 @@
                 },
                 {
                   "codes": [
-                    "BMME 405"
-                  ],
-                  "title": "Biomechanics of Movement",
-                  "hours": "3",
-                  "isAlternative": false
-                },
-                {
-                  "codes": [
-                    "BMME 420"
-                  ],
-                  "title": "Introduction to Synthetic Biology",
-                  "hours": "3",
-                  "isAlternative": false
-                },
-                {
-                  "codes": [
                     "BMME 435"
                   ],
                   "title": "Biological Physics",
-                  "hours": "3",
-                  "isAlternative": false
-                },
-                {
-                  "codes": [
-                    "BMME 445"
-                  ],
-                  "title": "Systems Neuroscience",
-                  "hours": "3",
-                  "isAlternative": false
-                },
-                {
-                  "codes": [
-                    "BMME 455"
-                  ],
-                  "title": "Biofluid Mechanics",
-                  "hours": "3",
-                  "isAlternative": false
-                },
-                {
-                  "codes": [
-                    "BMME 470"
-                  ],
-                  "title": "Analysis of Tissue Engineering Technologies",
-                  "hours": "3",
-                  "isAlternative": false
-                },
-                {
-                  "codes": [
-                    "BMME 485"
-                  ],
-                  "title": "Biotechnology",
-                  "hours": "3",
-                  "isAlternative": false
-                },
-                {
-                  "codes": [
-                    "BMME 505"
-                  ],
-                  "title": "Skeletal Biomechanics",
                   "hours": "3",
                   "isAlternative": false
                 }
@@ -117299,7 +116759,6 @@
               "selectionCount": null,
               "courses": [
                 "ENEC 108",
-                "ENEC 202",
                 "ENEC 220",
                 "ENEC 222",
                 "ENEC 256",
@@ -117328,14 +116787,6 @@
                     "ENEC 108"
                   ],
                   "title": "Our Energy and Climate Crises: Challenges and Opportunities",
-                  "hours": "4",
-                  "isAlternative": false
-                },
-                {
-                  "codes": [
-                    "ENEC 202"
-                  ],
-                  "title": "Introduction to the Environmental Sciences",
                   "hours": "4",
                   "isAlternative": false
                 },
@@ -117528,7 +116979,6 @@
                 "ENVR 421",
                 "ENVR 425",
                 "ENVR 430",
-                "ENVR 442",
                 "ENVR 451",
                 "ENVR 453",
                 "ENVR 468",
@@ -117624,14 +117074,6 @@
                     "ENVR 430"
                   ],
                   "title": "Health Effects of Environmental Agents",
-                  "hours": "3",
-                  "isAlternative": false
-                },
-                {
-                  "codes": [
-                    "ENVR 442"
-                  ],
-                  "title": "Biochemical Toxicology",
                   "hours": "3",
                   "isAlternative": false
                 },
@@ -117966,7 +117408,7 @@
                   "codes": [
                     "GEOG 442"
                   ],
-                  "title": "Limnology and Freshwater Ecology",
+                  "title": "River Processes",
                   "hours": "3",
                   "isAlternative": false
                 }
@@ -118103,7 +117545,7 @@
                   "codes": [
                     "NUTR 620"
                   ],
-                  "title": "HUMAN METABOLISM: MICRONUTRIENTS",
+                  "title": "Human Metabolism: Micronutrients",
                   "hours": "3",
                   "isAlternative": false
                 }
@@ -119013,14 +118455,7 @@
                 "BMME 315",
                 "BMME 335",
                 "BMME 385",
-                "BMME 405",
-                "BMME 420",
-                "BMME 435",
-                "BMME 445",
-                "BMME 455",
-                "BMME 470",
-                "BMME 485",
-                "BMME 505"
+                "BMME 435"
               ],
               "courseRows": [
                 {
@@ -119073,65 +118508,9 @@
                 },
                 {
                   "codes": [
-                    "BMME 405"
-                  ],
-                  "title": "Biomechanics of Movement",
-                  "hours": "3",
-                  "isAlternative": false
-                },
-                {
-                  "codes": [
-                    "BMME 420"
-                  ],
-                  "title": "Introduction to Synthetic Biology",
-                  "hours": "3",
-                  "isAlternative": false
-                },
-                {
-                  "codes": [
                     "BMME 435"
                   ],
                   "title": "Biological Physics",
-                  "hours": "3",
-                  "isAlternative": false
-                },
-                {
-                  "codes": [
-                    "BMME 445"
-                  ],
-                  "title": "Systems Neuroscience",
-                  "hours": "3",
-                  "isAlternative": false
-                },
-                {
-                  "codes": [
-                    "BMME 455"
-                  ],
-                  "title": "Biofluid Mechanics",
-                  "hours": "3",
-                  "isAlternative": false
-                },
-                {
-                  "codes": [
-                    "BMME 470"
-                  ],
-                  "title": "Analysis of Tissue Engineering Technologies",
-                  "hours": "3",
-                  "isAlternative": false
-                },
-                {
-                  "codes": [
-                    "BMME 485"
-                  ],
-                  "title": "Biotechnology",
-                  "hours": "3",
-                  "isAlternative": false
-                },
-                {
-                  "codes": [
-                    "BMME 505"
-                  ],
-                  "title": "Skeletal Biomechanics",
                   "hours": "3",
                   "isAlternative": false
                 }
@@ -119213,7 +118592,6 @@
               "selectionCount": null,
               "courses": [
                 "ENEC 108",
-                "ENEC 202",
                 "ENEC 220",
                 "ENEC 222",
                 "ENEC 256",
@@ -119242,14 +118620,6 @@
                     "ENEC 108"
                   ],
                   "title": "Our Energy and Climate Crises: Challenges and Opportunities",
-                  "hours": "4",
-                  "isAlternative": false
-                },
-                {
-                  "codes": [
-                    "ENEC 202"
-                  ],
-                  "title": "Introduction to the Environmental Sciences",
                   "hours": "4",
                   "isAlternative": false
                 },
@@ -119442,7 +118812,6 @@
                 "ENVR 421",
                 "ENVR 425",
                 "ENVR 430",
-                "ENVR 442",
                 "ENVR 451",
                 "ENVR 453",
                 "ENVR 468",
@@ -119538,14 +118907,6 @@
                     "ENVR 430"
                   ],
                   "title": "Health Effects of Environmental Agents",
-                  "hours": "3",
-                  "isAlternative": false
-                },
-                {
-                  "codes": [
-                    "ENVR 442"
-                  ],
-                  "title": "Biochemical Toxicology",
                   "hours": "3",
                   "isAlternative": false
                 },
@@ -119880,7 +119241,7 @@
                   "codes": [
                     "GEOG 442"
                   ],
-                  "title": "Limnology and Freshwater Ecology",
+                  "title": "River Processes",
                   "hours": "3",
                   "isAlternative": false
                 }
@@ -120017,7 +119378,7 @@
                   "codes": [
                     "NUTR 620"
                   ],
-                  "title": "HUMAN METABOLISM: MICRONUTRIENTS",
+                  "title": "Human Metabolism: Micronutrients",
                   "hours": "3",
                   "isAlternative": false
                 }
@@ -120259,21 +119620,17 @@
                 "AAAD 485",
                 "AMST 390",
                 "AMST 486",
-                "ANTH 312",
                 "ANTH 318",
                 "ANTH 319",
                 "ANTH 350",
                 "ANTH 355",
                 "ANTH 360",
-                "ANTH 377",
-                "ANTH 380",
                 "ANTH 422",
                 "ANTH 429",
                 "ANTH 439",
                 "ANTH 441",
                 "ANTH 460",
                 "ANTH 470",
-                "ANTH 502",
                 "ANTH 537",
                 "ANTH 585",
                 "BUSI 404",
@@ -120349,7 +119706,6 @@
                 "GEOG 430",
                 "GEOG 435",
                 "GEOG 446",
-                "GEOG 447",
                 "GEOG 448",
                 "GEOG 451",
                 "GEOG 457",
@@ -120371,12 +119727,6 @@
                 "HIST 577",
                 "HIST 584",
                 "HIST 589",
-                "HPM 310",
-                "HPM 330",
-                "HPM 340",
-                "HPM 350",
-                "HPM 351",
-                "HPM 352",
                 "INLS 382",
                 "INLS 515",
                 "MEJO 340",
@@ -120530,14 +119880,6 @@
                 },
                 {
                   "codes": [
-                    "ANTH 312"
-                  ],
-                  "title": "From the Equator to the Poles: Case Studies in Global Environmental Change",
-                  "hours": "3",
-                  "isAlternative": false
-                },
-                {
-                  "codes": [
                     "ANTH 318"
                   ],
                   "title": "Human Growth and Development",
@@ -120578,25 +119920,9 @@
                 },
                 {
                   "codes": [
-                    "ANTH 377"
-                  ],
-                  "title": "European Societies",
-                  "hours": "3",
-                  "isAlternative": false
-                },
-                {
-                  "codes": [
-                    "ANTH 380"
-                  ],
-                  "title": "Anthropological Perspectives on Cultural Diversity",
-                  "hours": "3",
-                  "isAlternative": false
-                },
-                {
-                  "codes": [
                     "ANTH 422"
                   ],
-                  "title": "Anthropology and Human Rights",
+                  "title": "Anthropology, Human Rights, and Humanitarianism",
                   "hours": "3",
                   "isAlternative": false
                 },
@@ -120637,14 +119963,6 @@
                     "ANTH 470"
                   ],
                   "title": "Medicine and Anthropology",
-                  "hours": "3",
-                  "isAlternative": false
-                },
-                {
-                  "codes": [
-                    "ANTH 502"
-                  ],
-                  "title": "Globalization and Transnationalism",
                   "hours": "3",
                   "isAlternative": false
                 },
@@ -120708,7 +120026,7 @@
                   "codes": [
                     "BUSI 506"
                   ],
-                  "title": "Entrepreneurial Strategy: How to Think Like a Venture Capitalist",
+                  "title": "Venture Capital Fundamentals",
                   "hours": "3",
                   "isAlternative": false
                 },
@@ -120732,7 +120050,7 @@
                   "codes": [
                     "BUSI 611"
                   ],
-                  "title": "International Development: Focus on Indigenous Issues",
+                  "title": "Business and Global Development",
                   "hours": "3",
                   "isAlternative": false
                 },
@@ -120836,7 +120154,7 @@
                   "codes": [
                     "COMM 576"
                   ],
-                  "title": "Making and Manipulating \"Race\" in the United States",
+                  "title": "Race and Rhetoric",
                   "hours": "3",
                   "isAlternative": false
                 },
@@ -121180,7 +120498,7 @@
                   "codes": [
                     "GEOG 370"
                   ],
-                  "title": "Introduction to Geographic Information",
+                  "title": "Geographic Information Science",
                   "hours": "3",
                   "isAlternative": false
                 },
@@ -121250,14 +120568,6 @@
                 },
                 {
                   "codes": [
-                    "GEOG 447"
-                  ],
-                  "title": "Gender, Space, and Place in the Middle East",
-                  "hours": "3",
-                  "isAlternative": false
-                },
-                {
-                  "codes": [
                     "GEOG 448"
                   ],
                   "title": "Transnational Geographies of Muslim Societies",
@@ -121316,7 +120626,7 @@
                   "codes": [
                     "GEOG 491"
                   ],
-                  "title": "Introduction to GIS",
+                  "title": "Principles of Geographic Information Systems",
                   "hours": "3",
                   "isAlternative": false
                 },
@@ -121426,54 +120736,6 @@
                 },
                 {
                   "codes": [
-                    "HPM 310"
-                  ],
-                  "title": "Introduction to Health Law and Ethics",
-                  "hours": "3",
-                  "isAlternative": false
-                },
-                {
-                  "codes": [
-                    "HPM 330"
-                  ],
-                  "title": "Introduction to Health Organization Leadership, Management, and Behavior",
-                  "hours": "3",
-                  "isAlternative": false
-                },
-                {
-                  "codes": [
-                    "HPM 340"
-                  ],
-                  "title": "Foundations of Health Care Financial Management",
-                  "hours": "3",
-                  "isAlternative": false
-                },
-                {
-                  "codes": [
-                    "HPM 350"
-                  ],
-                  "title": "Introduction to the U.S. Health System I",
-                  "hours": "3",
-                  "isAlternative": false
-                },
-                {
-                  "codes": [
-                    "HPM 351"
-                  ],
-                  "title": "Politics, Public Health, and Health Policy",
-                  "hours": "3",
-                  "isAlternative": false
-                },
-                {
-                  "codes": [
-                    "HPM 352"
-                  ],
-                  "title": "Introduction to the U.S. Health System II",
-                  "hours": "3",
-                  "isAlternative": false
-                },
-                {
-                  "codes": [
                     "INLS 382"
                   ],
                   "title": "Information Systems Analysis and Design",
@@ -121564,7 +120826,7 @@
                   "codes": [
                     "MEJO 652"
                   ],
-                  "title": "Digital Media Economics and Behavior",
+                  "title": "Media Economics and Emerging Technologies",
                   "hours": "3",
                   "isAlternative": false
                 },
@@ -121756,7 +121018,7 @@
                   "codes": [
                     "POLI 410"
                   ],
-                  "title": "The Constitution of the United States",
+                  "title": "American Constitutional Law I: Structures of Power",
                   "hours": "3",
                   "isAlternative": false
                 },
@@ -121764,7 +121026,7 @@
                   "codes": [
                     "POLI 411"
                   ],
-                  "title": "Civil Liberties under the Constitution",
+                  "title": "American Constitutional Law II: Civil Liberties and Rights",
                   "hours": "3",
                   "isAlternative": false
                 },
@@ -121812,7 +121074,7 @@
                   "codes": [
                     "POLI 431"
                   ],
-                  "title": "African Politics and Societies",
+                  "title": "African Politics",
                   "hours": "3",
                   "isAlternative": false
                 },
@@ -121996,7 +121258,7 @@
                   "codes": [
                     "PWAD 368"
                   ],
-                  "title": "War and American Society to 1903",
+                  "title": "U.S. War and Society to 1920",
                   "hours": "3",
                   "isAlternative": false
                 },
@@ -122454,21 +121716,17 @@
                 "AAAD 485",
                 "AMST 390",
                 "AMST 486",
-                "ANTH 312",
                 "ANTH 318",
                 "ANTH 319",
                 "ANTH 350",
                 "ANTH 355",
                 "ANTH 360",
-                "ANTH 377",
-                "ANTH 380",
                 "ANTH 422",
                 "ANTH 429",
                 "ANTH 439",
                 "ANTH 441",
                 "ANTH 460",
                 "ANTH 470",
-                "ANTH 502",
                 "ANTH 537",
                 "ANTH 585",
                 "BUSI 404",
@@ -122544,7 +121802,6 @@
                 "GEOG 430",
                 "GEOG 435",
                 "GEOG 446",
-                "GEOG 447",
                 "GEOG 448",
                 "GEOG 451",
                 "GEOG 457",
@@ -122566,12 +121823,6 @@
                 "HIST 577",
                 "HIST 584",
                 "HIST 589",
-                "HPM 310",
-                "HPM 330",
-                "HPM 340",
-                "HPM 350",
-                "HPM 351",
-                "HPM 352",
                 "INLS 382",
                 "INLS 515",
                 "MEJO 340",
@@ -122725,14 +121976,6 @@
                 },
                 {
                   "codes": [
-                    "ANTH 312"
-                  ],
-                  "title": "From the Equator to the Poles: Case Studies in Global Environmental Change",
-                  "hours": "3",
-                  "isAlternative": false
-                },
-                {
-                  "codes": [
                     "ANTH 318"
                   ],
                   "title": "Human Growth and Development",
@@ -122773,25 +122016,9 @@
                 },
                 {
                   "codes": [
-                    "ANTH 377"
-                  ],
-                  "title": "European Societies",
-                  "hours": "3",
-                  "isAlternative": false
-                },
-                {
-                  "codes": [
-                    "ANTH 380"
-                  ],
-                  "title": "Anthropological Perspectives on Cultural Diversity",
-                  "hours": "3",
-                  "isAlternative": false
-                },
-                {
-                  "codes": [
                     "ANTH 422"
                   ],
-                  "title": "Anthropology and Human Rights",
+                  "title": "Anthropology, Human Rights, and Humanitarianism",
                   "hours": "3",
                   "isAlternative": false
                 },
@@ -122832,14 +122059,6 @@
                     "ANTH 470"
                   ],
                   "title": "Medicine and Anthropology",
-                  "hours": "3",
-                  "isAlternative": false
-                },
-                {
-                  "codes": [
-                    "ANTH 502"
-                  ],
-                  "title": "Globalization and Transnationalism",
                   "hours": "3",
                   "isAlternative": false
                 },
@@ -122903,7 +122122,7 @@
                   "codes": [
                     "BUSI 506"
                   ],
-                  "title": "Entrepreneurial Strategy: How to Think Like a Venture Capitalist",
+                  "title": "Venture Capital Fundamentals",
                   "hours": "3",
                   "isAlternative": false
                 },
@@ -122927,7 +122146,7 @@
                   "codes": [
                     "BUSI 611"
                   ],
-                  "title": "International Development: Focus on Indigenous Issues",
+                  "title": "Business and Global Development",
                   "hours": "3",
                   "isAlternative": false
                 },
@@ -123031,7 +122250,7 @@
                   "codes": [
                     "COMM 576"
                   ],
-                  "title": "Making and Manipulating \"Race\" in the United States",
+                  "title": "Race and Rhetoric",
                   "hours": "3",
                   "isAlternative": false
                 },
@@ -123375,7 +122594,7 @@
                   "codes": [
                     "GEOG 370"
                   ],
-                  "title": "Introduction to Geographic Information",
+                  "title": "Geographic Information Science",
                   "hours": "3",
                   "isAlternative": false
                 },
@@ -123445,14 +122664,6 @@
                 },
                 {
                   "codes": [
-                    "GEOG 447"
-                  ],
-                  "title": "Gender, Space, and Place in the Middle East",
-                  "hours": "3",
-                  "isAlternative": false
-                },
-                {
-                  "codes": [
                     "GEOG 448"
                   ],
                   "title": "Transnational Geographies of Muslim Societies",
@@ -123511,7 +122722,7 @@
                   "codes": [
                     "GEOG 491"
                   ],
-                  "title": "Introduction to GIS",
+                  "title": "Principles of Geographic Information Systems",
                   "hours": "3",
                   "isAlternative": false
                 },
@@ -123621,54 +122832,6 @@
                 },
                 {
                   "codes": [
-                    "HPM 310"
-                  ],
-                  "title": "Introduction to Health Law and Ethics",
-                  "hours": "3",
-                  "isAlternative": false
-                },
-                {
-                  "codes": [
-                    "HPM 330"
-                  ],
-                  "title": "Introduction to Health Organization Leadership, Management, and Behavior",
-                  "hours": "3",
-                  "isAlternative": false
-                },
-                {
-                  "codes": [
-                    "HPM 340"
-                  ],
-                  "title": "Foundations of Health Care Financial Management",
-                  "hours": "3",
-                  "isAlternative": false
-                },
-                {
-                  "codes": [
-                    "HPM 350"
-                  ],
-                  "title": "Introduction to the U.S. Health System I",
-                  "hours": "3",
-                  "isAlternative": false
-                },
-                {
-                  "codes": [
-                    "HPM 351"
-                  ],
-                  "title": "Politics, Public Health, and Health Policy",
-                  "hours": "3",
-                  "isAlternative": false
-                },
-                {
-                  "codes": [
-                    "HPM 352"
-                  ],
-                  "title": "Introduction to the U.S. Health System II",
-                  "hours": "3",
-                  "isAlternative": false
-                },
-                {
-                  "codes": [
                     "INLS 382"
                   ],
                   "title": "Information Systems Analysis and Design",
@@ -123759,7 +122922,7 @@
                   "codes": [
                     "MEJO 652"
                   ],
-                  "title": "Digital Media Economics and Behavior",
+                  "title": "Media Economics and Emerging Technologies",
                   "hours": "3",
                   "isAlternative": false
                 },
@@ -123951,7 +123114,7 @@
                   "codes": [
                     "POLI 410"
                   ],
-                  "title": "The Constitution of the United States",
+                  "title": "American Constitutional Law I: Structures of Power",
                   "hours": "3",
                   "isAlternative": false
                 },
@@ -123959,7 +123122,7 @@
                   "codes": [
                     "POLI 411"
                   ],
-                  "title": "Civil Liberties under the Constitution",
+                  "title": "American Constitutional Law II: Civil Liberties and Rights",
                   "hours": "3",
                   "isAlternative": false
                 },
@@ -124007,7 +123170,7 @@
                   "codes": [
                     "POLI 431"
                   ],
-                  "title": "African Politics and Societies",
+                  "title": "African Politics",
                   "hours": "3",
                   "isAlternative": false
                 },
@@ -124191,7 +123354,7 @@
                   "codes": [
                     "PWAD 368"
                   ],
-                  "title": "War and American Society to 1903",
+                  "title": "U.S. War and Society to 1920",
                   "hours": "3",
                   "isAlternative": false
                 },
@@ -125321,7 +124484,6 @@
                 "RELI 608",
                 "RELI 609",
                 "RELI 610",
-                "RELI 614",
                 "RELI 617",
                 "RELI 375",
                 "RELI 110",
@@ -125377,7 +124539,7 @@
                   "codes": [
                     "RELI 104"
                   ],
-                  "title": "Introduction to the New Testament",
+                  "title": "Understanding the Bible: The New Testament and Christian Literature",
                   "hours": "3",
                   "isAlternative": false
                 },
@@ -125577,7 +124739,7 @@
                   "codes": [
                     "RELI 603"
                   ],
-                  "title": "The Bible and Its Translation",
+                  "title": "The Bible and the History of the Self",
                   "hours": "3",
                   "isAlternative": false
                 },
@@ -125610,14 +124772,6 @@
                     "RELI 610"
                   ],
                   "title": "Readings in the Apostolic Fathers",
-                  "hours": "3",
-                  "isAlternative": false
-                },
-                {
-                  "codes": [
-                    "RELI 614"
-                  ],
-                  "title": "The Cult of Saints: Narratives, Materialities, Practices",
                   "hours": "3",
                   "isAlternative": false
                 },
@@ -125665,7 +124819,7 @@
                   "codes": [
                     "RELI 103"
                   ],
-                  "title": "Introduction to the Hebrew Bible/Old Testament Literature",
+                  "title": "Understanding the Bible: Hebrew Bible/Old Testament",
                   "hours": "3",
                   "isAlternative": false
                 },
@@ -125710,9 +124864,7 @@
               "hours": "3",
               "selectionCount": null,
               "courses": [
-                "ANTH 574",
                 "ARAB 681",
-                "ASIA 386",
                 "ASIA 387",
                 "ASIA 180",
                 "ASIA 181",
@@ -125735,8 +124887,6 @@
                 "ASIA 584",
                 "ASIA 587",
                 "ASIA 300",
-                "ASIA 301",
-                "ASIA 302",
                 "ASIA 303",
                 "HNUR 592",
                 "PWAD 481",
@@ -125764,25 +124914,9 @@
               "courseRows": [
                 {
                   "codes": [
-                    "ANTH 574"
-                  ],
-                  "title": "Chinese World Views",
-                  "hours": "3",
-                  "isAlternative": false
-                },
-                {
-                  "codes": [
                     "ARAB 681"
                   ],
                   "title": "Readings in Islamicate Literatures",
-                  "hours": "3",
-                  "isAlternative": false
-                },
-                {
-                  "codes": [
-                    "ASIA 386"
-                  ],
-                  "title": "Dance and Embodied Knowledge in the Indian Context",
                   "hours": "3",
                   "isAlternative": false
                 },
@@ -125798,7 +124932,7 @@
                   "codes": [
                     "ASIA 180"
                   ],
-                  "title": "Introduction to Islamic Civilization",
+                  "title": "Islam and Muslim Life before 1500",
                   "hours": "3",
                   "isAlternative": false
                 },
@@ -125806,7 +124940,7 @@
                   "codes": [
                     "ASIA 181"
                   ],
-                  "title": "Modern Muslim Societies",
+                  "title": "Islam and Muslim Life since 1500",
                   "hours": "3",
                   "isAlternative": false
                 },
@@ -125846,7 +124980,7 @@
                   "codes": [
                     "ASIA 382"
                   ],
-                  "title": "The Story of Rama in Indian Culture–Experiential",
+                  "title": "The Story of Rama in Indian Culture--Experiential",
                   "hours": "3",
                   "isAlternative": false
                 },
@@ -125854,7 +124988,7 @@
                   "codes": [
                     "ASIA 383"
                   ],
-                  "title": "The Mahabharata: Remembered and Reimagined–Experiential",
+                  "title": "The Mahabharata: Remembered and Reimagined–High Impact",
                   "hours": "3",
                   "isAlternative": false
                 },
@@ -125959,22 +125093,6 @@
                     "ASIA 300"
                   ],
                   "title": "The Buddhist Tradition: India, Nepal, and Tibet",
-                  "hours": "3",
-                  "isAlternative": false
-                },
-                {
-                  "codes": [
-                    "ASIA 301"
-                  ],
-                  "title": "Premodern Japanese Religions",
-                  "hours": "3",
-                  "isAlternative": false
-                },
-                {
-                  "codes": [
-                    "ASIA 302"
-                  ],
-                  "title": "Modern Japanese Religions",
                   "hours": "3",
                   "isAlternative": false
                 },
@@ -126134,7 +125252,7 @@
                   "codes": [
                     "RELI 580"
                   ],
-                  "title": "African American Islam",
+                  "title": "Islam & the Black Global South",
                   "hours": "3",
                   "isAlternative": false
                 },
@@ -126183,7 +125301,6 @@
                 "ASIA 284",
                 "ASIA 488",
                 "ASIA 581",
-                "ASIA 301",
                 "ASIA 303",
                 "EURO 270",
                 "GSLL 218",
@@ -126230,7 +125347,7 @@
                   "codes": [
                     "ASIA 180"
                   ],
-                  "title": "Introduction to Islamic Civilization",
+                  "title": "Islam and Muslim Life before 1500",
                   "hours": "3",
                   "isAlternative": false
                 },
@@ -126255,14 +125372,6 @@
                     "ASIA 581"
                   ],
                   "title": "Sufism",
-                  "hours": "3",
-                  "isAlternative": false
-                },
-                {
-                  "codes": [
-                    "ASIA 301"
-                  ],
-                  "title": "Premodern Japanese Religions",
                   "hours": "3",
                   "isAlternative": false
                 },
@@ -126607,7 +125716,6 @@
                 "ANTH 688",
                 "CMPL 270",
                 "HIST 263",
-                "JWST 100",
                 "JWST 343",
                 "JWST 533",
                 "PHIL 134",
@@ -126715,14 +125823,6 @@
                 },
                 {
                   "codes": [
-                    "JWST 100"
-                  ],
-                  "title": "Introduction to Jewish Studies",
-                  "hours": "3",
-                  "isAlternative": false
-                },
-                {
-                  "codes": [
                     "JWST 343"
                   ],
                   "title": "Religion in Modern Israel",
@@ -126765,7 +125865,7 @@
                   "codes": [
                     "RELI 67"
                   ],
-                  "title": "First-Year Seminar: Nature/Culture/Self-Identity: Religion in the Construction of Social Life",
+                  "title": "First-Year Seminar: Personhood, Identity and the Individual: How Religion Shapes Social Life",
                   "hours": "3",
                   "isAlternative": false
                 },
@@ -126781,7 +125881,7 @@
                   "codes": [
                     "RELI 71"
                   ],
-                  "title": "First-Year Seminar: The Spirit of Capitalism",
+                  "title": "First-Year Seminar: The Religion of Work: Christianity, Capitalism and Inequality in the U.S.",
                   "hours": "3",
                   "isAlternative": false
                 },
@@ -127037,7 +126137,7 @@
                   "codes": [
                     "RELI 322"
                   ],
-                  "title": "Theories of Religion",
+                  "title": "Theories of Religion--Taboo and Transgression",
                   "hours": "3",
                   "isAlternative": false
                 },
@@ -127245,7 +126345,7 @@
                   "codes": [
                     "RELI 429"
                   ],
-                  "title": "Religion and Society",
+                  "title": "Social Research in Religious Settings",
                   "hours": "3",
                   "isAlternative": false
                 },
@@ -127306,7 +126406,6 @@
               "hours": "3",
               "selectionCount": null,
               "courses": [
-                "ANTH 342",
                 "ASIA 445",
                 "JWST 107",
                 "JWST 143",
@@ -127353,14 +126452,6 @@
                 "RELI 590"
               ],
               "courseRows": [
-                {
-                  "codes": [
-                    "ANTH 342"
-                  ],
-                  "title": "African-American Religious Experience",
-                  "hours": "3",
-                  "isAlternative": false
-                },
                 {
                   "codes": [
                     "ASIA 445"
@@ -127437,7 +126528,7 @@
                   "codes": [
                     "RELI 71"
                   ],
-                  "title": "First-Year Seminar: The Spirit of Capitalism",
+                  "title": "First-Year Seminar: The Religion of Work: Christianity, Capitalism and Inequality in the U.S.",
                   "hours": "3",
                   "isAlternative": false
                 },
@@ -127701,7 +126792,7 @@
                   "codes": [
                     "RELI 580"
                   ],
-                  "title": "African American Islam",
+                  "title": "Islam & the Black Global South",
                   "hours": "3",
                   "isAlternative": false
                 },
@@ -127862,7 +126953,6 @@
                 "RELI 608",
                 "RELI 609",
                 "RELI 610",
-                "RELI 614",
                 "RELI 617",
                 "RELI 375",
                 "RELI 110",
@@ -127918,7 +127008,7 @@
                   "codes": [
                     "RELI 104"
                   ],
-                  "title": "Introduction to the New Testament",
+                  "title": "Understanding the Bible: The New Testament and Christian Literature",
                   "hours": "3",
                   "isAlternative": false
                 },
@@ -128118,7 +127208,7 @@
                   "codes": [
                     "RELI 603"
                   ],
-                  "title": "The Bible and Its Translation",
+                  "title": "The Bible and the History of the Self",
                   "hours": "3",
                   "isAlternative": false
                 },
@@ -128151,14 +127241,6 @@
                     "RELI 610"
                   ],
                   "title": "Readings in the Apostolic Fathers",
-                  "hours": "3",
-                  "isAlternative": false
-                },
-                {
-                  "codes": [
-                    "RELI 614"
-                  ],
-                  "title": "The Cult of Saints: Narratives, Materialities, Practices",
                   "hours": "3",
                   "isAlternative": false
                 },
@@ -128206,7 +127288,7 @@
                   "codes": [
                     "RELI 103"
                   ],
-                  "title": "Introduction to the Hebrew Bible/Old Testament Literature",
+                  "title": "Understanding the Bible: Hebrew Bible/Old Testament",
                   "hours": "3",
                   "isAlternative": false
                 },
@@ -128251,9 +127333,7 @@
               "hours": "3",
               "selectionCount": null,
               "courses": [
-                "ANTH 574",
                 "ARAB 681",
-                "ASIA 386",
                 "ASIA 387",
                 "ASIA 180",
                 "ASIA 181",
@@ -128276,8 +127356,6 @@
                 "ASIA 584",
                 "ASIA 587",
                 "ASIA 300",
-                "ASIA 301",
-                "ASIA 302",
                 "ASIA 303",
                 "HNUR 592",
                 "PWAD 481",
@@ -128305,25 +127383,9 @@
               "courseRows": [
                 {
                   "codes": [
-                    "ANTH 574"
-                  ],
-                  "title": "Chinese World Views",
-                  "hours": "3",
-                  "isAlternative": false
-                },
-                {
-                  "codes": [
                     "ARAB 681"
                   ],
                   "title": "Readings in Islamicate Literatures",
-                  "hours": "3",
-                  "isAlternative": false
-                },
-                {
-                  "codes": [
-                    "ASIA 386"
-                  ],
-                  "title": "Dance and Embodied Knowledge in the Indian Context",
                   "hours": "3",
                   "isAlternative": false
                 },
@@ -128339,7 +127401,7 @@
                   "codes": [
                     "ASIA 180"
                   ],
-                  "title": "Introduction to Islamic Civilization",
+                  "title": "Islam and Muslim Life before 1500",
                   "hours": "3",
                   "isAlternative": false
                 },
@@ -128347,7 +127409,7 @@
                   "codes": [
                     "ASIA 181"
                   ],
-                  "title": "Modern Muslim Societies",
+                  "title": "Islam and Muslim Life since 1500",
                   "hours": "3",
                   "isAlternative": false
                 },
@@ -128387,7 +127449,7 @@
                   "codes": [
                     "ASIA 382"
                   ],
-                  "title": "The Story of Rama in Indian Culture–Experiential",
+                  "title": "The Story of Rama in Indian Culture--Experiential",
                   "hours": "3",
                   "isAlternative": false
                 },
@@ -128395,7 +127457,7 @@
                   "codes": [
                     "ASIA 383"
                   ],
-                  "title": "The Mahabharata: Remembered and Reimagined–Experiential",
+                  "title": "The Mahabharata: Remembered and Reimagined–High Impact",
                   "hours": "3",
                   "isAlternative": false
                 },
@@ -128500,22 +127562,6 @@
                     "ASIA 300"
                   ],
                   "title": "The Buddhist Tradition: India, Nepal, and Tibet",
-                  "hours": "3",
-                  "isAlternative": false
-                },
-                {
-                  "codes": [
-                    "ASIA 301"
-                  ],
-                  "title": "Premodern Japanese Religions",
-                  "hours": "3",
-                  "isAlternative": false
-                },
-                {
-                  "codes": [
-                    "ASIA 302"
-                  ],
-                  "title": "Modern Japanese Religions",
                   "hours": "3",
                   "isAlternative": false
                 },
@@ -128675,7 +127721,7 @@
                   "codes": [
                     "RELI 580"
                   ],
-                  "title": "African American Islam",
+                  "title": "Islam & the Black Global South",
                   "hours": "3",
                   "isAlternative": false
                 },
@@ -128724,7 +127770,6 @@
                 "ASIA 284",
                 "ASIA 488",
                 "ASIA 581",
-                "ASIA 301",
                 "ASIA 303",
                 "EURO 270",
                 "GSLL 218",
@@ -128771,7 +127816,7 @@
                   "codes": [
                     "ASIA 180"
                   ],
-                  "title": "Introduction to Islamic Civilization",
+                  "title": "Islam and Muslim Life before 1500",
                   "hours": "3",
                   "isAlternative": false
                 },
@@ -128796,14 +127841,6 @@
                     "ASIA 581"
                   ],
                   "title": "Sufism",
-                  "hours": "3",
-                  "isAlternative": false
-                },
-                {
-                  "codes": [
-                    "ASIA 301"
-                  ],
-                  "title": "Premodern Japanese Religions",
                   "hours": "3",
                   "isAlternative": false
                 },
@@ -129148,7 +128185,6 @@
                 "ANTH 688",
                 "CMPL 270",
                 "HIST 263",
-                "JWST 100",
                 "JWST 343",
                 "JWST 533",
                 "PHIL 134",
@@ -129256,14 +128292,6 @@
                 },
                 {
                   "codes": [
-                    "JWST 100"
-                  ],
-                  "title": "Introduction to Jewish Studies",
-                  "hours": "3",
-                  "isAlternative": false
-                },
-                {
-                  "codes": [
                     "JWST 343"
                   ],
                   "title": "Religion in Modern Israel",
@@ -129306,7 +128334,7 @@
                   "codes": [
                     "RELI 67"
                   ],
-                  "title": "First-Year Seminar: Nature/Culture/Self-Identity: Religion in the Construction of Social Life",
+                  "title": "First-Year Seminar: Personhood, Identity and the Individual: How Religion Shapes Social Life",
                   "hours": "3",
                   "isAlternative": false
                 },
@@ -129322,7 +128350,7 @@
                   "codes": [
                     "RELI 71"
                   ],
-                  "title": "First-Year Seminar: The Spirit of Capitalism",
+                  "title": "First-Year Seminar: The Religion of Work: Christianity, Capitalism and Inequality in the U.S.",
                   "hours": "3",
                   "isAlternative": false
                 },
@@ -129578,7 +128606,7 @@
                   "codes": [
                     "RELI 322"
                   ],
-                  "title": "Theories of Religion",
+                  "title": "Theories of Religion--Taboo and Transgression",
                   "hours": "3",
                   "isAlternative": false
                 },
@@ -129786,7 +128814,7 @@
                   "codes": [
                     "RELI 429"
                   ],
-                  "title": "Religion and Society",
+                  "title": "Social Research in Religious Settings",
                   "hours": "3",
                   "isAlternative": false
                 },
@@ -129847,7 +128875,6 @@
               "hours": "3",
               "selectionCount": null,
               "courses": [
-                "ANTH 342",
                 "ASIA 445",
                 "JWST 107",
                 "JWST 143",
@@ -129894,14 +128921,6 @@
                 "RELI 590"
               ],
               "courseRows": [
-                {
-                  "codes": [
-                    "ANTH 342"
-                  ],
-                  "title": "African-American Religious Experience",
-                  "hours": "3",
-                  "isAlternative": false
-                },
                 {
                   "codes": [
                     "ASIA 445"
@@ -129978,7 +128997,7 @@
                   "codes": [
                     "RELI 71"
                   ],
-                  "title": "First-Year Seminar: The Spirit of Capitalism",
+                  "title": "First-Year Seminar: The Religion of Work: Christianity, Capitalism and Inequality in the U.S.",
                   "hours": "3",
                   "isAlternative": false
                 },
@@ -130242,7 +129261,7 @@
                   "codes": [
                     "RELI 580"
                   ],
-                  "title": "African American Islam",
+                  "title": "Islam & the Black Global South",
                   "hours": "3",
                   "isAlternative": false
                 },
@@ -132919,6 +131938,234 @@
       ]
     },
     {
+      "slug": "screenwriting-minor",
+      "title": "Screenwriting Minor",
+      "url": "https://catalog.unc.edu/undergraduate/programs-study/screenwriting-minor/",
+      "href": "/undergraduate/programs-study/screenwriting-minor/",
+      "keywords": [],
+      "kind": "minor",
+      "pageTitle": "Screenwriting Minor",
+      "requirementNotes": [
+        "take at least nine hours of their minor \"core\" requirements at UNC–Chapel Hill",
+        "earn a minimum cumulative GPA of 2.000 in the minor core requirements. Some programs may require higher standards for minor or specific courses."
+      ],
+      "tables": [
+        {
+          "caption": "Course List",
+          "sectionHeading": "Selective Track",
+          "groups": [
+            {
+              "id": "screenwriting-minor-t1-g1-core-requirements",
+              "title": "Core Requirements",
+              "normalizedTitle": "core requirements",
+              "kind": "areaheader",
+              "header": "Core Requirements",
+              "hours": "",
+              "selectionCount": null,
+              "courses": [
+                "COMM 330",
+                "COMM 433",
+                "COMM 335",
+                "COMM 537",
+                "COMM 600"
+              ],
+              "courseRows": [
+                {
+                  "codes": [
+                    "COMM 330"
+                  ],
+                  "title": "Introduction to Writing for Film and Television",
+                  "hours": "3",
+                  "isAlternative": false
+                },
+                {
+                  "codes": [
+                    "COMM 433"
+                  ],
+                  "title": "Intermediate Screenwriting",
+                  "hours": "3",
+                  "isAlternative": false
+                },
+                {
+                  "codes": [
+                    "COMM 335"
+                  ],
+                  "title": "Film Story Analysis (offered in spring only)",
+                  "hours": "3",
+                  "isAlternative": false
+                },
+                {
+                  "codes": [
+                    "COMM 537"
+                  ],
+                  "title": "Master Screenwriting",
+                  "hours": "3",
+                  "isAlternative": false
+                },
+                {
+                  "codes": [
+                    "COMM 600"
+                  ],
+                  "title": "Screenwriting: The Re-Write",
+                  "hours": "3",
+                  "isAlternative": false
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "caption": "Course List",
+          "sectionHeading": "Open Track",
+          "groups": [
+            {
+              "id": "screenwriting-minor-t2-g1-core-requirements",
+              "title": "Core Requirements",
+              "normalizedTitle": "core requirements",
+              "kind": "areaheader",
+              "header": "Core Requirements",
+              "hours": "",
+              "selectionCount": null,
+              "courses": [
+                "COMM 330",
+                "COMM 335"
+              ],
+              "courseRows": [
+                {
+                  "codes": [
+                    "COMM 330"
+                  ],
+                  "title": "Introduction to Writing for Film and Television",
+                  "hours": "3",
+                  "isAlternative": false
+                },
+                {
+                  "codes": [
+                    "COMM 335"
+                  ],
+                  "title": "Film Story Analysis",
+                  "hours": "3",
+                  "isAlternative": false
+                }
+              ]
+            },
+            {
+              "id": "screenwriting-minor-t2-g2-three-electives-from-the-following-options",
+              "title": "Three electives from the following options:",
+              "normalizedTitle": "three electives from the following options",
+              "kind": "selection_rule",
+              "header": "Core Requirements",
+              "hours": "",
+              "selectionCount": 3,
+              "courses": [
+                "COMM 337",
+                "COMM 334",
+                "COMM 331",
+                "COMM 390",
+                "COMM 490",
+                "COMM 537",
+                "DRAM 120",
+                "DRAM 135",
+                "DRAM 231",
+                "ENGL 259",
+                "ENGL 308"
+              ],
+              "courseRows": [
+                {
+                  "codes": [
+                    "COMM 337"
+                  ],
+                  "title": "Visual Storytelling for Screenwriters",
+                  "hours": "",
+                  "isAlternative": false
+                },
+                {
+                  "codes": [
+                    "COMM 334"
+                  ],
+                  "title": "Writing the One-Hour TV Drama",
+                  "hours": "",
+                  "isAlternative": false
+                },
+                {
+                  "codes": [
+                    "COMM 331"
+                  ],
+                  "title": "Writing the Short Film",
+                  "hours": "",
+                  "isAlternative": false
+                },
+                {
+                  "codes": [
+                    "COMM 390"
+                  ],
+                  "title": "Special Topics in Communication Study",
+                  "hours": "",
+                  "isAlternative": false
+                },
+                {
+                  "codes": [
+                    "COMM 490"
+                  ],
+                  "title": "Special Topics in Communication Studies",
+                  "hours": "",
+                  "isAlternative": false
+                },
+                {
+                  "codes": [
+                    "COMM 537"
+                  ],
+                  "title": "Master Screenwriting",
+                  "hours": "",
+                  "isAlternative": false
+                },
+                {
+                  "codes": [
+                    "DRAM 120"
+                  ],
+                  "title": "Play Analysis",
+                  "hours": "",
+                  "isAlternative": false
+                },
+                {
+                  "codes": [
+                    "DRAM 135"
+                  ],
+                  "title": "Acting for Nonmajors",
+                  "hours": "",
+                  "isAlternative": false
+                },
+                {
+                  "codes": [
+                    "DRAM 231"
+                  ],
+                  "title": "Playwriting I",
+                  "hours": "",
+                  "isAlternative": false
+                },
+                {
+                  "codes": [
+                    "ENGL 259"
+                  ],
+                  "title": "Improvisational Comedy Games for Writers",
+                  "hours": "",
+                  "isAlternative": false
+                },
+                {
+                  "codes": [
+                    "ENGL 308"
+                  ],
+                  "title": "Gram-O-Rama: Grammar in Performance",
+                  "hours": "",
+                  "isAlternative": false
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
       "slug": "sexuality-studies-minor",
       "title": "Sexuality Studies Minor",
       "url": "https://catalog.unc.edu/undergraduate/programs-study/sexuality-studies-minor/",
@@ -134400,7 +133647,7 @@
                   "codes": [
                     "SOCI 101"
                   ],
-                  "title": "Sociological Perspectives (with a grade of C or better)",
+                  "title": "Introduction to Sociology (with a grade of C or better)",
                   "hours": "3",
                   "isAlternative": false
                 },
@@ -134522,7 +133769,7 @@
                   "codes": [
                     "SOCI 273"
                   ],
-                  "title": "Social and Economic Justice, Experiential Education",
+                  "title": "Social and Economic Justice, Service Learning",
                   "hours": "3",
                   "isAlternative": false
                 },
@@ -139235,7 +138482,6 @@
                 "RELI 608",
                 "RELI 609",
                 "RELI 610",
-                "RELI 614",
                 "RELI 227",
                 "RELI 362",
                 "RELI 368",
@@ -139414,7 +138660,7 @@
                   "codes": [
                     "RELI 104"
                   ],
-                  "title": "Introduction to the New Testament",
+                  "title": "Understanding the Bible: The New Testament and Christian Literature",
                   "hours": "3",
                   "isAlternative": false
                 },
@@ -139582,7 +138828,7 @@
                   "codes": [
                     "RELI 603"
                   ],
-                  "title": "The Bible and Its Translation",
+                  "title": "The Bible and the History of the Self",
                   "hours": "3",
                   "isAlternative": false
                 },
@@ -139615,14 +138861,6 @@
                     "RELI 610"
                   ],
                   "title": "Readings in the Apostolic Fathers",
-                  "hours": "3",
-                  "isAlternative": false
-                },
-                {
-                  "codes": [
-                    "RELI 614"
-                  ],
-                  "title": "The Cult of Saints: Narratives, Materialities, Practices",
                   "hours": "3",
                   "isAlternative": false
                 },
@@ -139678,7 +138916,6 @@
                 "AAAD 159",
                 "AAAD 210",
                 "AAAD 286",
-                "ANTH 342",
                 "PHIL 134",
                 "RELI 72",
                 "RELI 125",
@@ -139728,7 +138965,7 @@
                   "codes": [
                     "AAAD 210"
                   ],
-                  "title": "African Belief Systems: Religion and Philosophy in Sub-Saharan Africa",
+                  "title": "African Philosophy",
                   "hours": "3",
                   "isAlternative": false
                 },
@@ -139737,14 +138974,6 @@
                     "AAAD 286"
                   ],
                   "title": "The African Diaspora in the Colonial Americas, 1450-1800",
-                  "hours": "3",
-                  "isAlternative": false
-                },
-                {
-                  "codes": [
-                    "ANTH 342"
-                  ],
-                  "title": "African-American Religious Experience",
                   "hours": "3",
                   "isAlternative": false
                 },
@@ -140000,7 +139229,7 @@
                   "codes": [
                     "RELI 429"
                   ],
-                  "title": "Religion and Society",
+                  "title": "Social Research in Religious Settings",
                   "hours": "3",
                   "isAlternative": false
                 },
@@ -141565,7 +140794,6 @@
                 "ANTH 445",
                 "ANTH 458",
                 "ANTH 442",
-                "ASIA 447",
                 "EXSS 260",
                 "GEOG 225",
                 "JWST 444",
@@ -141581,7 +140809,6 @@
                 "RELI 450",
                 "SOCI 124",
                 "SOCI 444",
-                "WGST 111",
                 "WGST 270",
                 "WGST 340",
                 "WGST 365",
@@ -141670,15 +140897,7 @@
                   "codes": [
                     "ANTH 442"
                   ],
-                  "title": "Health and Gender after Socialism",
-                  "hours": "3",
-                  "isAlternative": false
-                },
-                {
-                  "codes": [
-                    "ASIA 447"
-                  ],
-                  "title": "Gender, Space, and Place in the Middle East",
+                  "title": "Health in Socialist, Liberal, and Illiberal Upheavals",
                   "hours": "3",
                   "isAlternative": false
                 },
@@ -141799,14 +141018,6 @@
                     "SOCI 444"
                   ],
                   "title": "Race, Class, and Gender",
-                  "hours": "3",
-                  "isAlternative": false
-                },
-                {
-                  "codes": [
-                    "WGST 111"
-                  ],
-                  "title": "Introduction to Sexuality Studies",
                   "hours": "3",
                   "isAlternative": false
                 },
@@ -142061,7 +141272,6 @@
                 "ANTH 277",
                 "ASIA 127",
                 "ASIA 418",
-                "ASIA 447",
                 "ASIA 537",
                 "COMM 561",
                 "ENGL 665",
@@ -142144,14 +141354,6 @@
                     "ASIA 418"
                   ],
                   "title": "Family and Gender in Early Modern China and Korea",
-                  "hours": "3",
-                  "isAlternative": false
-                },
-                {
-                  "codes": [
-                    "ASIA 447"
-                  ],
-                  "title": "Gender, Space, and Place in the Middle East",
                   "hours": "3",
                   "isAlternative": false
                 },
@@ -143210,7 +142412,6 @@
                 "ANTH 445",
                 "ANTH 458",
                 "ANTH 442",
-                "ASIA 447",
                 "EXSS 260",
                 "GEOG 225",
                 "JWST 444",
@@ -143226,7 +142427,6 @@
                 "RELI 450",
                 "SOCI 124",
                 "SOCI 444",
-                "WGST 111",
                 "WGST 270",
                 "WGST 340",
                 "WGST 365",
@@ -143315,15 +142515,7 @@
                   "codes": [
                     "ANTH 442"
                   ],
-                  "title": "Health and Gender after Socialism",
-                  "hours": "3",
-                  "isAlternative": false
-                },
-                {
-                  "codes": [
-                    "ASIA 447"
-                  ],
-                  "title": "Gender, Space, and Place in the Middle East",
+                  "title": "Health in Socialist, Liberal, and Illiberal Upheavals",
                   "hours": "3",
                   "isAlternative": false
                 },
@@ -143449,14 +142641,6 @@
                 },
                 {
                   "codes": [
-                    "WGST 111"
-                  ],
-                  "title": "Introduction to Sexuality Studies",
-                  "hours": "3",
-                  "isAlternative": false
-                },
-                {
-                  "codes": [
                     "WGST 270"
                   ],
                   "title": "Introduction to Transgender Studies",
@@ -143532,6 +142716,567 @@
                     "WGST 695"
                   ],
                   "title": "Senior Seminar: Principles of Feminist Inquiry",
+                  "hours": "3",
+                  "isAlternative": false
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "writing-editing-digital-publishing-minor",
+      "title": "Writing, Editing, and Digital Publishing Minor",
+      "url": "https://catalog.unc.edu/undergraduate/programs-study/writing-editing-digital-publishing-minor/",
+      "href": "/undergraduate/programs-study/writing-editing-digital-publishing-minor/",
+      "keywords": [],
+      "kind": "minor",
+      "pageTitle": "Writing, Editing, and Digital Publishing Minor",
+      "requirementNotes": [
+        "take at least nine hours of their minor \"core\" requirements at UNC–Chapel Hill",
+        "earn a minimum cumulative GPA of 2.000 in the minor core requirements. Some programs may require higher standards for minor or specific courses."
+      ],
+      "tables": [
+        {
+          "caption": "Course List",
+          "sectionHeading": "",
+          "groups": [
+            {
+              "id": "writing-editing-digital-publishing-minor-t1-g1-core-requirements",
+              "title": "Core Requirements",
+              "normalizedTitle": "core requirements",
+              "kind": "areaheader",
+              "header": "Core Requirements",
+              "hours": "",
+              "selectionCount": null,
+              "courses": [],
+              "courseRows": []
+            },
+            {
+              "id": "writing-editing-digital-publishing-minor-t1-g2-at-least-one-and-up-to-five-of-the-following-courses",
+              "title": "At least one (and up to five) of the following courses:",
+              "normalizedTitle": "at least one and up to five of the following courses",
+              "kind": "selection_rule",
+              "header": "Core Requirements",
+              "hours": "",
+              "selectionCount": 1,
+              "courses": [
+                "ENGL 300",
+                "ENGL 300I",
+                "ENGL 301",
+                "ENGL 302",
+                "ENGL 303",
+                "ENGL 304",
+                "ENGL 305",
+                "ENGL 312",
+                "ENGL 317",
+                "ENGL 318"
+              ],
+              "courseRows": [
+                {
+                  "codes": [
+                    "ENGL 300"
+                  ],
+                  "title": "Professional Writing and Editing",
+                  "hours": "",
+                  "isAlternative": false
+                },
+                {
+                  "codes": [
+                    "ENGL 300I"
+                  ],
+                  "title": "Professional Writing in Health and Medicine (Interdisciplinary)",
+                  "hours": "",
+                  "isAlternative": false
+                },
+                {
+                  "codes": [
+                    "ENGL 301"
+                  ],
+                  "title": "Professional Writing in the Arts",
+                  "hours": "",
+                  "isAlternative": false
+                },
+                {
+                  "codes": [
+                    "ENGL 302"
+                  ],
+                  "title": "Professional Communication for Social Movements",
+                  "hours": "",
+                  "isAlternative": false
+                },
+                {
+                  "codes": [
+                    "ENGL 303"
+                  ],
+                  "title": "Scientific and Technical Communication",
+                  "hours": "",
+                  "isAlternative": false
+                },
+                {
+                  "codes": [
+                    "ENGL 304"
+                  ],
+                  "title": "Advanced Business Communication",
+                  "hours": "",
+                  "isAlternative": false
+                },
+                {
+                  "codes": [
+                    "ENGL 305"
+                  ],
+                  "title": "Advanced Legal Communication",
+                  "hours": "",
+                  "isAlternative": false
+                },
+                {
+                  "codes": [
+                    "ENGL 312"
+                  ],
+                  "title": "Oral Presentations in the Professional World",
+                  "hours": "",
+                  "isAlternative": false
+                },
+                {
+                  "codes": [
+                    "ENGL 317"
+                  ],
+                  "title": "Writing and Social Networks",
+                  "hours": "",
+                  "isAlternative": false
+                },
+                {
+                  "codes": [
+                    "ENGL 318"
+                  ],
+                  "title": "Multimedia Composition",
+                  "hours": "",
+                  "isAlternative": false
+                }
+              ]
+            },
+            {
+              "id": "writing-editing-digital-publishing-minor-t1-g3-up-to-four-courses-from-the-list-of-electives-to-reach-the-five-course-total-see-list-below",
+              "title": "Up to four courses from the list of electives to reach the five course total (see list below)",
+              "normalizedTitle": "up to four courses from the list of electives to reach the five course total see list below",
+              "kind": "section",
+              "header": "Core Requirements",
+              "hours": "",
+              "selectionCount": null,
+              "courses": [],
+              "courseRows": []
+            }
+          ]
+        },
+        {
+          "caption": "Course List",
+          "sectionHeading": "Elective Courses",
+          "groups": [
+            {
+              "id": "writing-editing-digital-publishing-minor-t2-g1-elective-courses",
+              "title": "Elective Courses",
+              "normalizedTitle": "elective courses",
+              "kind": "implicit_section",
+              "header": "Elective Courses",
+              "hours": "3",
+              "selectionCount": null,
+              "courses": [
+                "ENGL 114",
+                "ENGL 115",
+                "ENGL 116",
+                "ENGL 117",
+                "ENGL 118",
+                "ENGL 119",
+                "ENGL 127",
+                "ENGL 130",
+                "ENGL 131",
+                "ENGL 132H",
+                "ENGL 136",
+                "ENGL 137",
+                "ENGL 138",
+                "ENGL 149",
+                "ENGL 150",
+                "ENGL 205",
+                "ENGL 213",
+                "ENGL 215",
+                "ENGL 283",
+                "ENGL 295",
+                "ENGL 300",
+                "ENGL 300I",
+                "ENGL 301",
+                "ENGL 302",
+                "ENGL 303",
+                "ENGL 304",
+                "ENGL 305",
+                "ENGL 307",
+                "ENGL 312",
+                "ENGL 317",
+                "ENGL 324",
+                "ENGL 351",
+                "ENGL 384",
+                "ENGL 392",
+                "ENGL 400",
+                "ENGL 402",
+                "ENGL 403",
+                "ENGL 411",
+                "ENGL 473",
+                "ENGL 480",
+                "ENGL 482",
+                "ENGL 674",
+                "ENGL 675",
+                "ENGL 676"
+              ],
+              "courseRows": [
+                {
+                  "codes": [
+                    "ENGL 114"
+                  ],
+                  "title": "The Rhetoric of Data",
+                  "hours": "3",
+                  "isAlternative": false
+                },
+                {
+                  "codes": [
+                    "ENGL 115"
+                  ],
+                  "title": "History of the English Language",
+                  "hours": "3",
+                  "isAlternative": false
+                },
+                {
+                  "codes": [
+                    "ENGL 116"
+                  ],
+                  "title": "History of Writing: From Pen to Pixel",
+                  "hours": "3",
+                  "isAlternative": false
+                },
+                {
+                  "codes": [
+                    "ENGL 117"
+                  ],
+                  "title": "Arguing on the Internet: Rhetoric in the Age of Social Media",
+                  "hours": "3",
+                  "isAlternative": false
+                },
+                {
+                  "codes": [
+                    "ENGL 118"
+                  ],
+                  "title": "Storytelling and Game Development",
+                  "hours": "3",
+                  "isAlternative": false
+                },
+                {
+                  "codes": [
+                    "ENGL 119"
+                  ],
+                  "title": "Picture This: Principles of Visual Rhetoric",
+                  "hours": "3",
+                  "isAlternative": false
+                },
+                {
+                  "codes": [
+                    "ENGL 127"
+                  ],
+                  "title": "Writing about Literature",
+                  "hours": "3",
+                  "isAlternative": false
+                },
+                {
+                  "codes": [
+                    "ENGL 130"
+                  ],
+                  "title": "Introduction to Fiction Writing",
+                  "hours": "3",
+                  "isAlternative": false
+                },
+                {
+                  "codes": [
+                    "ENGL 131"
+                  ],
+                  "title": "Introduction to Poetry Writing",
+                  "hours": "3",
+                  "isAlternative": false
+                },
+                {
+                  "codes": [
+                    "ENGL 132H"
+                  ],
+                  "title": "First-Year Honors: Introduction to Fiction Writing",
+                  "hours": "3",
+                  "isAlternative": false
+                },
+                {
+                  "codes": [
+                    "ENGL 136"
+                  ],
+                  "title": "The Publishing Industry: Editing, Design, and Production",
+                  "hours": "3",
+                  "isAlternative": false
+                },
+                {
+                  "codes": [
+                    "ENGL 137"
+                  ],
+                  "title": "Digital Literature",
+                  "hours": "3",
+                  "isAlternative": false
+                },
+                {
+                  "codes": [
+                    "ENGL 138"
+                  ],
+                  "title": "Introduction to Creative Nonfiction",
+                  "hours": "3",
+                  "isAlternative": false
+                },
+                {
+                  "codes": [
+                    "ENGL 149"
+                  ],
+                  "title": "Digital Composition",
+                  "hours": "3",
+                  "isAlternative": false
+                },
+                {
+                  "codes": [
+                    "ENGL 150"
+                  ],
+                  "title": "Introductory Seminar in Literary Studies",
+                  "hours": "3",
+                  "isAlternative": false
+                },
+                {
+                  "codes": [
+                    "ENGL 205"
+                  ],
+                  "title": "Word, Sound, Image: Multimedia Communication",
+                  "hours": "3",
+                  "isAlternative": false
+                },
+                {
+                  "codes": [
+                    "ENGL 213"
+                  ],
+                  "title": "Grammar of Current English",
+                  "hours": "3",
+                  "isAlternative": false
+                },
+                {
+                  "codes": [
+                    "ENGL 215"
+                  ],
+                  "title": "English in the U.S.A.",
+                  "hours": "3",
+                  "isAlternative": false
+                },
+                {
+                  "codes": [
+                    "ENGL 283"
+                  ],
+                  "title": "Life Writing",
+                  "hours": "3",
+                  "isAlternative": false
+                },
+                {
+                  "codes": [
+                    "ENGL 295"
+                  ],
+                  "title": "Undergraduate Research Seminar",
+                  "hours": "3",
+                  "isAlternative": false
+                },
+                {
+                  "codes": [
+                    "ENGL 300"
+                  ],
+                  "title": "Professional Writing and Editing",
+                  "hours": "3",
+                  "isAlternative": false
+                },
+                {
+                  "codes": [
+                    "ENGL 300I"
+                  ],
+                  "title": "Professional Writing in Health and Medicine (Interdisciplinary)",
+                  "hours": "3",
+                  "isAlternative": false
+                },
+                {
+                  "codes": [
+                    "ENGL 301"
+                  ],
+                  "title": "Professional Writing in the Arts",
+                  "hours": "3",
+                  "isAlternative": false
+                },
+                {
+                  "codes": [
+                    "ENGL 302"
+                  ],
+                  "title": "Professional Communication for Social Movements",
+                  "hours": "3",
+                  "isAlternative": false
+                },
+                {
+                  "codes": [
+                    "ENGL 303"
+                  ],
+                  "title": "Scientific and Technical Communication",
+                  "hours": "3",
+                  "isAlternative": false
+                },
+                {
+                  "codes": [
+                    "ENGL 304"
+                  ],
+                  "title": "Advanced Business Communication",
+                  "hours": "3",
+                  "isAlternative": false
+                },
+                {
+                  "codes": [
+                    "ENGL 305"
+                  ],
+                  "title": "Advanced Legal Communication",
+                  "hours": "3",
+                  "isAlternative": false
+                },
+                {
+                  "codes": [
+                    "ENGL 307"
+                  ],
+                  "title": "Studies in Fiction and Poetry: Stylistics",
+                  "hours": "3",
+                  "isAlternative": false
+                },
+                {
+                  "codes": [
+                    "ENGL 312"
+                  ],
+                  "title": "Oral Presentations in the Professional World",
+                  "hours": "3",
+                  "isAlternative": false
+                },
+                {
+                  "codes": [
+                    "ENGL 317"
+                  ],
+                  "title": "Writing and Social Networks",
+                  "hours": "3",
+                  "isAlternative": false
+                },
+                {
+                  "codes": [
+                    "ENGL 324"
+                  ],
+                  "title": "Creating the Video Essay",
+                  "hours": "3",
+                  "isAlternative": false
+                },
+                {
+                  "codes": [
+                    "ENGL 351"
+                  ],
+                  "title": "From Manuscript to Press: Writer as Publisher",
+                  "hours": "3",
+                  "isAlternative": false
+                },
+                {
+                  "codes": [
+                    "ENGL 384"
+                  ],
+                  "title": "Podcasting",
+                  "hours": "3",
+                  "isAlternative": false
+                },
+                {
+                  "codes": [
+                    "ENGL 392"
+                  ],
+                  "title": "Professional Writing Portfolio Development and Publication",
+                  "hours": "3",
+                  "isAlternative": false
+                },
+                {
+                  "codes": [
+                    "ENGL 400"
+                  ],
+                  "title": "Advanced Composition for Teachers",
+                  "hours": "3",
+                  "isAlternative": false
+                },
+                {
+                  "codes": [
+                    "ENGL 402"
+                  ],
+                  "title": "Investigations in Academic Writing and Writing Centers",
+                  "hours": "3",
+                  "isAlternative": false
+                },
+                {
+                  "codes": [
+                    "ENGL 403"
+                  ],
+                  "title": "Rhetoric in the Museum",
+                  "hours": "3",
+                  "isAlternative": false
+                },
+                {
+                  "codes": [
+                    "ENGL 411"
+                  ],
+                  "title": "Composing for Clients: Technical Communication Practicum",
+                  "hours": "3",
+                  "isAlternative": false
+                },
+                {
+                  "codes": [
+                    "ENGL 473"
+                  ],
+                  "title": "The Changing Coasts of Carolina",
+                  "hours": "3",
+                  "isAlternative": false
+                },
+                {
+                  "codes": [
+                    "ENGL 480"
+                  ],
+                  "title": "Digital Humanities History and Methods",
+                  "hours": "3",
+                  "isAlternative": false
+                },
+                {
+                  "codes": [
+                    "ENGL 482"
+                  ],
+                  "title": "Metadata, Mark-up, and Mapping: Understanding the Rhetoric of Digital Humanities",
+                  "hours": "3",
+                  "isAlternative": false
+                },
+                {
+                  "codes": [
+                    "ENGL 674"
+                  ],
+                  "title": "Digital Literature",
+                  "hours": "3",
+                  "isAlternative": false
+                },
+                {
+                  "codes": [
+                    "ENGL 675"
+                  ],
+                  "title": "Teaching Online",
+                  "hours": "3",
+                  "isAlternative": false
+                },
+                {
+                  "codes": [
+                    "ENGL 676"
+                  ],
+                  "title": "Digital Editing and Curation",
                   "hours": "3",
                   "isAlternative": false
                 }

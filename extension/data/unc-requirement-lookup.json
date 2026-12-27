@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-08-09T23:28:29.594Z",
+  "generatedAt": "2026-12-27T00:48:59.111Z",
   "source": "https://catalog.unc.edu/programs/",
-  "count": 965,
+  "count": 969,
   "entries": [
     {
       "title": "1300–1800 (II)",
@@ -78,7 +78,6 @@
         "ARTH 250",
         "ARTH 253",
         "ARTH 255",
-        "ARTH 267",
         "ARTH 280",
         "ARTH 281",
         "ARTH 282",
@@ -99,9 +98,7 @@
         "ARTH 387",
         "ARTH 401",
         "ARTH 420",
-        "ARTH 445",
         "ARTH 451",
-        "ARTH 452",
         "ARTH 453",
         "ARTH 473",
         "ARTH 484",
@@ -3417,10 +3414,6 @@
         "ANTH 451",
         "ANTH 550",
         "ARTH 160",
-        "CHER 101",
-        "CHER 102",
-        "CHER 203",
-        "CHER 204",
         "HIST 142",
         "HIST 145",
         "HIST 240",
@@ -3430,10 +3423,8 @@
         "LING 558",
         "LING 560",
         "LING 561",
-        "MAYA 401",
         "RELI 448",
         "SPAN 344",
-        "SPAN 374",
         "SPAN 625",
         "SPAN 683"
       ],
@@ -3639,7 +3630,6 @@
         "RELI 608",
         "RELI 609",
         "RELI 610",
-        "RELI 614",
         "RELI 617",
         "RELI 63",
         "RELI 65",
@@ -3768,7 +3758,6 @@
         "RELI 608",
         "RELI 609",
         "RELI 610",
-        "RELI 614",
         "RELI 62",
         "RELI 665",
         "RELI 70"
@@ -4050,21 +4039,17 @@
         "AAAD 488",
         "AMST 390",
         "AMST 486",
-        "ANTH 312",
         "ANTH 318",
         "ANTH 319",
         "ANTH 350",
         "ANTH 355",
         "ANTH 360",
-        "ANTH 377",
-        "ANTH 380",
         "ANTH 422",
         "ANTH 429",
         "ANTH 439",
         "ANTH 441",
         "ANTH 460",
         "ANTH 470",
-        "ANTH 502",
         "ANTH 537",
         "ANTH 585",
         "BUSI 404",
@@ -4140,7 +4125,6 @@
         "GEOG 430",
         "GEOG 435",
         "GEOG 446",
-        "GEOG 447",
         "GEOG 448",
         "GEOG 451",
         "GEOG 457",
@@ -4162,12 +4146,6 @@
         "HIST 577",
         "HIST 584",
         "HIST 589",
-        "HPM 310",
-        "HPM 330",
-        "HPM 340",
-        "HPM 350",
-        "HPM 351",
-        "HPM 352",
         "INLS 382",
         "INLS 515",
         "MEJO 340",
@@ -4485,11 +4463,7 @@
       "courses": [
         "APPL 101",
         "APPL 240",
-        "APPL 350",
-        "APPL 405",
-        "APPL 412",
         "APPL 430",
-        "APPL 435",
         "APPL 462",
         "APPL 463",
         "APPL 465"
@@ -4726,7 +4700,6 @@
         "studies"
       ],
       "courses": [
-        "ANTH 574",
         "ARAB 681",
         "ASIA 180",
         "ASIA 181",
@@ -4735,13 +4708,10 @@
         "ASIA 284",
         "ASIA 285",
         "ASIA 300",
-        "ASIA 301",
-        "ASIA 302",
         "ASIA 303",
         "ASIA 382",
         "ASIA 383",
         "ASIA 384",
-        "ASIA 386",
         "ASIA 387",
         "ASIA 445",
         "ASIA 482",
@@ -5113,6 +5083,46 @@
           "groupTitle": "At least four language courses above CHIN 212 , chosen from:",
           "header": "Core Requirements",
           "kind": "section"
+        }
+      ]
+    },
+    {
+      "title": "At least one (and up to five) of the following courses:",
+      "normalizedTitle": "at least one and up to five of the following courses",
+      "tokens": [
+        "least",
+        "one",
+        "up",
+        "five",
+        "following"
+      ],
+      "courses": [
+        "ENGL 300",
+        "ENGL 300I",
+        "ENGL 301",
+        "ENGL 302",
+        "ENGL 303",
+        "ENGL 304",
+        "ENGL 305",
+        "ENGL 312",
+        "ENGL 317",
+        "ENGL 318"
+      ],
+      "programs": [
+        {
+          "slug": "writing-editing-digital-publishing-minor",
+          "title": "Writing, Editing, and Digital Publishing Minor",
+          "url": "https://catalog.unc.edu/undergraduate/programs-study/writing-editing-digital-publishing-minor/",
+          "kind": "minor"
+        }
+      ],
+      "sources": [
+        {
+          "programSlug": "writing-editing-digital-publishing-minor",
+          "groupId": "writing-editing-digital-publishing-minor-t1-g2-at-least-one-and-up-to-five-of-the-following-courses",
+          "groupTitle": "At least one (and up to five) of the following courses:",
+          "header": "Core Requirements",
+          "kind": "selection_rule"
         }
       ]
     },
@@ -5759,7 +5769,6 @@
         "ASIA 276",
         "ASIA 277",
         "ASIA 435",
-        "ASIA 447",
         "ASIA 536",
         "ASIA 537",
         "ASIA 538",
@@ -6012,17 +6021,9 @@
         "BMME 315",
         "BMME 335",
         "BMME 385",
-        "BMME 405",
-        "BMME 420",
         "BMME 435",
-        "BMME 445",
-        "BMME 455",
-        "BMME 470",
-        "BMME 485",
-        "BMME 505",
         "BMME 521",
         "BMME 543",
-        "BMME 545",
         "BMME 550",
         "BMME 555",
         "BMME 572",
@@ -6876,7 +6877,6 @@
         "AAAD 159",
         "AAAD 210",
         "AAAD 286",
-        "ANTH 342",
         "PHIL 134",
         "RELI 125",
         "RELI 138",
@@ -7101,8 +7101,7 @@
         "GEOG 412",
         "GEOG 414",
         "GEOG 416",
-        "GEOG 477",
-        "PHYS 108"
+        "GEOG 477"
       ],
       "programs": [
         {
@@ -10100,6 +10099,47 @@
       ]
     },
     {
+      "title": "Core Requirements: At least one (and up to five) of the following courses:",
+      "normalizedTitle": "core requirements at least one and up to five of the following courses",
+      "tokens": [
+        "core",
+        "least",
+        "one",
+        "up",
+        "five",
+        "following"
+      ],
+      "courses": [
+        "ENGL 300",
+        "ENGL 300I",
+        "ENGL 301",
+        "ENGL 302",
+        "ENGL 303",
+        "ENGL 304",
+        "ENGL 305",
+        "ENGL 312",
+        "ENGL 317",
+        "ENGL 318"
+      ],
+      "programs": [
+        {
+          "slug": "writing-editing-digital-publishing-minor",
+          "title": "Writing, Editing, and Digital Publishing Minor",
+          "url": "https://catalog.unc.edu/undergraduate/programs-study/writing-editing-digital-publishing-minor/",
+          "kind": "minor"
+        }
+      ],
+      "sources": [
+        {
+          "programSlug": "writing-editing-digital-publishing-minor",
+          "groupId": "writing-editing-digital-publishing-minor-t1-g2-at-least-one-and-up-to-five-of-the-following-courses",
+          "groupTitle": "At least one (and up to five) of the following courses:",
+          "header": "Core Requirements",
+          "kind": "selection_rule"
+        }
+      ]
+    },
+    {
       "title": "Core Requirements: At least one introductory-level course chosen from the following list:",
       "normalizedTitle": "core requirements at least one introductory level course chosen from the following list",
       "tokens": [
@@ -10646,8 +10686,7 @@
         "GEOG 412",
         "GEOG 414",
         "GEOG 416",
-        "GEOG 477",
-        "PHYS 108"
+        "GEOG 477"
       ],
       "programs": [
         {
@@ -13483,7 +13522,6 @@
       ],
       "courses": [
         "AAAD 421",
-        "AMST 374",
         "CHIN 253",
         "COMP 455",
         "ENGL 115",
@@ -13595,7 +13633,6 @@
         "ASIA 425",
         "ASIA 435",
         "ASIA 442",
-        "ASIA 447",
         "ASIA 462",
         "ASIA 471",
         "ASIA 536",
@@ -13801,7 +13838,6 @@
         "ASIA 431",
         "ASIA 435",
         "ASIA 442",
-        "ASIA 447",
         "ASIA 471",
         "ASIA 536",
         "ASIA 537",
@@ -14204,7 +14240,7 @@
       ],
       "courses": [
         "ENEC 201",
-        "ENEC 202",
+        "ENEC 202I",
         "GEOG 110",
         "GEOG 111"
       ],
@@ -15840,11 +15876,9 @@
         "ANTH 145",
         "ANTH 151",
         "ANTH 202",
-        "ANTH 210",
         "ANTH 231",
         "ANTH 232",
         "ANTH 233",
-        "ANTH 240",
         "ANTH 248",
         "ANTH 250",
         "ANTH 252",
@@ -16048,7 +16082,6 @@
         "ENVR 430",
         "ENVR 470",
         "ENVR 601",
-        "ENVR 610",
         "ENVR 630"
       ],
       "programs": [
@@ -17606,7 +17639,6 @@
         "ENVR 525",
         "ENVR 685",
         "ENVR 755",
-        "ENVR 756",
         "ENVR 890"
       ],
       "programs": [
@@ -18538,6 +18570,47 @@
           "groupTitle": "Three credits of a Applied Learning Experience:",
           "header": "Core Requirements",
           "kind": "section"
+        }
+      ]
+    },
+    {
+      "title": "Core Requirements: Three electives from the following options:",
+      "normalizedTitle": "core requirements three electives from the following options",
+      "tokens": [
+        "core",
+        "three",
+        "electives",
+        "following",
+        "options"
+      ],
+      "courses": [
+        "COMM 331",
+        "COMM 334",
+        "COMM 337",
+        "COMM 390",
+        "COMM 490",
+        "COMM 537",
+        "DRAM 120",
+        "DRAM 135",
+        "DRAM 231",
+        "ENGL 259",
+        "ENGL 308"
+      ],
+      "programs": [
+        {
+          "slug": "screenwriting-minor",
+          "title": "Screenwriting Minor",
+          "url": "https://catalog.unc.edu/undergraduate/programs-study/screenwriting-minor/",
+          "kind": "minor"
+        }
+      ],
+      "sources": [
+        {
+          "programSlug": "screenwriting-minor",
+          "groupId": "screenwriting-minor-t2-g2-three-electives-from-the-following-options",
+          "groupTitle": "Three electives from the following options:",
+          "header": "Core Requirements",
+          "kind": "selection_rule"
         }
       ]
     },
@@ -19616,7 +19689,6 @@
         "ANTH 231",
         "ANTH 232",
         "ANTH 360",
-        "ARTH 267",
         "ARTH 277",
         "ENGL 240",
         "ENGL 359",
@@ -19689,8 +19761,6 @@
         "AAAD 460",
         "AAAD 461",
         "ANTH 453",
-        "ARTH 445",
-        "ARTH 452",
         "ARTH 469",
         "DRAM 486",
         "DRAM 488",
@@ -22001,10 +22071,6 @@
         "ANTH 451",
         "ANTH 550",
         "ARTH 160",
-        "CHER 101",
-        "CHER 102",
-        "CHER 203",
-        "CHER 204",
         "HIST 142",
         "HIST 145",
         "HIST 240",
@@ -22186,7 +22252,6 @@
       ],
       "courses": [
         "ENEC 108",
-        "ENEC 202",
         "ENEC 220",
         "ENEC 222",
         "ENEC 256",
@@ -22310,7 +22375,6 @@
         "ENVR 421",
         "ENVR 425",
         "ENVR 430",
-        "ENVR 442",
         "ENVR 451",
         "ENVR 453",
         "ENVR 468",
@@ -22369,7 +22433,6 @@
       ],
       "courses": [
         "ENEC 108",
-        "ENEC 202",
         "ENEC 220",
         "ENEC 222",
         "ENEC 256",
@@ -25399,7 +25462,6 @@
         "HIST 205",
         "HIST 206",
         "HIST 207",
-        "HIST 210",
         "HIST 212",
         "HIST 213",
         "HIST 220",
@@ -26430,7 +26492,6 @@
         "HIST 241",
         "MUSC 147",
         "RELI 245",
-        "SPAN 389",
         "SPAN 398",
         "WGST 211",
         "WGST 233",
@@ -26676,7 +26737,6 @@
         "ANTH 443",
         "ANTH 445",
         "ANTH 458",
-        "ASIA 447",
         "EXSS 260",
         "GEOG 225",
         "JWST 444",
@@ -26692,7 +26752,6 @@
         "RELI 450",
         "SOCI 124",
         "SOCI 444",
-        "WGST 111",
         "WGST 270",
         "WGST 340",
         "WGST 365",
@@ -27531,7 +27590,6 @@
         "BIOL 450",
         "BIOL 453",
         "BIOL 455",
-        "BIOL 458",
         "BIOL 523",
         "BIOL 542",
         "BIOL 544L",
@@ -28899,7 +28957,6 @@
       "courses": [
         "ASIA 180",
         "ASIA 284",
-        "ASIA 301",
         "ASIA 303",
         "ASIA 488",
         "ASIA 581",
@@ -29310,7 +29367,6 @@
         "ARAB 151",
         "ARAB 211",
         "ARAB 214",
-        "ARAB 350",
         "ARAB 354",
         "ARAB 432",
         "ARAB 434",
@@ -29328,7 +29384,6 @@
         "ASIA 435",
         "ASIA 436",
         "ASIA 442",
-        "ASIA 447",
         "ASIA 462",
         "ASIA 471",
         "ASIA 536",
@@ -29384,7 +29439,6 @@
         "ANTH 277",
         "ASIA 127",
         "ASIA 418",
-        "ASIA 447",
         "ASIA 537",
         "COMM 561",
         "ENGL 665",
@@ -30200,7 +30254,6 @@
       ],
       "courses": [
         "AAAD 421",
-        "AMST 374",
         "CHIN 253",
         "COMP 455",
         "ENGL 115",
@@ -30482,7 +30535,6 @@
         "ASIA 425",
         "ASIA 435",
         "ASIA 442",
-        "ASIA 447",
         "ASIA 462",
         "ASIA 471",
         "ASIA 536",
@@ -30782,7 +30834,6 @@
         "ASIA 431",
         "ASIA 435",
         "ASIA 442",
-        "ASIA 447",
         "ASIA 471",
         "ASIA 536",
         "ASIA 537",
@@ -31203,7 +31254,7 @@
       ],
       "courses": [
         "ENEC 201",
-        "ENEC 202",
+        "ENEC 202I",
         "GEOG 110",
         "GEOG 111",
         "SPAN 338",
@@ -32910,7 +32961,6 @@
         "BIOL 271L",
         "BIOL 272",
         "BIOL 272L",
-        "BIOL 273",
         "BIOL 274",
         "BIOL 274L",
         "BIOL 277",
@@ -32937,8 +32987,7 @@
         "BIOL 476",
         "BIOL 476L",
         "BIOL 479",
-        "BIOL 479L",
-        "BIOL 579"
+        "BIOL 479L"
       ],
       "programs": [
         {
@@ -32972,7 +33021,6 @@
         "BIOL 271L",
         "BIOL 272",
         "BIOL 272L",
-        "BIOL 273",
         "BIOL 274",
         "BIOL 274L",
         "BIOL 277",
@@ -32999,8 +33047,7 @@
         "BIOL 476",
         "BIOL 476L",
         "BIOL 479",
-        "BIOL 479L",
-        "BIOL 579"
+        "BIOL 479L"
       ],
       "programs": [
         {
@@ -34641,21 +34688,17 @@
         "AAAD 488",
         "AMST 390",
         "AMST 486",
-        "ANTH 312",
         "ANTH 318",
         "ANTH 319",
         "ANTH 350",
         "ANTH 355",
         "ANTH 360",
-        "ANTH 377",
-        "ANTH 380",
         "ANTH 422",
         "ANTH 429",
         "ANTH 439",
         "ANTH 441",
         "ANTH 460",
         "ANTH 470",
-        "ANTH 502",
         "ANTH 537",
         "ANTH 585",
         "BUSI 404",
@@ -34731,7 +34774,6 @@
         "GEOG 430",
         "GEOG 435",
         "GEOG 446",
-        "GEOG 447",
         "GEOG 448",
         "GEOG 451",
         "GEOG 457",
@@ -34753,12 +34795,6 @@
         "HIST 577",
         "HIST 584",
         "HIST 589",
-        "HPM 310",
-        "HPM 330",
-        "HPM 340",
-        "HPM 350",
-        "HPM 351",
-        "HPM 352",
         "INLS 382",
         "INLS 515",
         "MEJO 340",
@@ -35412,7 +35448,6 @@
         "ANTH 688",
         "CMPL 270",
         "HIST 263",
-        "JWST 100",
         "JWST 343",
         "JWST 533",
         "PHIL 134",
@@ -35524,7 +35559,6 @@
         "americas"
       ],
       "courses": [
-        "ANTH 342",
         "ASIA 445",
         "JWST 107",
         "JWST 143",
@@ -36614,7 +36648,6 @@
         "soci"
       ],
       "courses": [
-        "SOCI 100",
         "SOCI 101",
         "SOCI 111"
       ],
@@ -36721,7 +36754,6 @@
         "ANTH 204",
         "ANTH 248",
         "ANTH 318",
-        "ANTH 326",
         "ANTH 341",
         "ANTH 389",
         "ANTH 393",
@@ -37085,11 +37117,9 @@
         "ANTH 145",
         "ANTH 151",
         "ANTH 202",
-        "ANTH 210",
         "ANTH 231",
         "ANTH 232",
         "ANTH 233",
-        "ANTH 240",
         "ANTH 248",
         "ANTH 250",
         "ANTH 252",
@@ -37722,7 +37752,6 @@
         "ENVR 430",
         "ENVR 470",
         "ENVR 601",
-        "ENVR 610",
         "ENVR 630"
       ],
       "programs": [
@@ -38315,7 +38344,6 @@
         "soci"
       ],
       "courses": [
-        "SOCI 100",
         "SOCI 101",
         "SOCI 111"
       ],
@@ -39763,7 +39791,6 @@
         "ANTH 443",
         "ANTH 445",
         "ANTH 458",
-        "ASIA 447",
         "EXSS 260",
         "GEOG 225",
         "JWST 444",
@@ -39779,7 +39806,6 @@
         "RELI 450",
         "SOCI 124",
         "SOCI 444",
-        "WGST 111",
         "WGST 270",
         "WGST 340",
         "WGST 365",
@@ -41183,7 +41209,6 @@
         "COMM 223",
         "GEOG 130",
         "GEOG 141",
-        "GLBL 210",
         "GLBL 483",
         "NUTR 245",
         "NUTR 250",
@@ -41479,7 +41504,6 @@
         "ENVR 525",
         "ENVR 685",
         "ENVR 755",
-        "ENVR 756",
         "ENVR 890"
       ],
       "programs": [
@@ -42182,7 +42206,6 @@
         "cultures"
       ],
       "courses": [
-        "ANTH 377",
         "ARTH 282",
         "ARTH 284",
         "ARTH 303",
@@ -42905,6 +42928,46 @@
           "groupTitle": "Three credits of a Applied Learning Experience:",
           "header": "Core Requirements",
           "kind": "section"
+        }
+      ]
+    },
+    {
+      "title": "Three electives from the following options:",
+      "normalizedTitle": "three electives from the following options",
+      "tokens": [
+        "three",
+        "electives",
+        "following",
+        "options"
+      ],
+      "courses": [
+        "COMM 331",
+        "COMM 334",
+        "COMM 337",
+        "COMM 390",
+        "COMM 490",
+        "COMM 537",
+        "DRAM 120",
+        "DRAM 135",
+        "DRAM 231",
+        "ENGL 259",
+        "ENGL 308"
+      ],
+      "programs": [
+        {
+          "slug": "screenwriting-minor",
+          "title": "Screenwriting Minor",
+          "url": "https://catalog.unc.edu/undergraduate/programs-study/screenwriting-minor/",
+          "kind": "minor"
+        }
+      ],
+      "sources": [
+        {
+          "programSlug": "screenwriting-minor",
+          "groupId": "screenwriting-minor-t2-g2-three-electives-from-the-following-options",
+          "groupTitle": "Three electives from the following options:",
+          "header": "Core Requirements",
+          "kind": "selection_rule"
         }
       ]
     },
@@ -44307,7 +44370,6 @@
         "HIST 179H",
         "HIST 205",
         "HIST 206",
-        "HIST 230",
         "HIST 231",
         "HIST 233",
         "HIST 234",
