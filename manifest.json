@@ -1,7 +1,7 @@
 {
     "manifest_version": 3,
     "name": "TarHeelRatings",
-    "version": "2.1.3",
+    "version": "2.2.0",
     "description": "Unofficial. Professor ratings, unmet requirements and schedule planning in UNC's ConnectCarolina.",
     "homepage_url": "https://tarheelratings.jasonindata.com",
     "permissions": ["storage"],
@@ -31,7 +31,8 @@
                 "extension/data/*.json",
                 "extension/tracker-classify.mjs",
                 "extension/tracker-resolve.mjs",
-                "extension/schedule-conflict.mjs"
+                "extension/schedule-conflict.mjs",
+                "extension/prerequisites.mjs"
             ],
             "matches": [
                 "https://*.cc.unc.edu/*"

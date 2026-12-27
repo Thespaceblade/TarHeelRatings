@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-08-09T23:28:29.594Z",
+  "generatedAt": "2026-12-27T00:48:59.111Z",
   "source": "https://catalog.unc.edu/programs/",
   "catalogYear": "2026-2027",
-  "count": 199,
+  "count": 202,
   "programs": {
     "aerospace-studies-minor": {
       "slug": "aerospace-studies-minor",
@@ -285,10 +285,6 @@
             "ANTH 451",
             "ANTH 550",
             "ARTH 160",
-            "CHER 101",
-            "CHER 102",
-            "CHER 203",
-            "CHER 204",
             "HIST 142",
             "HIST 145",
             "HIST 240",
@@ -298,10 +294,8 @@
             "LING 558",
             "LING 560",
             "LING 561",
-            "MAYA 401",
             "RELI 448",
             "SPAN 344",
-            "SPAN 374",
             "SPAN 625",
             "SPAN 683"
           ]
@@ -468,10 +462,6 @@
             "ANTH 451",
             "ANTH 550",
             "ARTH 160",
-            "CHER 101",
-            "CHER 102",
-            "CHER 203",
-            "CHER 204",
             "HIST 142",
             "HIST 145",
             "HIST 240",
@@ -728,11 +718,7 @@
           "kind": "areaheader",
           "selectionCount": null,
           "courses": [
-            "APPL 350",
-            "APPL 405",
-            "APPL 412",
             "APPL 430",
-            "APPL 435",
             "APPL 462",
             "APPL 463",
             "APPL 465"
@@ -1068,7 +1054,6 @@
             "ASIA 425",
             "ASIA 435",
             "ASIA 442",
-            "ASIA 447",
             "ASIA 462",
             "ASIA 471",
             "ASIA 536",
@@ -1443,7 +1428,6 @@
           "kind": "areaheader",
           "selectionCount": null,
           "courses": [
-            "ARTH 267",
             "ARTH 281",
             "ARTH 285",
             "ARTH 287",
@@ -1452,8 +1436,6 @@
             "ARTH 385",
             "ARTH 387",
             "ARTH 401",
-            "ARTH 445",
-            "ARTH 452",
             "ARTH 485",
             "ARTH 551",
             "ARTH 557",
@@ -1991,7 +1973,6 @@
             "ASIA 276",
             "ASIA 277",
             "ASIA 435",
-            "ASIA 447",
             "ASIA 536",
             "ASIA 537",
             "ASIA 538",
@@ -2915,7 +2896,6 @@
             "BIOL 271L",
             "BIOL 272",
             "BIOL 272L",
-            "BIOL 273",
             "BIOL 274",
             "BIOL 274L",
             "BIOL 277",
@@ -2942,8 +2922,7 @@
             "BIOL 476",
             "BIOL 476L",
             "BIOL 479",
-            "BIOL 479L",
-            "BIOL 579"
+            "BIOL 479L"
           ]
         }
       ]
@@ -3048,7 +3027,6 @@
             "BIOL 271L",
             "BIOL 272",
             "BIOL 272L",
-            "BIOL 273",
             "BIOL 274",
             "BIOL 274L",
             "BIOL 277",
@@ -3075,8 +3053,7 @@
             "BIOL 476",
             "BIOL 476L",
             "BIOL 479",
-            "BIOL 479L",
-            "BIOL 579"
+            "BIOL 479L"
           ]
         },
         {
@@ -3305,7 +3282,6 @@
             "BIOL 271L",
             "BIOL 272",
             "BIOL 272L",
-            "BIOL 273",
             "BIOL 274",
             "BIOL 274L",
             "BIOL 277",
@@ -3331,8 +3307,7 @@
             "BIOL 476",
             "BIOL 476L",
             "BIOL 479",
-            "BIOL 479L",
-            "BIOL 579"
+            "BIOL 479L"
           ]
         },
         {
@@ -3610,7 +3585,6 @@
             "BIOL 271L",
             "BIOL 272",
             "BIOL 272L",
-            "BIOL 273",
             "BIOL 274",
             "BIOL 274L",
             "BIOL 277",
@@ -3637,8 +3611,7 @@
             "BIOL 476",
             "BIOL 476L",
             "BIOL 479",
-            "BIOL 479L",
-            "BIOL 579"
+            "BIOL 479L"
           ]
         },
         {
@@ -5926,7 +5899,7 @@
           "selectionCount": 1,
           "courses": [
             "ENEC 201",
-            "ENEC 202",
+            "ENEC 202I",
             "GEOG 110",
             "GEOG 111"
           ]
@@ -5947,8 +5920,7 @@
             "GEOG 412",
             "GEOG 414",
             "GEOG 416",
-            "GEOG 477",
-            "PHYS 108"
+            "GEOG 477"
           ]
         },
         {
@@ -6072,6 +6044,22 @@
           ]
         }
       ]
+    },
+    "coaching-education-minor": {
+      "slug": "coaching-education-minor",
+      "title": "Coaching Education Minor",
+      "pageTitle": "Coaching Education Minor",
+      "url": "https://catalog.unc.edu/undergraduate/programs-study/coaching-education-minor/",
+      "kind": "minor",
+      "aliases": [
+        "Coaching Education Minor",
+        "Coaching Education"
+      ],
+      "normalizedAliases": [
+        "coaching education minor",
+        "coaching education"
+      ],
+      "groups": []
     },
     "communication-studies-major-ba": {
       "slug": "communication-studies-major-ba",
@@ -6885,7 +6873,6 @@
             "COMM 223",
             "GEOG 130",
             "GEOG 141",
-            "GLBL 210",
             "GLBL 483",
             "NUTR 245",
             "NUTR 250",
@@ -7708,7 +7695,6 @@
           "kind": "implicit_section",
           "selectionCount": null,
           "courses": [
-            "ANTH 377",
             "ARTH 282",
             "ARTH 284",
             "ARTH 303",
@@ -9158,7 +9144,6 @@
           "kind": "selection_rule",
           "selectionCount": 1,
           "courses": [
-            "SOCI 100",
             "SOCI 101",
             "SOCI 111"
           ]
@@ -10032,7 +10017,6 @@
             "ENVR 430",
             "ENVR 470",
             "ENVR 601",
-            "ENVR 610",
             "ENVR 630"
           ]
         },
@@ -10060,7 +10044,6 @@
             "ENVR 525",
             "ENVR 685",
             "ENVR 755",
-            "ENVR 756",
             "ENVR 890"
           ]
         },
@@ -12519,10 +12502,8 @@
             "BMME 335",
             "BMME 385",
             "BMME 435",
-            "BMME 505",
             "BMME 521",
             "BMME 543",
-            "BMME 545",
             "BMME 555",
             "BMME 572",
             "BMME 585"
@@ -12536,7 +12517,6 @@
           "selectionCount": null,
           "courses": [
             "ENEC 108",
-            "ENEC 202",
             "ENEC 220",
             "ENEC 222",
             "ENEC 256",
@@ -14160,7 +14140,6 @@
             "ARAB 453",
             "ARTS 106",
             "ARTS 206",
-            "ARTS 309",
             "ASIA 124",
             "ASIA 231",
             "ASIA 235",
@@ -15070,11 +15049,9 @@
             "ANTH 145",
             "ANTH 151",
             "ANTH 202",
-            "ANTH 210",
             "ANTH 231",
             "ANTH 232",
             "ANTH 233",
-            "ANTH 240",
             "ANTH 248",
             "ANTH 250",
             "ANTH 252",
@@ -15489,7 +15466,6 @@
             "HIST 179H",
             "HIST 205",
             "HIST 206",
-            "HIST 230",
             "HIST 231",
             "HIST 233",
             "HIST 234",
@@ -15610,7 +15586,6 @@
             "HIST 205",
             "HIST 206",
             "HIST 207",
-            "HIST 210",
             "HIST 212",
             "HIST 213",
             "HIST 220",
@@ -16567,7 +16542,6 @@
             "ARAB 151",
             "ARAB 211",
             "ARAB 214",
-            "ARAB 350",
             "ARAB 354",
             "ARAB 432",
             "ARAB 434",
@@ -16585,7 +16559,6 @@
             "ASIA 435",
             "ASIA 436",
             "ASIA 442",
-            "ASIA 447",
             "ASIA 462",
             "ASIA 471",
             "ASIA 536",
@@ -16688,18 +16661,7 @@
         "jewish studies minor",
         "jewish studies"
       ],
-      "groups": [
-        {
-          "id": "jewish-studies-minor-t1-g1-core-requirements",
-          "title": "Core Requirements",
-          "header": "Core Requirements",
-          "kind": "areaheader",
-          "selectionCount": null,
-          "courses": [
-            "JWST 100"
-          ]
-        }
-      ]
+      "groups": []
     },
     "korean-minor": {
       "slug": "korean-minor",
@@ -16832,7 +16794,6 @@
             "ANTH 231",
             "ANTH 232",
             "ANTH 360",
-            "ARTH 267",
             "ARTH 277",
             "ENGL 240",
             "ENGL 359",
@@ -16886,8 +16847,6 @@
             "AAAD 460",
             "AAAD 461",
             "ANTH 453",
-            "ARTH 445",
-            "ARTH 452",
             "ARTH 469",
             "DRAM 486",
             "DRAM 488",
@@ -16972,7 +16931,6 @@
             "HIST 241",
             "MUSC 147",
             "RELI 245",
-            "SPAN 389",
             "SPAN 398",
             "WGST 211",
             "WGST 233",
@@ -17134,7 +17092,6 @@
           "selectionCount": null,
           "courses": [
             "AAAD 421",
-            "AMST 374",
             "CHIN 253",
             "COMP 455",
             "ENGL 115",
@@ -18402,7 +18359,6 @@
             "ANTH 204",
             "ANTH 248",
             "ANTH 318",
-            "ANTH 326",
             "ANTH 341",
             "ANTH 389",
             "ANTH 393",
@@ -18636,8 +18592,6 @@
             "MEJO 560",
             "PHIL 165",
             "PLCY 361",
-            "PLCY 565",
-            "PLCY 570",
             "RELI 220",
             "RELI 665",
             "SOCI 180",
@@ -20245,7 +20199,6 @@
             "BIOL 450",
             "BIOL 453",
             "BIOL 455",
-            "BIOL 458",
             "BIOL 523",
             "BIOL 542",
             "BIOL 544L",
@@ -21172,7 +21125,6 @@
             "ASIA 431",
             "ASIA 435",
             "ASIA 442",
-            "ASIA 447",
             "ASIA 471",
             "ASIA 536",
             "ASIA 537",
@@ -22427,14 +22379,7 @@
             "BMME 315",
             "BMME 335",
             "BMME 385",
-            "BMME 405",
-            "BMME 420",
-            "BMME 435",
-            "BMME 445",
-            "BMME 455",
-            "BMME 470",
-            "BMME 485",
-            "BMME 505"
+            "BMME 435"
           ]
         },
         {
@@ -22445,7 +22390,6 @@
           "selectionCount": null,
           "courses": [
             "ENEC 108",
-            "ENEC 202",
             "ENEC 220",
             "ENEC 222",
             "ENEC 256",
@@ -22486,7 +22430,6 @@
             "ENVR 421",
             "ENVR 425",
             "ENVR 430",
-            "ENVR 442",
             "ENVR 451",
             "ENVR 453",
             "ENVR 468",
@@ -22765,14 +22708,7 @@
             "BMME 315",
             "BMME 335",
             "BMME 385",
-            "BMME 405",
-            "BMME 420",
-            "BMME 435",
-            "BMME 445",
-            "BMME 455",
-            "BMME 470",
-            "BMME 485",
-            "BMME 505"
+            "BMME 435"
           ]
         },
         {
@@ -22783,7 +22719,6 @@
           "selectionCount": null,
           "courses": [
             "ENEC 108",
-            "ENEC 202",
             "ENEC 220",
             "ENEC 222",
             "ENEC 256",
@@ -22824,7 +22759,6 @@
             "ENVR 421",
             "ENVR 425",
             "ENVR 430",
-            "ENVR 442",
             "ENVR 451",
             "ENVR 453",
             "ENVR 468",
@@ -22950,21 +22884,17 @@
             "AAAD 488",
             "AMST 390",
             "AMST 486",
-            "ANTH 312",
             "ANTH 318",
             "ANTH 319",
             "ANTH 350",
             "ANTH 355",
             "ANTH 360",
-            "ANTH 377",
-            "ANTH 380",
             "ANTH 422",
             "ANTH 429",
             "ANTH 439",
             "ANTH 441",
             "ANTH 460",
             "ANTH 470",
-            "ANTH 502",
             "ANTH 537",
             "ANTH 585",
             "BUSI 404",
@@ -23040,7 +22970,6 @@
             "GEOG 430",
             "GEOG 435",
             "GEOG 446",
-            "GEOG 447",
             "GEOG 448",
             "GEOG 451",
             "GEOG 457",
@@ -23062,12 +22991,6 @@
             "HIST 577",
             "HIST 584",
             "HIST 589",
-            "HPM 310",
-            "HPM 330",
-            "HPM 340",
-            "HPM 350",
-            "HPM 351",
-            "HPM 352",
             "INLS 382",
             "INLS 515",
             "MEJO 340",
@@ -23233,21 +23156,17 @@
             "AAAD 488",
             "AMST 390",
             "AMST 486",
-            "ANTH 312",
             "ANTH 318",
             "ANTH 319",
             "ANTH 350",
             "ANTH 355",
             "ANTH 360",
-            "ANTH 377",
-            "ANTH 380",
             "ANTH 422",
             "ANTH 429",
             "ANTH 439",
             "ANTH 441",
             "ANTH 460",
             "ANTH 470",
-            "ANTH 502",
             "ANTH 537",
             "ANTH 585",
             "BUSI 404",
@@ -23323,7 +23242,6 @@
             "GEOG 430",
             "GEOG 435",
             "GEOG 446",
-            "GEOG 447",
             "GEOG 448",
             "GEOG 451",
             "GEOG 457",
@@ -23345,12 +23263,6 @@
             "HIST 577",
             "HIST 584",
             "HIST 589",
-            "HPM 310",
-            "HPM 330",
-            "HPM 340",
-            "HPM 350",
-            "HPM 351",
-            "HPM 352",
             "INLS 382",
             "INLS 515",
             "MEJO 340",
@@ -23721,7 +23633,6 @@
             "RELI 608",
             "RELI 609",
             "RELI 610",
-            "RELI 614",
             "RELI 617",
             "RELI 63",
             "RELI 65",
@@ -23737,7 +23648,6 @@
           "kind": "implicit_section",
           "selectionCount": null,
           "courses": [
-            "ANTH 574",
             "ARAB 681",
             "ASIA 180",
             "ASIA 181",
@@ -23746,13 +23656,10 @@
             "ASIA 284",
             "ASIA 285",
             "ASIA 300",
-            "ASIA 301",
-            "ASIA 302",
             "ASIA 303",
             "ASIA 382",
             "ASIA 383",
             "ASIA 384",
-            "ASIA 386",
             "ASIA 387",
             "ASIA 445",
             "ASIA 482",
@@ -23798,7 +23705,6 @@
           "courses": [
             "ASIA 180",
             "ASIA 284",
-            "ASIA 301",
             "ASIA 303",
             "ASIA 488",
             "ASIA 581",
@@ -23854,7 +23760,6 @@
             "ANTH 688",
             "CMPL 270",
             "HIST 263",
-            "JWST 100",
             "JWST 343",
             "JWST 533",
             "PHIL 134",
@@ -23935,7 +23840,6 @@
           "kind": "implicit_section",
           "selectionCount": null,
           "courses": [
-            "ANTH 342",
             "ASIA 445",
             "JWST 107",
             "JWST 143",
@@ -24060,7 +23964,6 @@
             "RELI 608",
             "RELI 609",
             "RELI 610",
-            "RELI 614",
             "RELI 617",
             "RELI 63",
             "RELI 65",
@@ -24076,7 +23979,6 @@
           "kind": "implicit_section",
           "selectionCount": null,
           "courses": [
-            "ANTH 574",
             "ARAB 681",
             "ASIA 180",
             "ASIA 181",
@@ -24085,13 +23987,10 @@
             "ASIA 284",
             "ASIA 285",
             "ASIA 300",
-            "ASIA 301",
-            "ASIA 302",
             "ASIA 303",
             "ASIA 382",
             "ASIA 383",
             "ASIA 384",
-            "ASIA 386",
             "ASIA 387",
             "ASIA 445",
             "ASIA 482",
@@ -24137,7 +24036,6 @@
           "courses": [
             "ASIA 180",
             "ASIA 284",
-            "ASIA 301",
             "ASIA 303",
             "ASIA 488",
             "ASIA 581",
@@ -24193,7 +24091,6 @@
             "ANTH 688",
             "CMPL 270",
             "HIST 263",
-            "JWST 100",
             "JWST 343",
             "JWST 533",
             "PHIL 134",
@@ -24274,7 +24171,6 @@
           "kind": "implicit_section",
           "selectionCount": null,
           "courses": [
-            "ANTH 342",
             "ASIA 445",
             "JWST 107",
             "JWST 143",
@@ -24912,6 +24808,68 @@
         "russian culture"
       ],
       "groups": []
+    },
+    "screenwriting-minor": {
+      "slug": "screenwriting-minor",
+      "title": "Screenwriting Minor",
+      "pageTitle": "Screenwriting Minor",
+      "url": "https://catalog.unc.edu/undergraduate/programs-study/screenwriting-minor/",
+      "kind": "minor",
+      "aliases": [
+        "Screenwriting Minor",
+        "Screenwriting"
+      ],
+      "normalizedAliases": [
+        "screenwriting minor",
+        "screenwriting"
+      ],
+      "groups": [
+        {
+          "id": "screenwriting-minor-t1-g1-core-requirements",
+          "title": "Core Requirements",
+          "header": "Core Requirements",
+          "kind": "areaheader",
+          "selectionCount": null,
+          "courses": [
+            "COMM 330",
+            "COMM 335",
+            "COMM 433",
+            "COMM 537",
+            "COMM 600"
+          ]
+        },
+        {
+          "id": "screenwriting-minor-t2-g1-core-requirements",
+          "title": "Core Requirements",
+          "header": "Core Requirements",
+          "kind": "areaheader",
+          "selectionCount": null,
+          "courses": [
+            "COMM 330",
+            "COMM 335"
+          ]
+        },
+        {
+          "id": "screenwriting-minor-t2-g2-three-electives-from-the-following-options",
+          "title": "Three electives from the following options:",
+          "header": "Core Requirements",
+          "kind": "selection_rule",
+          "selectionCount": 3,
+          "courses": [
+            "COMM 331",
+            "COMM 334",
+            "COMM 337",
+            "COMM 390",
+            "COMM 490",
+            "COMM 537",
+            "DRAM 120",
+            "DRAM 135",
+            "DRAM 231",
+            "ENGL 259",
+            "ENGL 308"
+          ]
+        }
+      ]
     },
     "sexuality-studies-minor": {
       "slug": "sexuality-studies-minor",
@@ -26221,7 +26179,6 @@
             "RELI 608",
             "RELI 609",
             "RELI 610",
-            "RELI 614",
             "RELI 62",
             "RELI 665",
             "RELI 70"
@@ -26237,7 +26194,6 @@
             "AAAD 159",
             "AAAD 210",
             "AAAD 286",
-            "ANTH 342",
             "PHIL 134",
             "RELI 125",
             "RELI 138",
@@ -26563,7 +26519,6 @@
             "ANTH 443",
             "ANTH 445",
             "ANTH 458",
-            "ASIA 447",
             "EXSS 260",
             "GEOG 225",
             "JWST 444",
@@ -26579,7 +26534,6 @@
             "RELI 450",
             "SOCI 124",
             "SOCI 444",
-            "WGST 111",
             "WGST 270",
             "WGST 340",
             "WGST 365",
@@ -26661,7 +26615,6 @@
             "ANTH 277",
             "ASIA 127",
             "ASIA 418",
-            "ASIA 447",
             "ASIA 537",
             "COMM 561",
             "ENGL 665",
@@ -26812,7 +26765,6 @@
             "ANTH 443",
             "ANTH 445",
             "ANTH 458",
-            "ASIA 447",
             "EXSS 260",
             "GEOG 225",
             "JWST 444",
@@ -26828,7 +26780,6 @@
             "RELI 450",
             "SOCI 124",
             "SOCI 444",
-            "WGST 111",
             "WGST 270",
             "WGST 340",
             "WGST 365",
@@ -26839,6 +26790,98 @@
             "WGST 553",
             "WGST 573",
             "WGST 695"
+          ]
+        }
+      ]
+    },
+    "writing-editing-digital-publishing-minor": {
+      "slug": "writing-editing-digital-publishing-minor",
+      "title": "Writing, Editing, and Digital Publishing Minor",
+      "pageTitle": "Writing, Editing, and Digital Publishing Minor",
+      "url": "https://catalog.unc.edu/undergraduate/programs-study/writing-editing-digital-publishing-minor/",
+      "kind": "minor",
+      "aliases": [
+        "Writing, Editing, and Digital Publishing Minor",
+        "Writing Editing and Digital Publishing Minor",
+        "Writing, Editing, and Digital Publishing",
+        "Writing"
+      ],
+      "normalizedAliases": [
+        "writing editing and digital publishing minor",
+        "writing editing and digital publishing",
+        "writing"
+      ],
+      "groups": [
+        {
+          "id": "writing-editing-digital-publishing-minor-t1-g2-at-least-one-and-up-to-five-of-the-following-courses",
+          "title": "At least one (and up to five) of the following courses:",
+          "header": "Core Requirements",
+          "kind": "selection_rule",
+          "selectionCount": 1,
+          "courses": [
+            "ENGL 300",
+            "ENGL 300I",
+            "ENGL 301",
+            "ENGL 302",
+            "ENGL 303",
+            "ENGL 304",
+            "ENGL 305",
+            "ENGL 312",
+            "ENGL 317",
+            "ENGL 318"
+          ]
+        },
+        {
+          "id": "writing-editing-digital-publishing-minor-t2-g1-elective-courses",
+          "title": "Elective Courses",
+          "header": "Elective Courses",
+          "kind": "implicit_section",
+          "selectionCount": null,
+          "courses": [
+            "ENGL 114",
+            "ENGL 115",
+            "ENGL 116",
+            "ENGL 117",
+            "ENGL 118",
+            "ENGL 119",
+            "ENGL 127",
+            "ENGL 130",
+            "ENGL 131",
+            "ENGL 132H",
+            "ENGL 136",
+            "ENGL 137",
+            "ENGL 138",
+            "ENGL 149",
+            "ENGL 150",
+            "ENGL 205",
+            "ENGL 213",
+            "ENGL 215",
+            "ENGL 283",
+            "ENGL 295",
+            "ENGL 300",
+            "ENGL 300I",
+            "ENGL 301",
+            "ENGL 302",
+            "ENGL 303",
+            "ENGL 304",
+            "ENGL 305",
+            "ENGL 307",
+            "ENGL 312",
+            "ENGL 317",
+            "ENGL 324",
+            "ENGL 351",
+            "ENGL 384",
+            "ENGL 392",
+            "ENGL 400",
+            "ENGL 402",
+            "ENGL 403",
+            "ENGL 411",
+            "ENGL 473",
+            "ENGL 480",
+            "ENGL 482",
+            "ENGL 674",
+            "ENGL 675",
+            "ENGL 676"
           ]
         }
       ]
@@ -27115,7 +27158,6 @@
             "ASIA 276",
             "ASIA 277",
             "ASIA 435",
-            "ASIA 447",
             "ASIA 536",
             "ASIA 537",
             "ASIA 538",

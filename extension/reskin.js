@@ -1050,6 +1050,9 @@
     const PROGRAM_INDEX_DATA_URL = chrome?.runtime?.getURL
         ? chrome.runtime.getURL('extension/data/unc-program-index.json')
         : '';
+    const PREREQUISITES_DATA_URL = chrome?.runtime?.getURL
+        ? chrome.runtime.getURL('extension/data/unc-prerequisites.json')
+        : '';
     const TRACKER_GENERAL_SECTION_KEY = '__thr_general_requirements__';
 
     const CLASS_SEARCH_PREF_KEYS = {
@@ -2068,7 +2071,89 @@
         });
     }
 
+    // Course code -> UNC's catalog wording. A course that isn't here has none listed,
+    // which is not the same as having none.
+    let prerequisites = null;
+    let prerequisitesPromise = null;
+
+    function loadPrerequisites() {
+        if (!PREREQUISITES_DATA_URL || prerequisitesPromise) return;
+        prerequisitesPromise = Promise.all([
+            fetch(PREREQUISITES_DATA_URL).then((res) => (res.ok ? res.json() : Promise.reject(new Error(`HTTP ${res.status}`)))),
+            import(safeRuntimeGetUrl('extension/prerequisites.mjs')),
+        ])
+            .then(([data, mod]) => {
+                prerequisites = data;
+                prerequisiteModule = mod;
+                safeLocalStorageGet([COURSE_HISTORY_KEY], (result) => setCourseHistory(result?.[COURSE_HISTORY_KEY]));
+            })
+            .catch((error) => {
+                prerequisitesPromise = null;
+                console.warn('[TarHeelRatings] Could not load prerequisites:', error);
+            });
+    }
+
+    // { done: { "STOR 155": "B+" }, now: { "COMP 210": "2026 Fall" } }, saved by a tracker sync.
+    const COURSE_HISTORY_KEY = 'thr_course_history';
+    let courseHistory = null;
+    let prerequisiteModule = null;
+    let prerequisiteChecker = null;
+    let prerequisiteCheckerTerm = null;
+
+    function setCourseHistory(history) {
+        courseHistory = history?.done ? history : null;
+        prerequisiteChecker = null;
+        const note = document.querySelector('.thr-fit-note');
+        if (note) note.textContent = prerequisiteNote();
+        document.querySelectorAll('.thr-subcourse-btn[data-prereq]').forEach((btn) => {
+            delete btn.dataset.prereq;
+            delete btn.dataset.prereqState;
+        });
+        applyUnavailableCourseStyles();
+        queueEnhanceClassSearchResultCards();
+        if (trackerTab === 'sections') renderSectionsPanel();
+    }
+
+    function prerequisiteNote() {
+        return courseHistory ? 'Prerequisites are checked against your course list. UNC has the final say.' : PREREQ_NOTE;
+    }
+
+    /* { state, brief, full }: what a student still needs, and the catalog's wording. */
+    function getPrerequisite(courseCode) {
+        const none = { state: 'none', brief: '', full: '' };
+        if (!prerequisites || !prerequisiteModule) return none;
+        if (!prerequisiteChecker || prerequisiteCheckerTerm !== classSearchTermKey) {
+            prerequisiteCheckerTerm = classSearchTermKey;
+            prerequisiteChecker = prerequisiteModule.createChecker(prerequisites, courseHistory || {}, classSearchTermKey);
+        }
+        const result = prerequisiteChecker(normalizeCourseKey(courseCode));
+        const sentences = (...parts) => parts.filter(Boolean).map((part) => part.replace(/\.$/, '')).join('. ');
+        const full = sentences(result.text, result.limit);
+        if (!full) return none;
+        if (!courseHistory || result.state === 'none' || result.state === 'unsure') return { state: courseHistory ? result.state : 'unsure', brief: full, full };
+        const join = (items) => items.join(items.some((item) => / or /.test(item)) ? ', and ' : ' and ');
+        const together = result.together.length ? `Take with ${join(result.together)}` : '';
+        if (result.state === 'missing') {
+            const needs = result.missing.length ? `Needs ${join(result.missing)}` : `Prerequisites not met: ${result.text}`;
+            return { state: 'missing', brief: sentences(needs + (result.permission ? ', or permission' : ''), together, result.limit), full };
+        }
+        if (result.state === 'pending') return { state: 'pending', brief: sentences(result.pending.length ? `OK once you pass ${result.pending.join(' and ')}` : result.text, together, result.limit), full };
+        return { state: 'met', brief: sentences('Prerequisites met', together, result.limit), full };
+    }
+
+    function applyPrerequisites() {
+        if (!prerequisites) return;
+        document.querySelectorAll('.thr-subcourse-btn[data-course]:not([data-prereq])').forEach((btn) => {
+            const { state, brief } = getPrerequisite(btn.getAttribute('data-course'));
+            if (!brief) return;
+            btn.dataset.prereq = brief;
+            btn.dataset.prereqState = state;
+        });
+    }
+
     function applyUnavailableCourseStyles() {
+        loadPrerequisites();
+        applyPrerequisites();
         document.querySelectorAll('.thr-subcourse-btn[data-course]').forEach((btn) => {
             const code = normalizeCourseKey(btn.getAttribute('data-course'));
             const unavailable = classSearchUnavailableCourses.has(code);
@@ -2076,11 +2161,14 @@
 
             btn.classList.toggle('thr-subcourse-btn--unavailable', unavailable);
             // Fits (green) / conflict (yellow) only apply when the course is offered.
-            btn.classList.toggle('thr-subcourse-btn--fits', !unavailable && state === 'fits');
             btn.classList.toggle('thr-subcourse-btn--conflict', !unavailable && (state === 'conflict' || state === 'full'));
             btn.classList.toggle('thr-subcourse-btn--unknown', !unavailable && state === 'unknown');
 
+            const missing = !unavailable && state === 'fits' && btn.dataset.prereqState === 'missing';
+            btn.classList.toggle('thr-subcourse-btn--fits', !unavailable && state === 'fits' && !missing);
+            btn.classList.toggle('thr-subcourse-btn--prereq', missing);
             const status = unavailable ? 'Not offered'
+                : missing ? 'Needs prereq'
                 : ({ fits: canJudgeFit() ? 'Fits' : 'Open', conflict: 'Conflicts', full: 'Full', notime: 'No set time', unknown: 'Not sure' })[state] || '';
             if ((btn.dataset.status || '') !== status) {
                 if (status) btn.dataset.status = status;
@@ -2089,9 +2177,11 @@
 
             if (unavailable) {
                 btn.title = `No sections found for ${classSearchTermKey || 'this term'}`;
+            } else if (missing) {
+                btn.title = `Offered, but you are missing a prerequisite. ${getPrerequisite(code).full}`;
             } else if (state === 'fits') {
                 btn.title = canJudgeFit()
-                    ? `Open, non-conflicting section available for ${classSearchTermKey || 'this term'}. ${PREREQ_NOTE}`
+                    ? `Open, non-conflicting section available for ${classSearchTermKey || 'this term'}. ${prerequisiteNote()}`
                     : `Open section available. ${OPEN_ONLY_HINT}`;
             } else if (state === 'conflict') {
                 btn.title = `Offered, but every section conflicts with your schedule`;
@@ -2590,6 +2680,11 @@
                 tone = 'conflict';
                 label = 'Conflicts with your week';
             }
+            const prerequisite = getPrerequisite(parsed.code);
+            if (annotated?.fits && prerequisite.state === 'missing') {
+                tone = 'conflict';
+                label = 'Needs prerequisite';
+            }
 
             const sig = [parsed.code, parsed.section.classNbr, tone, label, planned ? '1' : '0', busy.length].join('|');
             if (bar.dataset.thrSig === sig && bar.querySelector('.thr-result-fit__add')) {
@@ -2599,7 +2694,7 @@
             bar.dataset.tone = tone;
             bar.dataset.planned = planned ? '1' : '0';
             bar.innerHTML =
-                '<span class="thr-result-fit__badge" title="' + escapeHtml(label === 'Open' ? OPEN_ONLY_HINT : tone === 'fits' ? `${label}. ${PREREQ_NOTE}` : label) + '">' +
+                '<span class="thr-result-fit__badge" title="' + escapeHtml(label === 'Open' ? OPEN_ONLY_HINT : tone === 'fits' ? `${label}. ${prerequisiteNote()}` : label === 'Needs prerequisite' ? prerequisite.brief : label) + '">' +
                 '<span class="thr-result-fit__label">' + escapeHtml(label) + '</span>' +
                 '</span>' +
                 '<button type="button" class="thr-result-fit__add"' + (planned ? ' disabled' : '') + '>' +
@@ -2790,7 +2885,7 @@
     }
 
     // Until the student has opened their schedule there is nothing to compare with.
-    const PREREQ_NOTE = 'Prerequisites aren\'t checked.';
+    const PREREQ_NOTE = 'Prerequisites aren\'t checked. Sync your tracker to check them.';
     const OPEN_ONLY_HINT = 'Open your Schedule page once to check for conflicts';
     function canJudgeFit() {
         return scheduleReadForTerm;
@@ -2915,7 +3010,7 @@
             const status = closed ? 'Closed' : (info?.fits ? (canJudgeFit() ? 'Fits' : 'Open') : (info?.conflict ? 'Conflict' : ''));
             if (status) chip.dataset.status = status;
             else delete chip.dataset.status;
-            if (info?.fits) chip.title = canJudgeFit() ? `Fits your schedule. ${PREREQ_NOTE}` : OPEN_ONLY_HINT;
+            if (info?.fits) chip.title = canJudgeFit() ? `Fits your schedule. ${prerequisiteNote()}` : OPEN_ONLY_HINT;
             else if (info?.conflict) chip.title = 'Conflicts with your schedule';
             else if (info?.closed) chip.title = 'Section is closed';
         });
@@ -3589,6 +3684,16 @@
                 startSectionsCourseCheck([checkedCode], { missingOnly: false });
             });
             body.appendChild(recheck);
+        }
+
+        const prerequisite = focused ? getPrerequisite(sectionsPanelCourse) : null;
+        if (prerequisite?.full) {
+            const line = document.createElement('div');
+            line.className = 'thr-sections-prereq';
+            line.innerHTML = '<strong>' + escapeHtml(normalizeCourseKey(sectionsPanelCourse)) + '</strong> ' +
+                (prerequisite.brief === prerequisite.full ? '' : '<span class="thr-sections-prereq__result" data-state="' + prerequisite.state + '">' + escapeHtml(prerequisite.brief) + '</span><br>') +
+                escapeHtml(prerequisite.full);
+            body.appendChild(line);
         }
 
         const note = buildSectionsScanNoteEl(scan, {
@@ -6620,7 +6725,7 @@
                 '</div>' +
                 '</div>' +
                 '</div>';
-            sidebar.innerHTML = html + '<div class="thr-fit-note">' + PREREQ_NOTE + '</div>';
+            sidebar.innerHTML = html + '<div class="thr-fit-note">' + prerequisiteNote() + '</div>';
 
             container.appendChild(edgeHandle);
             container.appendChild(sidebar);
@@ -7353,6 +7458,8 @@
             featureTutorialClosed = !!changes[FEATURE_TUTORIAL_CLOSED_STORAGE_KEY].newValue;
             queueClassSearchTutorialRefresh();
         }
+
+        if (changes[COURSE_HISTORY_KEY] && isClassSearchPage()) setCourseHistory(changes[COURSE_HISTORY_KEY].newValue);
 
         // Show new course lists once they are all in, without interrupting another tab.
         const lists = changes[OFFICIAL_COURSES_KEY];

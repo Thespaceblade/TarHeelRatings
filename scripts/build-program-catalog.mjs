@@ -523,13 +523,15 @@ function extractProgramEntries(html) {
 
     for (const [, attrs, itemHtml] of items) {
         const className = attrs.match(/class="([^"]+)"/i)?.[1] || '';
-        if (!/\bfilter_57\b/.test(className)) continue;
+        const undergraduate = /\bfilter_57\b/.test(className);
 
         const href = itemHtml.match(/<a href="([^"]+)"/i)?.[1] || '';
         if (!href.startsWith('/undergraduate/programs-study/')) continue;
 
         const title = getTitleText(itemHtml, 'title');
         if (!title) continue;
+        // The catalog leaves a few minors untagged.
+        if (!undergraduate && !/\bMinor$/i.test(title)) continue;
 
         const keywords = [...itemHtml.matchAll(/<span class="keyword">([\s\S]*?)<\/span>/gi)]
             .map((match) => stripTags(match[1]))

@@ -664,6 +664,50 @@
     font-weight: 450;
 }
 
+/* The catalog's own prerequisite wording, on a second line under the code and status. */
+.thr-subcourse-btn[data-prereq] {
+    flex-wrap: wrap;
+    align-content: center;
+    row-gap: 0;
+}
+
+.thr-subcourse-btn[data-prereq]::before {
+    content: attr(data-prereq);
+    order: 1;
+    flex: 0 0 100%;
+    padding-bottom: 2px;
+    color: var(--thr-text-2);
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 1.35;
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
+.thr-tracker-card-actions-grid:has(> [data-prereq]) {
+    grid-template-columns: minmax(0, 1fr);
+}
+
+.thr-sections-prereq {
+    padding: 8px 0;
+    color: var(--thr-text-2);
+    font-size: 13px;
+    line-height: 1.4;
+}
+
+.thr-sections-prereq strong {
+    color: var(--thr-text);
+    font-weight: 500;
+}
+
+.thr-subcourse-btn[data-prereq-state="missing"]::before,
+.thr-sections-prereq__result[data-state="missing"] { color: var(--thr-bad); font-weight: 500; }
+.thr-subcourse-btn[data-prereq-state="met"]::before,
+.thr-sections-prereq__result[data-state="met"] { color: var(--thr-ok); }
+.thr-subcourse-btn[data-prereq-state="pending"]::before,
+.thr-sections-prereq__result[data-state="pending"] { color: var(--thr-warn); }
+
+.thr-subcourse-btn--prereq[data-status]::after { color: var(--thr-bad); }
 .thr-subcourse-btn--fits[data-status]::after { color: var(--thr-ok); }
 .thr-subcourse-btn--conflict[data-status]::after { color: var(--thr-warn); }
 .thr-subcourse-btn--unavailable { color: var(--thr-text-2); }

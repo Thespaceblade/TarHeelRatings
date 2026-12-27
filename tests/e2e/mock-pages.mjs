@@ -7,6 +7,7 @@ export const URLS = {
     schedule: `${BASE}WEBLIB_HCX_EN.H_SCHEDULE.FieldFormula.IScript_Main`,
     tracker: `${BASE}WEBLIB_HCX_RE.H_DEGREE_PROGRESS.FieldFormula.IScript_Main`,
     report: `${BASE}WEBLIB_HCX_RE.H_DEGREE_PROGRESS.FieldFormula.IScript_DegreeProgress`, // and ...Crs
+    history: `${BASE}WEBLIB_HCX_RE.H_COURSE_LIST.FieldFormula.IScript_Main`,
     dashboard: `${BASE}WEBLIB_HCX_GN.H_DASHBOARD.FieldFormula.IScript_Main`,
     whatIf: `${BASE}WEBLIB_HCX_RE.H_WHAT_IF.FieldFormula.IScript_Main/report/1/group/__all__`,
 };
@@ -134,6 +135,15 @@ frame.onload = () => { document.title = frame.contentDocument.title; };
 function toggle(id) { nav.classList.add('wide'); const list = document.getElementById(id); list.hidden = !list.hidden; }
 function go(event, link) { event.preventDefault(); nav.classList.remove('wide'); document.querySelectorAll('#nav ul ul').forEach((ul) => { ul.hidden = true; }); frame.src = link.href; }
 </script></body></html>`;
+}
+
+/* The Course List page keeps its data packed in a script. Rows are "COMP 110 B", or "COMP 210 2026 Fall" while in progress. */
+export function historyPage({ taken = [], transferred = [], progress = [], waitlisted = [] }) {
+    const rows = (list, make) => list.map((row) => { const [subject, catalog_nbr, ...rest] = row.split(' '); return { subject, catalog_nbr, ...make(rest.join(' ')) }; });
+    const data = { student_id: 'SECRET-ID', student_name: 'SECRET NAME', planned: rows(['STOR 415'], () => ({})),
+        taken: rows(taken, (crse_grade_off) => ({ crse_grade_off })), transferred: rows(transferred, () => ({ crse_grade_off: 'TR', earn_credit: 'Y' })),
+        progress: [...rows(progress, (term_descr) => ({ term_descr, stdnt_enrl_status: 'E' })), ...rows(waitlisted, (term_descr) => ({ term_descr, stdnt_enrl_status: 'W' }))] };
+    return page('Course List', '', 'window.highpoint = JSON.parse(decodeURIComponent(escape(atob(`' + Buffer.from(JSON.stringify(data)).toString('base64') + '`))));');
 }
 
 /*

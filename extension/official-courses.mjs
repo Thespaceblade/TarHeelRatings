@@ -27,6 +27,12 @@ export function cleanReportUrl(value) {
     }
 }
 
+/* The student's Course List page, beside the tracker: every course taken, with grades. */
+export function courseHistoryUrl(reportUrl) {
+    const report = cleanReportUrl(reportUrl);
+    return report && report.split('?')[0].replace(/\.H_DEGREE_PROGRESS\.FieldFormula\.IScript_DegreeProgress$/, '.H_COURSE_LIST.FieldFormula.IScript_Main');
+}
+
 function namedCourses(kind) {
     if (kind.kind === 'course_code') return [`${kind.course.subject} ${kind.course.catalog}`];
     return kind.kind === 'or_choice' ? kind.courses : [];
