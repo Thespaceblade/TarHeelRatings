@@ -425,6 +425,22 @@ const TESTS = [
         await t.page.locator('[id="bd30e068-9add"]').fill('2027 Fall'); await t.page.locator('[role=option]').first().click();
         await until(async () => (await status()) === null, 5000, async () => `still says ${await status()}`);
     }, null, 'tracker'],
+    ['the prerequisite note shows only beside a "Fits" label', { tracker: trackerPage(), search: searchPage({ results: ['STOR 320', 'STOR 455'] }), schedule: SCHEDULE_320 }, async (t) => {
+        await t.page.goto(URLS.schedule); await until(async () => (await t.storage()).thr_enrolled_meetings_by_term, 5000, 'schedule was not saved');
+        await syncTracker(t); await openSidebar(t);
+        const note = t.page.locator('.thr-fit-note');
+        assert.equal(await note.isVisible(), false, 'shown before anything was checked');
+        await checkAllSections(t);
+const fits = (kind) => t.page.locator(`.thr-tracker-panel--active ${kind}`);
+        await until(async () => await fits(':is(.thr-section-chip--fits, .thr-sec-card--fits)').count() > 0, 9000, 'nothing fits in Sections');
+        assert.equal(await note.isVisible(), true, 'missing in Sections');
+        await t.page.locator('.thr-tracker-tab[data-tab="tracker"]').click();
+        await until(async () => await fits('.thr-subcourse-btn--fits').count() > 0, 9000, 'nothing fits in My Tracker');
+        assert.equal(await note.isVisible(), true); assert.equal(await note.innerText(), "Prerequisites aren't checked.");
+        const box = await note.boundingBox(), side = await t.page.locator('.thr-tracker-sidebar').boundingBox();
+        expect(box.y + box.height <= side.y + side.height + 1, 'the note is cut off');
+        assert.match(await t.page.locator('.thr-tracker-panel--active .thr-subcourse-btn--fits').first().getAttribute('title'), /Prerequisites aren't checked/);
+    }, null, 'tracker'],
     ['fix: old checks expire and one course can be checked again', { tracker: trackerPage(), search: searchPage() }, async (t) => {
         await syncTracker(t); await openSidebar(t); await checkAllSections(t);
         await t.page.locator('.thr-tracker-tab[data-tab="tracker"]').click(); await t.page.locator('.thr-subcourse-btn[data-course="STOR 320"]').first().click();

@@ -475,6 +475,18 @@
 .thr-tracker-search-status[data-tone="warning"] { color: var(--thr-warn); }
 .thr-tracker-search-status[data-tone="error"] { color: var(--thr-bad); }
 
+/* "Fits" only means open and no clash, so say so wherever it shows. */
+.thr-fit-note { display: none; }
+.thr-tracker-sidebar:has(.thr-tracker-panel--active :is(.thr-subcourse-btn--fits, .thr-section-chip--fits, .thr-sec-card--fits)) .thr-fit-note {
+    display: block;
+    flex: 0 0 auto;
+    padding: 8px 16px;
+    border-top: 1px solid var(--thr-line);
+    background: #fff;
+    color: var(--thr-text-2);
+    font-size: 13px;
+}
+
 .thr-tracker-panels {
     display: flex;
     flex: 1 1 auto;
